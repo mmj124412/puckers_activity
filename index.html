@@ -3,62 +3,71 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#0A1E38">
-<meta name="description" content="부산 퍽커스 아이스하키 회원 활동 페이지 (예시 화면 · 가짜 데이터)">
-<title>회원 활동 페이지 · 예시</title>
+<meta name="theme-color" content="#F2B01E">
+<meta name="description" content="부산 퍽커스 아이스하키 회원 활동 페이지 · 실제 시트 연동 예시 (경기 기록만 가상)">
+<title>회원 활동 페이지 · 부산 퍽커스 아이스하키</title>
 <link rel="icon" type="image/jpeg" href="assets/puckers-badge.jpg">
 <link rel="apple-touch-icon" href="assets/puckers-badge.jpg">
 <style>
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; }
   :root {
-    --ground: #EDF2F8;
+    --ground: #FFFDF5;
     --card: #FFFFFF;
-    --fill: #F1F5FB;
-    --fill-2: #E3ECF7;
-    --text: #0B1B2F;
-    --quiet: #586B82;
-    --faint: #93A4B7;
-    --key: #0C2340;
-    --on-key: #FFFFFF;
-    --blue: #1B60D0;
-    --blue-2: #2E7BF0;
-    --blue-soft: #E4EEFF;
-    --green: #0B7A52;
-    --green-soft: #E1F4EB;
+    --fill: #FFF8E6;
+    --fill-2: #FFEFC4;
+    --text: #16233A;
+    --quiet: #6F6752;
+    --faint: #ADA489;
+    --gold: #F2B01E;
+    --gold-2: #FFC93C;
+    --gold-deep: #A97000;
+    --gold-ink: #7A5200;
+    --gold-soft: #FFF1CC;
+    --gold-line: #F3D58A;
+    --navy: #10233F;
+    --ring: #10233F;
+    --green: #147A53;
+    --green-soft: #E3F5EC;
     --amber: #955700;
     --amber-soft: #FFF1D6;
     --red: #B3261C;
     --red-soft: #FDEAE7;
     --radius: 20px;
-    --shadow: 0 10px 26px rgb(9 30 60 / .10);
-    --att: linear-gradient(155deg, #3A86F5, #1B57C4);
+    --shadow: 0 10px 26px rgb(150 100 0 / .12);
+    --att: linear-gradient(155deg, #FFC93C, #E8A20A);
+    --hero: linear-gradient(140deg, #FFD75E 0%, #F2B01E 48%, #DD9600 100%);
   }
   :root[data-theme="dark"] {
-    --ground: #08111E;
-    --card: #101E33;
-    --fill: #172A44;
-    --fill-2: #1E3454;
-    --text: #EDF4FC;
-    --quiet: #A5B7CE;
-    --faint: #6E84A0;
-    --key: #EAF3FD;
-    --on-key: #0B1B2F;
-    --blue: #74BBFF;
-    --blue-2: #4EA5FF;
-    --blue-soft: rgba(74, 150, 255, .18);
-    --green: #55D3A4;
-    --green-soft: rgba(28, 180, 130, .16);
+    --ground: #0C0E13;
+    --card: #161A22;
+    --fill: #1F2430;
+    --fill-2: #2B303E;
+    --text: #F7F1DE;
+    --quiet: #B9B09A;
+    --faint: #7F7868;
+    --gold: #FFC93C;
+    --gold-2: #FFD45A;
+    --gold-deep: #FFD45A;
+    --gold-ink: #FFD45A;
+    --gold-soft: rgba(242, 176, 30, .16);
+    --gold-line: rgba(242, 176, 30, .32);
+    --navy: #FFD45A;
+    --ring: #FFE28A;
+    --green: #5FD6A2;
+    --green-soft: rgba(40, 180, 130, .16);
     --amber: #F3BC55;
     --amber-soft: rgba(240, 170, 50, .16);
-    --red: #F58C82;
+    --red: #FF8F84;
     --red-soft: rgba(230, 80, 70, .16);
-    --shadow: 0 10px 28px rgb(0 0 0 / .35);
+    --shadow: 0 10px 28px rgb(0 0 0 / .45);
+    --att: linear-gradient(155deg, #FFD45A, #E09A00);
+    --hero: linear-gradient(140deg, #F5BE32 0%, #E2A015 55%, #C98A00 100%);
   }
   body {
     background: var(--ground);
     color: var(--text);
-    font-family: Pretendard, system-ui, -apple-system, "Apple SD Gothic Neo", sans-serif;
+    font-family: Pretendard, "Pretendard Variable", system-ui, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
     font-size: 14px;
     line-height: 1.5;
     font-variant-numeric: tabular-nums;
@@ -69,13 +78,15 @@
   }
   .wrap { max-width: 440px; margin: 0 auto; padding: 0 16px calc(36px + env(safe-area-inset-bottom)); }
   .ic { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex: 0 0 auto; }
+  .muted { color: var(--faint); }
 
-  /* top demo mark */
+  /* top badge */
   .topline { display: flex; justify-content: center; padding: 10px 0 2px; }
   .topline span {
     display: inline-flex; align-items: center; gap: 4px;
-    padding: 5px 10px; border-radius: 999px;
-    background: var(--amber-soft); color: var(--amber);
+    padding: 5px 11px; border-radius: 999px;
+    background: var(--gold-soft); color: var(--gold-ink);
+    border: 1px solid var(--gold-line);
     font-size: 10.5px; font-weight: 700; letter-spacing: .01em;
   }
   .topline .ic { width: 12px; height: 12px; stroke-width: 2.2; }
@@ -83,143 +94,137 @@
   /* tabs */
   .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 12px; }
   .tab {
-    min-height: 44px; padding: 0 12px; border: 0; border-radius: 999px;
+    min-height: 42px; padding: 0 12px; border: 1px solid var(--gold-line); border-radius: 999px;
     background: var(--card); color: var(--quiet);
     font-family: inherit; font-size: 12.5px; font-weight: 700;
     display: inline-flex; align-items: center; justify-content: center;
     cursor: pointer; transition: transform .12s ease-out, background-color .15s, color .15s;
   }
   .tab:active { transform: scale(.97); }
-  .tab.on { background: var(--key); color: var(--on-key); }
+  .tab.on { background: var(--gold); border-color: var(--gold); color: #10233F; font-weight: 800; box-shadow: 0 4px 12px rgb(190 132 8 / .28); }
 
-  /* cards */
-  .card { background: var(--card); border-radius: var(--radius); padding: 16px; margin-bottom: 12px; }
-  .sec-hd { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
-  .sec-title { font-size: 15px; font-weight: 800; letter-spacing: -.01em; text-wrap: balance; }
-  .sec-sub { font-size: 11.5px; color: var(--quiet); font-weight: 500; white-space: nowrap; }
-  .linkbtn {
-    display: inline-flex; align-items: center; gap: 1px;
-    border: 0; background: none; margin: -10px -4px -10px 0; padding: 10px 4px;
-    color: var(--blue); font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; min-height: 44px;
-  }
-  .linkbtn .ic { width: 14px; height: 14px; }
-
-  /* member hero */
+  /* hero */
   .hero {
-    position: relative; overflow: hidden; border-radius: 24px;
-    padding: 16px 18px 26px; color: #FFFFFF;
-    background:
-      radial-gradient(95% 130% at 100% 0%, rgba(116, 192, 255, .38) 0%, rgba(116, 192, 255, 0) 56%),
-      linear-gradient(140deg, #081A30 0%, #0D2A4D 55%, #133C6C 100%);
+    position: relative; overflow: hidden; border-radius: 26px;
+    padding: 20px 20px 34px; color: #10233F;
+    background: var(--hero);
+    box-shadow: 0 14px 30px rgb(196 136 8 / .30);
   }
   .hero::before {
-    content: ""; position: absolute; right: -84px; bottom: -122px;
+    content: ""; position: absolute; right: -70px; bottom: -110px;
     width: 250px; height: 250px; border-radius: 50%;
-    border: 1.5px solid rgba(255, 255, 255, .13);
-    box-shadow: 0 0 0 30px rgba(255, 255, 255, .035);
+    border: 1.5px solid rgba(255, 255, 255, .38);
+    box-shadow: 0 0 0 28px rgba(255, 255, 255, .12);
     pointer-events: none;
   }
   .hero::after {
-    content: ""; position: absolute; left: -10%; right: -10%; top: 64%; height: 1.5px;
-    background: rgba(255, 255, 255, .08); transform: rotate(-9deg); pointer-events: none;
+    content: ""; position: absolute; left: -10%; right: -10%; top: 66%; height: 1.5px;
+    background: rgba(16, 35, 63, .12); transform: rotate(-9deg); pointer-events: none;
   }
-  .hero-row { position: relative; z-index: 1; display: flex; align-items: center; gap: 14px; }
-  .avatar {
-    width: 64px; height: 64px; border-radius: 20px; flex: 0 0 auto;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    background: linear-gradient(155deg, rgba(255, 255, 255, .26), rgba(255, 255, 255, .07));
-    border: 1px solid rgba(255, 255, 255, .22);
+  .hero-row { position: relative; z-index: 1; display: flex; align-items: center; gap: 16px; }
+  .hero-photo {
+    position: relative; width: 96px; height: 96px; border-radius: 50%; flex: 0 0 auto;
+    background: #FFFFFF; padding: 4px;
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, .85), 0 10px 22px rgb(110 72 0 / .35);
   }
-  .avatar .no { font-family: "Barlow Condensed", Pretendard, sans-serif; font-weight: 800; font-size: 32px; line-height: 1; letter-spacing: .01em; }
-  .avatar .pos { font-size: 9px; font-weight: 700; letter-spacing: .08em; color: rgba(255, 255, 255, .72); margin-top: 4px; }
+  .hero-photo img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: center 42%; display: block; background: #FFFFFF; }
+  .hero-photo .badge-img { object-fit: cover; object-position: center; }
+  .hero-no {
+    position: absolute; right: -5px; bottom: -3px;
+    min-width: 34px; height: 30px; padding: 0 8px; border-radius: 999px;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: #10233F; color: #FFD45A; border: 2px solid #FFD75E;
+    font-family: "Barlow Condensed", Pretendard, sans-serif;
+    font-size: 19px; font-weight: 800; line-height: 1; letter-spacing: .01em;
+    box-shadow: 0 4px 10px rgb(16 35 63 / .32);
+  }
   .hero-id { min-width: 0; }
-  .hero-team { font-size: 12px; font-weight: 700; color: #A9DBFF; letter-spacing: .01em; margin-bottom: 1px; }
-  .hero-name { margin: 0; font-size: 23px; font-weight: 800; line-height: 1.2; letter-spacing: -.02em; text-wrap: balance; }
-  .hero-meta { font-size: 12.5px; color: rgba(255, 255, 255, .74); margin-top: 3px; }
+  .hero-team { font-size: 10.5px; font-weight: 800; color: rgba(16, 35, 63, .70); letter-spacing: .06em; margin-bottom: 2px; }
+  .hero-name { margin: 0; font-size: 31px; font-weight: 800; line-height: 1.15; letter-spacing: -.02em; color: #10233F; text-wrap: balance; }
+  .hero-meta { font-size: 12.5px; font-weight: 700; color: rgba(16, 35, 63, .78); margin-top: 4px; }
 
-  /* summary */
+  /* summary (3 tiles) */
   .summary {
-    position: relative; z-index: 2; margin: -14px 10px 12px; padding: 14px 4px;
-    background: var(--card); border-radius: 20px; box-shadow: var(--shadow);
+    position: relative; z-index: 2; margin: -18px 10px 14px; padding: 14px 2px;
+    background: var(--card); border-radius: 20px; border: 1px solid var(--gold-line);
+    box-shadow: var(--shadow);
     display: grid; grid-template-columns: repeat(3, 1fr);
   }
   .stat { text-align: center; padding: 0 4px; min-width: 0; }
-  .stat-k { font-size: 11.5px; color: var(--quiet); font-weight: 600; }
-  .stat-v { margin-top: 4px; font-size: 20px; font-weight: 800; letter-spacing: -.02em; line-height: 1.15; white-space: nowrap; }
-  .stat-v.money { font-size: 16.5px; line-height: 1.35; }
+  .stat + .stat { border-left: 1px solid var(--gold-line); }
+  .stat-k { font-size: 11.5px; color: var(--quiet); font-weight: 700; }
+  .stat-v { margin-top: 4px; font-size: 22px; font-weight: 800; letter-spacing: -.02em; line-height: 1.15; white-space: nowrap; color: var(--text); }
+  .stat-v.gold { color: var(--gold-deep); }
+  .stat-v.neg { color: var(--red); }
   .stat-v small { font-size: 12px; font-weight: 600; color: var(--quiet); margin-left: 1px; letter-spacing: 0; }
-  .stat-s { margin-top: 4px; font-size: 11px; color: var(--quiet); line-height: 1.3; }
-  .ok-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--green); margin-right: 4px; vertical-align: 1px; }
+  .stat-s { margin-top: 4px; font-size: 10.5px; color: var(--quiet); line-height: 1.3; }
 
-  /* identity bar (other tabs) */
-  .idbar { display: flex; align-items: center; gap: 10px; padding: 0 2px 10px; }
-  .av-sm {
-    width: 38px; height: 38px; border-radius: 12px; flex: 0 0 auto;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    background: linear-gradient(155deg, #17436F, #0A2240); color: #FFFFFF;
+  /* cards */
+  .card {
+    background: var(--card); border-radius: var(--radius); padding: 16px; margin-bottom: 12px;
+    border: 1px solid var(--gold-line);
   }
-  .av-sm b { font-family: "Barlow Condensed", Pretendard, sans-serif; font-weight: 800; font-size: 20px; line-height: 1; }
-  .av-sm span { font-size: 8px; font-weight: 700; letter-spacing: .06em; color: rgba(255, 255, 255, .72); margin-top: 2px; }
-  .idbar-m { flex: 1; min-width: 0; }
-  .idbar-name { font-size: 14.5px; font-weight: 800; line-height: 1.25; }
-  .idbar-s { font-size: 11.5px; color: var(--quiet); margin-top: 1px; }
-  .idbar-team { font-size: 10.5px; color: var(--quiet); font-weight: 600; white-space: nowrap; text-align: right; }
+  .sec-hd { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+  .sec-title { display: inline-flex; align-items: center; gap: 7px; font-size: 15px; font-weight: 800; letter-spacing: -.01em; text-wrap: balance; }
+  .sec-title::before { content: ""; width: 4px; height: 14px; border-radius: 999px; background: var(--gold); flex: 0 0 auto; }
+  .sec-sub { font-size: 11.5px; color: var(--quiet); font-weight: 600; white-space: nowrap; display: inline-flex; align-items: center; gap: 4px; }
 
   /* calendar */
   .cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
-  .cal-w { text-align: center; font-size: 11px; font-weight: 600; color: var(--quiet); padding-bottom: 3px; }
+  .cal-w { text-align: center; font-size: 11px; font-weight: 700; color: var(--quiet); padding-bottom: 3px; }
   .cal-w.sun { color: var(--red); }
-  .cal-w.sat { color: var(--blue); }
+  .cal-w.sat { color: var(--gold-deep); }
   .cd {
     height: 44px; border-radius: 12px; position: relative;
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
     font-size: 13.5px; font-weight: 600; line-height: 1;
   }
-  .cd.off { color: var(--faint); opacity: .5; font-size: 12px; font-weight: 500; }
-  .cd.attended { background: var(--att); color: #FFFFFF; font-weight: 800; }
-  .cd.attended .mark { width: 11px; height: 11px; stroke-width: 3.1; color: #FFFFFF; }
+  .cd.plain { color: var(--quiet); font-weight: 500; }
+  .cd.attended { background: var(--att); color: #10233F; font-weight: 800; box-shadow: 0 4px 10px rgb(200 140 10 / .28); }
+  .cd.attended .mark { width: 11px; height: 11px; stroke-width: 3.1; color: #10233F; }
   .cd.missed { color: var(--faint); font-weight: 500; }
-  .cd.upcoming { background: var(--blue-soft); color: var(--blue); font-weight: 700; }
-  .cd .mark { width: 11px; height: 11px; }
   .cd.missed .mark { width: 4px; height: 4px; border-radius: 50%; background: var(--faint); opacity: .7; display: block; }
+  .cd.upcoming { background: var(--gold-soft); color: var(--gold-ink); font-weight: 700; box-shadow: inset 0 0 0 1.5px var(--gold); }
   .cd.upcoming .mark { width: 5px; height: 5px; border-radius: 50%; border: 1.5px solid currentColor; display: block; }
-  .cd.today { box-shadow: inset 0 0 0 1.5px var(--blue); }
+  .cd.today { box-shadow: inset 0 0 0 2px var(--ring); }
+  .cd.attended.today { box-shadow: inset 0 0 0 2px var(--ring), 0 4px 10px rgb(200 140 10 / .28); }
+  .cd .mark { width: 11px; height: 11px; }
   .legend { display: flex; flex-wrap: wrap; gap: 5px 12px; margin-top: 12px; font-size: 11px; color: var(--quiet); }
   .legend span { display: inline-flex; align-items: center; gap: 5px; }
   .lg-dot { width: 10px; height: 10px; border-radius: 4px; display: inline-block; flex: 0 0 auto; }
   .lg-dot.on { background: var(--att); }
-  .lg-dot.up { background: var(--blue-soft); box-shadow: inset 0 0 0 1.5px var(--blue); }
+  .lg-dot.up { background: var(--gold-soft); box-shadow: inset 0 0 0 1.5px var(--gold); }
   .lg-dot.miss { width: 5px; height: 5px; border-radius: 50%; background: var(--faint); opacity: .7; margin: 0 2px; }
-  .lg-dot.today { background: transparent; box-shadow: inset 0 0 0 1.5px var(--blue); }
-  .att-line { margin-top: 12px; background: var(--fill); border-radius: 12px; padding: 10px 12px; font-size: 12px; color: var(--quiet); line-height: 1.5; }
-  .att-line b { color: var(--text); font-weight: 700; margin-right: 6px; }
+  .lg-dot.today { background: transparent; box-shadow: inset 0 0 0 1.5px var(--ring); }
+  .att-line { margin-top: 10px; background: var(--fill); border-radius: 12px; padding: 10px 12px; font-size: 12px; color: var(--quiet); line-height: 1.55; }
+  .att-line b { color: var(--text); font-weight: 800; margin-right: 6px; }
+  .att-future { margin-top: 3px; color: var(--gold-ink); font-weight: 700; }
 
-  /* progress (month view) */
-  .prog-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
-  .prog-v { font-size: 28px; font-weight: 800; letter-spacing: -.03em; line-height: 1.1; }
-  .prog-v small { font-size: 13px; font-weight: 600; color: var(--quiet); margin-left: 0; letter-spacing: 0; }
-  .prog-left { font-size: 12px; font-weight: 700; color: var(--blue); background: var(--blue-soft); padding: 4px 10px; border-radius: 999px; }
-  .prog { margin-top: 12px; height: 10px; border-radius: 999px; background: var(--fill-2); overflow: hidden; }
-  .prog-fill { height: 100%; border-radius: 999px; background: var(--att); }
-  .prog-note { margin-top: 10px; font-size: 11.5px; color: var(--quiet); line-height: 1.5; }
-  .sub-hd { font-size: 12px; font-weight: 700; color: var(--quiet); margin: 0 0 2px; }
-  .sub-hd span { color: var(--blue); margin-left: 3px; }
-
-  /* list rows */
-  .row { display: flex; align-items: center; gap: 11px; min-height: 52px; padding: 4px 0; }
-  .dtile {
-    width: 42px; height: 44px; border-radius: 12px; flex: 0 0 auto;
-    display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1;
+  /* big detail button */
+  .btn-detail {
+    width: 100%; min-height: 58px; border: 0; border-radius: 18px; padding: 10px 18px;
+    background: linear-gradient(140deg, #FFD45A 0%, #F2B01E 55%, #E19B04 100%);
+    color: #10233F; font-family: inherit; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    box-shadow: 0 10px 22px rgb(196 136 8 / .32);
+    transition: transform .12s ease-out;
   }
-  .dtile b { font-size: 16px; font-weight: 800; }
-  .dtile span { font-size: 10px; font-weight: 600; margin-top: 3px; opacity: .85; }
-  .dtile.on { background: var(--att); color: #FFFFFF; }
-  .dtile.up { background: var(--blue-soft); color: var(--blue); }
-  .dtile.off { background: var(--fill); color: var(--faint); }
-  .row-m { flex: 1; min-width: 0; }
-  .row-t { font-size: 13.5px; font-weight: 700; line-height: 1.3; }
-  .row-s { font-size: 11.5px; color: var(--quiet); margin-top: 1px; }
+  .btn-detail:active { transform: scale(.985); }
+  .btn-detail .bd-txt { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.2; }
+  .btn-detail b { font-size: 15px; font-weight: 800; letter-spacing: -.01em; }
+  .btn-detail small { font-size: 11px; font-weight: 700; opacity: .72; margin-top: 2px; }
+  .btn-detail .ic { width: 22px; height: 22px; stroke-width: 2.4; }
 
+  /* idbar on inner tabs */
+  .idbar { display: flex; align-items: center; gap: 10px; padding: 0 2px 10px; }
+  .idbar-photo { width: 40px; height: 40px; border-radius: 50%; overflow: hidden; flex: 0 0 auto; background: #FFFFFF; box-shadow: 0 0 0 2px var(--gold-line); }
+  .idbar-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 42%; display: block; }
+  .idbar-m { flex: 1; min-width: 0; }
+  .idbar-name { font-size: 14.5px; font-weight: 800; line-height: 1.25; }
+  .idbar-s { font-size: 11.5px; color: var(--quiet); margin-top: 1px; }
+  .idbar .tag { flex: 0 0 auto; }
+
+  /* tags */
   .tag {
     display: inline-flex; align-items: center; justify-content: center;
     padding: 3px 8px; border-radius: 999px;
@@ -227,179 +232,141 @@
   }
   .tag.green { background: var(--green-soft); color: var(--green); }
   .tag.amber { background: var(--amber-soft); color: var(--amber); }
-  .tag.blue { background: var(--blue-soft); color: var(--blue); }
+  .tag.gold { background: var(--gold-soft); color: var(--gold-ink); }
   .tag.red { background: var(--red-soft); color: var(--red); }
   .tag.plain { background: var(--fill); color: var(--quiet); }
 
-  /* monthly bars */
+  /* monthly */
   .years { display: flex; gap: 6px; margin-bottom: 12px; }
   .year {
-    min-height: 40px; padding: 0 16px; border: 0; border-radius: 999px;
+    min-height: 42px; padding: 0 16px; border: 1px solid var(--gold-line); border-radius: 999px;
     background: var(--card); color: var(--quiet); font-family: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer;
     transition: transform .12s ease-out;
   }
   .year:active { transform: scale(.97); }
-  .year.on { background: var(--key); color: var(--on-key); }
-  .m-row { display: grid; grid-template-columns: 38px 1fr 46px 54px; align-items: center; gap: 8px; min-height: 38px; }
-  .m-month { font-size: 12.5px; font-weight: 700; color: var(--quiet); }
-  .m-row.cur .m-month { color: var(--text); font-weight: 800; }
-  .m-track { height: 8px; border-radius: 999px; background: var(--fill); overflow: hidden; }
-  .m-fill { height: 100%; border-radius: 999px; background: var(--att); }
-  .m-row.cur .m-fill { background: var(--att); }
-  .m-count { font-size: 13px; font-weight: 800; text-align: right; }
-  .m-count small { font-size: 10.5px; font-weight: 600; color: var(--quiet); margin-left: 1px; }
-  .m-tagwrap { display: flex; justify-content: flex-end; }
-  .m-tagwrap .tag { font-size: 10px; padding: 2px 6px; }
-  .tot-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-top: 14px; background: var(--fill); border-radius: 12px; padding: 11px 13px; }
-  .tot-row .k { font-size: 11.5px; color: var(--quiet); }
-  .tot-row .v { font-size: 16px; font-weight: 800; letter-spacing: -.01em; }
-  .tot-row .v small { font-size: 11.5px; font-weight: 600; color: var(--quiet); margin-left: 5px; }
+  .year.on { background: var(--gold); border-color: var(--gold); color: #10233F; font-weight: 800; box-shadow: 0 4px 12px rgb(190 132 8 / .26); }
+  .mgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .mchip {
+    min-height: 54px; padding: 7px 2px; border-radius: 14px;
+    border: 1px solid transparent; background: var(--fill); color: var(--quiet);
+    font-family: inherit; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    transition: transform .12s ease-out;
+  }
+  .mchip:active { transform: scale(.97); }
+  .mchip b { font-size: 13px; font-weight: 800; color: var(--text); line-height: 1.15; }
+  .mchip span { font-size: 10.5px; font-weight: 600; line-height: 1.2; opacity: .85; }
+  .mchip.paid { background: var(--gold-soft); border-color: var(--gold-line); }
+  .mchip.paid b { color: var(--gold-ink); }
+  .mchip.exempt { background: var(--green-soft); }
+  .mchip.exempt b { color: var(--green); }
+  .mchip.zero { background: var(--red-soft); }
+  .mchip.zero b { color: var(--red); }
+  .mchip.none { background: var(--fill); opacity: .62; }
+  .mchip.on { background: var(--gold); border-color: var(--gold); box-shadow: 0 6px 14px rgb(190 132 8 / .28); opacity: 1; }
+  .mchip.on b, .mchip.on span { color: #10233F; }
 
-  /* fees */
-  .fee-top { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .fee-col { min-width: 0; }
-  .fee-v { margin-top: 4px; font-size: 22px; font-weight: 800; letter-spacing: -.02em; line-height: 1.15; white-space: nowrap; }
-  .fee-v.sm { font-size: 19px; }
-  .fee-v small { font-size: 12px; font-weight: 600; color: var(--quiet); margin-left: 1px; }
-  .fee-s { margin-top: 5px; font-size: 11px; color: var(--quiet); line-height: 1.4; }
-  .pay { display: grid; grid-template-columns: 42px 1fr auto; align-items: center; gap: 10px; min-height: 54px; padding: 4px 0; }
-  .pay-date { font-size: 12px; font-weight: 700; color: var(--quiet); }
-  .pay-t { font-size: 13px; font-weight: 700; line-height: 1.35; min-width: 0; }
-  .pay-r { text-align: right; }
-  .pay-a { font-size: 13.5px; font-weight: 800; white-space: nowrap; }
-  .pay-r .tag { margin-top: 3px; font-size: 10px; padding: 2px 7px; }
+  .mstats { display: grid; grid-template-columns: repeat(3, 1fr); background: var(--fill); border-radius: 14px; padding: 12px 2px; }
+  .mstat { text-align: center; padding: 0 4px; min-width: 0; }
+  .mstat + .mstat { border-left: 1px solid var(--gold-line); }
+  .mstat .stat-v { font-size: 20px; }
+  .sub-hd { display: flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 800; color: var(--text); margin: 14px 0 7px; }
+  .sub-hd span { color: var(--gold-deep); }
+  .datechips { display: flex; flex-wrap: wrap; gap: 5px; }
+  .dchip { padding: 5px 10px; border-radius: 999px; background: var(--gold-soft); color: var(--gold-ink); font-size: 11.5px; font-weight: 700; }
+  .dchip small { font-weight: 600; opacity: .78; }
+  .note { background: var(--fill); border-left: 3px solid var(--gold); border-radius: 10px; padding: 10px 12px; font-size: 11.5px; line-height: 1.55; color: var(--quiet); }
+  .note b { color: var(--text); }
+  .tot-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; background: var(--fill); border-radius: 12px; padding: 10px 13px; margin-top: 8px; }
+  .tot-row:first-of-type { margin-top: 0; }
+  .tot-row .k { font-size: 11.5px; color: var(--quiet); font-weight: 600; }
+  .tot-row .v { font-size: 16px; font-weight: 800; letter-spacing: -.01em; color: var(--text); }
+  .tot-row .v small { font-size: 11px; font-weight: 600; color: var(--quiet); margin-left: 5px; }
 
   /* games */
   .gm { display: flex; align-items: baseline; gap: 12px; }
-  .gm-big { font-size: 38px; font-weight: 800; letter-spacing: -.03em; line-height: 1; white-space: nowrap; }
+  .gm-big { font-size: 38px; font-weight: 800; letter-spacing: -.03em; line-height: 1; white-space: nowrap; color: var(--gold-deep); }
   .gm-big small { font-size: 12px; font-weight: 600; color: var(--quiet); margin-left: 4px; letter-spacing: 0; }
   .gm-txt { padding-bottom: 2px; }
-  .gm-k { font-size: 12px; font-weight: 700; }
+  .gm-k { font-size: 12px; font-weight: 800; }
   .gm-s { font-size: 11.5px; color: var(--quiet); margin-top: 2px; }
-  .gm-tiles { margin-top: 14px; background: var(--fill); border-radius: 14px; padding: 11px 0; display: grid; grid-template-columns: repeat(4, 1fr); }
+  .gm-tiles { margin-top: 14px; background: var(--fill); border-radius: 14px; padding: 12px 0; display: grid; grid-template-columns: repeat(3, 1fr); }
   .gm-tiles div { text-align: center; }
-  .gm-tiles b { display: block; font-size: 17px; font-weight: 800; line-height: 1.2; }
+  .gm-tiles div + div { border-left: 1px solid var(--gold-line); }
+  .gm-tiles b { display: block; font-size: 19px; font-weight: 800; line-height: 1.2; color: var(--text); }
   .gm-tiles span { font-size: 10.5px; color: var(--quiet); font-weight: 600; }
-  .tbl { display: flex; flex-direction: column; }
-  .tr { display: grid; grid-template-columns: 1.1fr .8fr .8fr .9fr .8fr .8fr; align-items: center; min-height: 40px; font-size: 13px; text-align: center; }
-  .tr > div:first-child { text-align: left; padding-left: 4px; }
-  .tr.th { min-height: 28px; font-size: 11px; font-weight: 600; color: var(--quiet); }
-  .tr b { font-weight: 800; }
-  .mrow { display: grid; grid-template-columns: 30px 46px 1fr auto; align-items: center; gap: 6px; min-height: 38px; font-size: 12.5px; }
-  .mrow.hd { min-height: 26px; font-size: 10.5px; color: var(--quiet); font-weight: 600; }
-  .mcol-m { font-weight: 800; }
-  .mcol-g { color: var(--text); font-weight: 600; }
-  .mcol-pt { color: var(--quiet); }
-  .mcol-gk { text-align: right; color: var(--quiet); font-size: 11.5px; white-space: nowrap; }
-  .gl-month { font-size: 11.5px; font-weight: 700; color: var(--quiet); margin: 14px 0 2px; }
-  .gl-month:first-child { margin-top: 0; }
-  .game { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 4px 0; }
-  .g-date { width: 38px; height: 42px; border-radius: 11px; background: var(--fill); flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1; }
-  .g-date b { font-size: 15px; font-weight: 800; }
-  .g-date span { font-size: 10px; color: var(--quiet); margin-top: 3px; font-weight: 600; }
+  .game { display: flex; align-items: center; gap: 10px; min-height: 54px; padding: 5px 0; }
+  .game + .game { border-top: 1px solid var(--gold-line); }
+  .g-date { width: 42px; height: 44px; border-radius: 12px; background: var(--gold-soft); color: var(--gold-ink); flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1; }
+  .g-date b { font-size: 13px; font-weight: 800; }
+  .g-date span { font-size: 10px; color: var(--gold-ink); margin-top: 3px; font-weight: 700; opacity: .8; }
   .g-main { flex: 1; min-width: 0; }
-  .g-opp { font-size: 13.5px; font-weight: 700; line-height: 1.35; }
-  .g-res { margin-left: 4px; font-size: 10.5px; padding: 2px 6px; }
-  .g-sub { font-size: 11.5px; color: var(--quiet); margin-top: 1px; }
-
-  /* talk */
-  .peek { background: #B2C7D9; border-radius: 16px; padding: 12px; display: flex; flex-direction: column; }
-  .peek-bub { background: #FEE500; color: #191919; border-radius: 4px 14px 14px 14px; padding: 11px 13px; font-size: 12.5px; line-height: 1.55; font-weight: 500; }
-  .peek-btn { margin-top: 6px; min-height: 44px; width: 100%; border: 0; border-radius: 11px; background: #FFFFFF; color: #191919; font-family: inherit; font-size: 12.5px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 2px; cursor: pointer; transition: transform .12s ease-out; }
-  .peek-btn:active { transform: scale(.97); }
-  .peek-btn .ic { width: 16px; height: 16px; }
-  .talk-step { font-size: 11.5px; font-weight: 700; color: var(--quiet); margin: 2px 4px 6px; }
-  .noti { background: var(--card); border-radius: 18px; padding: 12px 14px; display: flex; align-items: center; gap: 10px; margin-bottom: 14px; box-shadow: var(--shadow); }
-  .noti-ic { width: 36px; height: 36px; border-radius: 11px; background: #FEE500; color: #3B2A00; flex: 0 0 auto; display: flex; align-items: center; justify-content: center; font-family: "Barlow Condensed", Pretendard, sans-serif; font-size: 21px; font-weight: 800; }
-  .noti-m { flex: 1; min-width: 0; }
-  .noti-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
-  .noti-top b { font-size: 13px; font-weight: 700; }
-  .noti-top span { font-size: 10.5px; color: var(--quiet); }
-  .noti-b { font-size: 12px; color: var(--quiet); margin-top: 2px; line-height: 1.4; }
-  .talk-wrap { border-radius: 22px; overflow: hidden; margin-bottom: 10px; background: #B2C7D9; }
-  .k-head { display: flex; align-items: center; gap: 8px; padding: 11px 12px; background: #FFFFFF; color: #191919; }
-  .k-head .ic { width: 20px; height: 20px; color: #191919; }
-  .k-av { width: 34px; height: 34px; border-radius: 12px; background: #FEE500; color: #3B2A00; display: flex; align-items: center; justify-content: center; font-family: "Barlow Condensed", Pretendard, sans-serif; font-size: 20px; font-weight: 800; flex: 0 0 auto; }
-  .k-who { min-width: 0; }
-  .k-name { font-size: 14px; font-weight: 700; line-height: 1.25; }
-  .k-sub { font-size: 10.5px; color: #7A7A7A; margin-top: 1px; }
-  .k-body { padding: 14px 12px 20px; min-height: 300px; display: flex; flex-direction: column; }
-  .k-day { align-self: center; font-size: 10.5px; color: #FFFFFF; background: rgba(25, 25, 25, .18); padding: 4px 10px; border-radius: 999px; margin-bottom: 12px; }
-  .k-row { display: flex; gap: 6px; align-items: flex-start; }
-  .k-col { max-width: 84%; flex: 0 1 auto; }
-  .k-bubble { background: #FEE500; color: #191919; border-radius: 4px 16px 16px 16px; padding: 12px 14px; font-size: 12.5px; line-height: 1.58; font-weight: 500; white-space: pre-line; }
-  .k-btn { margin-top: 6px; width: 100%; min-height: 44px; border: 0; border-radius: 12px; background: #FFFFFF; color: #191919; font-family: inherit; font-size: 12.5px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 2px; cursor: pointer; transition: transform .12s ease-out; }
-  .k-btn:active { transform: scale(.97); }
-  .k-btn .ic { width: 16px; height: 16px; }
-  .k-time { align-self: flex-end; font-size: 10px; color: rgba(25, 25, 25, .55); padding-bottom: 2px; white-space: nowrap; }
-  .talk-note { font-size: 11.5px; color: var(--quiet); line-height: 1.5; margin: -2px 4px 14px; }
-  .tpl { background: var(--fill); border-radius: 12px; padding: 12px 13px; font-size: 12.5px; line-height: 1.6; white-space: pre-line; }
-  .tpl-row { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 12px; color: var(--quiet); }
+  .g-opp { font-size: 13.5px; font-weight: 800; line-height: 1.35; }
+  .g-res { margin-left: 5px; font-size: 10.5px; padding: 2px 6px; vertical-align: 1px; }
+  .g-sub { font-size: 11.5px; color: var(--quiet); margin-top: 2px; line-height: 1.4; }
 
   /* admin */
-  .adm-note { font-size: 12px; color: var(--quiet); line-height: 1.5; margin-bottom: 10px; }
-  .adm-list { display: flex; flex-wrap: wrap; gap: 6px; }
-  .adm { display: inline-flex; align-items: center; padding: 6px 10px; border-radius: 999px; background: var(--fill); color: var(--quiet); font-size: 11.5px; font-weight: 700; }
-  .adm.on { background: var(--blue-soft); color: var(--blue); }
-  .memrow { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 62px; padding: 8px 0; margin: 0; border: 0; background: none; color: inherit; font-family: inherit; text-align: left; cursor: pointer; transition: transform .12s ease-out; }
-  .memrow:active { transform: scale(.985); }
-  .m-main { flex: 1; min-width: 0; }
-  .m-name { font-size: 14px; font-weight: 800; line-height: 1.3; }
-  .me-tag { font-size: 9.5px; font-weight: 700; color: var(--blue); background: var(--blue-soft); padding: 2px 6px; border-radius: 999px; margin-left: 4px; vertical-align: 1px; }
-  .m-meta { font-size: 11.5px; color: var(--quiet); margin-top: 2px; }
-  .m-right { display: flex; align-items: center; gap: 2px; flex: 0 0 auto; }
-  .m-right .tag { font-size: 10px; padding: 2px 7px; }
-  .m-right .chev { width: 18px; height: 18px; color: var(--faint); }
-  .back { display: inline-flex; align-items: center; gap: 2px; min-height: 44px; margin: 0 0 2px; padding: 0 6px 0 0; border: 0; background: none; color: var(--blue); font-family: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; }
-  .back .ic { width: 18px; height: 18px; }
-  .dchips { display: flex; flex-wrap: wrap; gap: 6px; }
-  .dchip { padding: 7px 11px; border-radius: 999px; background: var(--blue-soft); color: var(--blue); font-size: 12px; font-weight: 700; }
-  .dchip small { font-weight: 600; opacity: .8; }
-  .note { background: var(--fill); border-radius: 12px; padding: 12px 13px; font-size: 12px; line-height: 1.55; color: var(--quiet); margin-bottom: 12px; }
-  .note b { color: var(--text); }
-  .btn-key { width: 100%; min-height: 48px; border: 0; border-radius: 14px; background: var(--key); color: var(--on-key); font-family: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer; transition: transform .12s ease-out; }
-  .btn-key:active { transform: scale(.98); }
-
-  /* ---------- puckers badge ---------- */
-  .badge-img { display: block; object-fit: cover; border-radius: 50%; background: #FFFFFF; }
-  .hero-mark {
-    position: relative; width: 68px; height: 68px; flex: 0 0 auto; border-radius: 50%;
-    background: #FFFFFF;
-    box-shadow: 0 0 0 2px rgba(255, 255, 255, .92), 0 0 0 4px rgba(242, 193, 78, .6), 0 10px 22px rgb(0 10 30 / .45);
-  }
-  .hero-mark img { width: 100%; height: 100%; }
-  .hero-mark .hero-no {
-    position: absolute; right: -6px; bottom: -6px;
-    min-width: 25px; height: 25px; padding: 0 5px; border-radius: 999px;
-    display: inline-flex; align-items: center; justify-content: center;
-    background: #F2C14E; color: #10233F; font-family: "Barlow Condensed", Pretendard, sans-serif;
-    font-size: 14px; font-weight: 800; line-height: 1; letter-spacing: .01em;
-    box-shadow: 0 3px 8px rgb(0 10 30 / .35);
-  }
-  .noti-ic.badge-img, .k-av.badge-img { background: #FFFFFF; overflow: hidden; font-size: 0; }
-  .noti-ic.badge-img img, .k-av.badge-img img { width: 100%; height: 100%; display: block; object-fit: cover; }
-  .noti-ic.badge-img { border-radius: 50%; box-shadow: 0 2px 6px rgb(0 10 30 / .14); }
-  .k-av.badge-img { border-radius: 50%; box-shadow: 0 0 0 1px rgb(0 0 0 / .07); }
   .adm-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
-  .adm-mark { width: 52px; height: 52px; flex: 0 0 auto; box-shadow: 0 0 0 1.5px var(--fill-2), 0 4px 12px rgb(9 30 60 / .14); }
+  .adm-mark { width: 54px; height: 54px; flex: 0 0 auto; border-radius: 50%; object-fit: cover; background: #FFFFFF; box-shadow: 0 0 0 1.5px var(--gold-line), 0 4px 12px rgb(150 100 0 / .18); }
   .adm-head-m { flex: 1; min-width: 0; }
-  .adm-brand { font-size: 10.5px; font-weight: 800; letter-spacing: .05em; color: var(--blue); margin-bottom: 2px; }
+  .adm-brand { font-size: 10px; font-weight: 800; letter-spacing: .06em; color: var(--gold-deep); margin-bottom: 2px; }
+  .adm-note { font-size: 11.5px; color: var(--quiet); line-height: 1.55; margin-bottom: 10px; }
+  .adm-note b { color: var(--text); }
+  .search {
+    width: 100%; min-height: 44px; border-radius: 14px; border: 1px solid var(--gold-line);
+    background: var(--fill); color: var(--text); padding: 0 12px; font-family: inherit; font-size: 13px;
+    outline: none; -webkit-appearance: none; appearance: none;
+  }
+  .search::placeholder { color: var(--faint); }
+  .search:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgb(242 176 30 / .18); }
+  .rolechips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .rchip {
+    min-height: 36px; padding: 0 11px; border-radius: 999px; border: 1px solid var(--gold-line);
+    background: var(--card); color: var(--quiet); font-family: inherit; font-size: 11.5px; font-weight: 700; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 3px;
+  }
+  .rchip small { font-weight: 600; opacity: .72; }
+  .rchip.on { background: var(--gold); border-color: var(--gold); color: #10233F; font-weight: 800; }
+  .memrow {
+    display: flex; align-items: center; gap: 10px; width: 100%; min-height: 70px;
+    padding: 10px 0; margin: 0; border: 0; background: none; color: inherit;
+    font-family: inherit; text-align: left; cursor: pointer; transition: transform .12s ease-out;
+  }
+  .memrow + .memrow { border-top: 1px solid var(--gold-line); }
+  .memrow:active { transform: scale(.985); }
+  .m-av { width: 46px; height: 46px; border-radius: 50%; overflow: hidden; flex: 0 0 auto; background: #FFFFFF; box-shadow: 0 0 0 2px var(--gold-line); }
+  .m-av img { width: 100%; height: 100%; object-fit: cover; object-position: center 42%; display: block; }
+  .m-main { flex: 1; min-width: 0; }
+  .m-top { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+  .m-name { font-size: 14px; font-weight: 800; line-height: 1.3; }
+  .m-role { font-size: 9.5px; padding: 2px 6px; }
+  .m-back { font-size: 10.5px; color: var(--quiet); font-weight: 700; }
+  .me-tag { font-size: 9.5px; font-weight: 800; color: #10233F; background: var(--gold); padding: 2px 6px; border-radius: 999px; }
+  .m-line1 { font-size: 11.5px; color: var(--quiet); margin-top: 3px; line-height: 1.4; }
+  .m-line2 { font-size: 11.5px; color: var(--gold-ink); font-weight: 800; margin-top: 1px; line-height: 1.4; }
+  .m-line2.neg { color: var(--red); }
+  .m-chev { flex: 0 0 auto; display: inline-flex; }
+  .m-chev .chev { width: 18px; height: 18px; color: var(--faint); }
 
-  /* ---------- wide browser layout (data-wide) ---------- */
+  .loading { padding: 40px 0; text-align: center; color: var(--quiet); font-size: 13px; }
+  .err { background: var(--red-soft); color: var(--red); border-radius: 14px; padding: 14px; font-size: 12.5px; line-height: 1.55; }
+
+  /* wide browser layout */
   @media (min-width: 720px) {
-    html[data-wide], html[data-wide] body { background: #DCE6F3; }
-    html[data-wide][data-theme="dark"], html[data-wide][data-theme="dark"] body { background: #04090F; }
+    html[data-wide], html[data-wide] body { background: #F7EAC8; }
+    html[data-wide][data-theme="dark"], html[data-wide][data-theme="dark"] body { background: #05070B; }
     html[data-wide] .wrap {
       max-width: 520px; margin: 28px auto 40px; padding: 4px 20px 40px;
       background: var(--ground); border-radius: 36px;
-      box-shadow: 0 0 0 1px rgb(9 30 60 / .06), 0 30px 70px rgb(9 30 60 / .18);
+      box-shadow: 0 0 0 1px rgb(150 100 0 / .10), 0 30px 70px rgb(150 100 0 / .20);
     }
     html[data-wide][data-theme="dark"] .wrap { box-shadow: 0 0 0 1px rgb(255 255 255 / .07), 0 30px 70px rgb(0 0 0 / .55); }
-    html[data-wide] .tabs { gap: 8px; }
-    html[data-wide] .tab { padding: 0 14px; }
   }
   @media (min-width: 1100px) {
     html[data-wide] .wrap { max-width: 560px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
   }
 </style>
 </head>
@@ -408,14 +375,12 @@
   <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><path d="M12 7.5v.5"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.6 4.6L19 7.6"/></symbol>
   <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
-  <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
-  <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></symbol>
 </svg>
 
 <div class="wrap">
-  <div class="topline"><span><svg class="ic" aria-hidden="true"><use href="#i-info"></use></svg>예시 화면 · 가짜 데이터</span></div>
+  <div class="topline"><span><svg class="ic" aria-hidden="true"><use href="#i-info"></use></svg>실제 시트 연동 예시 · 경기 기록만 가상</span></div>
   <nav class="tabs" id="tabs" role="tablist" aria-label="회원 활동 페이지 구역"></nav>
-  <main id="view"></main>
+  <main id="view"><div class="loading">불러오는 중…</div></main>
 </div>
 
 <script>
@@ -436,560 +401,670 @@
     mq.addEventListener('change', function () { if (!forcedTheme) applyTheme(); });
   }
 
-  /* ---------- fake data ---------- */
   var WD = ['일', '월', '화', '수', '목', '금', '토'];
-  var TODAY = 21;
-  var MEMBER = {
-    no: 23, name: '김종현', pos: '골키퍼 겸 필드', posShort: 'G · F',
-    team: '부산 퍽커스 아이스하키', plan: '8회권', planTotal: 8
+  var TABS = [
+    { id: 'home', label: '홈' },
+    { id: 'monthly', label: '월별 기록' },
+    { id: 'games', label: '경기 기록' },
+    { id: 'admin', label: '회원 목록' }
+  ];
+  var STATE = {
+    memberId: 1, view: 'home', year: 2026, month: '2026-12',
+    q: '', role: '전체', fallback: false
   };
-
-  var DEC = [
-    { d: 2, kind: 'attended' },
-    { d: 6, kind: 'missed' },
-    { d: 7, kind: 'missed' },
-    { d: 9, kind: 'attended' },
-    { d: 13, kind: 'missed' },
-    { d: 14, kind: 'missed' },
-    { d: 16, kind: 'attended' },
-    { d: 20, kind: 'missed' },
-    { d: 21, kind: 'upcoming' },
-    { d: 23, kind: 'upcoming' },
-    { d: 27, kind: 'upcoming' },
-    { d: 28, kind: 'upcoming' },
-    { d: 30, kind: 'upcoming' }
-  ];
-
-  var ATT = {
-    2026: { 1: 4, 2: 4, 3: 5, 4: 5, 5: 6, 6: 5, 7: 7, 8: 6, 9: 5, 10: 7, 11: 6, 12: 3 },
-    2025: { 1: 4, 2: 4, 3: 5, 4: 4, 5: 5, 6: 4, 7: 5, 8: 5, 9: 4, 10: 5, 11: 4, 12: 5 }
-  };
-
-  var PAY = [
-    { m: 12, d: 16, title: '원데이 · 지인 게스트 1명', amount: 10000, ok: false },
-    { m: 12, d: 2, title: '12월 월회비 · 8회권', amount: 200000, ok: true },
-    { m: 11, d: 18, title: '원데이 · 지인 게스트 1명', amount: 10000, ok: true },
-    { m: 11, d: 3, title: '11월 월회비 · 8회권', amount: 200000, ok: true },
-    { m: 10, d: 1, title: '10월 월회비 · 8회권', amount: 200000, ok: true },
-    { m: 9, d: 2, title: '9월 월회비 · 4회권', amount: 120000, ok: true },
-    { m: 8, d: 1, title: '8월 월회비 · 8회권', amount: 200000, ok: true },
-    { m: 7, d: 1, title: '7월 월회비 · 8회권', amount: 200000, ok: true },
-    { m: 6, d: 2, title: '6월 월회비 · 4회권', amount: 120000, ok: true },
-    { m: 5, d: 1, title: '5월 월회비 · 8회권', amount: 200000, ok: true },
-    { m: 4, d: 3, title: '4월 월회비 · 4회권', amount: 120000, ok: true },
-    { m: 3, d: 2, title: '3월 월회비 · 4회권', amount: 120000, ok: true },
-    { m: 2, d: 2, title: '2월 월회비 · 4회권', amount: 120000, ok: true },
-    { m: 1, d: 5, title: '2026년 연회비 · 연납', amount: 150000, ok: true },
-    { m: 1, d: 5, title: '1월 월회비 · 4회권', amount: 120000, ok: true }
-  ];
-
-  var GAMES = [
-    { m: 12, d: 16, opp: '해운대 웨이브', role: 'G', gf: 4, ga: 2, res: '승' },
-    { m: 12, d: 9, opp: '연제 스톰', role: 'F', gf: 3, ga: 5, res: '패', g: 1, a: 1 },
-    { m: 12, d: 2, opp: '사직 팬텀스', role: 'G', gf: 6, ga: 1, res: '승' },
-    { m: 11, d: 25, opp: '기장 아이스독스', role: 'F', gf: 2, ga: 4, res: '패', g: 0, a: 1 },
-    { m: 11, d: 11, opp: '광안 바이퍼스', role: 'F', gf: 5, ga: 2, res: '승', g: 2, a: 0 },
-    { m: 11, d: 4, opp: '동래 나이트호크스', role: 'G', gf: 3, ga: 3, res: '무' },
-    { m: 10, d: 21, opp: '해운대 웨이브', role: 'F', gf: 4, ga: 4, res: '무', g: 1, a: 2 },
-    { m: 10, d: 7, opp: '북구 울브스', role: 'G', gf: 5, ga: 4, res: '승' },
-    { m: 9, d: 23, opp: '사직 팬텀스', role: 'F', gf: 6, ga: 3, res: '승', g: 1, a: 1 },
-    { m: 9, d: 9, opp: '연제 스톰', role: 'G', gf: 3, ga: 2, res: '승' },
-    { m: 8, d: 19, opp: '동래 나이트호크스', role: 'F', gf: 4, ga: 1, res: '승', g: 2, a: 0 },
-    { m: 8, d: 5, opp: '기장 아이스독스', role: 'G', gf: 4, ga: 3, res: '승' },
-    { m: 7, d: 22, opp: '북구 울브스', role: 'F', gf: 5, ga: 4, res: '승', g: 1, a: 0 },
-    { m: 7, d: 8, opp: '광안 바이퍼스', role: 'G', gf: 2, ga: 2, res: '무' },
-    { m: 6, d: 10, opp: '해운대 웨이브', role: 'F', gf: 3, ga: 4, res: '패', g: 1, a: 1 },
-    { m: 5, d: 20, opp: '사직 팬텀스', role: 'F', gf: 7, ga: 2, res: '승', g: 2, a: 1 },
-    { m: 5, d: 6, opp: '연제 스톰', role: 'F', gf: 1, ga: 4, res: '패', g: 0, a: 1 },
-    { m: 4, d: 8, opp: '기장 아이스독스', role: 'F', gf: 5, ga: 3, res: '승', g: 1, a: 1 },
-    { m: 3, d: 11, opp: '동래 나이트호크스', role: 'F', gf: 4, ga: 2, res: '승', g: 1, a: 0 },
-    { m: 2, d: 4, opp: '광안 바이퍼스', role: 'F', gf: 3, ga: 3, res: '무', g: 0, a: 1 },
-    { m: 1, d: 14, opp: '북구 울브스', role: 'F', gf: 6, ga: 2, res: '승', g: 1, a: 0 }
-  ];
-
-  var YEAR_2025 = { games: 17, g: 9, a: 7, gg: 6, ga: 16 };
-
-  var MEMBERS = [
-    { no: 23, name: '김종현', pos: 'G · F', me: true, att: 3, rem: 5, feeOk: true, fee: '완료', games: 21 },
-    { no: 7, name: '송현우', pos: 'F', att: 4, rem: 4, feeOk: true, fee: '완료', games: 18, dates: [2, 9, 14, 16] },
-    { no: 11, name: '장서윤', pos: 'F', att: 2, rem: 6, feeOk: true, fee: '완료', games: 9, dates: [9, 16] },
-    { no: 31, name: '오태양', pos: 'G', att: 5, rem: 3, feeOk: false, fee: '대기', games: 12, dates: [2, 7, 9, 16, 20] }
-  ];
+  var D = null;
+  var BY_ID = {};
+  var SORTED = [];
+  var view = document.getElementById('view');
+  var tabsEl = document.getElementById('tabs');
 
   /* ---------- helpers ---------- */
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
   function icon(name, cls) {
     return '<svg class="ic' + (cls ? ' ' + cls : '') + '" aria-hidden="true"><use href="#i-' + name + '"></use></svg>';
   }
   function pad2(n) { return n < 10 ? '0' + n : '' + n; }
-  function won(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
-  function dowDec(d) { return new Date(2026, 11, d).getDay(); }
-  function dowOf(m, d) { return new Date(2026, m - 1, d).getDay(); }
-  function placeFor(d) { return dowDec(d) === 1 ? '북구 실내빙상장' : '동래빙상장'; }
-  function timeFor(d) { return dowDec(d) === 1 ? '22:00–24:00' : '21:00–23:00'; }
-
-  function sumStats(list) {
-    var s = { games: 0, g: 0, a: 0, gg: 0, ga: 0 };
-    list.forEach(function (x) {
-      s.games++;
-      s.g += x.g || 0;
-      s.a += x.a || 0;
-      if (x.role === 'G') { s.gg++; s.ga += x.ga; }
-    });
-    return s;
+  function isoDate(iso) {
+    var p = iso.split('-');
+    return new Date(+p[0], +p[1] - 1, +p[2]);
   }
-  var TOT = sumStats(GAMES);
-  function monthStats(m) {
-    return sumStats(GAMES.filter(function (g) { return g.m === m; }));
+  function dow(iso) { return WD[isoDate(iso).getDay()]; }
+  function shortDate(iso) {
+    var p = iso.split('-');
+    return (+p[1]) + '/' + (+p[2]);
   }
-  function gaaOf(s) { return s.gg ? s.ga / s.gg : null; }
+  function dateWithDow(iso) { return shortDate(iso) + '(' + dow(iso) + ')'; }
+  function fmtMonth(ym) {
+    var p = ym.split('-');
+    return p[0] + '년 ' + (+p[1]) + '월';
+  }
   function n1(v) { return (Math.round(v * 10) / 10).toFixed(1); }
   function n2(v) { return v.toFixed(2); }
-  function fieldStat(g) {
-    var p = [];
-    if (g.g) p.push(g.g + '골');
-    if (g.a) p.push(g.a + '도움');
-    return p.length ? p.join(' ') : '기록 없음';
+
+  function member() { return BY_ID[STATE.memberId] || BY_ID[1]; }
+  function nameOf(id) { return BY_ID[id] ? BY_ID[id].name : ('#' + id); }
+  function isAttMonth(ym) { return ym >= D.meta.attendanceFrom; }
+  function usedOf(m, ym) {
+    if (!isAttMonth(ym)) return null;
+    var e = m.months[ym];
+    return (e && typeof e.used === 'number') ? e.used : 0;
+  }
+  function datesOf(m, ym) {
+    var e = m.months[ym];
+    return (e && e.dates) ? e.dates : [];
+  }
+  function purchasedOf(m, ym) {
+    var e = m.months[ym];
+    if (!e) return null;
+    return (typeof e.purchased === 'number') ? e.purchased : null;
+  }
+  function exemptOf(m, ym) {
+    var e = m.months[ym];
+    return !!(e && e.exempt);
+  }
+  function remainingOf(m, ym) {
+    var p = purchasedOf(m, ym);
+    if (p === null) return null;
+    var u = usedOf(m, ym);
+    if (u === null) return null;
+    return p - u;
+  }
+  function upcomingSessions() {
+    var cur = D.sessionDates[D.meta.currentMonth] || [];
+    return cur.filter(function (d) { return d >= D.meta.today; });
+  }
+  function futureInfo(m) {
+    var up = upcomingSessions();
+    var cur = D.meta.currentMonth;
+    var ex = exemptOf(m, cur);
+    var rem = remainingOf(m, cur);
+    if (!up.length) return { can: 0, text: '이번 달 남은 일정이 없어요.', short: '남은 일정 없음' };
+    if (ex) {
+      return {
+        can: up.length,
+        text: '횟수권 면제 · 앞으로 ' + up.length + '회 더 나올 수 있어요.',
+        short: '횟수권 면제 · 앞으로 ' + up.length + '회 더 가능'
+      };
+    }
+    if (rem === null) return { can: 0, text: '', short: '남은 횟수 —' };
+    var can = Math.max(0, Math.min(rem, up.length));
+    var text;
+    if (rem <= 0) text = '앞으로 더 나올 수 있는 횟수가 없어요. (남은 횟수 ' + rem + '회)';
+    else if (rem >= up.length) text = '남은 일정 ' + up.length + '회 모두 참석 가능해요. (남은 횟수 ' + rem + '회)';
+    else text = '남은 일정 ' + up.length + '회 중 앞으로 ' + can + '회 더 나올 수 있어요. (남은 횟수 ' + rem + '회)';
+    return { can: can, text: text, short: '남은 ' + rem + '회 · 앞으로 ' + can + '회 더 가능' };
   }
 
-  var attendedDec = DEC.filter(function (s) { return s.kind === 'attended'; });
-  var upcomingDec = DEC.filter(function (s) { return s.kind === 'upcoming'; });
-  var missedDec = DEC.filter(function (s) { return s.kind === 'missed'; });
-  var thisMonthFee = PAY.filter(function (p) { return p.m === 12 && p.title.indexOf('월회비') >= 0; })
-    .reduce(function (s, p) { return s + (p.ok ? p.amount : 0); }, 0);
-  var paidTotal = PAY.reduce(function (s, p) { return s + (p.ok ? p.amount : 0); }, 0);
-  var pendingTotal = PAY.reduce(function (s, p) { return s + (p.ok ? 0 : p.amount); }, 0);
-
-  /* ---------- views ---------- */
-  function idbarHTML() {
-    return '<div class="idbar">' +
-      '<div class="av-sm" aria-hidden="true"><b>23</b><span>' + MEMBER.posShort.replace(/ /g, '') + '</span></div>' +
-      '<div class="idbar-m"><div class="idbar-name">' + MEMBER.name + '</div><div class="idbar-s">등번호 23 · ' + MEMBER.pos + '</div></div>' +
-      '<div class="idbar-team">' + MEMBER.team + '</div>' +
-    '</div>';
+  /* ---------- shared partials ---------- */
+  function avatarImg(m) {
+    return m.photo ? m.photo : 'assets/puckers-badge.jpg';
   }
-
-  function heroHTML() {
+  function heroHTML(m) {
+    var backTxt = (m.back === null || m.back === undefined) ? '—' : m.back;
+    var meta = m.role + (m.back !== null && m.back !== undefined ? ' · 등번호 ' + m.back : ' · 등번호 없음');
     return '<header class="hero">' +
       '<div class="hero-row">' +
-        '<div class="hero-mark"><img class="badge-img" src="assets/puckers-badge.jpg" alt="퍽커스 아이스하키 마크"><span class="hero-no" aria-hidden="true">' + MEMBER.no + '</span></div>' +
+        '<div class="hero-photo"><img src="' + esc(avatarImg(m)) + '" alt="' + esc(m.name) + ' 회원 사진"><span class="hero-no" aria-hidden="true">' + esc(backTxt) + '</span></div>' +
         '<div class="hero-id">' +
-          '<div class="hero-team">' + MEMBER.team + '</div>' +
-          '<h1 class="hero-name">' + MEMBER.name + '</h1>' +
-          '<div class="hero-meta">등번호 ' + MEMBER.no + ' · ' + MEMBER.pos + '</div>' +
+          '<div class="hero-team">부산 퍽커스 아이스하키</div>' +
+          '<h1 class="hero-name">' + esc(m.name) + '</h1>' +
+          '<div class="hero-meta">' + esc(meta) + '</div>' +
         '</div>' +
       '</div>' +
     '</header>';
   }
-
-  function summaryHTML() {
-    var att = attendedDec.length;
-    var left = MEMBER.planTotal - att;
+  function idbarHTML(m) {
+    var isG = m.pos === 'G';
+    return '<div class="idbar">' +
+      '<div class="idbar-photo"><img src="' + esc(avatarImg(m)) + '" alt=""></div>' +
+      '<div class="idbar-m">' +
+        '<div class="idbar-name">' + esc(m.name) + '</div>' +
+        '<div class="idbar-s">' + esc(m.role) + (m.back !== null && m.back !== undefined ? ' · 등번호 ' + m.back : ' · 등번호 없음') + '</div>' +
+      '</div>' +
+      '<span class="tag ' + (isG ? 'gold' : 'plain') + '">' + (isG ? '골리' : '플레이어') + '</span>' +
+    '</div>';
+  }
+  function summaryHTML(m) {
+    var ym = D.meta.currentMonth;
+    var e = m.months[ym] || null;
+    var ex = !!(e && e.exempt);
+    var p = purchasedOf(m, ym);
+    var u = usedOf(m, ym) || 0;
+    var rem = ex ? null : (p === null ? null : p - u);
+    var boughtVal = ex ? '면제' : (p === null ? '—' : p);
+    var boughtSub;
+    if (ex) boughtSub = '횟수권 면제';
+    else if (!e) boughtSub = '기록 없음';
+    else if (e.add) boughtSub = '횟수권 ' + e.hq + ' + 추가 ' + e.add;
+    else if (p > 0) boughtSub = '횟수권 ' + e.hq;
+    else boughtSub = e.unpaid ? '미납' : '구입 없음';
+    var remVal = rem === null ? '—' : rem;
+    var remCls = (rem !== null && rem < 0) ? 'neg' : 'gold';
+    var remUnit = rem === null ? '' : '<small>회</small>';
     return '<div class="summary">' +
-      '<div class="stat"><div class="stat-k">이번 달 출석</div><div class="stat-v">' + att + '<small>회</small></div><div class="stat-s">' + MEMBER.plan + ' · ' + left + '회 남음</div></div>' +
-      '<div class="stat"><div class="stat-k">이번 달 회비</div><div class="stat-v money">' + won(thisMonthFee) + '<small>원</small></div><div class="stat-s"><i class="ok-dot"></i>납부 완료</div></div>' +
-      '<div class="stat"><div class="stat-k">올해 출전</div><div class="stat-v">' + TOT.games + '<small>경기</small></div><div class="stat-s">골리 평균 실점 ' + n1(gaaOf(TOT)) + '</div></div>' +
+      '<div class="stat"><div class="stat-k">구입 횟수</div><div class="stat-v">' + boughtVal + (ex ? '' : '<small>회</small>') + '</div><div class="stat-s">' + boughtSub + '</div></div>' +
+      '<div class="stat"><div class="stat-k">사용 횟수</div><div class="stat-v">' + u + '<small>회</small></div><div class="stat-s">12월 출석</div></div>' +
+      '<div class="stat"><div class="stat-k">남은 횟수</div><div class="stat-v ' + remCls + '">' + remVal + remUnit + '</div><div class="stat-s">' + (ex ? '면제' : (rem !== null && rem < 0 ? '구입 − 사용 (초과)' : '구입 − 사용')) + '</div></div>' +
     '</div>';
   }
 
-  function calendarHTML() {
-    var map = {};
-    DEC.forEach(function (s) { map[s.d] = s; });
-    var first = (new Date(2026, 11, 1).getDay() + 6) % 7;
+  /* ---------- home ---------- */
+  function calendarHTML(m) {
+    var ym = D.meta.currentMonth;
+    var y = +ym.slice(0, 4), mo = +ym.slice(5, 7);
+    var firstDow = new Date(y, mo - 1, 1).getDay();
+    var first = (firstDow + 6) % 7; // Monday start
+    var daysInMonth = new Date(y, mo, 0).getDate();
+    var sessSet = {}, attSet = {};
+    (D.sessionDates[ym] || []).forEach(function (d) { sessSet[d] = 1; });
+    datesOf(m, ym).forEach(function (d) { attSet[d] = 1; });
     var h = '<div class="cal">';
     ['월', '화', '수', '목', '금', '토', '일'].forEach(function (w, i) {
       h += '<div class="cal-w' + (i === 6 ? ' sun' : i === 5 ? ' sat' : '') + '">' + w + '</div>';
     });
-    for (var i = 0; i < first; i++) h += '<div class="cd off" aria-hidden="true"></div>';
-    for (var d = 1; d <= 31; d++) {
-      var s = map[d];
-      var cls = 'cd';
-      var mark = '';
-      var lbl = '';
-      if (!s) {
-        cls += ' off';
+    for (var i = 0; i < first; i++) h += '<div class="cd plain" aria-hidden="true"></div>';
+    for (var d = 1; d <= daysInMonth; d++) {
+      var iso = ym + '-' + pad2(d);
+      var cls = 'cd', mark = '', lbl = '';
+      if (attSet[iso]) {
+        cls += ' attended'; mark = icon('check', 'mark'); lbl = ' 출석';
+      } else if (sessSet[iso]) {
+        if (iso >= D.meta.today) { cls += ' upcoming'; mark = '<i class="mark"></i>'; lbl = ' 예정'; }
+        else { cls += ' missed'; mark = '<i class="mark"></i>'; lbl = ' 결석'; }
       } else {
-        cls += ' ' + s.kind;
-        if (s.kind === 'attended') { mark = icon('check', 'mark'); lbl = ' 출석'; }
-        else if (s.kind === 'missed') { mark = '<i class="mark"></i>'; lbl = ' 결석'; }
-        else {
-          mark = '<i class="mark"></i>'; lbl = ' 예정';
-          if (d === TODAY) cls += ' today';
-        }
+        cls += ' plain';
       }
-      h += '<div class="' + cls + '" aria-label="12월 ' + d + '일' + lbl + '"><span>' + d + '</span>' + mark + '</div>';
+      if (iso === D.meta.today) cls += ' today';
+      h += '<div class="' + cls + '" aria-label="' + mo + '월 ' + d + '일' + lbl + '"><span>' + d + '</span>' + mark + '</div>';
     }
     h += '</div>';
     return h;
   }
 
-  function talkPeekHTML() {
-    return '<section class="card">' +
-      '<div class="sec-hd"><div class="sec-title">카카오 알림톡으로 받는 모습</div><button class="linkbtn" data-go="talk">크게 보기' + icon('chevron-right') + '</button></div>' +
-      '<div class="peek">' +
-        '<div class="peek-bub">안녕하세요! 퍽커스 아이스하키입니다. 김종현 회원님, 12월 회비 200,000원 입금 확인되었습니다. (8회권) …</div>' +
-        '<button class="peek-btn" data-go="talk">내 활동 확인하기' + icon('chevron-right') + '</button>' +
-      '</div>' +
-    '</section>';
-  }
-
   function viewHome() {
-    return heroHTML() + summaryHTML() +
+    var m = member();
+    var ym = D.meta.currentMonth;
+    var ds = datesOf(m, ym);
+    var up = upcomingSessions();
+    var fi = futureInfo(m);
+    var banner = STATE.fallback ? '<div class="note" style="margin-bottom:10px">요청하신 회원 번호를 찾을 수 없어 <b>김종현</b> 회원 페이지를 보여 드려요.</div>' : '';
+    var attList = ds.length
+      ? ds.map(function (d) { return dateWithDow(d); }).join(' · ')
+      : '<span class="muted">이번 달은 아직 출석 기록이 없어요</span>';
+    return banner + heroHTML(m) + summaryHTML(m) +
       '<section class="card">' +
-        '<div class="sec-hd"><div class="sec-title">이번 달 출석</div><div class="sec-sub">2026년 12월 · 오늘 12/21</div></div>' +
-        calendarHTML() +
+        '<div class="sec-hd"><div class="sec-title">이번 달 출석</div><div class="sec-sub">' + fmtMonth(ym) + ' · 오늘 ' + shortDate(D.meta.today) + '</div></div>' +
+        calendarHTML(m) +
         '<div class="legend">' +
           '<span><i class="lg-dot on"></i>출석</span>' +
           '<span><i class="lg-dot up"></i>예정</span>' +
           '<span><i class="lg-dot miss"></i>결석</span>' +
           '<span><i class="lg-dot today"></i>오늘</span>' +
         '</div>' +
-        '<div class="att-line"><b>출석한 날</b>12/2(수) · 12/9(수) · 12/16(수)</div>' +
+        '<div class="att-line"><b>출석한 날</b>' + attList + '</div>' +
+        '<div class="att-line"><b>앞으로 일정</b>' + (up.length ? up.map(function (d) { return dateWithDow(d); }).join(' · ') : '없음') +
+          (fi.text ? '<div class="att-future">' + fi.text + '</div>' : '') + '</div>' +
       '</section>' +
-      talkPeekHTML();
+      '<button class="btn-detail" type="button" data-go="monthly">' +
+        '<span class="bd-txt"><b>자세히 보기</b><small>월별 기록 · 경기 기록</small></span>' + icon('chevron-right') +
+      '</button>';
   }
 
-  function sessRow(s) {
-    var wd = WD[dowDec(s.d)];
-    var kindTxt, tagCls, tileCls;
-    if (s.kind === 'attended') { kindTxt = '출석'; tagCls = 'green'; tileCls = 'on'; }
-    else if (s.kind === 'missed') { kindTxt = '결석'; tagCls = 'plain'; tileCls = 'off'; }
-    else if (s.d === TODAY) { kindTxt = '오늘'; tagCls = 'amber'; tileCls = 'up'; }
-    else { kindTxt = '예정'; tagCls = 'blue'; tileCls = 'up'; }
-    return '<div class="row">' +
-      '<div class="dtile ' + tileCls + '"><b>' + s.d + '</b><span>' + wd + '</span></div>' +
-      '<div class="row-m"><div class="row-t">' + placeFor(s.d) + '</div><div class="row-s">12/' + s.d + ' (' + wd + ') · ' + timeFor(s.d) + '</div></div>' +
-      '<span class="tag ' + tagCls + '">' + kindTxt + '</span>' +
+  /* ---------- monthly ---------- */
+  function monthState(m, ym) {
+    var e = m.months[ym];
+    if (!e) return 'none';
+    if (e.exempt) return 'exempt';
+    if (e.purchased === 0) return 'zero';
+    return 'paid';
+  }
+  function chipSub(m, ym) {
+    var e = m.months[ym];
+    var tracked = isAttMonth(ym);
+    if (!e) return tracked ? ('출석 ' + usedOf(m, ym)) : '기록 없음';
+    if (e.exempt) return tracked ? ('면제 · 출석 ' + usedOf(m, ym)) : '면제';
+    if (tracked) return '출석 ' + usedOf(m, ym) + '회';
+    return '구입 ' + e.purchased + '회';
+  }
+  function mstat(label, value, sub, cls) {
+    return '<div class="mstat"><div class="stat-k">' + label + '</div><div class="stat-v' + (cls ? ' ' + cls : '') + '">' + value + '</div><div class="stat-s">' + sub + '</div></div>';
+  }
+  function monthDetailHTML(m, ym) {
+    var e = m.months[ym] || null;
+    var ex = !!(e && e.exempt);
+    var tracked = isAttMonth(ym);
+    var p = purchasedOf(m, ym);
+    var u = tracked ? usedOf(m, ym) : null;
+    var rem = (p !== null && u !== null) ? p - u : null;
+    var tags = '';
+    if (ym === D.meta.currentMonth) tags += '<span class="tag gold">이번 달</span>';
+    if (ex) tags += '<span class="tag green">면제</span>';
+    if (e && e.unpaid) tags += '<span class="tag red">미납</span>';
+    if (!e && !tracked) tags += '<span class="tag plain">기록 없음</span>';
+
+    var h = '<section class="card">' +
+      '<div class="sec-hd"><div class="sec-title">' + fmtMonth(ym) + '</div><div class="sec-sub">' + tags + '</div></div>';
+
+    if (!e && !tracked) {
+      h += '<div class="note" style="margin:0">이 달은 시트에 회비(횟수권) 기록이 없어요.</div>';
+    } else {
+      var bVal, bSub;
+      if (!e) { bVal = '—'; bSub = '회비 기록 없음'; }
+      else if (ex) { bVal = '면제'; bSub = '횟수권 면제'; }
+      else {
+        bVal = p + '<small>회</small>';
+        bSub = '횟수권 ' + (e.hq || 0) + (e.add ? ' + 추가 ' + e.add : '');
+      }
+      var uVal = tracked ? (u + '<small>회</small>') : '—';
+      var uSub = tracked ? '출석 체크' : '10월부터 집계';
+      var rVal = rem === null ? '—' : (rem + '<small>회</small>');
+      var rCls = (rem !== null && rem < 0) ? 'neg' : 'gold';
+      var rSub = rem === null ? (tracked ? '—' : '10월부터 집계') : (rem < 0 ? '구입보다 많이 출석' : '구입 − 사용');
+      h += '<div class="mstats">' +
+        mstat('구입 횟수', bVal, bSub) +
+        mstat('사용(출석)', uVal, uSub) +
+        mstat('남은 횟수', rVal, rSub, rCls) +
+      '</div>';
+
+      if (ex && tracked) {
+        h += '<div class="note" style="margin-top:12px">이 달은 <b>횟수권 면제</b>라 구입 횟수 없이 출석만 집계돼요.</div>';
+      }
+      if (tracked) {
+        var ds = datesOf(m, ym);
+        h += '<div class="sub-hd">출석한 날<span>' + u + '회</span></div>';
+        if (ds.length) {
+          h += '<div class="datechips">' + ds.map(function (d) {
+            return '<span class="dchip">' + shortDate(d) + ' <small>(' + dow(d) + ')</small></span>';
+          }).join('') + '</div>';
+        } else {
+          h += '<div class="note" style="margin:0">이 달은 출석 기록이 없어요.</div>';
+        }
+      } else {
+        h += '<div class="note" style="margin-top:12px">출석 상세는 <b>2026년 10월부터</b> 집계돼요. 이전 달은 구입 횟수권 기준 기록이에요.</div>';
+      }
+      if (ym === D.meta.currentMonth) {
+        var fi = futureInfo(m);
+        var up = upcomingSessions();
+        h += '<div class="sub-hd">앞으로 일정<span>' + up.length + '회</span></div>';
+        if (up.length) {
+          h += '<div class="datechips">' + up.map(function (d) {
+            return '<span class="dchip" style="background:var(--fill);color:var(--quiet)">' + shortDate(d) + ' <small>(' + dow(d) + ')</small></span>';
+          }).join('') + '</div>';
+        }
+        if (fi.text) h += '<div class="att-line"><b>앞으로</b>' + fi.text + '</div>';
+      }
+    }
+    h += '</section>';
+    return h;
+  }
+  function yearTotals(m, year) {
+    var purchased = 0, exemptCount = 0, recorded = 0, used = 0;
+    for (var mo = 1; mo <= 12; mo++) {
+      var ym = year + '-' + pad2(mo);
+      var e = m.months[ym];
+      if (e) {
+        recorded++;
+        if (e.exempt) exemptCount++;
+        else if (typeof e.purchased === 'number') purchased += e.purchased;
+      }
+      if (isAttMonth(ym)) used += usedOf(m, ym) || 0;
+    }
+    return { purchased: purchased, exemptCount: exemptCount, recorded: recorded, used: used };
+  }
+  function yearSummaryHTML(m, year) {
+    var ys = yearTotals(m, year);
+    var usedTxt = (year >= +D.meta.attendanceFrom.slice(0, 4))
+      ? (ys.used + '회<small>' + (+D.meta.attendanceFrom.slice(5, 7)) + '~12월</small>')
+      : '—<small>10월부터 집계</small>';
+    return '<section class="card">' +
+      '<div class="sec-hd"><div class="sec-title">' + year + '년 합계</div><div class="sec-sub">기록 ' + ys.recorded + '개월</div></div>' +
+      '<div class="tot-row"><div class="k">구입 횟수</div><div class="v">' + ys.purchased + '회' + (ys.exemptCount ? '<small>면제 ' + ys.exemptCount + '개월</small>' : '') + '</div></div>' +
+      '<div class="tot-row"><div class="k">사용(출석)</div><div class="v">' + usedTxt + '</div></div>' +
+      '<div class="note" style="margin-top:10px">구입 횟수 = 횟수권 + 추가 횟수권 (면제 달 제외) · 출석 상세는 2026년 10월부터 집계돼요.</div>' +
+    '</section>';
+  }
+  function viewMonthly() {
+    var m = member();
+    if (String(STATE.month).slice(0, 4) !== String(STATE.year)) {
+      STATE.month = STATE.year + '-12';
+    }
+    var years = [2026, 2025];
+    var monthsOfYear = (STATE.year === 2026)
+      ? [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+      : [7, 8, 9, 10, 11, 12];
+    var yrBtns = years.map(function (y) {
+      return '<button type="button" class="year' + (STATE.year === y ? ' on' : '') + '" data-year="' + y + '">' + y + '년' + (y === 2025 ? ' (7~12월)' : '') + '</button>';
+    }).join('');
+    var chips = monthsOfYear.map(function (mo) {
+      var ym = STATE.year + '-' + pad2(mo);
+      var st = monthState(m, ym);
+      return '<button type="button" class="mchip ' + st + (STATE.month === ym ? ' on' : '') + '" data-month="' + ym + '" aria-pressed="' + (STATE.month === ym) + '"><b>' + mo + '월</b><span>' + chipSub(m, ym) + '</span></button>';
+    }).join('');
+    return idbarHTML(m) +
+      '<div class="years" role="tablist" aria-label="연도">' + yrBtns + '</div>' +
+      '<section class="card">' +
+        '<div class="sec-hd"><div class="sec-title">월별 기록</div><div class="sec-sub">' + STATE.year + '년 · 달을 눌러 보기</div></div>' +
+        '<div class="mgrid">' + chips + '</div>' +
+      '</section>' +
+      monthDetailHTML(m, STATE.month) +
+      yearSummaryHTML(m, STATE.year);
+  }
+
+  /* ---------- games (virtual) ---------- */
+  function playerStatInGame(g, id) {
+    var gs = 0, as = 0;
+    g.goals.forEach(function (x) {
+      if (x.g === id) gs++;
+      if (x.a.indexOf(id) >= 0) as++;
+    });
+    return { g: gs, a: as };
+  }
+  function resClass(res) { return res === '승' ? 'green' : res === '패' ? 'red' : 'amber'; }
+  function gameRowAll(g, m) {
+    var mine = (m.pos === 'G') ? (g.gk === m.id) : (g.lineup.indexOf(m.id) >= 0);
+    var scorers = g.goals.map(function (x) { return nameOf(x.g); }).join(', ');
+    return '<div class="game">' +
+      '<div class="g-date"><b>' + shortDate(g.date) + '</b><span>' + dow(g.date) + '</span></div>' +
+      '<div class="g-main">' +
+        '<div class="g-opp">' + esc(g.opp) + '<span class="tag ' + resClass(g.res) + ' g-res">' + g.gf + '–' + g.ga + ' ' + g.res + '</span></div>' +
+        '<div class="g-sub">골리 ' + esc(nameOf(g.gk)) + ' · ' + g.ga + '실점 · 득점 ' + esc(scorers) + '</div>' +
+      '</div>' +
+      (mine ? '<span class="tag gold">내 경기</span>' : '') +
     '</div>';
   }
-
-  function viewMonth() {
-    var att = attendedDec.length;
-    var left = MEMBER.planTotal - att;
-    var pct = Math.round(att / MEMBER.planTotal * 1000) / 10;
-    return idbarHTML() +
-      '<section class="card">' +
-        '<div class="sec-hd"><div class="sec-title">12월 회비권</div><div class="sec-sub">' + MEMBER.plan + ' · 200,000원</div></div>' +
-        '<div class="prog-top"><div class="prog-v">' + att + '<small> / ' + MEMBER.planTotal + '회</small></div><div class="prog-left">' + left + '회 남음</div></div>' +
-        '<div class="prog"><div class="prog-fill" style="width:' + pct + '%"></div></div>' +
-        '<div class="prog-note">이번 달 ' + att + '회 출석했고, 남은 정규훈련 ' + upcomingDec.length + '회가 모두 ' + MEMBER.plan + ' 안에 들어와요.</div>' +
-      '</section>' +
-      '<section class="card">' +
-        '<div class="sec-hd"><div class="sec-title">출석한 날</div><div class="sec-sub">' + att + '회</div></div>' +
-        attendedDec.map(sessRow).join('') +
-      '</section>' +
-      '<section class="card">' +
-        '<div class="sec-hd"><div class="sec-title">아직 안 나온 날</div><div class="sec-sub">예정 ' + upcomingDec.length + ' · 결석 ' + missedDec.length + '</div></div>' +
-        '<div class="sub-hd">예정<span>' + upcomingDec.length + '회</span></div>' +
-        upcomingDec.map(sessRow).join('') +
-        '<div class="sub-hd" style="margin-top:14px">결석<span>' + missedDec.length + '회</span></div>' +
-        missedDec.map(sessRow).join('') +
-      '</section>';
-  }
-
-  function viewMonthly() {
-    var year = state.year;
-    var data = ATT[year];
-    var total = 0;
-    for (var m = 1; m <= 12; m++) total += data[m];
-    var rows = '';
-    for (var mo = 12; mo >= 1; mo--) {
-      var c = data[mo];
-      var isCur = (year === 2026 && mo === 12);
-      rows += '<div class="m-row' + (isCur ? ' cur' : '') + '">' +
-        '<div class="m-month">' + mo + '월</div>' +
-        '<div class="m-track"><div class="m-fill" style="width:' + Math.round(c / 8 * 100) + '%"></div></div>' +
-        '<div class="m-count">' + c + '<small>회</small></div>' +
-        '<div class="m-tagwrap">' + (isCur ? '<span class="tag blue">진행 중</span>' : '') + '</div>' +
-      '</div>';
+  function gameRowMine(g, m) {
+    var isG = m.pos === 'G';
+    var sub;
+    if (isG) {
+      sub = g.ga + '실점 · 팀 ' + g.res;
+    } else {
+      var st = playerStatInGame(g, m.id);
+      var parts = [];
+      if (st.g) parts.push(st.g + '골');
+      if (st.a) parts.push(st.a + '도움');
+      sub = (parts.length ? parts.join(' ') : '출전 · 기록 없음') + ' · 골리 ' + nameOf(g.gk) + ' ' + g.ga + '실점';
     }
-    var gamesCount = year === 2026 ? TOT.games : YEAR_2025.games;
-    return idbarHTML() +
-      '<div class="years" role="tablist" aria-label="연도">' +
-        '<button class="year' + (year === 2026 ? ' on' : '') + '" data-year="2026">2026년</button>' +
-        '<button class="year' + (year === 2025 ? ' on' : '') + '" data-year="2025">2025년</button>' +
+    return '<div class="game">' +
+      '<div class="g-date"><b>' + shortDate(g.date) + '</b><span>' + dow(g.date) + '</span></div>' +
+      '<div class="g-main">' +
+        '<div class="g-opp">' + esc(g.opp) + '<span class="tag ' + resClass(g.res) + ' g-res">' + g.gf + '–' + g.ga + ' ' + g.res + '</span></div>' +
+        '<div class="g-sub">' + sub + '</div>' +
       '</div>' +
-      '<section class="card">' +
-        '<div class="sec-hd"><div class="sec-title">월별 출석</div><div class="sec-sub">' + year + '년 · 최근 달부터</div></div>' +
-        rows +
-        '<div class="tot-row"><div class="k">' + year + '년 합계</div><div class="v">' + total + '회<small>출석 · ' + gamesCount + '경기</small></div></div>' +
-      '</section>' +
-      '<div class="talk-note">막대는 한 달 최대 8회 기준이에요' + (year === 2026 ? ' · 12월은 12/21 기준' : '') + '.</div>';
+    '</div>';
   }
-
-  function viewFees() {
-    var rows = PAY.map(function (p) {
-      return '<div class="pay">' +
-        '<div class="pay-date">' + p.m + '/' + pad2(p.d) + '</div>' +
-        '<div class="pay-t">' + p.title + '</div>' +
-        '<div class="pay-r"><div class="pay-a">' + won(p.amount) + '원</div><span class="tag ' + (p.ok ? 'green' : 'amber') + '">' + (p.ok ? '확인 완료' : '확인 대기') + '</span></div>' +
-      '</div>';
-    }).join('');
-    return idbarHTML() +
-      '<section class="card fee-top">' +
-        '<div class="fee-col">' +
-          '<div class="stat-k">이번 달 낸 회비</div>' +
-          '<div class="fee-v">' + won(thisMonthFee) + '<small>원</small></div>' +
-          '<div class="fee-s"><span class="tag green">납부 완료</span></div>' +
-        '</div>' +
-        '<div class="fee-col">' +
-          '<div class="stat-k">올해 납부 총액</div>' +
-          '<div class="fee-v sm">' + won(paidTotal) + '<small>원</small></div>' +
-          '<div class="fee-s">확인 완료 기준 · 확인 대기 ' + won(pendingTotal) + '원</div>' +
-        '</div>' +
-      '</section>' +
-      '<section class="card">' +
-        '<div class="sec-hd"><div class="sec-title">회비·결제 내역</div><div class="sec-sub">2026년 · 최근순</div></div>' +
-        rows +
-      '</section>' +
-      '<div class="talk-note">월회비 4회권 120,000원 · 8회권 200,000원 · 연회비 연납 150,000원 · 원데이 게스트 10,000원 기준의 예시예요.</div>';
-  }
-
   function viewGames() {
-    var rowsM = '';
-    var curM = null;
-    GAMES.slice().sort(function (a, b) { return b.m - a.m || b.d - a.d; }).forEach(function (g) {
-      if (g.m !== curM) { curM = g.m; rowsM += '<div class="gl-month">' + g.m + '월</div>'; }
-      var resCls = g.res === '승' ? 'green' : g.res === '패' ? 'red' : 'plain';
-      var statTxt = g.role === 'G' ? g.ga + '실점' : fieldStat(g);
-      rowsM += '<div class="game">' +
-        '<div class="g-date"><b>' + pad2(g.d) + '</b><span>' + WD[dowOf(g.m, g.d)] + '</span></div>' +
-        '<div class="g-main">' +
-          '<div class="g-opp">' + g.opp + '<span class="tag ' + resCls + ' g-res">' + g.gf + '–' + g.ga + ' ' + g.res + '</span></div>' +
-          '<div class="g-sub">' + statTxt + '</div>' +
-        '</div>' +
-        '<span class="tag ' + (g.role === 'G' ? 'blue' : 'plain') + '">' + (g.role === 'G' ? '골리' : '필드') + '</span>' +
-      '</div>';
-    });
+    var m = member();
+    var isG = m.pos === 'G';
+    var games = D.games.slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; });
+    var mine, topCard, myCardTitle, mySub;
 
-    var monthRows = '';
-    for (var m = 12; m >= 1; m--) {
-      var s = monthStats(m);
-      if (!s.games) continue;
-      var avg = s.gg ? n1(gaaOf(s)) : null;
-      monthRows += '<div class="mrow">' +
-        '<div class="mcol-m">' + m + '월</div>' +
-        '<div class="mcol-g">' + s.games + '경기</div>' +
-        '<div class="mcol-pt">' + fieldStat(s) + '</div>' +
-        '<div class="mcol-gk">' + (s.gg ? '골리 ' + s.gg + '경기 · ' + s.ga + '실점 · ' + avg : '—') + '</div>' +
-      '</div>';
-    }
-
-    var avg2025 = n1(YEAR_2025.ga / YEAR_2025.gg);
-    return idbarHTML() +
-      '<section class="card">' +
-        '<div class="sec-hd"><div class="sec-title">2026년 시즌 기록</div><div class="sec-sub">' + TOT.games + '경기 출전</div></div>' +
+    if (isG) {
+      mine = games.filter(function (g) { return g.gk === m.id; });
+      var gp = mine.length;
+      var ga = mine.reduce(function (s, g) { return s + g.ga; }, 0);
+      var avg = gp ? ga / gp : 0;
+      topCard = '<section class="card">' +
+        '<div class="sec-hd"><div class="sec-title">골리 기록</div><div class="sec-sub">가상 10경기</div></div>' +
         '<div class="gm">' +
-          '<div class="gm-big">' + n1(gaaOf(TOT)) + '<small>점/경기</small></div>' +
-          '<div class="gm-txt"><div class="gm-k">골키퍼 평균 실점</div><div class="gm-s">골리 ' + TOT.gg + '경기 · ' + TOT.ga + '실점 (' + n2(gaaOf(TOT)) + ')</div></div>' +
+          '<div class="gm-big">' + n2(avg) + '<small>점/경기</small></div>' +
+          '<div class="gm-txt"><div class="gm-k">골키퍼 평균 실점</div><div class="gm-s">' + gp + '경기 출전 · ' + ga + '실점</div></div>' +
         '</div>' +
         '<div class="gm-tiles">' +
-          '<div><b>' + TOT.games + '</b><span>경기</span></div>' +
-          '<div><b>' + TOT.g + '</b><span>골</span></div>' +
-          '<div><b>' + TOT.a + '</b><span>도움</span></div>' +
-          '<div><b>' + (TOT.g + TOT.a) + '</b><span>포인트</span></div>' +
+          '<div><b>' + gp + '</b><span>출전 경기</span></div>' +
+          '<div><b>' + ga + '</b><span>실점</span></div>' +
+          '<div><b>' + n2(avg) + '</b><span>평균 실점</span></div>' +
         '</div>' +
-      '</section>' +
-      '<section class="card">' +
-        '<div class="sec-hd"><div class="sec-title">연도별 합계</div></div>' +
-        '<div class="tbl">' +
-          '<div class="tr th"><div>연도</div><div>경기</div><div>골</div><div>도움</div><div>골리</div><div>평균</div></div>' +
-          '<div class="tr"><div><b>2026</b></div><div>' + TOT.games + '</div><div>' + TOT.g + '</div><div>' + TOT.a + '</div><div>' + TOT.gg + '</div><div>' + n1(gaaOf(TOT)) + '</div></div>' +
-          '<div class="tr"><div><b>2025</b></div><div>' + YEAR_2025.games + '</div><div>' + YEAR_2025.g + '</div><div>' + YEAR_2025.a + '</div><div>' + YEAR_2025.gg + '</div><div>' + avg2025 + '</div></div>' +
+      '</section>';
+      myCardTitle = '내 출전 경기';
+      mySub = gp + '경기 · ' + ga + '실점 · 평균 ' + n2(avg);
+    } else {
+      mine = games.filter(function (g) { return g.lineup.indexOf(m.id) >= 0; });
+      var goals = 0, assists = 0;
+      mine.forEach(function (g) {
+        var st = playerStatInGame(g, m.id);
+        goals += st.g; assists += st.a;
+      });
+      topCard = '<section class="card">' +
+        '<div class="sec-hd"><div class="sec-title">플레이어 기록</div><div class="sec-sub">가상 10경기</div></div>' +
+        '<div class="gm">' +
+          '<div class="gm-big">' + goals + '<small>골</small> ' + assists + '<small>도움</small></div>' +
+          '<div class="gm-txt"><div class="gm-k">' + esc(m.name) + ' 선수 기록</div><div class="gm-s">' + mine.length + '경기 출전</div></div>' +
         '</div>' +
+        '<div class="gm-tiles">' +
+          '<div><b>' + mine.length + '</b><span>출전 경기</span></div>' +
+          '<div><b>' + goals + '</b><span>득점</span></div>' +
+          '<div><b>' + assists + '</b><span>어시스트</span></div>' +
+        '</div>' +
+      '</section>';
+      myCardTitle = '내 출전 경기';
+      mySub = mine.length + '경기 · ' + goals + '골 ' + assists + '도움';
+    }
+
+    return idbarHTML(m) +
+      '<div class="note" style="margin-bottom:12px">경기 기록은 <b>가상 데이터</b>예요. 회원·출석·회비(횟수권) 정보만 실제 시트에서 가져왔어요.</div>' +
+      topCard +
+      '<section class="card">' +
+        '<div class="sec-hd"><div class="sec-title">' + myCardTitle + '</div><div class="sec-sub">' + mySub + '</div></div>' +
+        (mine.length ? mine.map(function (g) { return gameRowMine(g, m); }).join('') : '<div class="note" style="margin:0">출전한 경기가 없어요.</div>') +
       '</section>' +
       '<section class="card">' +
-        '<div class="sec-hd"><div class="sec-title">월별 기록</div><div class="sec-sub">2026년 · 최근 달부터</div></div>' +
-        '<div class="mrow hd"><div>월</div><div>경기</div><div>골·도움</div><div style="text-align:right">골키퍼 실점·평균</div></div>' +
-        monthRows +
-      '</section>' +
-      '<section class="card">' +
-        '<div class="sec-hd"><div class="sec-title">경기 목록</div><div class="sec-sub">2026년 · 최근순</div></div>' +
-        rowsM +
+        '<div class="sec-hd"><div class="sec-title">팀 10경기 결과</div><div class="sec-sub">최근순 · 가상</div></div>' +
+        games.map(function (g) { return gameRowAll(g, m); }).join('') +
       '</section>';
   }
 
-  function viewTalk() {
-    var text = '안녕하세요! 퍽커스 아이스하키입니다.\n' + MEMBER.name + ' 회원님, 12월 회비 200,000원 입금 확인되었습니다. (8회권)\n\n이번 달 출석 ' + attendedDec.length + '회 · 남은 ' + (MEMBER.planTotal - attendedDec.length) + '회\n올해 출전 ' + TOT.games + '경기\n\n아래 버튼에서 내 활동 내역을 확인해 보세요.';
-    var tpl = '안녕하세요! 퍽커스 아이스하키입니다.\n{회원명} 회원님, {월} 회비 {금액}원 입금 확인되었습니다. ({권종})\n\n이번 달 출석 {출석}회 · 남은 {잔여}회\n올해 출전 {경기}경기\n\n아래 버튼에서 내 활동 내역을 확인해 보세요.';
-    return idbarHTML() +
-      '<div class="talk-step">알림이 이렇게 와요</div>' +
-      '<div class="noti">' +
-        '<div class="noti-ic badge-img" aria-hidden="true"><img src="assets/puckers-badge.jpg" alt=""></div>' +
-        '<div class="noti-m">' +
-          '<div class="noti-top"><b>퍽커스 아이스하키</b><span>지금</span></div>' +
-          '<div class="noti-b">' + MEMBER.name + ' 회원님, 12월 회비 200,000원 입금 확인되었습니다.</div>' +
-        '</div>' +
-      '</div>' +
-      '<div class="talk-step">알림톡 본문과 버튼</div>' +
-      '<div class="talk-wrap">' +
-        '<div class="k-head">' +
-          icon('chevron-left') +
-          '<div class="k-av badge-img" aria-hidden="true"><img src="assets/puckers-badge.jpg" alt=""></div>' +
-          '<div class="k-who"><div class="k-name">퍽커스 아이스하키</div><div class="k-sub">@busanpuckers · 카카오톡 채널</div></div>' +
-        '</div>' +
-        '<div class="k-body">' +
-          '<div class="k-day">2026년 12월 21일 월요일</div>' +
-          '<div class="k-row">' +
-            '<div class="k-col">' +
-              '<div class="k-bubble">' + text + '</div>' +
-              '<button class="k-btn" data-go="home"><span>내 활동 확인하기</span>' + icon('chevron-right') + '</button>' +
-            '</div>' +
-            '<div class="k-time">오전 10:02</div>' +
-          '</div>' +
-        '</div>' +
-      '</div>' +
-      '<div class="talk-note">버튼을 누르면 ' + MEMBER.name + ' 회원의 활동 페이지(홈)로 이동해요. 이 화면은 모습만 보여 주는 예시이고 실제 알림톡은 발송되지 않습니다.</div>' +
-      '<section class="card">' +
-        '<div class="sec-hd"><div class="sec-title">템플릿 문구 (안)</div><div class="sec-sub">변수는 중괄호</div></div>' +
-        '<div class="tpl">' + tpl + '</div>' +
-        '<div class="tpl-row"><span class="tag blue">버튼</span><span>내 활동 확인하기 → 회원별 개인 페이지 링크</span></div>' +
-      '</section>';
+  /* ---------- admin (가나다순 전체 회원) ---------- */
+  var ROLE_ORDER = ['정회원', '코치', '골리', '부주장', '총무'];
+  function roleCounts() {
+    var c = {};
+    D.members.forEach(function (m) { c[m.role] = (c[m.role] || 0) + 1; });
+    return c;
   }
-
+  function memRowHTML(m) {
+    var ym = D.meta.currentMonth;
+    var ds = datesOf(m, ym);
+    var fi = futureInfo(m);
+    var ex = exemptOf(m, ym);
+    var rem = remainingOf(m, ym);
+    var line1 = ds.length ? ('12월 출석 ' + ds.map(shortDate).join(' · ')) : '12월 출석 없음';
+    var line2 = fi.short;
+    var negCls = (!ex && rem !== null && rem < 0) ? ' neg' : '';
+    var backTxt = (m.back !== null && m.back !== undefined) ? '#' + m.back : '번호 없음';
+    var cur = (m.id === STATE.memberId) ? '<span class="me-tag">보는 중</span>' : '';
+    return '<button type="button" class="memrow" data-member="' + m.id + '">' +
+      '<div class="m-av"><img src="' + esc(avatarImg(m)) + '" alt="" loading="lazy"></div>' +
+      '<div class="m-main">' +
+        '<div class="m-top"><span class="m-name">' + esc(m.name) + '</span>' +
+          '<span class="tag ' + (m.pos === 'G' ? 'gold' : 'plain') + ' m-role">' + esc(m.role) + '</span>' +
+          '<span class="m-back">' + esc(backTxt) + '</span>' + cur + '</div>' +
+        '<div class="m-line1">' + line1 + '</div>' +
+        '<div class="m-line2' + negCls + '">' + line2 + '</div>' +
+      '</div>' +
+      '<span class="m-chev">' + icon('chevron-right', 'chev') + '</span>' +
+    '</button>';
+  }
+  function filteredMembers() {
+    var q = STATE.q.trim().toLowerCase();
+    return SORTED.filter(function (m) {
+      if (STATE.role !== '전체' && m.role !== STATE.role) return false;
+      if (!q) return true;
+      return m.name.toLowerCase().indexOf(q) >= 0 ||
+        (m.back !== null && m.back !== undefined && String(m.back) === q) ||
+        m.role.indexOf(q) >= 0;
+    });
+  }
+  function renderAdminList() {
+    var listEl = document.getElementById('adm-list');
+    var cntEl = document.getElementById('adm-count');
+    if (!listEl) return;
+    var list = filteredMembers();
+    if (cntEl) cntEl.textContent = list.length + '명 · 가나다순';
+    listEl.innerHTML = list.length
+      ? list.map(memRowHTML).join('')
+      : '<div class="note" style="margin:6px 0 0">조건에 맞는 회원이 없어요.</div>';
+  }
   function viewAdmin() {
-    var chips = '<span class="adm on">김종현 · 운영자</span><span class="adm">강준혁 · 코치</span><span class="adm">이세민 · 코치</span>';
-    var list = MEMBERS.map(function (mm) {
-      return '<button class="memrow" data-member="' + mm.no + '">' +
-        '<div class="av-sm" aria-hidden="true"><b>' + mm.no + '</b><span>' + mm.pos.replace(/ /g, '') + '</span></div>' +
-        '<div class="m-main">' +
-          '<div class="m-name">' + mm.name + (mm.me ? ' <span class="me-tag">내 페이지</span>' : '') + '</div>' +
-          '<div class="m-meta">이번 달 ' + mm.att + '회 · ' + mm.rem + '회 남음 · 올해 ' + mm.games + '경기</div>' +
-        '</div>' +
-        '<div class="m-right"><span class="tag ' + (mm.feeOk ? 'green' : 'amber') + '">회비 ' + mm.fee + '</span>' + icon('chevron-right', 'chev') + '</div>' +
-      '</button>';
+    var counts = roleCounts();
+    var roleKeys = ['전체'].concat(ROLE_ORDER.filter(function (r) { return counts[r]; }));
+    Object.keys(counts).forEach(function (r) { if (roleKeys.indexOf(r) < 0) roleKeys.push(r); });
+    var chips = roleKeys.map(function (r) {
+      var n = r === '전체' ? D.members.length : counts[r];
+      return '<button type="button" class="rchip' + (STATE.role === r ? ' on' : '') + '" data-role="' + esc(r) + '">' + esc(r) + ' <small>' + n + '</small></button>';
     }).join('');
     return '<section class="card">' +
         '<div class="adm-head">' +
-          '<img class="badge-img adm-mark" src="assets/puckers-badge.jpg" alt="퍽커스 아이스하키 마크">' +
+          '<img class="adm-mark" src="assets/puckers-badge.jpg" alt="퍽커스 아이스하키 마크">' +
           '<div class="adm-head-m">' +
             '<div class="adm-brand">BUSAN PUCKERS ICE HOCKEY</div>' +
-            '<div class="sec-hd" style="margin-bottom:0"><div class="sec-title">관리자 화면</div><div class="sec-sub">회원 ' + MEMBERS.length + '명</div></div>' +
+            '<div class="sec-hd" style="margin-bottom:0"><div class="sec-title">회원 목록</div><div class="sec-sub">활동 ' + D.members.length + '명</div></div>' +
           '</div>' +
         '</div>' +
-        '<div class="adm-note">관리자는 회원을 눌러 각 회원의 활동 페이지를 열 수 있어요.</div>' +
-        '<div class="adm-list">' + chips + '</div>' +
+        '<div class="adm-note">실제 <b>회원 정보</b> 시트의 활동 회원 <b>' + D.members.length + '명</b> · 이름 <b>가나다순</b>.<br>회원을 누르면 그 회원의 활동 페이지로 이동해요. 고유 링크는 <b>?member=ID</b>.</div>' +
+        '<input class="search" id="adm-q" type="search" placeholder="이름 · 등번호 검색" autocomplete="off" value="' + esc(STATE.q) + '">' +
+        '<div class="rolechips">' + chips + '</div>' +
       '</section>' +
       '<section class="card">' +
-        '<div class="sec-hd"><div class="sec-title">회원 목록</div><div class="sec-sub">2026년 12월 기준</div></div>' +
-        list +
-      '</section>' +
-      '<div class="talk-note">관리자·코치는 전체 회원의 요약을 보고, 회원 화면은 그 회원(또는 본인)만 열 수 있게 나중에 권한을 붙이면 돼요.</div>';
-  }
-
-  function viewAdminDetail(no) {
-    var mm = MEMBERS.filter(function (x) { return x.no === no; })[0];
-    if (!mm) return viewAdmin();
-    if (mm.me) return viewHome();
-    var dates = mm.dates.map(function (d) {
-      return '<span class="dchip">12/' + d + ' <small>(' + WD[dowDec(d)] + ')</small></span>';
-    }).join('');
-    var posFull = mm.pos === 'G' ? '골키퍼' : '필드';
-    return '<button class="back" data-go="admin">' + icon('arrow-left') + '회원 목록</button>' +
-      '<header class="hero">' +
-        '<div class="hero-row">' +
-          '<div class="hero-mark"><img class="badge-img" src="assets/puckers-badge.jpg" alt="퍽커스 아이스하키 마크"><span class="hero-no" aria-hidden="true">' + mm.no + '</span></div>' +
-          '<div class="hero-id">' +
-            '<div class="hero-team">' + MEMBER.team + '</div>' +
-            '<h1 class="hero-name">' + mm.name + '</h1>' +
-            '<div class="hero-meta">등번호 ' + mm.no + ' · ' + posFull + '</div>' +
-          '</div>' +
-        '</div>' +
-      '</header>' +
-      '<div class="summary">' +
-        '<div class="stat"><div class="stat-k">이번 달 출석</div><div class="stat-v">' + mm.att + '<small>회</small></div><div class="stat-s">8회권 · ' + mm.rem + '회 남음</div></div>' +
-        '<div class="stat"><div class="stat-k">이번 달 회비</div><div class="stat-v money">' + (mm.feeOk ? '200,000<small>원</small>' : '확인 대기') + '</div><div class="stat-s">' + (mm.feeOk ? '<i class="ok-dot"></i>납부 완료' : '입금 확인 중') + '</div></div>' +
-        '<div class="stat"><div class="stat-k">올해 출전</div><div class="stat-v">' + mm.games + '<small>경기</small></div><div class="stat-s">' + posFull + ' 기준 예시</div></div>' +
-      '</div>' +
-      '<section class="card">' +
-        '<div class="sec-hd"><div class="sec-title">이번 달 출석</div><div class="sec-sub">' + mm.att + '회</div></div>' +
-        '<div class="dchips">' + dates + '</div>' +
-      '</section>' +
-      '<section class="card">' +
-        '<div class="note">예시 화면에서는 <b>김종현</b> 회원의 전체 활동 페이지만 자세히 구현했어요. 다른 회원은 이렇게 요약 카드로 보여 줍니다.</div>' +
-        '<button class="btn-key" data-go="home">김종현 회원 페이지 열기</button>' +
+        '<div class="sec-hd"><div class="sec-title">활동 회원</div><div class="sec-sub" id="adm-count"></div></div>' +
+        '<div id="adm-list"></div>' +
       '</section>';
   }
 
   /* ---------- router ---------- */
-  var TABS = [
-    { id: 'home', label: '홈' },
-    { id: 'month', label: '이번 달' },
-    { id: 'monthly', label: '월별' },
-    { id: 'fees', label: '회비·결제' },
-    { id: 'games', label: '경기 기록' },
-    { id: 'talk', label: '알림톡' },
-    { id: 'admin', label: '관리자' }
-  ];
-  var state = { view: 'home', year: 2026, adminDetail: null };
-  var view = document.getElementById('view');
-  var tabsEl = document.getElementById('tabs');
-
   function renderTabs(active) {
     tabsEl.innerHTML = TABS.map(function (t) {
-      return '<button class="tab' + (t.id === active ? ' on' : '') + '" role="tab" aria-selected="' + (t.id === active) + '" data-go="' + t.id + '">' + t.label + '</button>';
+      return '<button type="button" class="tab' + (t.id === active ? ' on' : '') + '" role="tab" aria-selected="' + (t.id === active) + '" data-go="' + t.id + '">' + t.label + '</button>';
     }).join('');
   }
-
-  function parseHash() {
-    var h = location.hash.replace(/^#/, '');
-    if (h.indexOf('admin/') === 0) {
-      state.view = 'admin';
-      state.adminDetail = h.split('/')[1];
-      return;
+  function parseUrl() {
+    var p = new URLSearchParams(location.search);
+    var midRaw = p.get('member');
+    var mid = parseInt(midRaw, 10);
+    if (midRaw !== null && mid && BY_ID[mid]) {
+      STATE.memberId = mid;
+      STATE.fallback = false;
+    } else if (midRaw !== null) {
+      STATE.memberId = 1;
+      STATE.fallback = true;
+    } else {
+      STATE.memberId = 1;
+      STATE.fallback = false;
     }
-    var ok = TABS.some(function (t) { return t.id === h; });
-    state.view = ok ? h : 'home';
-    state.adminDetail = null;
+    var h = location.hash.replace(/^#/, '');
+    STATE.view = TABS.some(function (t) { return t.id === h; }) ? h : 'home';
   }
-
   function render() {
-    parseHash();
-    renderTabs(state.view);
+    if (!D) return;
+    renderTabs(STATE.view);
     var html;
-    switch (state.view) {
-      case 'month': html = viewMonth(); break;
+    switch (STATE.view) {
       case 'monthly': html = viewMonthly(); break;
-      case 'fees': html = viewFees(); break;
       case 'games': html = viewGames(); break;
-      case 'talk': html = viewTalk(); break;
-      case 'admin': html = state.adminDetail ? viewAdminDetail(+state.adminDetail) : viewAdmin(); break;
+      case 'admin': html = viewAdmin(); break;
       default: html = viewHome();
     }
     view.innerHTML = html;
+    if (STATE.view === 'admin') {
+      var qEl = document.getElementById('adm-q');
+      if (qEl) {
+        qEl.addEventListener('input', function () { STATE.q = qEl.value; renderAdminList(); });
+      }
+      renderAdminList();
+    }
+  }
+  function setView(id) {
+    if (location.hash === '#' + id) {
+      STATE.view = id;
+      render();
+    } else {
+      location.hash = id;
+    }
+    window.scrollTo(0, 0);
+  }
+  function openMember(id) {
+    if (!BY_ID[id]) return;
+    STATE.memberId = id;
+    STATE.view = 'home';
+    STATE.year = 2026;
+    STATE.month = D.meta.currentMonth;
+    STATE.q = '';
+    STATE.role = '전체';
+    STATE.fallback = false;
+    var url = location.pathname + '?member=' + id;
+    if (location.protocol === 'file:') url = '?member=' + id;
+    try { history.pushState(null, '', url); } catch (err) { location.search = '?member=' + id; }
+    render();
+    window.scrollTo(0, 0);
   }
 
   document.addEventListener('click', function (e) {
-    var goEl = e.target.closest ? e.target.closest('[data-go]') : null;
-    if (goEl) {
-      var id = goEl.getAttribute('data-go');
-      var target = '#' + id;
-      if (location.hash === target && !state.adminDetail) {
-        window.scrollTo(0, 0);
-      } else {
-        location.hash = id;
-      }
+    var el;
+    if ((el = e.target.closest('[data-go]'))) {
+      setView(el.getAttribute('data-go'));
       return;
     }
-    var memEl = e.target.closest ? e.target.closest('[data-member]') : null;
-    if (memEl) {
-      var no = memEl.getAttribute('data-member');
-      location.hash = no === '23' ? 'home' : 'admin/' + no;
+    if ((el = e.target.closest('[data-member]'))) {
+      openMember(+el.getAttribute('data-member'));
       return;
     }
-    var yEl = e.target.closest ? e.target.closest('[data-year]') : null;
-    if (yEl) {
-      state.year = +yEl.getAttribute('data-year');
+    if ((el = e.target.closest('[data-year]'))) {
+      STATE.year = +el.getAttribute('data-year');
+      if (String(STATE.month).slice(0, 4) !== String(STATE.year)) STATE.month = STATE.year + '-12';
       render();
       window.scrollTo(0, 0);
+      return;
+    }
+    if ((el = e.target.closest('[data-month]'))) {
+      STATE.month = el.getAttribute('data-month');
+      render();
+      return;
+    }
+    if ((el = e.target.closest('[data-role]'))) {
+      STATE.role = el.getAttribute('data-role');
+      var chips = document.querySelectorAll('.rchip');
+      for (var i = 0; i < chips.length; i++) {
+        chips[i].classList.toggle('on', chips[i].getAttribute('data-role') === STATE.role);
+      }
+      renderAdminList();
+      return;
     }
   });
 
   window.addEventListener('hashchange', function () {
+    parseUrl();
+    render();
+    window.scrollTo(0, 0);
+  });
+  window.addEventListener('popstate', function () {
+    parseUrl();
     render();
     window.scrollTo(0, 0);
   });
 
-  render();
+  /* ---------- boot ---------- */
+  fetch('data/puckers_data.json', { cache: 'no-cache' })
+    .then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    })
+    .then(function (json) {
+      D = json;
+      BY_ID = {};
+      D.members.forEach(function (m) { BY_ID[m.id] = m; });
+      SORTED = D.members.slice().sort(function (a, b) {
+        return a.name.localeCompare(b.name, 'ko');
+      });
+      parseUrl();
+      STATE.year = 2026;
+      STATE.month = D.meta.currentMonth;
+      render();
+    })
+    .catch(function (err) {
+      view.innerHTML = '<div class="err">데이터를 불러오지 못했어요.<br>data/puckers_data.json 경로와 네트워크를 확인해 주세요. (' + esc(err && err.message ? err.message : err) + ')</div>';
+    });
 })();
 </script>
 </body>
