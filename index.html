@@ -917,7 +917,7 @@
             return '<span class="dchip" style="background:var(--fill);color:var(--quiet)">' + shortDate(d) + ' <small>(' + dow(d) + ')</small></span>';
           }).join('') + '</div>';
         }
-        if (fi.text) h += '<div class="att-line"><b>앞으로</b>' + fi.text + '</div>';
+        if (fi.text) h += '<div class="att-line"><b>참석 안내</b>' + fi.text + '</div>';
       }
     }
     h += '</section>';
@@ -991,11 +991,14 @@
   function gameRowAll(g, m) {
     var mine = (m.pos === 'G') ? (g.gk === m.id) : (g.lineup.indexOf(m.id) >= 0);
     var scorers = g.goals.map(function (x) { return nameOf(x.g); }).join(', ');
+    var sub = m.pos === 'G'
+      ? ('골리 ' + esc(nameOf(g.gk)) + ' · ' + g.ga + '실점')
+      : ('골리 ' + esc(nameOf(g.gk)) + ' · ' + g.ga + '실점 · 득점 ' + esc(scorers));
     return '<div class="game">' +
       '<div class="g-date"><b>' + shortDate(g.date) + '</b><span>' + dow(g.date) + '</span></div>' +
       '<div class="g-main">' +
         '<div class="g-opp">' + esc(g.opp) + '<span class="tag ' + resClass(g.res) + ' g-res">' + g.gf + '–' + g.ga + ' ' + g.res + '</span></div>' +
-        '<div class="g-sub">골리 ' + esc(nameOf(g.gk)) + ' · ' + g.ga + '실점 · 득점 ' + esc(scorers) + '</div>' +
+        '<div class="g-sub">' + sub + '</div>' +
       '</div>' +
       (mine ? '<span class="tag gold">내 경기</span>' : '') +
     '</div>';
