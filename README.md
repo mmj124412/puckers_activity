@@ -7,7 +7,7 @@
 - 탭: 홈 / 이번 달 / 월별 / 회비·결제 / 경기 기록 / 알림톡 / 관리자
 - 다크 모드: 브라우저 설정을 따르며, 주소 뒤에 `?theme=dark` 또는 `?theme=light`를 붙이면 고정할 수 있습니다.
 - 반응형: 휴대폰에서는 전체 화면, 720px 이상 브라우저에서는 가운데 정렬 카드(`<html data-wide>`)로 보입니다.
-- 배포: GitHub Pages (`main` 브랜치 `/` 경로)
+- 배포: GitHub Pages (`gh-pages` 브랜치 `/` 경로). `main`과 내용이 같습니다. 수정 후 올릴 때는 `git push origin main:gh-pages`도 함께 실행해야 사이트에 반영됩니다.
 
 ## 파일
 
