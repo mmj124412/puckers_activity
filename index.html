@@ -767,7 +767,8 @@
       if (attSet[iso]) { cls += ' attended'; mark = icon('check', 'mark'); lbl = ' 출석'; }
       else if (sessSet[iso]) {
         if (iso >= D.meta.today) { cls += ' upcoming'; mark = '<i class="mark"></i>'; lbl = ' 예정'; }
-        else { cls += ' missed'; mark = '<i class="mark"></i>'; lbl = ' 결석'; }
+        else if (m.attTracked !== false) { cls += ' missed'; mark = '<i class="mark"></i>'; lbl = ' 결석'; }
+        else cls += ' plain';
       } else cls += ' plain';
       if (iso === D.meta.today) cls += ' today';
       h += '<div class="' + cls + '" aria-label="' + mo + '월 ' + d + '일' + lbl + '"><span>' + d + '</span>' + mark + '</div>';
@@ -852,6 +853,7 @@
         '<div class="att-line"><b>출석한 날</b>' + attList + '</div>' +
         '<div class="att-line"><b>앞으로 일정</b>' + (up.length ? up.map(function (d) { return dateWithDow(d); }).join(' · ') : '없음') +
           (fi.text ? '<div class="att-future">' + fi.text + '</div>' : '') + '</div>' +
+        (m.attTracked === false ? '<div class="att-line">날짜별 출석체크 명단에 없는 회원(코치 등)이라 실제 출석은 집계되지 않아요. 코치 가상 출석은 <b>코치 활동</b> 탭에서 볼 수 있어요.</div>' : '') +
       '</section>' +
       scheduleHTML() +
       '<button class="btn-detail" type="button" data-go="monthly">' +
