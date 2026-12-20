@@ -1,7 +1,7 @@
 {
  "updatedAt": "2026-12-21",
  "virtual": true,
- "note": "경기 결과 10경기는 예시(가상) 데이터입니다. public_games.json의 각 경기에 instagramUrl·youtubeUrl·photoUrl·review를 채우면 공개 홈페이지 경기 카드에 바로 표시됩니다.",
+ "note": "경기 결과 10경기는 예시(가상) 데이터입니다. 실제 경기 결과와 리뷰가 입력되면 공개 홈페이지에 바로 반영됩니다.",
  "games": [
   {
    "no": 1,
@@ -133,5 +133,6 @@
    "review": "",
    "scorers": []
   }
- ]
+ ],
+ "keysGuide": "각 경기의 instagramUrl(인스타 게시물) · youtubeUrl(유튜브 영상) · photoUrl(경기 사진) · review(경기 리뷰 본문) · scorers([{name,goals,assists}])를 채우면 해당 카드에 표시됩니다."
 }
