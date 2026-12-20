@@ -534,6 +534,8 @@
   if (mq && mq.addEventListener) {
     mq.addEventListener('change', function () { if (!forcedTheme) applyTheme(); });
   }
+  // ?preview=mobile — 데스크톱에서도 모바일 레이아웃(프레임 없는 440px 열) 확인용
+  if (urlParams.get('preview') === 'mobile') root.removeAttribute('data-wide');
 
   var WD = ['일', '월', '화', '수', '목', '금', '토'];
   var WD_MON = ['월', '화', '수', '목', '금', '토', '일'];
@@ -595,8 +597,7 @@
   function rosterMembers() { return SORTED.filter(canViewMember); }
   function permTag(m) {
     if (m.permission === 'owner') return '<span class="tag gold m-role">전체관리자</span>';
-    if (m.permission === 'treasurer') return '<span class="tag gold m-role">총무</span>';
-    if (m.permission === 'coach') return '<span class="tag gold m-role">코치</span>';
+    if (m.permission === 'treasurer' || m.permission === 'coach') return '<span class="tag gold m-role">관리자</span>';
     return '';
   }
   function tabsFor() {
@@ -797,13 +798,15 @@
     cal += '</div>';
     // 요일별 기본 일정
     var wdOrder = ['월', '수', '토', '일'];
-    var seen = {};
-    var wdRows = '';
+    var firstByWd = {};
     days.forEach(function (d) {
-      if (!seen[d.weekday] && wdOrder.indexOf(d.weekday) >= 0) {
-        seen[d.weekday] = d;
-        wdRows += '<div class="wdrow"><span class="wd-badge">' + d.weekday + '</span><div class="wd-main"><b>' + esc(d.time) + '</b> · ' + esc(d.place) + (d.title ? ' <span class="muted">· ' + esc(d.title) + '</span>' : '') + '</div></div>';
-      }
+      if (!firstByWd[d.weekday]) firstByWd[d.weekday] = d;
+    });
+    var wdRows = '';
+    wdOrder.forEach(function (w) {
+      var d = firstByWd[w];
+      if (!d) return;
+      wdRows += '<div class="wdrow"><span class="wd-badge">' + d.weekday + '</span><div class="wd-main"><b>' + esc(d.time) + '</b> · ' + esc(d.place) + (d.title ? ' <span class="muted">· ' + esc(d.title) + '</span>' : '') + '</div></div>';
     });
     var notes = days.filter(function (d) { return d.note; });
     var noteRows = notes.length ? '<div class="next-list">' + notes.map(function (d) {
@@ -833,7 +836,10 @@
     var attList = ds.length
       ? ds.map(function (d) { return dateWithDow(d); }).join(' · ')
       : '<span class="muted">이번 달은 아직 출석 기록이 없어요</span>';
-    return heroHTML(m) + summaryHTML(m) +
+    var viewBar = (STATE.auth && m.id !== STATE.auth.id)
+      ? '<div class="att-line" style="margin:0 0 10px;display:flex;align-items:center;justify-content:space-between;gap:8px"><span><b>관리자 보기</b>' + esc(m.name) + ' 회원 페이지</span><button type="button" class="mini-btn" data-member="' + STATE.auth.id + '">내 페이지로</button></div>'
+      : '';
+    return viewBar + heroHTML(m) + summaryHTML(m) +
       '<section class="card">' +
         '<div class="sec-hd"><div class="sec-title">이번 달 출석</div><div class="sec-sub">' + fmtMonth(ym) + ' · 오늘 ' + shortDate(D.meta.today) + '</div></div>' +
         calendarHTML(m) +
