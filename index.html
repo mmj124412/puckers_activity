@@ -1078,6 +1078,13 @@
   }
 
   /* ---------- 선수단 (public.json의 roster — 이번 달 참석 회원 원형 명단) ---------- */
+  /* 회원 사진 경로: 외부 https URL 또는 사이트 내부 assets/ 경로만 허용 (상대 경로 사진이 배지로 바뀌지 않게) */
+  function photoUrl(u) {
+    u = String(u || '').trim();
+    if (u.indexOf('http://') === 0 || u.indexOf('https://') === 0) return u;
+    if (new RegExp('^assets/[A-Za-z0-9._/-]+$').test(u) && u.indexOf('..') === -1) return u;
+    return '';
+  }
   function renderRoster() {
     var r = PUBLIC.roster || {};
     var box = $('roster-grid-container'), ph = $('roster-placeholder');
@@ -1095,7 +1102,7 @@
         return String(a.name).localeCompare(String(b.name), 'ko');
       });
       box.innerHTML = players.map(function (p) {
-        var img = safeUrl(p.photo) || 'assets/puckers-badge.jpg';
+        var img = photoUrl(p.photo) || 'assets/puckers-badge.jpg';
         return '<div class="disc-item" data-player="' + esc(p.name) + '">' +
           '<div class="disc-avatar"><img src="' + esc(img) + '" onerror="this.onerror=null;this.src=\'assets/puckers-badge.jpg\'" alt="' + esc(p.name) + '" loading="lazy">' +
           (p.back != null ? '<span class="disc-num">' + esc(p.back) + '</span>' : '') +

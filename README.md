@@ -48,7 +48,16 @@
 | `data/public_games.json` | 2025~2026 실제 경기 기록 — `games`(대외 24경기), `internalGames`(청백전·흑백전·이벤트 28건), `pending`(결과 미확인 예고 1건), 경기별 `youtube[]`·`instagram[]`·`review`·`scorers`·`mvp`·`note` |
 | `data/schedule.json` | 월 훈련 일정 (공개 홈페이지에는 날짜·요일·제목·시간·장소만 표시, note는 표시하지 않음) |
 
-> `data/public.json`의 `roster.players`는 2026-12 `날짜별 출석체크`(출석 TRUE) 기준 참석 회원 41명입니다(기준일 2026-12-21). 사진이 있는 회원(구동현)만 실제 사진, 나머지는 팀 배지가 기본 사진입니다. `roster.published`를 `false`로 바꾸면 "선수단 명단은 준비 중" 안내로 바뀝니다.
+> `data/public.json`의 `roster.players`는 2026-12 `날짜별 출석체크`(출석 TRUE) 기준 참석 회원 41명입니다(기준일 2026-12-21). 사진이 확인된 회원(현재 구동현)만 실제 사진(원형 320px JPEG)이 나오고, 나머지는 팀 배지가 기본 사진입니다. 사진은 회원 정보 시트 K열(사진) 참조 파일명이 `<회원 이름>.사진.*.jpg`로 일치하는 활동 회원만 넣습니다(아래 "회원 사진" 참고). `roster.published`를 `false`로 바꾸면 "선수단 명단은 준비 중" 안내로 바뀝니다.
+
+### 회원 사진 (`assets/members/{고유 ID}.jpg`)
+
+- 출처: 구글 시트 `부산 퍽커스 아이스하키 > 회원 정보` K열(사진) + 드라이브 `부산 퍽커스 서류 / 회원 정보_Images` 원본.
+- 적용 규칙: K열 참조 파일명이 `<회원 이름>.사진.*.jpg`이고 활동 회원이며 자산 파일이 있을 때만 `photo` 경로를 넣습니다. 이름이 다른 참조는 쓰지 않습니다.
+- 현재 확정(2026-12-21): **김종현(id 1)** `assets/members/1.jpg`, **구동현(id 14)** `assets/members/14.jpg` — 원본을 원형 아바타용 320x320 JPEG(quality 82, 세로 기준 36% center crop)로 줄였습니다.
+- 제외: 강준혁(id 61)은 K열 참조가 `이창재.사진.024220.jpg`로 잘못 연결돼 있어 본인 사진이 확인되지 않아 **팀 배지 유지**. 이창재(id 2)·정인창(id 4)은 탈퇴 회원이라 넣지 않습니다. 드라이브에만 있는 `38.사진`(회원 ID 38 없음)·`최하준.사진`(회원 정보에 없는 이름 + 카메라 아이콘 이미지)도 넣지 않습니다.
+- 공개 선수단(`index.html`)은 `data/public.json`의 `roster.players[].photo`, 회원 페이지(`member.html`)는 `data/puckers_data.json`의 `members[].photo`를 읽습니다. 사진이 없거나 로드에 실패하면 팀 배지로 대체됩니다.
+- 갱신: `work/puckers_activity_build/member_photos.json`의 `members`에 확정 사진을 추가한 뒤 `python3 work/puckers_activity_build/build_member_photos.py` 실행(사진 리사이즈 + 두 데이터 파일 `photo` 재계산).
 
 ## 회원 전용 페이지 (`member.html`)
 
@@ -98,7 +107,7 @@
 | `data/member_links.json` | **로컬 전용(비공개)** 회원별 비밀 키와 고유 링크 목록 |
 | `data/member_credentials.json` | **로컬 전용(비공개)** 회원 로그인 계정 원본(아이디·비밀번호) |
 | `assets/puckers-badge.jpg` | 퍽커스 팀마크 — 사진이 없는 회원의 기본 사진, 파비콘 |
-| `assets/members/1.jpg`, `14.jpg` | 구글 드라이브 `회원 정보_Images`의 실제 회원 사진(김종현·구동현) |
+| `assets/members/1.jpg`, `14.jpg` | 회원 정보 시트 K열(사진)과 이름이 일치하는 활동 회원(김종현·구동현)의 실제 사진 — 원형 아바타용 320x320 JPEG |
 | `assets/hero/hero-1~8.webp` | 메인 히어로 슬라이드쇼용 실제 팀 사진 8장 (드라이브 `부산 퍽커스 사진` 2026년, 1600px WebP) |
 | `assets/uniform.png` | 퍽커스 유니폼 디자인(홈 검정·어웨이 흰색, 스타킹) |
 | `assets/puckers-rules.pdf` | `퍽커스 아이스하키팀 운영규정.pdf` (6쪽) — 운영 규정은 추후 수정 예정 |
@@ -106,7 +115,10 @@
 ## 만드는 데 쓴 스크립트 (로컬 작업 폴더)
 
 - `work/puckers_activity_build/build_v2.py` — `index.html` v2 빌더(백업 원본에 패치 적용)
+- `work/puckers_activity_build/member_photos.json` — 확정 회원 사진 목록(이름 일치·제외 사유 포함)
+- `work/puckers_activity_build/build_member_photos.py` — 회원 사진 320px 리사이즈 + `puckers_data.json`·`public.json`의 `photo` 재계산
 - `work/puckers_activity_build/patch_member_v2.py` — `member.html` 비밀번호 변경·관리자 목록 패치 (`PW_API_URL` 환경변수로 웹앱 URL 주입)
 - `work/puckers_activity_build/test_v2.py` — Playwright 검증(모바일 390 / PC 1280, 회원 로그인·비밀번호 변경 포함)
 - `work/puckers_web_password_api.gs` — Apps Script 웹앱 코드 원본
 - 개편 전 백업: `backups/2026-12-21-puckers-web-v2/`
+- 회원 사진 작업 전 백업: `backups/2026-12-21-member-photos/`
