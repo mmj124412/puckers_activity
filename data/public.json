@@ -1,128 +1,596 @@
 {
+ "updatedAt": "2026-12-21",
+ "club": {
+  "name": "부산 퍽커스 아이스하키",
+  "short": "PUCKERS",
+  "tagline": "Busan Amateur Ice Hockey Club",
+  "greetingTitle": "부산 아마추어 아이스하키의 중심, PUCKERS입니다",
+  "greeting": [
+   "퍽커스는 아이스하키를 사랑하는 성인들을 위해 설립된 맞춤형 하키 클럽입니다. 빙판 위를 가르는 스피드와 열정, 팀원들과의 끈끈한 유대감으로 일상의 스트레스를 날려 버리세요.",
+   "초보자부터 경력자까지 실력에 상관없이 누구나 즐겁고 안전하게 퍽(Puck)을 다룰 수 있도록 기초부터 차근차근 지도합니다. 처음 아이스하키를 시작하는 분도 부담 없이 원데이클래스로 먼저 경험해 보세요."
+  ]
+ },
+ "roster": {
+  "published": true,
+  "month": "2026-12",
+  "basis": "2026년 12월 정규훈련 출석체크(날짜별 출석체크) 참석 회원 기준",
   "updatedAt": "2026-12-21",
-  "club": {
-    "name": "부산 퍽커스 아이스하키",
-    "short": "PUCKERS",
-    "tagline": "Busan Amateur Ice Hockey Club",
-    "greetingTitle": "부산 아마추어 아이스하키의 중심, PUCKERS입니다",
-    "greeting": [
-      "퍽커스는 아이스하키를 사랑하는 성인들을 위해 설립된 맞춤형 하키 클럽입니다. 빙판 위를 가르는 스피드와 열정, 팀원들과의 끈끈한 유대감으로 일상의 스트레스를 날려 버리세요.",
-      "초보자부터 경력자까지 실력에 상관없이 누구나 즐겁고 안전하게 퍽(Puck)을 다룰 수 있도록 기초부터 차근차근 지도합니다. 처음 아이스하키를 시작하는 분도 부담 없이 원데이클래스로 먼저 경험해 보세요."
-    ]
+  "note": "2026년 12월 훈련에 참석한 회원 명단입니다.",
+  "players": [
+   {
+    "id": 10,
+    "name": "강철민",
+    "back": 2,
+    "photo": null,
+    "role": "골리"
+   },
+   {
+    "id": 17,
+    "name": "김종수",
+    "back": 4,
+    "photo": null,
+    "role": "정회원"
+   },
+   {
+    "id": 76,
+    "name": "김지석",
+    "back": 5,
+    "photo": null,
+    "role": "정회원"
+   },
+   {
+    "id": 91,
+    "name": "허지윤",
+    "back": 6,
+    "photo": null,
+    "role": "정회원"
+   },
+   {
+    "id": 13,
+    "name": "임현재",
+    "back": 7,
+    "photo": null,
+    "role": "부주장"
+   },
+   {
+    "id": 14,
+    "name": "구동현",
+    "back": 9,
+    "photo": "assets/members/14.jpg",
+    "role": "정회원"
+   },
+   {
+    "id": 66,
+    "name": "박민찬",
+    "back": 11,
+    "photo": null,
+    "role": "정회원"
+   },
+   {
+    "id": 5,
+    "name": "이준신",
+    "back": 12,
+    "photo": null,
+    "role": "총무"
+   },
+   {
+    "id": 60,
+    "name": "김종수B",
+    "back": 14,
+    "photo": null,
+    "role": "정회원"
+   },
+   {
+    "id": 15,
+    "name": "김다훈",
+    "back": 19,
+    "photo": null,
+    "role": "정회원"
+   },
+   {
+    "id": 19,
+    "name": "신준이",
+    "back": 21,
+    "photo": null,
+    "role": "정회원"
+   },
+   {
+    "id": 32,
+    "name": "이소연",
+    "back": 23,
+    "photo": null,
+    "role": "정회원"
+   },
+   {
+    "id": 34,
+    "name": "전유원",
+    "back": 25,
+    "photo": null,
+    "role": "정회원"
+   },
+   {
+    "id": 23,
+    "name": "이기문",
+    "back": 26,
+    "photo": null,
+    "role": "정회원"
+   },
+   {
+    "id": 95,
+    "name": "한민기",
+    "back": 33,
+    "photo": null,
+    "role": "정회원"
+   },
+   {
+    "id": 75,
+    "name": "손예림",
+    "back": 37,
+    "photo": null,
+    "role": "정회원"
+   },
+   {
+    "id": 29,
+    "name": "권예원",
+    "back": 43,
+    "photo": null,
+    "role": "정회원"
+   },
+   {
+    "id": 81,
+    "name": "박정빈",
+    "back": 48,
+    "photo": null,
+    "role": "정회원"
+   },
+   {
+    "id": 18,
+    "name": "김태윤",
+    "back": 59,
+    "photo": null,
+    "role": "정회원"
+   },
+   {
+    "id": 88,
+    "name": "박찬흠",
+    "back": 61,
+    "photo": null,
+    "role": "정회원"
+   },
+   {
+    "id": 30,
+    "name": "김민서",
+    "back": 73,
+    "photo": null,
+    "role": "정회원"
+   },
+   {
+    "id": 89,
+    "name": "최현우",
+    "back": 77,
+    "photo": null,
+    "role": "정회원"
+   },
+   {
+    "id": 86,
+    "name": "문인기",
+    "back": 81,
+    "photo": null,
+    "role": "정회원"
+   },
+   {
+    "id": 12,
+    "name": "강동훈",
+    "back": 84,
+    "photo": null,
+    "role": "부주장"
+   },
+   {
+    "id": 45,
+    "name": "김종빈",
+    "back": 85,
+    "photo": null,
+    "role": "골리"
+   },
+   {
+    "id": 82,
+    "name": "손희영",
+    "back": 86,
+    "photo": null,
+    "role": "정회원"
+   },
+   {
+    "id": 85,
+    "name": "박진우",
+    "back": 90,
+    "photo": null,
+    "role": "정회원"
+   },
+   {
+    "id": 36,
+    "name": "김형기",
+    "back": 92,
+    "photo": null,
+    "role": "정회원"
+   },
+   {
+    "id": 73,
+    "name": "황재정",
+    "back": 93,
+    "photo": null,
+    "role": "골리"
+   },
+   {
+    "id": 24,
+    "name": "이태훈",
+    "back": 94,
+    "photo": null,
+    "role": "정회원"
+   },
+   {
+    "id": 98,
+    "name": "김서율",
+    "back": null,
+    "photo": null,
+    "role": "정회원"
+   },
+   {
+    "id": 64,
+    "name": "김정원",
+    "back": null,
+    "photo": null,
+    "role": "정회원"
+   },
+   {
+    "id": 100,
+    "name": "김태형",
+    "back": null,
+    "photo": null,
+    "role": "정회원"
+   },
+   {
+    "id": 99,
+    "name": "김환영",
+    "back": null,
+    "photo": null,
+    "role": "정회원"
+   },
+   {
+    "id": 57,
+    "name": "손준혁",
+    "back": null,
+    "photo": null,
+    "role": "정회원"
+   },
+   {
+    "id": 94,
+    "name": "이승민",
+    "back": null,
+    "photo": null,
+    "role": "정회원"
+   },
+   {
+    "id": 74,
+    "name": "이창형",
+    "back": null,
+    "photo": null,
+    "role": "정회원"
+   },
+   {
+    "id": 96,
+    "name": "이하림",
+    "back": null,
+    "photo": null,
+    "role": "정회원"
+   },
+   {
+    "id": 67,
+    "name": "장우혁",
+    "back": null,
+    "photo": null,
+    "role": "정회원"
+   },
+   {
+    "id": 63,
+    "name": "주아 어머님",
+    "back": null,
+    "photo": null,
+    "role": "정회원"
+   },
+   {
+    "id": 71,
+    "name": "허지수",
+    "back": null,
+    "photo": null,
+    "role": "정회원"
+   }
+  ]
+ },
+ "news": [
+  {
+   "date": "2026-12-21",
+   "tag": "공지",
+   "title": "12월 정규 훈련 일정 안내",
+   "body": "매주 월·수·토·일 훈련을 진행합니다. 월 22:00~24:00 북구문화빙상센터, 수·일 21:00~23:00 동래아이스링크, 토 16:45~19:00 동래아이스링크(기본기 off/on-ice)입니다. 자세한 날짜는 TRAINING 섹션에서 확인하세요."
   },
-  "roster": {
-    "published": false,
-    "note": "선수단 명단은 공개 여부 확인 후 공개됩니다.",
-    "players": []
+  {
+   "date": "2026-12-21",
+   "tag": "모집",
+   "title": "원데이클래스 신청 안내",
+   "body": "아이스하키가 처음이어도 괜찮습니다. 원데이클래스 신청서를 작성하고 계좌이체로 참가비를 입금해 주세요. 장비 대여가 필요하면 신청서에 키·체중·발 사이즈를 적어 주세요."
   },
-  "news": [
-    {
-      "date": "2026-12-21",
-      "tag": "공지",
-      "title": "12월 정규 훈련 일정 안내",
-      "body": "매주 월·수·토·일 훈련을 진행합니다. 월 22:00~24:00 북구문화빙상센터, 수·일 21:00~23:00 동래아이스링크, 토 16:45~19:00 동래아이스링크(기본기 off/on-ice)입니다. 자세한 날짜는 TRAINING 섹션에서 확인하세요."
-    },
-    {
-      "date": "2026-12-21",
-      "tag": "모집",
-      "title": "원데이클래스 신청 안내",
-      "body": "아이스하키가 처음이어도 괜찮습니다. 원데이클래스 신청서를 작성하고 계좌이체로 참가비를 입금해 주세요. 장비 대여가 필요하면 신청서에 키·체중·발 사이즈를 적어 주세요."
-    },
-    {
-      "date": "2026-12-21",
-      "tag": "안내",
-      "title": "2026 퍽커스 유니폼 주문지",
-      "body": "Game Jersey(홈 검정·어웨이 흰색), Practice Jersey, 스타킹을 주문할 수 있습니다. 사진과 사이즈 안내를 확인하고 주문서를 제출해 주세요."
-    }
-  ],
-  "trainingPattern": [
-    {
-      "weekday": "월",
-      "place": "북구문화빙상센터",
-      "time": "22:00–24:00",
-      "title": "정규 훈련",
-      "desc": "정규 아이스링크에서 진행하는 2시간 훈련. 하키 경험자 참여 위주(중·상급자 비중 높음)입니다."
-    },
-    {
-      "weekday": "수",
-      "place": "동래아이스링크",
-      "time": "21:00–23:00",
-      "title": "정규 훈련",
-      "desc": "미니링크에서 많은 인원이 함께하는 훈련. 아이스하키가 처음인 초보자도 안전하게 따라올 수 있어요."
-    },
-    {
-      "weekday": "토",
-      "place": "동래아이스링크",
-      "time": "16:45–19:00",
-      "title": "기본기 off/on-ice · 팀 훈련",
-      "desc": "OFF-ICE 16:45~17:45 / ON-ICE 18:00~19:00. 초보자를 위한 기본기 중심 훈련(하키 경험·장비 보유자 참석)입니다."
-    },
-    {
-      "weekday": "일",
-      "place": "동래아이스링크",
-      "time": "21:00–23:00",
-      "title": "정규 훈련",
-      "desc": "미니링크에서 진행하는 초보자 친화 훈련. 처음 시작하는 분도 편하게 참여할 수 있어요."
-    }
-  ],
-  "facilities": [
-    {
-      "name": "동래 아이스링크",
-      "address": "부산광역시 동래구 충렬대로 420",
-      "desc": "정규 훈련 및 원데이 클래스가 진행되는 퍽커스의 홈 구장입니다.",
-      "url": "http://www.dongraeicerink.com/"
-    },
-    {
-      "name": "북구 문화빙상센터",
-      "address": "부산광역시 북구 금곡대로46번길 50",
-      "desc": "월요일 정규 훈련과 교류전·특별 훈련에 이용하는 정규 규격 링크장입니다.",
-      "url": "http://icerink.busan.kr/html/"
-    }
-  ],
-  "rulesSummary": {
-    "note": "아래 요약은 이해를 돕기 위한 표이며, 자세한 내용은 운영규정 PDF를 확인해 주세요.",
-    "table": [
-      { "type": "정회원", "annual": "150,000원", "monthly4": "120,000원", "gear": "50,000원" },
-      { "type": "준회원", "annual": "–", "monthly4": "160,000원", "gear": "50,000원" }
-    ],
-    "monthlyPlans": [
-      { "plan": "1회권", "price": "15,000원" },
-      { "plan": "월 4회권", "price": "120,000원" },
-      { "plan": "월 8회권", "price": "200,000원" },
-      { "plan": "월 12회권", "price": "270,000원" }
-    ],
-    "monthlyNote": "월회비와 별도로 연회비(매월 15,000원 또는 연 150,000원), 장비 대여(월 50,000원), 장비 보관(월 10,000원)을 선택할 수 있습니다. 구입한 회원권은 해당 달에만 사용 가능하며 이월되지 않습니다."
-  },
-  "forms": {
-    "oneday": {
-      "title": "퍽커스 원데이클래스 신청서",
-      "viewUrl": "https://docs.google.com/forms/d/e/1FAIpQLSc-lM4wLgmUQFJ8mlzdsbyD6O77GgShFb_1Q9HvRH3px7huxV/viewform",
-      "embedUrl": "https://docs.google.com/forms/d/e/1FAIpQLSc-lM4wLgmUQFJ8mlzdsbyD6O77GgShFb_1Q9HvRH3px7huxV/viewform?embedded=true",
-      "height": 1800
-    },
-    "join": {
-      "title": "퍽커스 아이스하키 클럽 입단서",
-      "viewUrl": "https://docs.google.com/forms/d/e/1FAIpQLSexzdN6klrKVwf2P-D16vmgfir7RlWCZwmXYaK5W6XZh48Nqw/viewform",
-      "embedUrl": "https://docs.google.com/forms/d/e/1FAIpQLSexzdN6klrKVwf2P-D16vmgfir7RlWCZwmXYaK5W6XZh48Nqw/viewform?embedded=true",
-      "height": 1800
-    },
-    "uniform": {
-      "title": "퍽커스 아이스하키 클럽 유니폼 주문지",
-      "viewUrl": "https://docs.google.com/forms/d/e/1FAIpQLSc_p87b-MiDjylxDq6RhiXOCYSXeH1NNv36gt9jGsz_XYXyTA/viewform",
-      "embedUrl": "https://docs.google.com/forms/d/e/1FAIpQLSc_p87b-MiDjylxDq6RhiXOCYSXeH1NNv36gt9jGsz_XYXyTA/viewform?embedded=true",
-      "height": 1400
-    }
-  },
-  "social": [
-    { "name": "인스타그램", "icon": "📷", "url": "https://www.instagram.com/puckers_icehockey/" },
-    { "name": "블로그", "icon": "📝", "url": "https://blog.naver.com/busanpuckers" },
-    { "name": "유튜브", "icon": "▶️", "url": "https://www.youtube.com/@Puckers_Icehockey" },
-    { "name": "카카오채널", "icon": "💬", "url": "http://pf.kakao.com/_hxcnxin" }
-  ],
-  "links": {
-    "rulesPdf": "assets/puckers-rules.pdf",
-    "uniformImage": "assets/uniform.png",
-    "badge": "assets/puckers-badge.jpg",
-    "memberPage": "member.html"
+  {
+   "date": "2026-12-21",
+   "tag": "안내",
+   "title": "2026 퍽커스 유니폼 주문지",
+   "body": "Game Jersey(홈 검정·어웨이 흰색), Practice Jersey, 스타킹을 주문할 수 있습니다. 사진과 사이즈 안내를 확인하고 주문서를 제출해 주세요."
   }
+ ],
+ "trainingPattern": [
+  {
+   "weekday": "월",
+   "place": "북구문화빙상센터",
+   "time": "22:00–24:00",
+   "title": "정규 훈련",
+   "desc": "정규 아이스링크에서 진행하는 2시간 훈련. 하키 경험자 참여 위주(중·상급자 비중 높음)입니다."
+  },
+  {
+   "weekday": "수",
+   "place": "동래아이스링크",
+   "time": "21:00–23:00",
+   "title": "정규 훈련",
+   "desc": "미니링크에서 많은 인원이 함께하는 훈련. 아이스하키가 처음인 초보자도 안전하게 따라올 수 있어요."
+  },
+  {
+   "weekday": "토",
+   "place": "동래아이스링크",
+   "time": "16:45–19:00",
+   "title": "기본기 off/on-ice · 팀 훈련",
+   "desc": "OFF-ICE 16:45~17:45 / ON-ICE 18:00~19:00. 초보자를 위한 기본기 중심 훈련(하키 경험·장비 보유자 참석)입니다."
+  },
+  {
+   "weekday": "일",
+   "place": "동래아이스링크",
+   "time": "21:00–23:00",
+   "title": "정규 훈련",
+   "desc": "미니링크에서 진행하는 초보자 친화 훈련. 처음 시작하는 분도 편하게 참여할 수 있어요."
+  }
+ ],
+ "facilities": [
+  {
+   "name": "동래 아이스링크",
+   "address": "부산광역시 동래구 충렬대로 420",
+   "addressRoad": "부산광역시 동래구 충렬대로 420 (안락종합타운 6층)",
+   "addressJibun": "부산광역시 동래구 안락동 606-4",
+   "desc": "정규 훈련 및 원데이 클래스가 진행되는 퍽커스의 홈 구장입니다. (미니링크 · 수·토·일 훈련)",
+   "url": "http://www.dongraeicerink.com/",
+   "mapUrl": "https://map.naver.com/p/search/%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%8F%99%EB%9E%98%EA%B5%AC%20%EC%B6%A9%EB%A0%AC%EB%8C%80%EB%A1%9C%20420%20%EB%8F%99%EB%9E%98%EC%95%84%EC%9D%B4%EC%8A%A4%EB%A7%81%ED%81%AC",
+   "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%EB%8F%99%EB%9E%98%EC%95%84%EC%9D%B4%EC%8A%A4%EB%A7%81%ED%81%AC%20%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%8F%99%EB%9E%98%EA%B5%AC%20%EC%B6%A9%EB%A0%AC%EB%8C%80%EB%A1%9C%20420"
+  },
+  {
+   "name": "북구 문화빙상센터",
+   "address": "부산광역시 북구 금곡대로46번길 50",
+   "addressRoad": "부산광역시 북구 금곡대로46번길 50 (덕천공원 내)",
+   "addressJibun": "부산광역시 북구 덕천동 434",
+   "desc": "부산실내빙상장. 월요일 정규 훈련과 교류전·특별 훈련에 이용하는 정규 규격 링크장입니다.",
+   "url": "http://icerink.busan.kr/html/",
+   "mapUrl": "https://map.naver.com/p/search/%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%B6%81%EA%B5%AC%20%EA%B8%88%EA%B3%A1%EB%8C%80%EB%A1%9C46%EB%B2%88%EA%B8%B8%2050%20%EB%B6%80%EC%82%B0%EC%8B%A4%EB%82%B4%EB%B9%99%EC%83%81%EC%9E%A5",
+   "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%EB%B6%80%EC%82%B0%EC%8B%A4%EB%82%B4%EB%B9%99%EC%83%81%EC%9E%A5%20%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%B6%81%EA%B5%AC%20%EA%B8%88%EA%B3%A1%EB%8C%80%EB%A1%9C46%EB%B2%88%EA%B8%B8%2050"
+  }
+ ],
+ "rulesSummary": {
+  "note": "아래 요약은 이해를 돕기 위한 표이며, 자세한 내용은 운영규정 PDF를 확인해 주세요.",
+  "table": [
+   {
+    "type": "정회원",
+    "annual": "150,000원",
+    "monthly4": "120,000원",
+    "gear": "50,000원"
+   },
+   {
+    "type": "준회원",
+    "annual": "–",
+    "monthly4": "160,000원",
+    "gear": "50,000원"
+   }
+  ],
+  "monthlyPlans": [
+   {
+    "plan": "월 4회권",
+    "price": "120,000원"
+   },
+   {
+    "plan": "월 8회권",
+    "price": "200,000원"
+   },
+   {
+    "plan": "월 12회권",
+    "price": "270,000원"
+   }
+  ],
+  "monthlyNote": "월회비와 별도로 연회비(매월 15,000원 또는 연납 150,000원), 장비 대여(월 50,000원), 장비 보관(월 10,000원)을 선택할 수 있습니다. 구입한 회원권은 해당 달에만 사용 가능하며 이월되지 않습니다.",
+  "notice": "운영 규정은 추후 수정 예정입니다. 규정이 바뀌면 이 페이지에 바로 반영됩니다."
+ },
+ "forms": {
+  "oneday": {
+   "title": "퍽커스 원데이클래스 신청서",
+   "viewUrl": "https://docs.google.com/forms/d/e/1FAIpQLSc-lM4wLgmUQFJ8mlzdsbyD6O77GgShFb_1Q9HvRH3px7huxV/viewform",
+   "embedUrl": "https://docs.google.com/forms/d/e/1FAIpQLSc-lM4wLgmUQFJ8mlzdsbyD6O77GgShFb_1Q9HvRH3px7huxV/viewform?embedded=true",
+   "height": 1800
+  },
+  "join": {
+   "title": "퍽커스 아이스하키 클럽 입단서",
+   "viewUrl": "https://docs.google.com/forms/d/e/1FAIpQLSexzdN6klrKVwf2P-D16vmgfir7RlWCZwmXYaK5W6XZh48Nqw/viewform",
+   "embedUrl": "https://docs.google.com/forms/d/e/1FAIpQLSexzdN6klrKVwf2P-D16vmgfir7RlWCZwmXYaK5W6XZh48Nqw/viewform?embedded=true",
+   "height": 1800
+  },
+  "uniform": {
+   "title": "퍽커스 아이스하키 클럽 유니폼 주문지",
+   "viewUrl": "https://docs.google.com/forms/d/e/1FAIpQLSc_p87b-MiDjylxDq6RhiXOCYSXeH1NNv36gt9jGsz_XYXyTA/viewform",
+   "embedUrl": "https://docs.google.com/forms/d/e/1FAIpQLSc_p87b-MiDjylxDq6RhiXOCYSXeH1NNv36gt9jGsz_XYXyTA/viewform?embedded=true",
+   "height": 1400
+  }
+ },
+ "social": [
+  {
+   "name": "인스타그램",
+   "icon": "📷",
+   "url": "https://www.instagram.com/puckers_icehockey/"
+  },
+  {
+   "name": "블로그",
+   "icon": "📝",
+   "url": "https://blog.naver.com/busanpuckers"
+  },
+  {
+   "name": "유튜브",
+   "icon": "▶️",
+   "url": "https://www.youtube.com/@Puckers_Icehockey"
+  },
+  {
+   "name": "카카오채널",
+   "icon": "💬",
+   "url": "http://pf.kakao.com/_hxcnxin"
+  }
+ ],
+ "links": {
+  "rulesPdf": "assets/puckers-rules.pdf",
+  "uniformImage": "assets/uniform.png",
+  "badge": "assets/puckers-badge.jpg",
+  "memberPage": "member.html"
+ },
+ "hero": {
+  "intervalMs": 4500,
+  "slides": [
+   {
+    "src": "assets/hero/hero-1.webp",
+    "alt": "11월 30일 창원 퍽커스와의 경기 후 단체 사진",
+    "caption": "2026.11.30 · VS 창원 퍽커스 단체 사진"
+   },
+   {
+    "src": "assets/hero/hero-2.webp",
+    "alt": "12월 11일 이벤트 경기 단체 사진",
+    "caption": "2026.12.11 · 이벤트 경기 단체 사진"
+   },
+   {
+    "src": "assets/hero/hero-3.webp",
+    "alt": "12월 7일 흑백전 단체 사진",
+    "caption": "2026.12.07 · 흑백전 단체 사진"
+   },
+   {
+    "src": "assets/hero/hero-4.webp",
+    "alt": "12월 13일 정규훈련 유니폼을 입고 선수들",
+    "caption": "2026.12.13 · 정규훈련"
+   },
+   {
+    "src": "assets/hero/hero-5.webp",
+    "alt": "12월 13일 정규훈련 스냅",
+    "caption": "2026.12.13 · 정규훈련 스냅"
+   },
+   {
+    "src": "assets/hero/hero-6.webp",
+    "alt": "12월 11일 이벤트 경기 경기 장면",
+    "caption": "2026.12.11 · 이벤트 경기"
+   },
+   {
+    "src": "assets/hero/hero-7.webp",
+    "alt": "12월 11일 이벤트 경기 돌파 장면",
+    "caption": "2026.12.11 · 이벤트 경기"
+   },
+   {
+    "src": "assets/hero/hero-8.webp",
+    "alt": "12월 7일 흑백전 경기 장면",
+    "caption": "2026.12.07 · 흑백전"
+   }
+  ]
+ },
+ "fees": {
+  "notice": "운영 규정은 추후 수정 예정입니다. 바뀌면 이 페이지에 바로 반영됩니다.",
+  "monthlyTitle": "월회비 (정규훈련 횟수권)",
+  "monthlyNote": "회비 납부일은 매월 1일~5일 · 구입한 회원권은 해당 달에만 사용되며 다음 달로 이월되지 않습니다.",
+  "monthly": [
+   {
+    "times": 4,
+    "label": "4회권",
+    "price": 120000,
+    "sub": "월 4회 훈련"
+   },
+   {
+    "times": 8,
+    "label": "8회권",
+    "price": 200000,
+    "sub": "월 8회 훈련",
+    "badge": "인기"
+   },
+   {
+    "times": 12,
+    "label": "12회권",
+    "price": 270000,
+    "sub": "월 12회 훈련",
+    "badge": "최대 횟수"
+   }
+  ],
+  "annualTitle": "연회비",
+  "annualNote": "연회비는 회식·이벤트·촬영·유니폼 교체·경조사 등 팀 활동 전반에 사용됩니다.",
+  "annual": [
+   {
+    "label": "매월 납부",
+    "price": 15000,
+    "period": "월",
+    "sub": "매월 15,000원"
+   },
+   {
+    "label": "연납 (1년에 한 번)",
+    "price": 150000,
+    "period": "년",
+    "sub": "연 150,000원",
+    "badge": "30,000원 절약"
+   }
+  ]
+ },
+ "gear": {
+  "notice": "장비 대여와 장비 보관은 서로 다른 이용 상품입니다. 각각 신청·납부해 주세요.",
+  "rental": {
+   "title": "장비 대여",
+   "price": 50000,
+   "unit": "월",
+   "sub": "대여 장비 10종",
+   "items": [
+    "낭심보호대",
+    "신가드",
+    "팬츠",
+    "숄더",
+    "엘보",
+    "헬멧",
+    "글러브",
+    "스틱",
+    "스케이트",
+    "연습 유니폼 & 스타킹"
+   ],
+   "notes": [
+    "장비 대여비 월 50,000원 · 납부일 매월 1일~5일",
+    "새 장비와 중고 장비를 섞어 대여합니다.",
+    "중도 반납 시 대여비는 환불되지 않습니다.",
+    "대여 종료 월 다음 달 5일까지 반납 필수 · 미반납 시 추가 월 대여비가 붙습니다.",
+    "훼손·분실 시 상태에 따라 일정 금액을 배상 요청할 수 있습니다.",
+    "인수인계 시 장비 상태 확인이 필수입니다."
+   ]
+  },
+  "storage": {
+   "title": "장비 보관",
+   "price": 10000,
+   "unit": "월",
+   "sub": "동래아이스링크 건물 5층 아이스하키 트레이닝 센터",
+   "place": "동래아이스링크 건물 5층 · 아이스하키 트레이닝 센터",
+   "notes": [
+    "장비 보관비 월 10,000원",
+    "동래아이스링크 건물 5층 아이스하키 트레이닝 센터에서 장비를 말리고 보관할 수 있습니다.",
+    "장비 보관은 장비 대여와 별도입니다."
+   ]
+  }
+ },
+ "uniform": {
+  "nameGuide": "뒷면 이름은 한글 이름과 영문 표기를 함께 적어 주세요. (예: 퍽커스 / PUCKERS)",
+  "nameGuideNote": "주문서의 이름 칸에도 같은 표기로 적어 주세요. (예: 퍽커스 (Puckers))"
+ }
 }
