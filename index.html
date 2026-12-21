@@ -1077,7 +1077,7 @@
     if (tr && r.notice) tr.innerHTML = '📌 퍽커스 아이스하키팀 운영규정 요약 <span class="soon-tag">추후 수정 예정</span>';
   }
 
-  /* ---------- 선수단 (public.json의 roster — 이번 달 참석 회원 원형 명단) ---------- */
+  /* ---------- 선수단 (public.json의 roster — 활동 회원 전체 원형 명단) ---------- */
   /* 회원 사진 경로: 외부 https URL 또는 사이트 내부 assets/ 경로만 허용 (상대 경로 사진이 배지로 바뀌지 않게) */
   function photoUrl(u) {
     u = String(u || '').trim();
@@ -1094,7 +1094,7 @@
       ph.classList.add('hidden');
       $('roster-header').textContent = 'PUCKERS ROSTER (' + r.players.length + ')';
       if (suf) suf.textContent = (r.month ? r.month.slice(0, 4) + '년 ' + (+r.month.slice(5, 7)) + '월 기준 · ' : '') + r.players.length + '명';
-      if (basis) basis.textContent = (r.basis || '이번 달 훈련 참석 회원 기준') + (r.updatedAt ? ' · 기준일 ' + r.updatedAt : '');
+      if (basis) basis.textContent = (r.basis || '활동 회원 전체 기준(탈퇴·휴식 제외)') + (r.updatedAt ? ' · 기준일 ' + r.updatedAt : '');
       var players = r.players.slice().sort(function (a, b) {
         var an = (a.back == null) ? 1 : 0, bn = (b.back == null) ? 1 : 0;
         if (an !== bn) return an - bn;
@@ -1746,7 +1746,7 @@
   var VIEWS = [
     { id: 'home', label: '홈', short: '홈', icon: '🏠', desc: '메인 화면' },
     { id: 'rules', label: '운영규정', short: '운영규정', icon: '📌', desc: '클럽 소개 · 회원 구분 · 운영규정 요약과 PDF' },
-    { id: 'roster', label: '선수단', short: '선수단', icon: '🏒', desc: '이번 달 참석 회원 원형 선수 명단' },
+    { id: 'roster', label: '선수단', short: '선수단', icon: '🏒', desc: '활동 회원 원형 선수 명단' },
     { id: 'schedule', label: '훈련 일정', short: '일정', icon: '📅', desc: '요일별 정규 훈련과 이번 달 일정' },
     { id: 'facilities', label: '훈련 장소', short: '훈련장소', icon: '📍', desc: '동래아이스링크 · 북구문화빙상센터 주소·지도·홈페이지' },
     { id: 'games', label: '경기 기록', short: '경기기록', icon: '🏆', desc: '월별 경기 결과 · 상대전적 · 기록실' },

@@ -13,9 +13,9 @@
  "roster": {
   "published": true,
   "month": "2026-12",
-  "basis": "2026년 12월 정규훈련 출석체크(날짜별 출석체크) 참석 회원 기준",
+  "basis": "활동 회원 전체 기준(탈퇴·휴식 제외)",
   "updatedAt": "2026-12-21",
-  "note": "2026년 12월 훈련에 참석한 회원 명단입니다.",
+  "note": "퍽커스 활동 회원 명단입니다.",
   "players": [
    {
     "id": 10,
@@ -77,6 +77,13 @@
     "id": 60,
     "name": "김종수B",
     "back": 14,
+    "photo": null,
+    "role": "정회원"
+   },
+   {
+    "id": 97,
+    "name": "강민준",
+    "back": 18,
     "photo": null,
     "role": "정회원"
    },
@@ -165,6 +172,13 @@
     "role": "정회원"
    },
    {
+    "id": 61,
+    "name": "강준혁",
+    "back": 76,
+    "photo": null,
+    "role": "코치"
+   },
+   {
     "id": 89,
     "name": "최현우",
     "back": 77,
@@ -226,6 +240,20 @@
     "back": 94,
     "photo": null,
     "role": "정회원"
+   },
+   {
+    "id": 9,
+    "name": "이세민",
+    "back": 97,
+    "photo": null,
+    "role": "코치"
+   },
+   {
+    "id": 1,
+    "name": "김종현",
+    "back": 98,
+    "photo": "assets/members/1.jpg",
+    "role": "코치"
    },
    {
     "id": 98,
