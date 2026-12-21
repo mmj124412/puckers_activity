@@ -483,8 +483,8 @@
   .other-tile.home:hover { background: #26344e; }
 
   /* ===== 히어로 사진 슬라이드쇼 ===== */
-  .hero-section { min-height: 78vh; height: auto; }
-  .hero-slider { position: absolute; inset: 0; overflow: hidden; }
+  .hero-section { min-height: 0; height: auto; }
+  .hero-slider { position: relative; width: 100%; min-height: 78vh; display: flex; flex-direction: column; justify-content: center; align-items: center; overflow: hidden; }
   .hero-slides { position: absolute; inset: 0; z-index: 1; }
   .hero-slide { position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity 1.1s ease-in-out; }
   .hero-slide.active { opacity: 1; z-index: 2; }
@@ -609,7 +609,7 @@
     .other-grid { grid-template-columns: repeat(3, 1fr); }
     .roster-disc-grid { grid-template-columns: repeat(3, 1fr); }
     .disc-avatar { width: 82px; height: 82px; }
-    .hero-section { min-height: 74vh; height: auto; }
+    .hero-slider { min-height: 74vh; }
     .hero-text { padding: 46px 20px 116px; }
     .hero-arrow { width: 34px; height: 34px; font-size: 22px; top: auto; bottom: 14px; transform: none; }
     .hero-bottom { bottom: 10px; gap: 8px; }
