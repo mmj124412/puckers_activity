@@ -319,6 +319,9 @@
   .g-opp { font-size: 13.5px; font-weight: 800; line-height: 1.35; }
   .g-res { margin-left: 5px; font-size: 10.5px; padding: 2px 6px; vertical-align: 1px; }
   .g-sub { font-size: 11.5px; color: var(--quiet); margin-top: 2px; line-height: 1.4; }
+  .g-links { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+  .g-links a { display: inline-flex; align-items: center; gap: 3px; padding: 3px 8px; border-radius: 999px; background: var(--gold-soft); border: 1px solid var(--gold-line); color: var(--gold-ink); font-size: 10.5px; font-weight: 800; text-decoration: none; }
+  .g-links a:hover { background: var(--gold); color: #10233F; }
 
   /* roster */
   .adm-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
@@ -529,7 +532,7 @@
 </svg>
 
 <div class="wrap">
-  <div class="topline"><span><svg class="ic" aria-hidden="true"><use href="#i-info"></use></svg>실제 시트 연동 예시 · 경기 기록만 가상</span></div>
+  <div class="topline"><span><svg class="ic" aria-hidden="true"><use href="#i-info"></use></svg>실제 시트 연동 · 팀 경기 기록은 실제 반영 (개인별 경기 기록은 예시)</span></div>
   <div class="subnav" id="subnav" hidden><a href="index.html">← 공개 홈페이지</a><button type="button" id="logout-btn">로그아웃</button></div>
   <nav class="tabs" id="tabs" role="tablist" aria-label="회원 활동 페이지 구역"></nav>
   <main id="view"><div class="loading">불러오는 중…</div></main>
@@ -560,7 +563,7 @@
   var WD_MON = ['월', '화', '수', '목', '금', '토', '일'];
   var TRAIN_COACH_IDS = [1, 5, 9, 61]; // 김종현·이준신·이세민·강준혁 (가상 출석 대상)
   var COACH_IDS = [1, 9, 61];          // 직책 코치 (김종현·이세민·강준혁)
-  var D = null, ADMIN = null, SCHEDULE = null, GOALS = null, AUTH = null;
+  var D = null, ADMIN = null, SCHEDULE = null, GOALS = null, AUTH = null, PGAMES = null;
   var BY_ID = {}, SORTED = [];
   var view = document.getElementById('view');
   var tabsEl = document.getElementById('tabs');
@@ -593,6 +596,7 @@
   function n1(v) { return (Math.round(v * 10) / 10).toFixed(1); }
   function n2(v) { return v.toFixed(2); }
   function won(n) { return String(Math.round(n || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function safeUrl(u) { u = String(u || '').trim(); return /^https?:\/\//i.test(u) ? u : ''; }
   function sha256Hex(text) {
     return crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)).then(function (buf) {
       var arr = new Uint8Array(buf), hex = '';
@@ -997,7 +1001,38 @@
       incentiveBriefHTML(m);
   }
 
-  /* ---------- games (virtual) ---------- */
+  /* ---------- games (개인별 예시 데이터 + 실제 팀 경기 기록) ---------- */
+  function realTeamGamesHtml() {
+    if (!PGAMES || !PGAMES.games) return '';
+    var games = PGAMES.games.slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; });
+    var w = games.filter(function (g) { return g.res === '승'; }).length;
+    var d = games.filter(function (g) { return g.res === '무'; }).length;
+    var l = games.filter(function (g) { return g.res === '패'; }).length;
+    var rows = games.map(function (g) {
+      var cls = resClass(g.res);
+      var score = (g.gf == null) ? (g.res + ' · 점수 미기재') : (g.gf + '–' + g.ga + ' ' + g.res);
+      var links = [];
+      (g.youtube || []).slice(0, 2).forEach(function (y) {
+        var u = safeUrl(y.url); if (u) links.push('<a href="' + esc(u) + '" target="_blank" rel="noopener">▶ ' + esc(y.label) + '</a>');
+      });
+      if (g.instagram && g.instagram.length) {
+        var iu = safeUrl(g.instagram[0].url); if (iu) links.push('<a href="' + esc(iu) + '" target="_blank" rel="noopener">📷 ' + esc(g.instagram[0].label) + '</a>');
+      }
+      links.push('<a href="index.html#games" target="_blank" rel="noopener">경기 상세 · 전체 링크</a>');
+      return '<div class="game">' +
+        '<div class="g-date"><b>' + shortDate(g.date) + '</b><span>' + dow(g.date) + '</span></div>' +
+        '<div class="g-main">' +
+          '<div class="g-opp">' + esc(g.opp) + '<span class="tag ' + cls + ' g-res">' + esc(score) + '</span></div>' +
+          '<div class="g-sub">' + (g.mvp ? ('🏆 MVP ' + esc(g.mvp) + ' · ') : '') + esc([g.homeAway, g.venue].filter(Boolean).join(' · ') || '경기 장소 미기재') + '</div>' +
+          '<div class="g-links">' + links.join('') + '</div>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+    return '<section class="card">' +
+      '<div class="sec-hd"><div class="sec-title">2025~2026 실제 팀 경기 기록</div><div class="sec-sub">대외 ' + games.length + '경기 · ' + w + '승 ' + d + '무 ' + l + '패</div></div>' +
+      '<div class="note" style="margin-bottom:10px">공개 홈페이지 GAME 탭의 실제 경기 기록이에요. 청백전·흑백전 <b>' + ((PGAMES.internalGames || []).length) + '건</b>은 상대 전적과 팀 기록에 합산하지 않아요. 위 개인별 기록은 예시 데이터예요.</div>' +
+      rows + '</section>';
+  }
   function playerStatInGame(g, id) {
     var gs = 0, as = 0;
     g.goals.forEach(function (x) {
@@ -1052,7 +1087,7 @@
       var ga = mine.reduce(function (s, g) { return s + g.ga; }, 0);
       var avg = gp ? ga / gp : 0;
       topCard = '<section class="card">' +
-        '<div class="sec-hd"><div class="sec-title">골리 기록</div><div class="sec-sub">가상 10경기</div></div>' +
+        '<div class="sec-hd"><div class="sec-title">골리 기록</div><div class="sec-sub">개인 기록 예시 10경기</div></div>' +
         '<div class="gm"><div class="gm-big">' + n2(avg) + '<small>점/경기</small></div>' +
           '<div class="gm-txt"><div class="gm-k">골키퍼 평균 실점</div><div class="gm-s">' + gp + '경기 출전 · ' + ga + '실점</div></div></div>' +
         '<div class="gm-tiles">' +
@@ -1066,7 +1101,7 @@
       var goals = 0, assists = 0;
       mine.forEach(function (g) { var st = playerStatInGame(g, m.id); goals += st.g; assists += st.a; });
       topCard = '<section class="card">' +
-        '<div class="sec-hd"><div class="sec-title">플레이어 기록</div><div class="sec-sub">가상 10경기</div></div>' +
+        '<div class="sec-hd"><div class="sec-title">플레이어 기록</div><div class="sec-sub">개인 기록 예시 10경기</div></div>' +
         '<div class="gm"><div class="gm-big">' + goals + '<small>골</small> ' + assists + '<small>도움</small></div>' +
           '<div class="gm-txt"><div class="gm-k">' + esc(m.name) + ' 선수 기록</div><div class="gm-s">' + mine.length + '경기 출전</div></div></div>' +
         '<div class="gm-tiles">' +
@@ -1077,14 +1112,15 @@
       mySub = mine.length + '경기 · ' + goals + '골 ' + assists + '도움';
     }
     return idbarHTML(m) +
-      '<div class="note" style="margin-bottom:12px">경기 기록은 <b>가상 데이터</b>예요. 회원·출석·회비(횟수권) 정보만 실제 시트에서 가져왔어요.</div>' +
+      '<div class="note" style="margin-bottom:12px">위 <b>개인별 출전·득점 기록은 예시 데이터</b>예요. 회원·출석·회비(횟수권) 정보는 실제 시트에서 가져왔고, 팀의 실제 2025~2026 경기 결과는 아래 섹션에 표시돼요.</div>' +
       topCard +
+      realTeamGamesHtml() +
       '<section class="card">' +
-        '<div class="sec-hd"><div class="sec-title">내 출전 경기</div><div class="sec-sub">' + mySub + '</div></div>' +
+        '<div class="sec-hd"><div class="sec-title">내 출전 경기 (예시)</div><div class="sec-sub">' + mySub + '</div></div>' +
         (mine.length ? mine.map(function (g) { return gameRowMine(g, m); }).join('') : '<div class="note" style="margin:0">출전한 경기가 없어요.</div>') +
       '</section>' +
       '<section class="card">' +
-        '<div class="sec-hd"><div class="sec-title">팀 10경기 결과</div><div class="sec-sub">최근순 · 가상</div></div>' +
+        '<div class="sec-hd"><div class="sec-title">팀 10경기 결과 (예시)</div><div class="sec-sub">최근순 · 예시 데이터</div></div>' +
         games.map(function (g) { return gameRowAll(g, m); }).join('') +
       '</section>';
   }
@@ -1649,15 +1685,15 @@
       '<p class="gate-lead">' + msg + '</p>' +
       '<form class="login-form" id="login-form" autocomplete="on" novalidate>' +
         '<label class="login-field">아이디 (이름 + 등번호, 없으면 0)' +
-          '<input id="login-id" name="username" type="text" inputmode="text" autocomplete="username" placeholder="예: 김종현98" required>' +
+          '<input id="login-id" name="username" type="text" inputmode="text" autocomplete="username" placeholder="예: 퍽커스0" required>' +
         '</label>' +
         '<label class="login-field">비밀번호' +
-          '<input id="login-pw" name="password" type="password" autocomplete="current-password" placeholder="회원 비밀번호 8자리" required>' +
+          '<input id="login-pw" name="password" type="password" autocomplete="current-password" placeholder="비밀번호 (기본 1234)" required>' +
         '</label>' +
         '<button class="btn-gold" type="submit" id="login-submit">로그인</button>' +
         '<p class="login-msg" id="login-msg" role="status" aria-live="polite"></p>' +
       '</form>' +
-      '<p class="login-help">비밀번호를 잊으셨다면 퍽커스 운영진(카카오채널)에 문의해 주세요.<br><a href="index.html">← 공개 홈페이지로</a></p>' +
+      '<p class="login-help">기본 비밀번호는 <b>1234</b>예요(김종현 계정만 별도 비밀번호).<br>비밀번호를 잊으셨다면 퍽커스 운영진(카카오채널)에 문의해 주세요.<br><a href="index.html">← 공개 홈페이지로</a></p>' +
     '</div>';
     var form = document.getElementById('login-form');
     if (form) form.addEventListener('submit', function (ev) { ev.preventDefault(); doLogin(); });
@@ -1858,9 +1894,10 @@
     loadJson('data/admin_data.json'),
     loadJson('data/schedule.json'),
     loadJson('data/goals.json'),
-    loadJson('data/member_auth.json')
+    loadJson('data/member_auth.json'),
+    loadJson('data/public_games.json')
   ]).then(function (res) {
-    D = res[0]; ADMIN = res[1]; SCHEDULE = res[2]; GOALS = res[3]; AUTH = res[4];
+    D = res[0]; ADMIN = res[1]; SCHEDULE = res[2]; GOALS = res[3]; AUTH = res[4]; PGAMES = res[5];
     BY_ID = {};
     D.members.forEach(function (m) { BY_ID[m.id] = m; });
     SORTED = D.members.slice().sort(function (a, b) { return a.name.localeCompare(b.name, 'ko'); });
