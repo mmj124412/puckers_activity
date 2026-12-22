@@ -10,6 +10,32 @@
   - 비밀 키 목록과 로그인 계정 원본은 로컬 파일 `data/member_links.json`, `data/member_credentials.json`에만 있습니다. (`.gitignore` 처리 — 공개 저장소에 올리지 않음)
   - 공개 데이터에는 키의 SHA-256 해시(`puckers_data.json`의 `keyHash`)만 있습니다.
 
+## 2026-12-23 2차 개편(v5) — 9탭 내비 · 다국어(KR/EN/RU) · 규칙/장비/SHOP/FAQ/개선 게시판
+
+한 페이지에 모든 섹션을 나열하던 홈을 **9개 큰 틀 탭**으로 재배치했습니다. 탭을 누르면 그 칸만 보이고, 각 칸 안의 **서브 탭(`.grp-sub`)** 으로 세부 화면을 오갑니다. 기존 화면·기능·해시 링크는 하나도 삭제하지 않았고 모두 해당 탭 아래에 있습니다.
+
+| 탭(내비) | 첫 화면 | 서브 탭 / 들어 있는 화면 |
+| --- | --- | --- |
+| **HOME** | `#home` | 히어로 · 다음 원데이/경기 배너(`#next-up-body`) · 환영 인사 · 팀 소개(계열 팀 마리나→브레이커스→퍽커스, 창단 2017.01, 국적 무관 환영, 스토리·성장·팀 사진) · 팀마크 변천사 · 사이트 안내(9탭 안내 타일) · 오른쪽 QUICK |
+| **ROSTER** | `#roster` | 선수단 45명 · 선수 프로필 `#player/<id>` · 주장 C/부주장 A · 감독·플레잉 코치 |
+| **SCHEDULE** | `#schedule` | 12월 달력(경기일 표시·날짜 터치 상세) · 일정 요약·특이사항·이벤트 · 요일별 정규 훈련 |
+| **GAME** | `#games` | 대외 경기 · 흑백전·자체 경기 · 상대전적·기록실 · 경기 상세 모달 |
+| **SHOP** | `#shop` | 유니폼·스타킹 상품(55,000원·25,000원) · 주문 방법 3단계 · 입금 계좌 · 주문서(`#uniform`) |
+| **RENTAL** | `#gear` | 장비 대여·보관(`#gear`) · 장비 구입 가이드·장비샵(`#gear-guide`) |
+| **JOIN** | `#start` | 입문 3단계(`#start` + 기존 Highlights·프로모션·특징 카드) · 원데이클래스(`#oneday`) · 입단서(`#join`) · 회비·연회비(`#fees`) · 수준별(`#levels`) · 운영규정(`#rules`) · FAQ(`#faq`) · 훈련장·오시는 길(`#facilities`, 오시는 길·주차 블록 `#directions` 포함) |
+| **RULES** | `#hockey-rules` | 아이스하키 규칙 안내판 — 아이싱·오프사이드·하이스티킹·페널티(트리핑·훅킹·보딩)·보딩 카드(SVG 다이어그램) + 유튜브 임베드 5개 |
+| **BOARD** | `#notices` | 공지(`#notices`, 최근 공지·소식 `#home-feed` 포함) · 소식(`#news`) · 후기(`#reviews`) · 개선 내역·의견(`#updates`, 구글 폼 임베드) · 스폰서 문의(`#sponsor`) |
+
+- 내비게이션: `#view-nav .nav-link[data-tab]` 9개 — 영문 이름(HOME·ROSTER·SCHEDULE·GAME·SHOP·RENTAL·JOIN·RULES·BOARD) + 작은 한글 병기. 활성 표시는 `#pk-overlay-2nd` 스크립트가 본문 `data-view` 를 보고 맞춥니다(기존 `showView`는 손대지 않음).
+- **다국어(KR/EN/RU)**: 우상단 `#lang-sw`. 선택은 `localStorage['puckers_lang']` 에 저장, 기본은 한국어. 번역은 `<script id="puckers-i18n-dict" type="application/json">` 사전(`{en:{한국어:번역},ru:{…}}`)을 `#pk-overlay-2nd` 스크립트가 텍스트 노드 단위로 적용(기존 렌더 함수 무수정, MutationObserver로 나중에 그려지는 내용도 번역). 데이터(선수 이름·공지 본문·뉴스 기사·후기 원문·경기 기록)는 한국어 원문 유지.
+  - 사전 원본: `work/homepage-2nd-20261223/i18n_map_part1~4.py` → `gen_i18n.py` → `i18n.json` → `build.py`.
+  - 빌드: `python3 work/homepage-2nd-20261223/build.py` (backup/index.before.html → index.html).
+- **다음 일정 배너**: `data/schedule.json` 의 `days`(수·일 = 원데이 가능일)와 `events[type=game]` 에서 오늘(KST) 이후 가장 가까운 날짜를 골라 `#next-up-body` 에 렌더(없으면 안내 문구 + 일정 링크).
+- **규칙 영상**: `https://www.youtube-nocookie.com/embed/<id>` (BC Hockey C__JXIqWHHY · Inside the Coaches' Room 4oeiqH50ql8 · WEHT ktv6Snr1N0Q · Texas Stars Hockey -Uql3S5ryH0 · PhanTV M4LHmjtkIrc). 2026-12-23 oEmbed + 실제 임베드 재생 확인.
+- **QUICK**: 홈 오른쪽 `.quick-links` 11개(카톡·회원 로그인·9탭), 넓은 화면(≥1460px)의 다른 탭에서는 오른쪽 고정 `.quick-dock`.
+- **모바일**: 탭이 3열×3줄 그리드로 접혀 항상 보이고(햄버거 숨김), `site-header` 는 760px 이하에서 고정 해제.
+- 기존 `#family` 해시는 HOME 팀 소개(`#home-intro`)로 스크롤합니다.
+
 ## 공개 홈페이지 (`index.html`) — 누구나 · v4 (2026-12-22 네이비·골드 디자인)
 
 옛 공개 홈페이지(`puckersweb.vercel.app`)의 노란 테마(#FFB81C)를 살리되, **위에서 아래로 길게 스크롤하는 한 페이지 대신 눌러서 화면(클래스)을 전환하는 앱형 구조**로 바꿨습니다. 주소의 해시(`#rules`, `#roster`, `#games` …)로 화면이 바뀌고 브라우저 뒤로가기도 동작합니다. PC(1280px+)와 휴대폰(390px) 모두 반응형입니다.
