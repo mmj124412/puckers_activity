@@ -70,7 +70,7 @@
 
 ## 회원 전용 페이지 (`member.html`)
 
-- **로그인**: 아이디 = `이름 + 등번호`(등번호 없으면 `0`, 공백은 무시. 예: `김종현98` = `김종현 98`), 초기 비밀번호 = `휴대폰 번호 뒷 4자리`(2026-12-22 변경, `회원 정보` 시트 전화번호 기준). **김종현 계정만 별도 비밀번호**(`tktka124412`)를 사용합니다.
+- **로그인**: 아이디 = `이름 + 등번호`(등번호 없으면 `0`, 공백은 무시. 예: `김종현98` = `김종현 98`), 초기 비밀번호 = `휴대폰 번호 뒷 4자리`(2026-12-22 변경, `회원 정보` 시트 전화번호 기준). **김종현 계정만 별도 비밀번호**(관리자 비밀번호, README에 기재하지 않음)를 사용합니다.
   - 정적 사이트이므로 브라우저에서 검증합니다. `data/member_auth.json`에는 **아이디의 SHA-256 해시**와, **비밀번호로만 풀리는 회원 고유키(?k=)의 AES-256-GCM 암호문**(PBKDF2-HMAC-SHA256 120,000회 · salt 16B · iv 12B)만 저장합니다. 평문 비밀번호·평문 키는 올라가지 않습니다.
   - 로그인에 성공하면 브라우저에서 그 회원의 `?k=` 키를 복원해 기존 `member.html?k=…` 주소로 들어갑니다. `?k=` 링크로 바로 들어오는 기존 방식도 그대로 동작합니다.
   - 로그인 전에는 회원 데이터를 화면에 그리지 않습니다(`회원 로그인` 화면만 표시). 로그인 후 상단에 `← 공개 홈페이지` · `로그아웃` 이 붙습니다.
@@ -78,7 +78,7 @@
   - 원격 저장소는 독립 Apps Script 웹앱 **`퍽커스 홈페이지 회원 비밀번호`**(프로젝트 ID `17D0X7WPPPQtLLDcSPlo3eL1W_LS0EfVXHSNFWtA7RgAO4t8ryRysQJzN`)입니다.
   - 웹앱 URL: `https://script.google.com/macros/s/AKfycbwTD6P--9AwRMLb1nsDof8DP2vkLW18MRH9Qvh4N_7s5ErVDbzb3eLBjogwCC8745LPtQ/exec`
   - 저장 시트: 스프레드시트 `부산 퍽커스 아이스하키` > **`홈페이지 비밀번호 변경`** 탭(변경시각·고유ID·이름·아이디·새 비밀번호·salt·iv·ct·idHash·iterations).
-  - API: `GET ?action=list`(로그인용 — 암호문만 공개), `GET ?action=adminList&adminId=김종현98&adminPw=…`(관리자 확인용 — 활동 회원 전체의 현재 비밀번호), `POST {action:'change', …}` 또는 `GET ?action=change&payload=…`. `?callback=fn`을 붙이면 JSONP.
+  - API: `GET ?action=list`(로그인용 — 암호문만 공개), `GET ?action=adminList&adminId=…&adminPw=…`(관리자 확인용 — 활동 회원 전체의 현재 비밀번호), `POST {action:'change', …}` 또는 `GET ?action=change&payload=…`. `?callback=fn`을 붙이면 JSONP.
   - **관리자 화면**: 김종현98 계정으로 로그인 → `관리자` > `🔑 비밀번호` 탭에서 활동 회원 47명의 현재 비밀번호(초기/변경됨·변경 시각)를 봅니다. **AI도 같은 시트(`홈페이지 비밀번호 변경`)를 읽어 확인**합니다.
   - 주의: 웹앱을 수정해 다시 배포하면 URL은 그대로이고(같은 배포 ID) 코드만 바뀝니다. 새로 배포해 URL이 바뀌면 `member.html`의 `PW_API_URL`을 바꿔 주세요.
 - 권한 4단계 (회원 정보 직책 기준 + 사이트 지정)
