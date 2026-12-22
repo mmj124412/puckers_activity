@@ -1,7 +1,7 @@
 {
  "updatedAt": "2026-12-21",
  "virtual": false,
- "note": "2025~2026 퍽커스 실제 경기 기록입니다. 대외 경기 24경기(2025년 13경기·2026년 11경기)와 청백전·흑백전 등 자체 경기 28건을 분리해 표시하며, 자체 경기는 상대 전적·팀 기록·리더보드에 합산하지 않습니다.",
+ "note": "2025~2026 퍽커스 실제 경기 기록입니다. 대외 경기 24경기(2025년 13경기·2026년 11경기)와 흑백전 등 자체 경기 28건을 분리해 표시하며, 자체 경기는 상대 전적·팀 기록·리더보드에 합산하지 않습니다.",
  "dataNote": "출처: 퍽커스 인스타그램(@puckers_icehockey) 경기 게시물·유튜브(@Puckers_Icehockey) 경기 영상·2026년 상세 경기 기록. 득점·어시스트·MVP는 공개 게시물과 경기 기록에 이름이 확인된 경기만 반영했습니다. 2026-11-30 창원 원정은 결과 게시물에 스코어가 없어 '승리 (점수 미기재)'로 두었습니다. 2026-07-23 브레이커스 U15·졸업생전은 예고 게시물만 확인되어 결과를 찾지 못해 대외 전적에 넣지 않았습니다.",
  "h2hNotes": {
   "부산 블루윙즈": "2025-11-01 예고 게시물의 상대 전적 요약: 2024년 3전 1무 2패 / 2025년 3전 3승 0패(이후 11월 2일 경기로 2025년 4번째 맞대결). 2024년 개별 스코어는 게시물에 없음.",
@@ -62,7 +62,15 @@
    ],
    "instagramUrl": "https://www.instagram.com/p/DgbuopFTSXm/",
    "youtubeUrl": "",
-   "photoUrl": ""
+   "photoUrl": "assets/games/2026-11-30-changwon-away.webp",
+   "photoNote": "Google Drive 경기 사진 대표컷 · IMG_3860.JPG",
+   "drivePhotos": [
+    {
+     "folder": "11월 30일 월요일 #VS 창원퍽커스",
+     "url": "https://drive.google.com/drive/folders/1xU5_cz8sTk4mUGBtIntiq-RmPXuA5nNW"
+    }
+   ],
+   "drivePhotoCount": 171
   },
   {
    "id": "2026-11-02-changwon",
@@ -184,7 +192,7 @@
    "goalie": "황재정",
    "scorers": [],
    "scoringLog": [],
-   "review": "8월 31일 창원 퍽커스 홈으로 떠난 원정 경기에서 8대 11로 패배. 데뷔전을 치른 신입이 많고 상급자도 부족한 가운데 팀원 모두가 하나가 되어 끝까지 싸웠다. 골리를 시작한 지 한 달 된 황재정이 감격스러운 첫 데뷔전을 치렀고, 몇몇 필드 플레이어도 생애 첫 데뷔전을 마쳤다.",
+   "review": "8월 31일 창원 퍽커스 홈으로 떠난 원정 경기에서 8대 11로 패배. 데뷔전을 치른 신입이 많고 경력자도 부족한 가운데 팀원 모두가 하나가 되어 끝까지 싸웠다. 골리를 시작한 지 한 달 된 황재정이 감격스러운 첫 데뷔전을 치렀고, 몇몇 필드 플레이어도 생애 첫 데뷔전을 마쳤다.",
    "note": "8월 10일 경기 게시물에서 예고한 '31일 창원 원정' 경기.",
    "youtube": [],
    "instagram": [
@@ -209,7 +217,15 @@
    ],
    "instagramUrl": "https://www.instagram.com/p/Dcw0aAmTtIR/",
    "youtubeUrl": "",
-   "photoUrl": ""
+   "photoUrl": "assets/games/2026-08-31-changwon-away.webp",
+   "photoNote": "Google Drive 경기 사진 대표컷 · IMG_2365.JPG",
+   "drivePhotos": [
+    {
+     "folder": "8월 31일 월요일 # VS 창원퍽커스",
+     "url": "https://drive.google.com/drive/folders/1DXf1Xi0j5d34n7MUXttq1B20y4rrbBmA"
+    }
+   ],
+   "drivePhotoCount": 3
   },
   {
    "id": "2026-08-10-changwon",
@@ -250,7 +266,15 @@
    ],
    "instagramUrl": "https://www.instagram.com/p/Db5EBbLPxma/",
    "youtubeUrl": "",
-   "photoUrl": ""
+   "photoUrl": "assets/games/2026-08-10-changwon.webp",
+   "photoNote": "Google Drive 경기 사진 대표컷 · IMG_1815.JPG",
+   "drivePhotos": [
+    {
+     "folder": "8월 10일 월요일 #VS 창원퍽커스",
+     "url": "https://drive.google.com/drive/folders/1KTG-TbrtKuXGxxYYrBFyIlHvs7Iw-Pmb"
+    }
+   ],
+   "drivePhotoCount": 6
   },
   {
    "id": "2026-07-24-breakers",
@@ -272,7 +296,7 @@
    "goalie": "김종빈",
    "scorers": [],
    "scoringLog": [],
-   "review": "7월 24일(금) 밤 동래아이스링크에서 브레이커스와 펼친 4on4 교류전에서 11대 4로 승리. 구력 1년 차 멤버부터 선출 멤버까지 12명이 똘똘 뭉쳐 최고의 팀워크를 보여줬다. 골리 입문 1년 차인 김종빈이 엄청난 투지로 상대의 수많은 슈팅을 온몸으로 막아내며 세이브 퍼레이드를 펼쳤다.",
+   "review": "7월 24일(금) 밤 동래아이스링크에서 브레이커스와 펼친 4on4 교류전에서 11대 4로 승리. 구력 1년 차 멤버부터 선수 출신 멤버까지 12명이 똘똘 뭉쳐 최고의 팀워크를 보여줬다. 골리 입문 1년 차인 김종빈이 엄청난 투지로 상대의 수많은 슈팅을 온몸으로 막아내며 세이브 퍼레이드를 펼쳤다.",
    "note": "",
    "youtube": [],
    "instagram": [
@@ -430,7 +454,15 @@
    ],
    "instagramUrl": "https://www.instagram.com/p/DX1Eys7Di20/",
    "youtubeUrl": "https://www.youtube.com/watch?v=w29o9LF2XSY",
-   "photoUrl": ""
+   "photoUrl": "assets/games/2026-04-19-changwon.webp",
+   "photoNote": "Google Drive 경기 사진 대표컷 · IMG_2819.HEIC",
+   "drivePhotos": [
+    {
+     "folder": "4월 19일 일요일 #vs창원",
+     "url": "https://drive.google.com/drive/folders/131HT4MjYUNzN_Lhffpy9csBYiyk4mX0Q"
+    }
+   ],
+   "drivePhotoCount": 18
   },
   {
    "id": "2026-02-13-monsters",
@@ -689,7 +721,7 @@
    "goalie": "",
    "scorers": [],
    "scoringLog": [],
-   "review": "11월 24일(월) 밤 9시 창원 의창 아이스링크 원정 경기. 3피리어드 방식으로 진행돼 12대 1로 승리했다. 피리어드별로 1P 4:0 · 2P 5:1 · 3P 3:0. 플레이어 15명과 골리 2명이 함께했고 라인 밸런스와 마무리가 좋았다.",
+   "review": "11월 24일(월) 밤 9시 창원 의창 아이스링크 원정 경기. 3피리어드 방식으로 진행돼 12대 1로 승리했다. 피리어드별로 1P 4:0 · 2P 5:1 · 3P 3:0. 플레이어 15명과 골리 2명이 함께했고 라인 구성과 마무리가 좋았다.",
    "note": "",
    "youtube": [
     {
@@ -793,7 +825,15 @@
    ],
    "instagramUrl": "https://www.instagram.com/p/DQlTxezD4kl/",
    "youtubeUrl": "https://www.youtube.com/watch?v=yD3GUxZRkXk",
-   "photoUrl": ""
+   "photoUrl": "assets/games/2025-11-02-bluewings.webp",
+   "photoNote": "Google Drive 경기 사진 대표컷 · DSC00544.jpg",
+   "drivePhotos": [
+    {
+     "folder": "2일 경기 사진",
+     "url": "https://drive.google.com/drive/folders/125wnXiqbBCQbQHSgENmkS_SXruva46K4"
+    }
+   ],
+   "drivePhotoCount": 200
   },
   {
    "id": "2025-09-15-changwon",
@@ -834,7 +874,15 @@
    ],
    "instagramUrl": "https://www.instagram.com/p/DOpbonnD7bB/",
    "youtubeUrl": "",
-   "photoUrl": ""
+   "photoUrl": "assets/games/2025-09-15-changwon.webp",
+   "photoNote": "Google Drive 경기 사진 대표컷 · LSJ02051.jpg의 사본",
+   "drivePhotos": [
+    {
+     "folder": "9월 15일 vs 창원퍽커스 ",
+     "url": "https://drive.google.com/drive/folders/1TsjIQRX7pKyoWh6t6ywNNXw3gIcBhBWo"
+    }
+   ],
+   "drivePhotoCount": 93
   },
   {
    "id": "2025-09-12-ulsan-away",
@@ -897,7 +945,7 @@
    "oppGroup": "대구 몬스터즈",
    "venue": "대구",
    "homeAway": "원정",
-   "format": "A팀 (구력자·초중등 선출)",
+   "format": "A팀 (경력자·초·중등 선수 출신)",
    "gf": 10,
    "ga": 3,
    "res": "승",
@@ -908,7 +956,7 @@
    "goalie": "",
    "scorers": [],
    "scoringLog": [],
-   "review": "8월 22일(금) 대구 원정 A팀 경기(구력자 & 초·중등 선출). 대구 몬스터즈와의 맞대결에서 10대 3으로 완승했다. 빠른 템포와 조직적인 플레이로 경기를 주도하며 다채로운 득점과 탄탄한 수비를 보여줬다. 같은 날 B팀은 대구 아이언이글스와 1대 1 무승부를 거뒀다.",
+   "review": "8월 22일(금) 대구 원정 A팀 경기(경력자 & 초·중등 선수 출신). 대구 몬스터즈와의 맞대결에서 10대 3으로 완승했다. 빠른 템포와 조직적인 플레이로 경기를 주도하며 다채로운 득점과 탄탄한 수비를 보여줬다. 같은 날 B팀은 대구 아이언이글스와 1대 1 무승부를 거뒀다.",
    "note": "",
    "youtube": [],
    "instagram": [
@@ -933,7 +981,15 @@
    ],
    "instagramUrl": "https://www.instagram.com/p/DNuvQWsQMzJ/",
    "youtubeUrl": "",
-   "photoUrl": ""
+   "photoUrl": "assets/games/2025-08-22-monsters.webp",
+   "photoNote": "Google Drive 경기 사진 대표컷 · DSC04351.jpg",
+   "drivePhotos": [
+    {
+     "folder": "22일 금요일",
+     "url": "https://drive.google.com/drive/folders/1A19nYQLmjNteyg55QpD4u0Uq-b7mGNro"
+    }
+   ],
+   "drivePhotoCount": 169
   },
   {
    "id": "2025-08-22-ironeagles",
@@ -988,7 +1044,15 @@
    ],
    "instagramUrl": "https://www.instagram.com/p/DNuvQWsQMzJ/",
    "youtubeUrl": "",
-   "photoUrl": ""
+   "photoUrl": "assets/games/2025-08-22-ironeagles.webp",
+   "photoNote": "Google Drive 경기 사진 대표컷 · DSC00964.jpg",
+   "drivePhotos": [
+    {
+     "folder": "22일 금요일",
+     "url": "https://drive.google.com/drive/folders/1A19nYQLmjNteyg55QpD4u0Uq-b7mGNro"
+    }
+   ],
+   "drivePhotoCount": 145
   },
   {
    "id": "2025-07-06-bluewings",
@@ -1076,7 +1140,15 @@
    ],
    "instagramUrl": "https://www.instagram.com/p/DLWYH-0xZyG/",
    "youtubeUrl": "",
-   "photoUrl": ""
+   "photoUrl": "assets/games/2025-06-16-changwon.webp",
+   "photoNote": "Google Drive 경기 사진 대표컷 · LSJ07803.jpg",
+   "drivePhotos": [
+    {
+     "folder": "6월16(월) vs 창원퍽커스",
+     "url": "https://drive.google.com/drive/folders/1L5dx8GmZd3klUwa9pC99O1Di-Sxk-rnN"
+    }
+   ],
+   "drivePhotoCount": 47
   },
   {
    "id": "2025-05-17-breakers",
@@ -1306,7 +1378,15 @@
    ],
    "instagramUrl": "https://www.instagram.com/p/DHMRlOtzBwy/",
    "youtubeUrl": "",
-   "photoUrl": ""
+   "photoUrl": "assets/games/2025-03-14-changwon-union.webp",
+   "photoNote": "Google Drive 경기 사진 대표컷 · 14.jpg",
+   "drivePhotos": [
+    {
+     "folder": "창원 원정경기",
+     "url": "https://drive.google.com/drive/folders/1KVpGxEFrM3AV0Lqjl-MIbpusWpnABuAf"
+    }
+   ],
+   "drivePhotoCount": 16
   },
   {
    "id": "2025-01-19-bluewings",
@@ -1377,10 +1457,10 @@
    "date": "2026-12-11",
    "type": "internal",
    "kind": "이벤트 경기",
-   "title": "12월 특별 이벤트 경기 (선출 + 초청 게스트)",
+   "title": "12월 특별 이벤트 경기 (선수 출신 + 초청 게스트)",
    "venue": "북구문화빙상센터",
    "scoreText": "",
-   "review": "선수 출신이라는 이유로 교류전·대회에서 출전 제한을 받았던 선출 멤버들을 위해 기획한 특별 이벤트 경기. 퍽커스 선출 멤버, 구력 있는 아마추어 멤버, 초청된 외부 선출 게스트가 섞여 팀을 이루었고 전문 사진작가가 함께했다.",
+   "review": "선수 출신이라는 이유로 교류전·대회에서 출전 제한을 받았던 선수 출신 멤버들을 위해 기획한 특별 이벤트 경기. 퍽커스 선수 출신 멤버, 구력 있는 아마추어 멤버, 초청된 외부 선수 출신 게스트가 섞여 팀을 이루었고 전문 사진작가가 함께했다.",
    "note": "결과·스코어는 게시물에 없음(공지·사진만).",
    "youtube": [],
    "instagram": [
@@ -1400,19 +1480,27 @@
    "opp": "",
    "instagramUrl": "https://www.instagram.com/p/Dg8p2kfE8sZ/",
    "youtubeUrl": "",
-   "photoUrl": "",
+   "photoUrl": "assets/games/2026-12-11-event.webp",
    "res": "",
    "gf": null,
    "ga": null,
    "scorers": [],
-   "mvp": ""
+   "mvp": "",
+   "photoNote": "Google Drive 경기 사진 대표컷 · DSC_3050.jpg",
+   "drivePhotos": [
+    {
+     "folder": "12월 11일 금요일 #EVENT GAME",
+     "url": "https://drive.google.com/drive/folders/1sUAnxVRUZqobr_mqtCoGzoDcV-IXMEwa"
+    }
+   ],
+   "drivePhotoCount": 200
   },
   {
    "id": "2026-12-07-bw",
    "date": "2026-12-07",
    "type": "internal",
-   "kind": "흑백전",
-   "title": "자체 흑백전 (화이트 vs 블랙)",
+   "kind": "북구 흑백전",
+   "title": "북구 흑백전",
    "venue": "북구문화빙상센터",
    "scoreText": "",
    "review": "12월 7일(월) 밤 10시 북구실내빙상장 자체 흑백전. 화이트 vs 블랙.",
@@ -1456,19 +1544,27 @@
    "opp": "",
    "instagramUrl": "https://www.instagram.com/p/Dgtvi3NztM7/",
    "youtubeUrl": "https://www.youtube.com/watch?v=9tq9KGe1hp4",
-   "photoUrl": "",
+   "photoUrl": "assets/games/2026-12-07-bw.webp",
    "res": "",
    "gf": null,
    "ga": null,
    "scorers": [],
-   "mvp": ""
+   "mvp": "",
+   "photoNote": "Google Drive 경기 사진 대표컷 · DSC_1935.jpg",
+   "drivePhotos": [
+    {
+     "folder": "12월 7일 월요일 #흑백전",
+     "url": "https://drive.google.com/drive/folders/1t11AmI5ub5_FwDu3qZOGWhLk04ebVZ_l"
+    }
+   ],
+   "drivePhotoCount": 135
   },
   {
    "id": "2026-10-26-bw",
    "date": "2026-10-26",
    "type": "internal",
-   "kind": "흑백전",
-   "title": "10월 정기 흑백전",
+   "kind": "북구 흑백전",
+   "title": "북구 흑백전",
    "venue": "",
    "scoreText": "",
    "review": "10월 26일(월) 10월 정기 흑백전. 정식 팀원만 참여하는 자체 경기.",
@@ -1485,12 +1581,20 @@
    "opp": "",
    "instagramUrl": "https://www.instagram.com/p/DfJTYWVEzzl/",
    "youtubeUrl": "",
-   "photoUrl": "",
+   "photoUrl": "assets/games/2026-10-26-bw.webp",
    "res": "",
    "gf": null,
    "ga": null,
    "scorers": [],
-   "mvp": ""
+   "mvp": "",
+   "photoNote": "Google Drive 경기 사진 대표컷 · DSC03228.jpg",
+   "drivePhotos": [
+    {
+     "folder": "10월 26일 월요일 ★청백전",
+     "url": "https://drive.google.com/drive/folders/1KKXNkaRhZNPZLQey1oU_VfKUrVxPrwBR"
+    }
+   ],
+   "drivePhotoCount": 246
   },
   {
    "id": "2026-09-28-cb",
@@ -1535,22 +1639,30 @@
    "opp": "",
    "instagramUrl": "https://www.instagram.com/p/DeSxoUuk2zd/",
    "youtubeUrl": "https://www.youtube.com/watch?v=CM26x3C_Lqo",
-   "photoUrl": "",
+   "photoUrl": "assets/games/2026-09-28-cb.webp",
    "res": "",
    "gf": null,
    "ga": null,
    "scorers": [],
-   "mvp": ""
+   "mvp": "",
+   "photoNote": "Google Drive 경기 사진 대표컷 · DSC00662.ARW의 사본",
+   "drivePhotos": [
+    {
+     "folder": "9월 28일 월요일 #청백전",
+     "url": "https://drive.google.com/drive/folders/1wnSequCrRu1XtwA_H6_xpI3WYt-c6cFM"
+    }
+   ],
+   "drivePhotoCount": 1
   },
   {
    "id": "2026-06-29-cb",
    "date": "2026-06-29",
    "type": "internal",
-   "kind": "청백전",
-   "title": "청백전",
+   "kind": "북구 흑백전",
+   "title": "북구 흑백전",
    "venue": "",
    "scoreText": "",
-   "review": "6월 29일 청백전.",
+   "review": "6월 29일 흑백전.",
    "note": "사진 게시물만 확인됨.",
    "youtube": [],
    "instagram": [
@@ -1575,8 +1687,8 @@
    "id": "2026-06-22-bw",
    "date": "2026-06-22",
    "type": "internal",
-   "kind": "흑백전",
-   "title": "흑백전",
+   "kind": "북구 흑백전",
+   "title": "북구 흑백전",
    "venue": "",
    "scoreText": "",
    "review": "6월 22일 흑백전.",
@@ -1607,22 +1719,30 @@
    "opp": "",
    "instagramUrl": "",
    "youtubeUrl": "https://www.youtube.com/watch?v=L2ToAP5iF8k",
-   "photoUrl": "",
+   "photoUrl": "assets/games/2026-06-22-bw.webp",
    "res": "",
    "gf": null,
    "ga": null,
    "scorers": [],
-   "mvp": ""
+   "mvp": "",
+   "photoNote": "Google Drive 경기 사진 대표컷 · DSC01185_1_repaired.jpg",
+   "drivePhotos": [
+    {
+     "folder": "6월 22일 월요일 #청백전",
+     "url": "https://drive.google.com/drive/folders/1d01tiFpEIFdTs3fUSEs42cywCR-Y-7fc"
+    }
+   ],
+   "drivePhotoCount": 112
   },
   {
    "id": "2026-06-03-cb",
    "date": "2026-06-03",
    "type": "internal",
-   "kind": "청백전",
-   "title": "청백전",
+   "kind": "동래 흑백전",
+   "title": "동래 흑백전",
    "venue": "",
    "scoreText": "",
-   "review": "6월 3일 청백전.",
+   "review": "6월 3일 흑백전.",
    "note": "",
    "youtube": [
     {
@@ -1633,7 +1753,7 @@
      "thumbnail": "https://i.ytimg.com/vi/A2Noq9KEyA8/hqdefault.jpg",
      "duration": "1:20:50",
      "uploaded": "2026-06-09",
-     "title": "2026. 6. 3 청백전 풀영상"
+     "title": "2026. 6. 3 흑백전 풀영상"
     }
    ],
    "instagram": [],
@@ -1651,8 +1771,8 @@
    "id": "2026-05-25-bw",
    "date": "2026-05-25",
    "type": "internal",
-   "kind": "흑백전",
-   "title": "흑백전",
+   "kind": "북구 흑백전",
+   "title": "북구 흑백전",
    "venue": "",
    "scoreText": "",
    "review": "5월 25일 흑백전.",
@@ -1683,22 +1803,30 @@
    "opp": "",
    "instagramUrl": "",
    "youtubeUrl": "https://www.youtube.com/watch?v=oshEz59JVeQ",
-   "photoUrl": "",
+   "photoUrl": "assets/games/2026-05-25-bw.webp",
    "res": "",
    "gf": null,
    "ga": null,
    "scorers": [],
-   "mvp": ""
+   "mvp": "",
+   "photoNote": "Google Drive 경기 사진 대표컷 · DSC01197.jpg",
+   "drivePhotos": [
+    {
+     "folder": "5월 25일 월요일 #청백전",
+     "url": "https://drive.google.com/drive/folders/1wEWKX3dSmat1ycqKmXGv-JfN2MMkF-5h"
+    }
+   ],
+   "drivePhotoCount": 186
   },
   {
    "id": "2026-04-15-cb",
    "date": "2026-04-15",
    "type": "internal",
-   "kind": "청백전",
-   "title": "청백전",
+   "kind": "동래 흑백전",
+   "title": "동래 흑백전",
    "venue": "",
    "scoreText": "",
-   "review": "4월 15일 청백전.",
+   "review": "4월 15일 흑백전.",
    "note": "",
    "youtube": [
     {
@@ -1709,7 +1837,7 @@
      "thumbnail": "https://i.ytimg.com/vi/X15NwNPflpI/hqdefault.jpg",
      "duration": "1:45:16",
      "uploaded": "2026-04-18",
-     "title": "2026년 4월 15일 청백전 풀영상"
+     "title": "2026년 4월 15일 흑백전 풀영상"
     }
    ],
    "instagram": [],
@@ -1731,7 +1859,7 @@
    "title": "3월 이벤트 경기 (부산·경남 연합, 3개 조)",
    "venue": "",
    "scoreText": "",
-   "review": "부산·경남 지역 여러 팀의 취미 플레이어와 지도자까지 함께한 이벤트 경기. 총 30명 플레이어·2명 골리·2명 심판이 참가했고, 1조(엘리트·클럽 선출) / 2조(중·상급 아마추어) / 3조(초급 아마추어)로 나눠 진행했다.",
+   "review": "부산·경남 지역 여러 팀의 취미 플레이어와 지도자까지 함께한 이벤트 경기. 총 30명 플레이어·2명 골리·2명 심판이 참가했고, 1조·2조·3조로 나눠 진행했다.",
    "note": "유튜브 제목은 '블랙 vs 화이트 l 26.03.30'.",
    "youtube": [
     {
@@ -1772,12 +1900,20 @@
    "opp": "",
    "instagramUrl": "https://www.instagram.com/p/DWvauCJgExc/",
    "youtubeUrl": "https://www.youtube.com/watch?v=rl0u0fVyduQ",
-   "photoUrl": "",
+   "photoUrl": "assets/games/2026-03-30-event.webp",
    "res": "",
    "gf": null,
    "ga": null,
    "scorers": [],
-   "mvp": ""
+   "mvp": "",
+   "photoNote": "Google Drive 경기 사진 대표컷 · DSC00152.jpg",
+   "drivePhotos": [
+    {
+     "folder": "3월 30일 (월요일) #이벤트 경기",
+     "url": "https://drive.google.com/drive/folders/12JErP-Gd4B2k6E96XjAiR8Drxqba--Hv"
+    }
+   ],
+   "drivePhotoCount": 200
   },
   {
    "id": "2026-03-23-internal",
@@ -1822,22 +1958,30 @@
    "opp": "",
    "instagramUrl": "https://www.instagram.com/p/DWXzwm3D7br/",
    "youtubeUrl": "https://www.youtube.com/watch?v=4EqmwAEk6Eg",
-   "photoUrl": "",
+   "photoUrl": "assets/games/2026-03-23-internal.webp",
    "res": "",
    "gf": null,
    "ga": null,
    "scorers": [],
-   "mvp": ""
+   "mvp": "",
+   "photoNote": "Google Drive 경기 사진 대표컷 · DSC02327.jpg",
+   "drivePhotos": [
+    {
+     "folder": "3월 23일 월요일",
+     "url": "https://drive.google.com/drive/folders/1gQcKDoF5DVYga1V903aEQvm_OjrWvgpU"
+    }
+   ],
+   "drivePhotoCount": 153
   },
   {
    "id": "2026-03-11-cb",
    "date": "2026-03-11",
    "type": "internal",
-   "kind": "청백전",
-   "title": "청백전",
+   "kind": "동래 흑백전",
+   "title": "동래 흑백전",
    "venue": "",
    "scoreText": "",
-   "review": "3월 11일(수) 청백전.",
+   "review": "3월 11일(수) 흑백전.",
    "note": "",
    "youtube": [
     {
@@ -1848,7 +1992,7 @@
      "thumbnail": "https://i.ytimg.com/vi/FrN75M5tA3E/hqdefault.jpg",
      "duration": "1:48:51",
      "uploaded": "2026-03-16",
-     "title": "2026년 3월 11일 수요일 청백전 풀영상"
+     "title": "2026년 3월 11일 수요일 흑백전 풀영상"
     }
    ],
    "instagram": [],
@@ -1866,11 +2010,11 @@
    "id": "2026-02-11-cb",
    "date": "2026-02-11",
    "type": "internal",
-   "kind": "청백전",
-   "title": "동래 청백전",
+   "kind": "동래 흑백전",
+   "title": "동래 흑백전",
    "venue": "동래아이스링크",
    "scoreText": "",
-   "review": "2월 11일 동래 청백전.",
+   "review": "2월 11일 동래 흑백전.",
    "note": "",
    "youtube": [
     {
@@ -1881,7 +2025,7 @@
      "thumbnail": "https://i.ytimg.com/vi/T69-3CMq9Nc/hqdefault.jpg",
      "duration": "1:52:12",
      "uploaded": "2026-02-12",
-     "title": "2026. 2. 11 동래 청백전 풀영상"
+     "title": "2026. 2. 11 동래 흑백전 풀영상"
     }
    ],
    "instagram": [],
@@ -1899,8 +2043,8 @@
    "id": "2026-01-26-bw",
    "date": "2026-01-26",
    "type": "internal",
-   "kind": "흑백전",
-   "title": "흑백전",
+   "kind": "북구 흑백전",
+   "title": "북구 흑백전",
    "venue": "",
    "scoreText": "",
    "review": "1월 26일 흑백전.",
@@ -1931,22 +2075,30 @@
    "opp": "",
    "instagramUrl": "",
    "youtubeUrl": "https://www.youtube.com/watch?v=4_Onb_SLhaQ",
-   "photoUrl": "",
+   "photoUrl": "assets/games/2026-01-26-bw.webp",
    "res": "",
    "gf": null,
    "ga": null,
    "scorers": [],
-   "mvp": ""
+   "mvp": "",
+   "photoNote": "Google Drive 경기 사진 대표컷 · DSC00713.jpg",
+   "drivePhotos": [
+    {
+     "folder": "26일 (월요일) #청백전",
+     "url": "https://drive.google.com/drive/folders/1gv1gYg-wcuX2-W3CZMQnGL-aFJsdyfqP"
+    }
+   ],
+   "drivePhotoCount": 147
   },
   {
    "id": "2026-01-21-cb",
    "date": "2026-01-21",
    "type": "internal",
-   "kind": "청백전",
-   "title": "3on3 청백전 + 정기총회",
+   "kind": "동래 흑백전",
+   "title": "동래 흑백전 (3on3 + 정기총회)",
    "venue": "동래아이스링크",
    "scoreText": "",
-   "review": "1월 21일 동래빙상장 3on3 청백전과 정기총회. 34명의 회원이 참여해 4개 조로 실력에 맞게 나눠 진행했다.",
+   "review": "1월 21일 동래빙상장 3on3 흑백전과 정기총회. 34명의 회원이 참여해 4개 조로 실력에 맞게 나눠 진행했다.",
    "note": "",
    "youtube": [
     {
@@ -1957,7 +2109,7 @@
      "thumbnail": "https://i.ytimg.com/vi/JhnnEKwY8Rs/hqdefault.jpg",
      "duration": "1:42:17",
      "uploaded": "2026-01-25",
-     "title": "2026년 1월 21일 청백전 풀영상"
+     "title": "2026년 1월 21일 흑백전 풀영상"
     }
    ],
    "instagram": [
@@ -1968,7 +2120,7 @@
      "desc": "릴스"
     },
     {
-     "label": "청백전 릴스",
+     "label": "흑백전 릴스",
      "url": "https://www.instagram.com/p/DT4OdzLD6wV/",
      "posted": "2026-01-24",
      "desc": "릴스"
@@ -1977,19 +2129,31 @@
    "opp": "",
    "instagramUrl": "https://www.instagram.com/p/DT0JsBWD99_/",
    "youtubeUrl": "https://www.youtube.com/watch?v=JhnnEKwY8Rs",
-   "photoUrl": "",
+   "photoUrl": "assets/games/2026-01-21-cb.webp",
    "res": "",
    "gf": null,
    "ga": null,
    "scorers": [],
-   "mvp": ""
+   "mvp": "",
+   "photoNote": "Google Drive 경기 사진 대표컷 · 6M3A9495.jpg의 사본",
+   "drivePhotos": [
+    {
+     "folder": "21일 수요일 *청백전",
+     "url": "https://drive.google.com/drive/folders/1JF2vWOnk6hOjVHJrTzRRzn7tcLxOt53j"
+    },
+    {
+     "folder": "21일 수요일 *청백전",
+     "url": "https://drive.google.com/drive/folders/1cil7JmedhhSKfRIQgY1-qhowHWVpAhI8"
+    }
+   ],
+   "drivePhotoCount": 199
   },
   {
    "id": "2025-12-22-bw",
    "date": "2025-12-22",
    "type": "internal",
-   "kind": "흑백전",
-   "title": "흑백전",
+   "kind": "북구 흑백전",
+   "title": "북구 흑백전",
    "venue": "",
    "scoreText": "",
    "review": "12월 22일 흑백전.",
@@ -2041,11 +2205,11 @@
    "id": "2025-12-03-cb",
    "date": "2025-12-03",
    "type": "internal",
-   "kind": "청백전",
-   "title": "청백전",
+   "kind": "동래 흑백전",
+   "title": "동래 흑백전",
    "venue": "",
    "scoreText": "",
-   "review": "12월 3일 청백전.",
+   "review": "12월 3일 흑백전.",
    "note": "",
    "youtube": [
     {
@@ -2056,7 +2220,7 @@
      "thumbnail": "https://i.ytimg.com/vi/qwoajrdHtys/hqdefault.jpg",
      "duration": "2:08:04",
      "uploaded": "2025-12-07",
-     "title": "2025년 12월 3일 청백전 풀영상"
+     "title": "2025년 12월 3일 흑백전 풀영상"
     }
    ],
    "instagram": [],
@@ -2074,11 +2238,11 @@
    "id": "2025-11-12-cb",
    "date": "2025-11-12",
    "type": "internal",
-   "kind": "청백전",
-   "title": "청백전",
+   "kind": "동래 흑백전",
+   "title": "동래 흑백전",
    "venue": "",
    "scoreText": "",
-   "review": "11월 12일 청백전.",
+   "review": "11월 12일 흑백전.",
    "note": "",
    "youtube": [
     {
@@ -2089,7 +2253,7 @@
      "thumbnail": "https://i.ytimg.com/vi/kNjRgy0aK74/hqdefault.jpg",
      "duration": "1:30:19",
      "uploaded": "2025-11-17",
-     "title": "2025년 11월 12일 청백전 풀영상"
+     "title": "2025년 11월 12일 흑백전 풀영상"
     }
    ],
    "instagram": [],
@@ -2150,11 +2314,11 @@
    "id": "2025-09-29-cb",
    "date": "2025-09-29",
    "type": "internal",
-   "kind": "청백전",
-   "title": "9월 청백전",
+   "kind": "북구 흑백전",
+   "title": "북구 흑백전",
    "venue": "",
    "scoreText": "",
-   "review": "9월 29일 9월 청백전. 정규 링크 5대5 1회, 미니 링크 3대3 1회로 한 달에 두 번 운영하는 자체 경기다.",
+   "review": "9월 29일 9월 흑백전. 정규 링크 5대5 1회, 미니 링크 3대3 1회로 한 달에 두 번 운영하는 자체 경기다.",
    "note": "골 릴스: No.21 신준이 · No.2 장문정 · No.55 이창재 · No.71 심지율.",
    "youtube": [
     {
@@ -2180,7 +2344,7 @@
    ],
    "instagram": [
     {
-     "label": "청백전 릴스",
+     "label": "흑백전 릴스",
      "url": "https://www.instagram.com/p/DPV4uaHj1LQ/",
      "posted": "2025-10-03",
      "desc": "릴스"
@@ -2213,22 +2377,30 @@
    "opp": "",
    "instagramUrl": "https://www.instagram.com/p/DPV4uaHj1LQ/",
    "youtubeUrl": "https://www.youtube.com/watch?v=7IIaesIivh0",
-   "photoUrl": "",
+   "photoUrl": "assets/games/2025-09-29-cb.webp",
    "res": "",
    "gf": null,
    "ga": null,
    "scorers": [],
-   "mvp": ""
+   "mvp": "",
+   "photoNote": "Google Drive 경기 사진 대표컷 · DSC01778.jpg",
+   "drivePhotos": [
+    {
+     "folder": "9월 29일 ",
+     "url": "https://drive.google.com/drive/folders/1KC3rbzBTxRHDml07LoG5yO1mttJNm8Eg"
+    }
+   ],
+   "drivePhotoCount": 183
   },
   {
    "id": "2025-08-25-cb",
    "date": "2025-08-25",
    "type": "internal",
-   "kind": "청백전",
-   "title": "8월 청백전",
+   "kind": "북구 흑백전",
+   "title": "북구 흑백전",
    "venue": "",
    "scoreText": "",
-   "review": "8월 25일 8월 청백전.",
+   "review": "8월 25일 8월 흑백전.",
    "note": "",
    "youtube": [
     {
@@ -2263,22 +2435,30 @@
    "opp": "",
    "instagramUrl": "https://www.instagram.com/p/DOQNiEDgCHc/",
    "youtubeUrl": "https://www.youtube.com/watch?v=RB9RMcDkbEc",
-   "photoUrl": "",
+   "photoUrl": "assets/games/2025-08-25-cb.webp",
    "res": "",
    "gf": null,
    "ga": null,
    "scorers": [],
-   "mvp": ""
+   "mvp": "",
+   "photoNote": "Google Drive 경기 사진 대표컷 · DSC06020.jpg",
+   "drivePhotos": [
+    {
+     "folder": "25일 월요일 청백전",
+     "url": "https://drive.google.com/drive/folders/1WKz1jKd7Yi6Ckghut2bnScsuMnZr6dmP"
+    }
+   ],
+   "drivePhotoCount": 200
   },
   {
    "id": "2025-08-14-cb",
    "date": "2025-08-14",
    "type": "internal",
-   "kind": "청백전",
-   "title": "청백전",
+   "kind": "흑백전",
+   "title": "흑백전",
    "venue": "",
    "scoreText": "",
-   "review": "8월 14일 청백전.",
+   "review": "8월 14일 흑백전.",
    "note": "",
    "youtube": [
     {
@@ -2289,7 +2469,7 @@
      "thumbnail": "https://i.ytimg.com/vi/uC7gbBWRCCs/hqdefault.jpg",
      "duration": "1:38:14",
      "uploaded": "2025-08-19",
-     "title": "2025년 8월 14일 청백전 풀영상"
+     "title": "2025년 8월 14일 흑백전 풀영상"
     }
    ],
    "instagram": [],
@@ -2307,11 +2487,11 @@
    "id": "2025-07-28-cb",
    "date": "2025-07-28",
    "type": "internal",
-   "kind": "청백전",
-   "title": "청백전",
+   "kind": "북구 흑백전",
+   "title": "북구 흑백전",
    "venue": "",
    "scoreText": "",
-   "review": "7월 28일 청백전.",
+   "review": "7월 28일 흑백전.",
    "note": "",
    "youtube": [
     {
@@ -2322,7 +2502,7 @@
      "thumbnail": "https://i.ytimg.com/vi/ltKwyUkOTkQ/hqdefault.jpg",
      "duration": "1:37:02",
      "uploaded": "2025-08-10",
-     "title": "2025년 7월 28일 청백전 풀영상"
+     "title": "2025년 7월 28일 흑백전 풀영상"
     },
     {
      "label": "풀영상 (1:05:57)",
@@ -2332,29 +2512,37 @@
      "thumbnail": "https://i.ytimg.com/vi/5qDzYTOzi9A/hqdefault.jpg",
      "duration": "1:05:57",
      "uploaded": "2025-08-08",
-     "title": "2025년 7월 28일 청백전 풀영상"
+     "title": "2025년 7월 28일 흑백전 풀영상"
     }
    ],
    "instagram": [],
    "opp": "",
    "instagramUrl": "",
    "youtubeUrl": "https://www.youtube.com/watch?v=ltKwyUkOTkQ",
-   "photoUrl": "",
+   "photoUrl": "assets/games/2025-07-28-cb.webp",
    "res": "",
    "gf": null,
    "ga": null,
    "scorers": [],
-   "mvp": ""
+   "mvp": "",
+   "photoNote": "Google Drive 경기 사진 대표컷 · 3.jpg",
+   "drivePhotos": [
+    {
+     "folder": "7월28일 (월요일) #David 마지막",
+     "url": "https://drive.google.com/drive/folders/1jXuRtWmtP77DsRylmGZBG8rHKgHMJXyX"
+    }
+   ],
+   "drivePhotoCount": 14
   },
   {
    "id": "2025-05-14-cb",
    "date": "2025-05-14",
    "type": "internal",
-   "kind": "청백전",
-   "title": "청백전",
+   "kind": "동래 흑백전",
+   "title": "동래 흑백전",
    "venue": "",
    "scoreText": "",
-   "review": "5월 14일 청백전.",
+   "review": "5월 14일 흑백전.",
    "note": "",
    "youtube": [
     {
@@ -2365,7 +2553,7 @@
      "thumbnail": "https://i.ytimg.com/vi/9F4pNy4YyZI/hqdefault.jpg",
      "duration": "1:28:15",
      "uploaded": "2025-05-15",
-     "title": "2025년 5월 14일 청백전 풀영상"
+     "title": "2025년 5월 14일 흑백전 풀영상"
     }
    ],
    "instagram": [],
@@ -2383,8 +2571,8 @@
    "id": "2025-04-28-bw",
    "date": "2025-04-28",
    "type": "internal",
-   "kind": "흑백전",
-   "title": "흑백전",
+   "kind": "북구 흑백전",
+   "title": "북구 흑백전",
    "venue": "",
    "scoreText": "",
    "review": "4월 28일 흑백전.",
@@ -2415,22 +2603,30 @@
    "opp": "",
    "instagramUrl": "",
    "youtubeUrl": "https://www.youtube.com/watch?v=KTy6H1pi9h4",
-   "photoUrl": "",
+   "photoUrl": "assets/games/2025-04-28-bw.webp",
    "res": "",
    "gf": null,
    "ga": null,
    "scorers": [],
-   "mvp": ""
+   "mvp": "",
+   "photoNote": "Google Drive 경기 사진 대표컷 · DSC01838.jpg",
+   "drivePhotos": [
+    {
+     "folder": "4월 28일 퍽커스 청백전",
+     "url": "https://drive.google.com/drive/folders/1E8aRi8E0SnyDZKVV74lhx6iVxBjF4MDE"
+    }
+   ],
+   "drivePhotoCount": 83
   },
   {
    "id": "2025-04-16-cb",
    "date": "2025-04-16",
    "type": "internal",
-   "kind": "청백전",
-   "title": "동래 청백전",
+   "kind": "동래 흑백전",
+   "title": "동래 흑백전",
    "venue": "동래아이스링크",
    "scoreText": "",
-   "review": "4월 16일(수) 부산 퍽커스 동래 청백전.",
+   "review": "4월 16일(수) 부산 퍽커스 동래 흑백전.",
    "note": "",
    "youtube": [
     {
@@ -2441,7 +2637,7 @@
      "thumbnail": "https://i.ytimg.com/vi/cBU0X6go1Nc/hqdefault.jpg",
      "duration": "1:33:10",
      "uploaded": "2025-04-16",
-     "title": "4/16 수요일 부산 퍽커스 동래청백전"
+     "title": "4/16 수요일 부산 퍽커스 동래흑백전"
     }
    ],
    "instagram": [],
@@ -2459,12 +2655,12 @@
    "id": "2025-03-31-cb",
    "date": "2025-03-31",
    "type": "internal",
-   "kind": "청백전",
-   "title": "3월 5on5 청백전 (화이트 14 : 12 블랙)",
+   "kind": "북구 흑백전",
+   "title": "북구 흑백전 (5on5 · 화이트 14 : 12 블랙)",
    "venue": "",
    "scoreText": "14 : 12 (화이트팀 승)",
-   "review": "3월 퍽커스 5on5 청백전. 14대 12로 화이트팀이 승리했다. 플레이어 26명·골리 4명이 참가해 3개 조로 나눠 진행했다.",
-   "note": "청백전 스코어가 게시물 캡션에 적힌 경기.",
+   "review": "3월 퍽커스 5on5 흑백전. 14대 12로 화이트팀이 승리했다. 플레이어 26명·골리 4명이 참가해 3개 조로 나눠 진행했다.",
+   "note": "흑백전 스코어가 게시물 캡션에 적힌 경기.",
    "youtube": [
     {
      "label": "하이라이트",
@@ -2534,22 +2730,30 @@
    "opp": "",
    "instagramUrl": "https://www.instagram.com/p/DH4zQDqyBJy/",
    "youtubeUrl": "https://www.youtube.com/watch?v=gKiVD4IrAAM",
-   "photoUrl": "",
+   "photoUrl": "assets/games/2025-03-31-cb.webp",
    "res": "",
    "gf": null,
    "ga": null,
    "scorers": [],
-   "mvp": ""
+   "mvp": "",
+   "photoNote": "Google Drive 경기 사진 대표컷 · 아이스하키1-247.jpg",
+   "drivePhotos": [
+    {
+     "folder": "31일 청백전",
+     "url": "https://drive.google.com/drive/folders/1XIA7v3zWIZElBgchLqR2MOSnoWkyucpn"
+    }
+   ],
+   "drivePhotoCount": 96
   },
   {
    "id": "2025-01-20-cb",
    "date": "2025-01-20",
    "type": "internal",
-   "kind": "청백전",
-   "title": "1월 청백전 (OB vs YB)",
+   "kind": "북구 흑백전",
+   "title": "북구 흑백전 (OB vs YB)",
    "venue": "",
    "scoreText": "",
-   "review": "2025년 1월 퍽커스 청백전 (OB vs YB).",
+   "review": "2025년 1월 퍽커스 흑백전 (OB vs YB).",
    "note": "",
    "youtube": [
     {
@@ -2560,7 +2764,7 @@
      "thumbnail": "https://i.ytimg.com/vi/djlLVCQf6P0/hqdefault.jpg",
      "duration": "2:25",
      "uploaded": "2025-01-26",
-     "title": "하이라이트 l OB vs YB l 2025년 퍽커스 1월 청백전 l 2025. 01. 20"
+     "title": "하이라이트 l OB vs YB l 2025년 퍽커스 1월 흑백전 l 2025. 01. 20"
     },
     {
      "label": "풀영상",
@@ -2570,7 +2774,7 @@
      "thumbnail": "https://i.ytimg.com/vi/Ko8efpt9QJ0/hqdefault.jpg",
      "duration": "58:50",
      "uploaded": "2025-01-26",
-     "title": "풀영상 l OB vs YB l 2025년 퍽커스 1월 청백전 l 2025. 01. 20"
+     "title": "풀영상 l OB vs YB l 2025년 퍽커스 1월 흑백전 l 2025. 01. 20"
     }
    ],
    "instagram": [
@@ -2616,5 +2820,6 @@
    "youtube": []
   }
  ],
- "keysGuide": "games(대외 경기)·internalGames(청백전·흑백전 등 자체 경기)의 youtube[].url · instagram[].url · review · scorers를 채우면 공개 홈페이지 GAME 탭에 바로 표시됩니다."
+ "keysGuide": "games(대외 경기)·internalGames(흑백전 등 자체 경기)의 youtube[].url · instagram[].url · review · scorers를 채우면 공개 홈페이지 GAME 탭에 바로 표시됩니다.",
+ "photoNote": "각 경기 대표 사진은 Google Drive 「부산 퍽커스 사진」의 해당 날짜 경기 폴더에서 고른 1장(WebP 리사이즈)이며, 경기 상세에서 드라이브 폴더 원본으로 이동할 수 있습니다."
 }

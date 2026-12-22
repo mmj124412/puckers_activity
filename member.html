@@ -1210,7 +1210,7 @@ body *:not(.hero-photo):not(.hero-photo img):not(.m-av):not(.m-av img):not(.idba
     }).join('');
     return '<section class="card">' +
       '<div class="sec-hd"><div class="sec-title">2025~2026 실제 팀 경기 기록</div><div class="sec-sub">대외 ' + games.length + '경기 · ' + w + '승 ' + d + '무 ' + l + '패</div></div>' +
-      '<div class="note" style="margin-bottom:10px">공개 홈페이지 GAME 탭의 실제 경기 기록이에요. 청백전·흑백전 <b>' + ((PGAMES.internalGames || []).length) + '건</b>은 상대 전적과 팀 기록에 합산하지 않아요. 위 개인별 기록은 예시 데이터예요.</div>' +
+      '<div class="note" style="margin-bottom:10px">공개 홈페이지 GAME 탭의 실제 경기 기록이에요. 흑백전 등 자체 경기 <b>' + ((PGAMES.internalGames || []).length) + '건</b>은 상대 전적과 팀 기록에 합산하지 않아요. 위 개인별 기록은 예시 데이터예요.</div>' +
       rows + '</section>';
   }
   function playerStatInGame(g, id) {
