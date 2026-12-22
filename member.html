@@ -3,11 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#F2B01E">
+<meta name="theme-color" content="#0A0A0A">
 <meta name="description" content="부산 퍽커스 아이스하키 회원 전용 페이지 · 로그인 또는 회원 고유 링크(?k=)로 접속">
 <title>회원 전용 페이지 · 부산 퍽커스 아이스하키</title>
 <link rel="icon" type="image/jpeg" href="assets/puckers-badge.jpg">
 <link rel="apple-touch-icon" href="assets/puckers-badge.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Oswald:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; }
@@ -546,6 +550,150 @@
   .pwt-pw b { display: block; font-size: 13px; font-weight: 800; color: var(--text); word-break: break-all; }
   .pwt-pw span { display: block; font-size: 10px; color: var(--quiet); }
   .tag.changed { background: var(--green-soft); color: var(--green); }
+</style>
+<style id="pro-member-theme">
+/* =====================================================================
+   BUSAN PUCKERS — PRO TEAM THEME (member.html override, 2026-12-22)
+   기존 함수·마크업·동작은 그대로 두고 색·모서리·타이포 톤만 index와 통일
+   ===================================================================== */
+:root, :root[data-theme="light"] {
+  --ground: #F3F0E8;
+  --card: #FFFFFF;
+  --fill: #F4F1E9;
+  --fill-2: #ECE7DA;
+  --text: #111111;
+  --quiet: #625D52;
+  --faint: #9A9484;
+  --gold: #FFB81C;
+  --gold-2: #FFD04F;
+  --gold-deep: #9A6900;
+  --gold-ink: #7A5200;
+  --gold-soft: #FFF3D1;
+  --gold-line: #D8D1BE;
+  --navy: #111111;
+  --ring: #111111;
+  --green: #0E6B42;
+  --green-soft: #E1F1E8;
+  --amber: #7A4E00;
+  --amber-soft: #FFF1CF;
+  --red: #A82017;
+  --red-soft: #FAE6E3;
+  --radius: 0px;
+  --shadow: none;
+  --att: #FFB81C;
+  --hero: #111111;
+}
+:root[data-theme="dark"] {
+  --ground: #0A0A0A;
+  --card: #121212;
+  --fill: #1A1A1A;
+  --fill-2: #242424;
+  --text: #F5F2E9;
+  --quiet: #B5AF9E;
+  --faint: #7C7668;
+  --gold: #FFB81C;
+  --gold-2: #FFD04F;
+  --gold-deep: #FFC94A;
+  --gold-ink: #FFD45A;
+  --gold-soft: rgba(255,184,28,.14);
+  --gold-line: #333029;
+  --navy: #FFC94A;
+  --ring: #FFB81C;
+  --green: #5FD6A2;
+  --green-soft: rgba(40,180,130,.16);
+  --amber: #F3BC55;
+  --amber-soft: rgba(240,170,50,.16);
+  --red: #FF8F84;
+  --red-soft: rgba(230,80,70,.16);
+  --radius: 0px;
+  --shadow: none;
+  --att: #FFB81C;
+  --hero: #161616;
+}
+body {
+  font-family: "Pretendard Variable", Pretendard, "Noto Sans KR", system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  background: var(--ground);
+  color: var(--text);
+}
+
+/* 각지게: 원형 아바타·로고만 남기고 모든 모서리 제거 */
+body *:not(.hero-photo):not(.hero-photo img):not(.m-av):not(.m-av img):not(.idbar-photo):not(.idbar-photo img):not(.adm-mark):not(.modal-photo):not(.modal-photo img):not(.gate img):not(.pwt-av):not(.pwt-av img) { border-radius: 0 !important; }
+
+/* 상단 배지·탭 */
+.topline span { background: #111 !important; color: var(--gold) !important; border: 0 !important; padding: 5px 10px; font-weight: 800; }
+.topline .ic { color: var(--gold); }
+.tabs { gap: 4px; margin: 10px 0 12px; }
+.tab { border: 1px solid var(--gold-line); background: var(--card); color: var(--quiet); font-weight: 800; min-height: 40px; }
+.tab.on { background: var(--gold) !important; border-color: var(--gold) !important; color: #111 !important; box-shadow: none !important; font-weight: 900; }
+
+/* 히어로 (검정 + 골드) */
+.hero { background: #111 !important; color: #fff !important; border-left: 6px solid var(--gold); padding: 18px 18px 24px; box-shadow: none !important; }
+.hero::before, .hero::after { display: none !important; }
+.hero-team { color: var(--gold) !important; letter-spacing: .08em; }
+.hero-name { color: #fff !important; font-weight: 900; }
+.hero-meta { color: #CFC9B8 !important; }
+.hero-photo { background: #fff; padding: 0; box-shadow: 0 0 0 2px var(--gold) !important; }
+.hero-no { background: var(--gold); color: #111; border: 2px solid #111; box-shadow: none; font-family: "Oswald", "Barlow Condensed", Pretendard, sans-serif; }
+
+/* 요약 타일 */
+.summary { background: var(--card); border: 1px solid var(--gold-line); border-top: 4px solid var(--gold); box-shadow: none !important; }
+.stat + .stat { border-left-color: var(--gold-line); }
+.stat-k { color: var(--quiet); }
+
+/* 카드 */
+.card { background: var(--card); border: 1px solid var(--gold-line); border-top: 3px solid #111; box-shadow: none !important; }
+:root[data-theme="dark"] .card { border-top-color: var(--gold); }
+.sec-title { font-weight: 900; }
+.sec-title::before { background: var(--gold); width: 5px; height: 16px; }
+.sub-hd span, .group-hd span { color: var(--gold-deep); }
+
+/* 달력·칩 */
+.cd.sched-day { box-shadow: inset 0 0 0 1px var(--gold-line); }
+.cd.attended { background: var(--gold) !important; color: #111 !important; box-shadow: none !important; }
+.cd.upcoming { background: var(--gold-soft); color: var(--gold-ink); box-shadow: inset 0 0 0 1.5px var(--gold); }
+.cd.today, .cd.sched-day.today, .cd.attended.today, .acal-cell.today { box-shadow: inset 0 0 0 2px var(--ring) !important; }
+.cd.attended .mark { color: #111; }
+
+/* 버튼·입력 */
+.btn-detail { background: var(--gold) !important; color: #111 !important; box-shadow: none !important; }
+.btn-gold, .login-form .btn-gold, .pw-btn { background: var(--gold) !important; color: #111 !important; }
+.btn-gold:hover, .login-form .btn-gold:hover, .pw-btn:hover { filter: brightness(.94); }
+.btn-plain { border: 1.5px solid var(--gold-line); background: var(--card); color: var(--text); }
+.login-field input, .pw-field input, .pw-search, .search { background: var(--fill); border: 1px solid var(--gold-line); color: var(--text); }
+.login-field input:focus, .pw-field input:focus, .search:focus { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(255,184,28,.28); }
+
+/* 선택 상태 = 골드 + 검정 글자 */
+.year.on, .mchip.on, .rchip.on, .achip.on, .acal-cell.on {
+  background: var(--gold) !important; border-color: var(--gold) !important; color: #111 !important; box-shadow: none !important;
+}
+.mchip.on b, .mchip.on span, .acal-cell.on .dn, .acal-cell.on .cnt, .rchip.on small { color: #111 !important; }
+
+/* 날짜·태그·기록 */
+.g-date { background: var(--gold-soft); color: var(--gold-ink); }
+.g-links a { background: var(--gold-soft); border-color: var(--gold-line); }
+.g-links a:hover { background: var(--gold); color: #111; }
+.tag.gold { background: var(--gold); color: #111; }
+.note { border-left: 4px solid var(--gold); }
+.goal-block { border-left: 4px solid var(--gold); }
+.gbox, .mstats, .gm-tiles, .coachsum, .day-counts, .tot-row, .note, .gbox, .plan-card { background: var(--fill); }
+
+/* 모달·게이트·토스트 */
+.modal { border: 1px solid #111; border-top: 5px solid var(--gold); box-shadow: none !important; }
+:root[data-theme="dark"] .modal { border-color: var(--gold-line); }
+.modal-close { border: 1px solid var(--gold-line); background: var(--fill); }
+.gate { border: 1px solid #111; border-top: 5px solid var(--gold); box-shadow: none !important; background: var(--card); }
+:root[data-theme="dark"] .gate { border-color: var(--gold-line); border-top-color: var(--gold); }
+.toast { background: #111; color: var(--gold); box-shadow: none; border: 1px solid var(--gold); }
+.err { border-left: 5px solid var(--red); }
+.pwt-item { border-bottom-color: var(--gold-line); }
+
+/* 넓은 화면 프레임 */
+@media (min-width: 720px) {
+  html[data-wide], html[data-wide] body { background: #E7E2D5; }
+  html[data-wide][data-theme="dark"], html[data-wide][data-theme="dark"] body { background: #050505; }
+  html[data-wide] .wrap { background: var(--ground); border: 1px solid var(--gold-line); border-top: 5px solid var(--gold); border-radius: 0 !important; box-shadow: none !important; }
+}
+
 </style>
 </head>
 <body>
