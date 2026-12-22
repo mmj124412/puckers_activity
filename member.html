@@ -695,6 +695,62 @@ body *:not(.hero-photo):not(.hero-photo img):not(.m-av):not(.m-av img):not(.idba
   html[data-wide] .wrap { background: var(--ground); border: 1px solid var(--gold-line); border-top: 5px solid var(--gold); border-radius: 0 !important; box-shadow: none !important; }
 }
 </style>
+
+<style id="member-day-theme">
+/* =====================================================================
+   2026-12-22 — 날짜 터치 상세 · 이 달 사진·영상 · 연회비 현황 · 12월 일정
+   ===================================================================== */
+button.cd { appearance: none; -webkit-appearance: none; border: 0; padding: 0; font-family: inherit; cursor: pointer; background: transparent; }
+button.cd:active { transform: scale(.96); }
+.cd.sel { box-shadow: inset 0 0 0 2.5px var(--navy) !important; }
+.cd.game-day, .cd.sched-day.game-day { background: #FDE8E8; color: #A82017; box-shadow: inset 0 0 0 1.5px #E9A6A2; font-weight: 800; }
+.cd.game-day .mdot { width: 5px; height: 5px; border-radius: 50%; background: #C0392B; display: block; }
+.cd.attended.game-day { background: #FDE8E8; color: #A82017; }
+.dchip.link { border: 1px solid var(--gold-line); font-family: inherit; cursor: pointer; }
+.dchip.link:active { transform: scale(.97); }
+.dchip.is-game { background: #FDE8E8; color: #A82017; border-color: #E9A6A2; }
+
+.day-detail { margin-top: 12px; border: 1px solid var(--navy); border-top: 4px solid var(--navy); border-radius: 16px; background: #fff; padding: 12px 13px; }
+.day-detail-hd { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.day-detail-hd b { font-size: 15px; font-weight: 800; color: var(--navy); }
+.day-detail-hd span { font-size: 11px; color: var(--quiet); font-weight: 700; }
+.dd-item { border: 1px solid var(--gold-line); border-left: 4px solid var(--gold); border-radius: 10px; background: var(--fill); padding: 9px 10px; }
+.dd-item + .dd-item { margin-top: 6px; }
+.dd-item.is-game { border-left-color: #C0392B; background: #FDF3F2; border-color: #E9A6A2; }
+.dd-k { display: inline-block; font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 999px; background: var(--navy); color: #FFD45A; margin-right: 5px; vertical-align: 1px; }
+.dd-item.is-game .dd-k { background: #A82017; color: #fff; }
+.dd-t { font-size: 13.5px; font-weight: 800; color: var(--navy); }
+.dd-m { font-size: 11.5px; font-weight: 700; color: #34405A; margin-top: 3px; line-height: 1.5; }
+.dd-note { font-size: 10.5px; color: var(--quiet); margin-top: 3px; line-height: 1.5; }
+.dd-links { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+.dd-links a { display: inline-flex; align-items: center; gap: 3px; padding: 5px 9px; border-radius: 999px; background: var(--gold-soft); border: 1px solid var(--gold-line); color: var(--gold-ink); font-size: 11px; font-weight: 800; text-decoration: none; }
+.dd-links a.yt { background: var(--navy); color: #FFD45A; border-color: var(--navy); }
+.dd-empty { font-size: 12px; color: var(--quiet); font-weight: 700; }
+.dd-mine { margin-top: 7px; font-size: 11.5px; font-weight: 800; color: var(--gold-ink); }
+
+.month-media .mm-row { border: 1px solid var(--gold-line); border-left: 4px solid #C0392B; border-radius: 10px; background: #FDF5F4; padding: 9px 10px; }
+.month-media .mm-row + .mm-row { margin-top: 6px; }
+.mm-head { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+.mm-date { font-family: "Barlow Condensed", Pretendard, sans-serif; font-size: 16px; font-weight: 800; color: #A82017; }
+.mm-title { font-size: 13px; font-weight: 800; color: var(--navy); }
+.mm-tag { font-size: 9.5px; font-weight: 800; padding: 2px 6px; border-radius: 999px; background: var(--gold); color: #10233F; }
+.mm-meta { font-size: 11px; color: var(--quiet); font-weight: 700; margin-top: 2px; }
+
+.annual-card .fin-big { color: var(--navy); }
+:root[data-theme="dark"] .annual-card .fin-big { color: var(--gold); }
+.annual-card .ac-label { font-size: 11.5px; color: var(--quiet); font-weight: 700; margin-top: 4px; }
+.annual-card .ac-stamp { margin-top: 8px; font-size: 10.5px; color: var(--quiet); line-height: 1.5; }
+.sched-summary-line { display: flex; flex-wrap: wrap; gap: 5px 10px; font-size: 11.5px; font-weight: 800; color: var(--navy); margin-bottom: 8px; }
+.sched-summary-line .red { color: #A82017; }
+.sched-ev-mini { border: 1px solid #E9A6A2; border-left: 4px solid #C0392B; border-radius: 10px; background: #FDF5F4; padding: 8px 10px; font-size: 11.5px; font-weight: 700; color: #34405A; line-height: 1.55; }
+.sched-ev-mini + .sched-ev-mini { margin-top: 6px; }
+.sched-ev-mini b { color: #A82017; font-weight: 800; margin-right: 4px; }
+.sched-note-mini { font-size: 11.5px; font-weight: 700; color: var(--quiet); line-height: 1.6; padding-left: 12px; position: relative; margin-top: 3px; }
+.sched-note-mini::before { content: ""; position: absolute; left: 0; top: 7px; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); }
+:root[data-theme="dark"] .cd.game-day, :root[data-theme="dark"] .dd-item.is-game, :root[data-theme="dark"] .mm-row, :root[data-theme="dark"] .sched-ev-mini { background: rgba(200, 60, 50, .2); }
+:root[data-theme="dark"] .cd.game-day { color: #FF9C92; }
+</style>
+
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
@@ -749,7 +805,7 @@ body *:not(.hero-photo):not(.hero-photo img):not(.m-av):not(.m-av img):not(.idba
     coachSel: null, coachYear: 2026, coachMonth: '2026-12',
     adminTab: 'goals', calMonth: '2026-12', calDate: '2026-12-21',
     guestYear: 2026, guestMonth: '2026-12',
-    q: '', role: '전체', modalMemberId: null
+    q: '', role: '전체', modalMemberId: null, dayDetail: null, daySlot: 'cal'
   };
 
   /* 회원 비밀번호 원격 저장(Apps Script 웹앱) — '퍽커스 홈페이지 회원 비밀번호' */
@@ -776,6 +832,126 @@ body *:not(.hero-photo):not(.hero-photo img):not(.m-av):not(.m-av img):not(.idba
   function n2(v) { return v.toFixed(2); }
   function won(n) { return String(Math.round(n || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
   function safeUrl(u) { u = String(u || '').trim(); return /^https?:\/\//i.test(u) ? u : ''; }
+  function cleanSchedTitle(t) {
+    return String(t || '').replace(/기본기\s*off\s*\/?\s*on[\s-]*ice/ig, '기본기 수업').replace(/\s+/g, ' ').trim();
+  }
+  function allPublicGames() { return PGAMES ? (PGAMES.games || []).concat(PGAMES.internalGames || []) : []; }
+  function schedEventsOn(iso) { return ((SCHEDULE && SCHEDULE.events) || []).filter(function (e) { return e.date === iso; }); }
+  function schedDaysOn(iso) { return ((SCHEDULE && SCHEDULE.days) || []).filter(function (d) { return d.date === iso; }); }
+  function gamesOn(iso) { return allPublicGames().filter(function (g) { return g.date === iso; }); }
+  function gameLabel(g) { return g.title || g.opp || g.kind || '경기'; }
+  function memberAttDates(m, ym) {
+    var arr = datesOf(m, ym).slice();
+    virtualDatesIn(m, ym).forEach(function (d) { if (arr.indexOf(d) < 0) arr.push(d); });
+    return arr;
+  }
+  function mediaLinksHtml(g) {
+    var out = [];
+    (g.drivePhotos || []).forEach(function (dp) {
+      var u = safeUrl(dp.url); if (!u) return;
+      out.push('<a href="' + esc(u) + '" target="_blank" rel="noopener">📁 드라이브 사진' + (g.drivePhotoCount ? ' ' + esc(g.drivePhotoCount) + '장' : '') + ' ↗</a>');
+    });
+    (g.youtube || []).forEach(function (y) {
+      var u = safeUrl(y.url); if (!u) return;
+      out.push('<a class="yt" href="' + esc(u) + '" target="_blank" rel="noopener">' + (y.kind === 'full' ? '🎬' : '▶') + ' ' + esc(y.label) + (y.duration ? ' ' + esc(y.duration) : '') + '</a>');
+    });
+    (g.instagram || []).forEach(function (x) {
+      var u = safeUrl(x.url); if (!u) return;
+      out.push('<a href="' + esc(u) + '" target="_blank" rel="noopener">📷 인스타 ' + esc(x.label) + '</a>');
+    });
+    return out.length ? '<div class="dd-links">' + out.join('') + '</div>' : '';
+  }
+  function attStatusOn(m, iso) {
+    if (memberAttDates(m, iso.slice(0, 7)).indexOf(iso) >= 0) return '출석';
+    if (iso > D.meta.today) return '예정';
+    if (schedDaysOn(iso).length || schedEventsOn(iso).length) return (m.attTracked === false ? '기록 없음' : '결석');
+    return '일정 없음';
+  }
+  function dayDetailHTML(m, iso) {
+    if (!iso) return '';
+    var mo = +iso.slice(5, 7), dd = +iso.slice(8, 10);
+    var evs = schedEventsOn(iso), trs = schedDaysOn(iso), gs = gamesOn(iso);
+    var items = [], seen = {};
+    evs.forEach(function (ev) {
+      var g = null;
+      for (var i = 0; i < gs.length; i++) { if (ev.gameId && gs[i].id === ev.gameId) { g = gs[i]; break; } }
+      if (!g && gs.length) g = gs[0];
+      if (g) seen[g.id] = 1;
+      var scoreTxt = '';
+      if (g) { if (g.scoreText) scoreTxt = g.scoreText; else if (g.gf != null && g.ga != null) scoreTxt = g.gf + ' : ' + g.ga + (g.res ? ' ' + g.res : ''); }
+      if (!scoreTxt && ev.score) scoreTxt = ev.score;
+      items.push({ game: true, kind: ev.kind === '이벤트 경기' ? '이벤트 경기' : '경기', title: ev.title || ev.kind || '경기',
+        meta: (ev.opp ? 'vs ' + ev.opp + ' · ' : '') + (ev.time || '') + ' · ' + (ev.place || ev.venue || '') + ' · ' + (scoreTxt ? '결과 ' + scoreTxt : '점수·결과 미기재'),
+        note: ev.note || '', links: g ? mediaLinksHtml(g) : '' });
+    });
+    gs.forEach(function (g) {
+      if (seen[g.id]) return;
+      var scoreTxt = g.scoreText ? g.scoreText : (g.gf != null && g.ga != null ? (g.gf + ' : ' + g.ga + (g.res ? ' ' + g.res : '')) : '점수·결과 미기재');
+      items.push({ game: true, kind: g.kind === '이벤트 경기' ? '이벤트 경기' : (g.type === 'internal' ? (g.kind || '자체 경기') : '경기'),
+        title: gameLabel(g), meta: (g.venue ? g.venue + ' · ' : '') + '결과 ' + scoreTxt, note: g.note || '', links: mediaLinksHtml(g) });
+    });
+    if (!evs.length) {
+      trs.forEach(function (t) {
+        items.push({ game: false, kind: '훈련', title: cleanSchedTitle(t.title || '훈련'), meta: (t.time || '') + ' · ' + (t.place || ''), note: '', links: '' });
+      });
+    }
+    var statusHtml = '<div class="dd-mine">내 출석: ' + esc(attStatusOn(m, iso)) + '</div>';
+    var hd = '<div class="day-detail-hd"><b>' + mo + '월 ' + dd + '일 (' + dow(iso) + ')</b><span>일정 ' + items.length + '개</span></div>';
+    if (!items.length) return '<section class="day-detail">' + hd + '<div class="dd-empty">등록된 일정·영상 없음</div>' + statusHtml + '</section>';
+    var body = items.map(function (it) {
+      return '<div class="dd-item' + (it.game ? ' is-game' : '') + '"><div><span class="dd-k">' + esc(it.kind) + '</span><span class="dd-t">' + esc(it.title) + '</span></div>' +
+        '<div class="dd-m">' + esc(it.meta) + '</div>' + (it.note ? '<div class="dd-note">' + esc(it.note) + '</div>' : '') + (it.links || '') + '</div>';
+    }).join('');
+    return '<section class="day-detail">' + hd + body + statusHtml + '</section>';
+  }
+  function monthMediaRows(m, ym) {
+    var att = memberAttDates(m, ym);
+    if (!att.length) return [];
+    return allPublicGames().filter(function (g) { return g.date && g.date.slice(0, 7) === ym; })
+      .sort(function (a, b) { return a.date < b.date ? -1 : 1; })
+      .map(function (g) {
+        var has = ((g.drivePhotos || []).length + (g.youtube || []).length + (g.instagram || []).length) > 0;
+        if (!has) return null;
+        return { g: g, attended: att.indexOf(g.date) >= 0 };
+      }).filter(Boolean);
+  }
+  function monthMediaHTML(m, ym) {
+    var rows = monthMediaRows(m, ym);
+    if (!rows.length) return '';
+    var html = rows.map(function (r) {
+      var g = r.g;
+      var scoreTxt = g.scoreText ? g.scoreText : (g.gf != null && g.ga != null ? (g.gf + ' : ' + g.ga + (g.res ? ' ' + g.res : '')) : '');
+      return '<div class="mm-row"><div class="mm-head"><span class="mm-date">' + shortDate(g.date) + '(' + dow(g.date) + ')</span>' +
+        '<span class="mm-title">' + esc(gameLabel(g)) + '</span>' + (r.attended ? '<span class="mm-tag">내가 나온 날</span>' : '') + '</div>' +
+        '<div class="mm-meta">' + esc([g.venue, scoreTxt].filter(Boolean).join(' · ') || '경기 사진 · 영상') + '</div>' + mediaLinksHtml(g) + '</div>';
+    }).join('');
+    return '<section class="card month-media"><div class="sec-hd"><div class="sec-title">' + fmtMonth(ym) + ' 사진 · 영상</div><div class="sec-sub">내가 나온 달 · ' + rows.length + '경기</div></div>' + html +
+      '<div class="note" style="margin-top:8px">구글 드라이브 사진 폴더와 경기 영상으로 바로 이동해요.</div></section>';
+  }
+  function annualFinanceHTML() {
+    if (!ADMIN || !ADMIN.finance) return '';
+    var f = ADMIN.finance, yt = f.yearTotals || {};
+    var y26 = yt['2026년'] || { in: 0, out: 0 }, y27 = yt['2027년'] || {};
+    var stamp = f.capturedAt || ADMIN.generatedAt || '';
+    var stampTxt = stamp ? String(stamp).replace('T', ' ').slice(0, 16) : '';
+    var plans = ADMIN.feePlans || [];
+    var monthly = (plans.filter(function (p) { return p.name === '연회비 월납'; })[0] || {}).amount;
+    var yearly = (plans.filter(function (p) { return p.name === '연회비 연납'; })[0] || {}).amount;
+    var feeTxt = [];
+    if (monthly) feeTxt.push('월납 ' + won(monthly) + '원');
+    if (yearly) feeTxt.push('연납 ' + won(yearly) + '원');
+    return '<section class="card annual-card" id="annual-fee">' +
+      '<div class="sec-hd"><div class="sec-title">연회비 현황</div><div class="sec-sub">팀 공통 · ' + esc(stampTxt || '시트 기준') + ' 기준</div></div>' +
+      '<div class="fin-big">' + won(f.balance) + '<small>원</small></div>' +
+      '<div class="ac-label">지금 사용할 수 있는 연회비 잔액 (팀 공통 통장)</div>' +
+      '<div class="kv" style="margin-top:8px"><div class="k">2026년 입금</div><div class="v">' + won(y26.in) + '원</div></div>' +
+      '<div class="kv"><div class="k">2026년 지출</div><div class="v">' + won(y26.out) + '원</div></div>' +
+      (y27.in ? '<div class="kv"><div class="k">2027년 미리 낸 연회비</div><div class="v">' + won(y27.in) + '원</div></div>' : '') +
+      (feeTxt.length ? '<div class="kv"><div class="k">연회비 금액</div><div class="v">' + esc(feeTxt.join(' · ')) + '</div></div>' : '') +
+      '<div class="ac-stamp">출처: 구글 시트 정규화데이터(연회비 사용내역) 최신 잔액 행 · 시트 운영현황 요약 갱신 ' + esc(stampTxt) + '</div>' +
+      '<div class="note" style="margin-top:8px">회식·이벤트·흑백전 사진·영상 촬영·유니폼 교체 등 팀 활동에 사용되는 팀 공통 금액이에요. 개인별 납부 여부는 운영진만 확인합니다.</div>' +
+    '</section>';
+  }
   function sha256Hex(text) {
     return crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)).then(function (buf) {
       var arr = new Uint8Array(buf), hex = '';
@@ -956,9 +1132,10 @@ body *:not(.hero-photo):not(.hero-photo img):not(.m-av):not(.m-av img):not(.idba
     var y = +ym.slice(0, 4), mo = +ym.slice(5, 7);
     var first = (new Date(y, mo - 1, 1).getDay() + 6) % 7;
     var daysInMonth = new Date(y, mo, 0).getDate();
-    var sessSet = {}, attSet = {};
+    var sessSet = {}, attSet = {}, gameSet = {};
     (D.sessionDates[ym] || []).forEach(function (d) { sessSet[d] = 1; });
     datesOf(m, ym).forEach(function (d) { attSet[d] = 1; });
+    ((SCHEDULE && SCHEDULE.events) || []).forEach(function (e) { if (e.date && e.date.slice(0, 7) === ym) gameSet[e.date] = 1; });
     var h = '<div class="cal">';
     WD_MON.forEach(function (w, i) {
       h += '<div class="cal-w' + (i === 6 ? ' sun' : i === 5 ? ' sat' : '') + '">' + w + '</div>';
@@ -967,14 +1144,17 @@ body *:not(.hero-photo):not(.hero-photo img):not(.m-av):not(.m-av img):not(.idba
     for (var d = 1; d <= daysInMonth; d++) {
       var iso = ym + '-' + pad2(d);
       var cls = 'cd', mark = '', lbl = '';
+      var isGame = !!gameSet[iso];
       if (attSet[iso]) { cls += ' attended'; mark = icon('check', 'mark'); lbl = ' 출석'; }
-      else if (sessSet[iso]) {
+      else if (sessSet[iso] || isGame) {
         if (iso >= D.meta.today) { cls += ' upcoming'; mark = '<i class="mark"></i>'; lbl = ' 예정'; }
         else if (m.attTracked !== false) { cls += ' missed'; mark = '<i class="mark"></i>'; lbl = ' 결석'; }
         else cls += ' plain';
       } else cls += ' plain';
+      if (isGame) cls += ' game-day';
       if (iso === D.meta.today) cls += ' today';
-      h += '<div class="' + cls + '" aria-label="' + mo + '월 ' + d + '일' + lbl + '"><span>' + d + '</span>' + mark + '</div>';
+      if (STATE.dayDetail === iso) cls += ' sel';
+      h += '<button type="button" class="' + cls + '" data-day="' + iso + '" aria-pressed="' + (STATE.dayDetail === iso ? 'true' : 'false') + '" aria-label="' + mo + '월 ' + d + '일' + lbl + (isGame ? ' · 경기' : '') + ' · 눌러서 자세히 보기"><span>' + d + '</span>' + mark + (isGame ? '<i class="mdot"></i>' : '') + '</button>';
     }
     h += '</div>';
     return h;
@@ -983,7 +1163,10 @@ body *:not(.hero-photo):not(.hero-photo img):not(.m-av):not(.m-av img):not(.idba
     if (!SCHEDULE || !SCHEDULE.days) return '';
     var days = SCHEDULE.days;
     var daySet = {};
-    days.forEach(function (d) { daySet[d.date] = d; });
+    days.forEach(function (d) { daySet[d.date] = 1; });
+    var events = (SCHEDULE.events || []).slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+    var evDates = {};
+    events.forEach(function (e) { evDates[e.date] = 1; });
     var ym = SCHEDULE.month || '2026-12';
     var y = +ym.slice(0, 4), mo = +ym.slice(5, 7);
     var first = (new Date(y, mo - 1, 1).getDay() + 6) % 7;
@@ -995,38 +1178,37 @@ body *:not(.hero-photo):not(.hero-photo img):not(.m-av):not(.m-av img):not(.idba
     for (var i = 0; i < first; i++) cal += '<div class="cd plain" aria-hidden="true"></div>';
     for (var d = 1; d <= daysInMonth; d++) {
       var iso = ym + '-' + pad2(d);
-      var cls = daySet[iso] ? 'cd sched-day' : 'cd plain';
+      var isGame = !!evDates[iso];
+      var cls = 'cd ' + (isGame ? 'game-day' : (daySet[iso] ? 'sched-day' : 'plain'));
       if (iso === D.meta.today) cls += ' today';
-      cal += '<div class="' + cls + '"><span>' + d + '</span></div>';
+      if (STATE.dayDetail === iso) cls += ' sel';
+      var aria = mo + '월 ' + d + '일 ' + (isGame ? '경기' : (daySet[iso] ? '훈련' : '일정 없음')) + ' · 눌러서 자세히 보기';
+      cal += '<button type="button" class="' + cls + '" data-day="' + iso + '" aria-label="' + esc(aria) + '"><span>' + d + '</span>' + (isGame ? '<i class="mdot"></i>' : '') + '</button>';
     }
     cal += '</div>';
-    // 요일별 기본 일정
     var wdOrder = ['월', '수', '토', '일'];
     var firstByWd = {};
-    days.forEach(function (d) {
-      if (!firstByWd[d.weekday]) firstByWd[d.weekday] = d;
-    });
+    days.forEach(function (d) { if (!firstByWd[d.weekday]) firstByWd[d.weekday] = d; });
     var wdRows = '';
     wdOrder.forEach(function (w) {
       var d = firstByWd[w];
       if (!d) return;
-      wdRows += '<div class="wdrow"><span class="wd-badge">' + d.weekday + '</span><div class="wd-main"><b>' + esc(d.time) + '</b> · ' + esc(d.place) + (d.title ? ' <span class="muted">· ' + esc(d.title) + '</span>' : '') + '</div></div>';
+      wdRows += '<div class="wdrow"><span class="wd-badge">' + d.weekday + '</span><div class="wd-main"><b>' + esc(d.time) + '</b> · ' + esc(d.place) + ' · ' + esc(cleanSchedTitle(d.title || '훈련')) + '</div></div>';
     });
-    var notes = days.filter(function (d) { return d.note; });
-    var noteRows = notes.length ? '<div class="next-list">' + notes.map(function (d) {
-      return '<div class="next-row"><b>' + dateWithDow(d.date) + '</b><span>' + esc(d.note) + '</span></div>';
-    }).join('') + '</div>' : '';
-    var next = days.filter(function (d) { return d.date >= D.meta.today; }).slice(0, 3);
-    var nextRows = next.length ? '<div class="next-list">' + next.map(function (d) {
-      return '<div class="next-row"><b>' + dateWithDow(d.date) + '</b><span>' + esc(d.title) + ' · ' + esc(d.time) + ' · ' + esc(d.place) + '</span></div>';
-    }).join('') + '</div>' : '';
-    return '<section class="card">' +
-      '<div class="sec-hd"><div class="sec-title">' + esc(SCHEDULE.title || '퍽커스 12월 일정') + '</div><div class="sec-sub">' + esc(SCHEDULE.weekdays || '월·수·토·일') + ' · 훈련 ' + days.length + '일</div></div>' +
+    var notes = (SCHEDULE.specialNotes || []).map(function (n) {
+      return '<div class="sched-note-mini">' + (n.date ? '<b>' + dateWithDow(n.date) + '</b> ' : '') + esc(n.text || '') + '</div>';
+    }).join('');
+    var evHtml = events.map(function (ev) {
+      return '<div class="sched-ev-mini"><b>' + dateWithDow(ev.date) + '</b>' + esc(ev.title || '') + (ev.opp ? ' · vs ' + esc(ev.opp) : '') + ' · ' + esc(ev.time || '') + ' · ' + esc(ev.place || ev.venue || '') + '</div>';
+    }).join('');
+    return '<section class="card" data-calslot="sched">' +
+      '<div class="sec-hd"><div class="sec-title">' + esc(SCHEDULE.title || '퍽커스 12월 일정') + '</div><div class="sec-sub">' + esc(SCHEDULE.weekdays || '월·수·토·일') + ' · 훈련 ' + days.length + '일' + (events.length ? ' · 경기 ' + events.length + '일' : '') + '</div></div>' +
+      '<div class="sched-summary-line"><span>총 ' + days.length + '일 훈련</span>' + (events.length ? '<span class="red">경기 ' + events.length + '일</span>' : '') + '</div>' +
       cal +
       '<div class="wdrows">' + wdRows + '</div>' +
-      (noteRows ? '<div class="sub-hd">12월 특이사항</div>' + noteRows : '') +
-      (nextRows ? '<div class="sub-hd">다음 일정</div>' + nextRows : '') +
-      '<div class="att-line" style="margin-top:10px">일정은 <b>data/schedule.json</b>에서 불러와요. 다음 달에는 이 파일(또는 링크)만 바꾸면 돼요.</div>' +
+      (notes ? '<div class="sub-hd">12월 특이사항</div>' + notes : '') +
+      (evHtml ? '<div class="sub-hd">12월 이벤트</div>' + evHtml : '') +
+      '<div class="day-detail-slot" data-calslot="sched"></div>' +
     '</section>';
   }
 
@@ -1038,13 +1220,15 @@ body *:not(.hero-photo):not(.hero-photo img):not(.m-av):not(.m-av img):not(.idba
     var up = upcomingSessions();
     var fi = futureInfo(m);
     var attList = ds.length
-      ? ds.map(function (d) { return dateWithDow(d); }).join(' · ')
+      ? '<div class="datechips" style="margin-top:2px">' + ds.map(function (d) {
+          return '<button type="button" class="dchip link' + (schedEventsOn(d).length ? ' is-game' : '') + '" data-day="' + d + '">' + shortDate(d) + ' <small>(' + dow(d) + ')</small></button>';
+        }).join('') + '</div>'
       : '<span class="muted">이번 달은 아직 출석 기록이 없어요</span>';
     var viewBar = (STATE.auth && m.id !== STATE.auth.id)
       ? '<div class="att-line" style="margin:0 0 10px;display:flex;align-items:center;justify-content:space-between;gap:8px"><span><b>관리자 보기</b>' + esc(m.name) + ' 회원 페이지</span><button type="button" class="mini-btn" data-member="' + STATE.auth.id + '">내 페이지로</button></div>'
       : '';
     return viewBar + heroHTML(m) + summaryHTML(m) +
-      '<section class="card">' +
+      '<section class="card" data-calslot="cal">' +
         '<div class="sec-hd"><div class="sec-title">이번 달 출석</div><div class="sec-sub">' + fmtMonth(ym) + ' · 오늘 ' + shortDate(D.meta.today) + '</div></div>' +
         calendarHTML(m) +
         '<div class="legend">' +
@@ -1052,13 +1236,17 @@ body *:not(.hero-photo):not(.hero-photo img):not(.m-av):not(.m-av img):not(.idba
           '<span><i class="lg-dot up"></i>예정</span>' +
           '<span><i class="lg-dot miss"></i>결석</span>' +
           '<span><i class="lg-dot today"></i>오늘</span>' +
+          '<span>날짜를 누르면 그날 일정·사진·영상이 열려요</span>' +
         '</div>' +
         '<div class="att-line"><b>출석한 날</b>' + attList + '</div>' +
         '<div class="att-line"><b>앞으로 일정</b>' + (up.length ? up.map(function (d) { return dateWithDow(d); }).join(' · ') : '없음') +
           (fi.text ? '<div class="att-future">' + fi.text + '</div>' : '') + '</div>' +
         (m.attTracked === false ? '<div class="att-line">날짜별 출석체크 명단에 없는 회원(코치 등)이라 실제 출석은 집계되지 않아요. 코치 가상 출석은 <b>코치 활동</b> 탭에서 볼 수 있어요.</div>' : '') +
+        '<div class="day-detail-slot" data-calslot="cal"></div>' +
       '</section>' +
+      monthMediaHTML(m, ym) +
       scheduleHTML() +
+      annualFinanceHTML() +
       '<button class="btn-detail" type="button" data-go="monthly">' +
         '<span class="bd-txt"><b>자세히 보기</b><small>월별 기록 · 경기 기록</small></span>' + icon('chevron-right') +
       '</button>';
@@ -1080,7 +1268,7 @@ body *:not(.hero-photo):not(.hero-photo img):not(.m-av):not(.m-av img):not(.idba
     if (ex) tags += '<span class="tag green">면제</span>';
     if (e && e.unpaid) tags += '<span class="tag red">미납</span>';
     if (!e && !tracked) tags += '<span class="tag plain">기록 없음</span>';
-    var h = '<section class="card">' +
+    var h = '<section class="card" data-calslot="month">' +
       '<div class="sec-hd"><div class="sec-title">' + fmtMonth(ym) + '</div><div class="sec-sub">' + tags + '</div></div>';
     if (!e && !tracked) {
       h += '<div class="note" style="margin:0">이 달은 시트에 회비(횟수권) 기록이 없어요.</div>';
@@ -1105,7 +1293,7 @@ body *:not(.hero-photo):not(.hero-photo img):not(.m-av):not(.m-av img):not(.idba
         h += '<div class="sub-hd">출석한 날<span>' + u + '회</span></div>';
         if (ds.length) {
           h += '<div class="datechips">' + ds.map(function (d) {
-            return '<span class="dchip">' + shortDate(d) + ' <small>(' + dow(d) + ')</small></span>';
+            return '<button type="button" class="dchip link' + (schedEventsOn(d).length ? ' is-game' : '') + '" data-day="' + d + '">' + shortDate(d) + ' <small>(' + dow(d) + ')</small></button>';
           }).join('') + '</div>';
         } else h += '<div class="note" style="margin:0">이 달은 출석 기록이 없어요.</div>';
       } else {
@@ -1177,6 +1365,8 @@ body *:not(.hero-photo):not(.hero-photo img):not(.m-av):not(.m-av img):not(.idba
         '<div class="mgrid">' + chips + '</div>' +
       '</section>' +
       monthDetailHTML(m, STATE.month) +
+      '<div class="day-detail-slot" data-calslot="month" style="margin:-6px 0 12px"></div>' +
+      monthMediaHTML(m, STATE.month) +
       yearSummaryHTML(m, STATE.year) +
       incentiveBriefHTML(m);
   }
@@ -1194,6 +1384,9 @@ body *:not(.hero-photo):not(.hero-photo img):not(.m-av):not(.m-av img):not(.idba
       var links = [];
       (g.youtube || []).slice(0, 2).forEach(function (y) {
         var u = safeUrl(y.url); if (u) links.push('<a href="' + esc(u) + '" target="_blank" rel="noopener">▶ ' + esc(y.label) + '</a>');
+      });
+      (g.drivePhotos || []).slice(0, 1).forEach(function (dp) {
+        var du = safeUrl(dp.url); if (du) links.push('<a href="' + esc(du) + '" target="_blank" rel="noopener">📁 드라이브 사진' + (g.drivePhotoCount ? ' ' + esc(g.drivePhotoCount) + '장' : '') + '</a>');
       });
       if (g.instagram && g.instagram.length) {
         var iu = safeUrl(g.instagram[0].url); if (iu) links.push('<a href="' + esc(iu) + '" target="_blank" rel="noopener">📷 ' + esc(g.instagram[0].label) + '</a>');
@@ -2163,6 +2356,7 @@ body *:not(.hero-photo):not(.hero-photo img):not(.m-av):not(.m-av img):not(.idba
     STATE.calMonth = D.meta.currentMonth;
     STATE.calDate = D.meta.today;
     STATE.adminTab = 'goals';
+    STATE.dayDetail = null; STATE.daySlot = 'cal';
     var sub = document.getElementById('subnav');
     if (sub) sub.hidden = false;
     parseHash();
@@ -2206,11 +2400,17 @@ body *:not(.hero-photo):not(.hero-photo img):not(.m-av):not(.m-av img):not(.idba
       if (qEl) qEl.addEventListener('input', function () { STATE.q = qEl.value; renderRosterList(); });
       renderRosterList();
     }
+    var slotList = view.querySelectorAll('.day-detail-slot');
+    for (var si = 0; si < slotList.length; si++) {
+      if (STATE.dayDetail && slotList[si].getAttribute('data-calslot') === STATE.daySlot) slotList[si].innerHTML = dayDetailHTML(curMember(), STATE.dayDetail);
+      else slotList[si].innerHTML = '';
+    }
     renderModal();
   }
   function setView(id) {
     var ids = tabsFor().map(function (t) { return t.id; });
     if (ids.indexOf(id) < 0) return;
+    STATE.dayDetail = null; STATE.daySlot = 'cal';
     if (location.hash === '#' + id) {
       STATE.view = id;
       render();
@@ -2229,6 +2429,7 @@ body *:not(.hero-photo):not(.hero-photo img):not(.m-av):not(.m-av img):not(.idba
     STATE.month = D.meta.currentMonth;
     STATE.q = '';
     STATE.role = '전체';
+    STATE.dayDetail = null; STATE.daySlot = 'cal';
     closeModal();
     if (location.hash && location.hash !== '#home') location.hash = 'home';
     else { render(); window.scrollTo(0, 0); }
@@ -2242,12 +2443,22 @@ body *:not(.hero-photo):not(.hero-photo img):not(.m-av):not(.m-av img):not(.idba
     if ((el = e.target.closest('[data-open-member]'))) { openModal(+el.getAttribute('data-open-member')); return; }
     if ((el = e.target.closest('[data-go]'))) { setView(el.getAttribute('data-go')); return; }
     if ((el = e.target.closest('[data-member]'))) { openMember(+el.getAttribute('data-member')); return; }
+    if ((el = e.target.closest('[data-day]'))) {
+      STATE.dayDetail = el.getAttribute('data-day');
+      var cs = el.closest('[data-calslot]');
+      STATE.daySlot = cs ? cs.getAttribute('data-calslot') : 'cal';
+      render();
+      var slotEl = view.querySelector('.day-detail-slot[data-calslot="' + STATE.daySlot + '"]');
+      if (slotEl && slotEl.scrollIntoView) { try { slotEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (err) {} }
+      return;
+    }
     if ((el = e.target.closest('[data-year]'))) {
       STATE.year = +el.getAttribute('data-year');
       if (String(STATE.month).slice(0, 4) !== String(STATE.year)) STATE.month = STATE.year + '-12';
+      STATE.dayDetail = null;
       render(); window.scrollTo(0, 0); return;
     }
-    if ((el = e.target.closest('[data-month]'))) { STATE.month = el.getAttribute('data-month'); render(); return; }
+    if ((el = e.target.closest('[data-month]'))) { STATE.month = el.getAttribute('data-month'); STATE.dayDetail = null; render(); return; }
     if ((el = e.target.closest('[data-role]'))) {
       STATE.role = el.getAttribute('data-role');
       var chips = document.querySelectorAll('#view .rchip');

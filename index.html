@@ -1417,6 +1417,215 @@ a.disc-item:hover .disc-name { color: var(--gold-deep); }
 }
 </style>
 
+
+<style id="mobile-simple-theme">
+/* =====================================================================
+   2026-12-22 — 모바일 간략화 · 히어로 가독성 · 12월 일정 달력 인터랙션
+   ===================================================================== */
+.hero-section { position: relative; }
+.ql-more, .fold-btn { display: none; }
+
+/* --- 공개 12월 달력: 경기일(연한 빨간 배경) + 날짜 터치 상세 --- */
+.cal-cell[data-date] { cursor: pointer; }
+.cal-cell[data-date]:hover { background: #F4F8FF; }
+.cal-cell.today[data-date]:hover { background: var(--gold-soft); }
+.cal-cell.game-day { background: #FDECEC; box-shadow: inset 0 0 0 1.5px #E9A6A2; }
+.cal-cell.game-day:hover { background: #FBE0E0; }
+.cal-cell.game-day.today { background: #FDECEC; box-shadow: inset 0 0 0 2px #C0392B; }
+.cal-cell.game-day .cal-day { color: #A82017; }
+.cal-cell.game-day .cal-ev.game { border-left-color: #C0392B; background: #F9D9D7; color: #7C1810; }
+.cal-cell.game-day .cal-ev.game .t { color: #A82017; }
+.cal-cell.game-day .cal-ev.game .p { color: #7C4A46; }
+.cal-cell.sel { box-shadow: inset 0 0 0 2.5px #041E42 !important; }
+.cal-ev.game { border-left-color: #C0392B; background: #FBEFEE; }
+.cal-legend .lg-game { background: #E9A6A2; box-shadow: inset 0 0 0 1px #C0392B; }
+.cal-legend .lg-game-day { background: #FDECEC; box-shadow: inset 0 0 0 1.5px #E9A6A2; }
+.cal-detail { border-top: 2px solid #041E42; padding: 14px 16px 16px; background: #fff; }
+.cal-detail-empty { font-size: 12.5px; color: var(--quiet); font-weight: 700; }
+.cal-detail-hd { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.cal-detail-hd b { font-size: 16px; font-weight: 900; color: #0B2A55; }
+.cal-detail-hd span { font-size: 12px; color: var(--quiet); font-weight: 700; }
+.cal-detail-item { border: 1px solid var(--line); border-left: 4px solid var(--gold); padding: 10px 12px; background: #F8FAFD; }
+.cal-detail-item + .cal-detail-item { margin-top: 8px; }
+.cal-detail-item.game { border-left-color: #C0392B; background: #FDF3F2; }
+.cal-detail-item .cdi-k { display: inline-block; font-size: 10.5px; font-weight: 900; padding: 2px 6px; background: #041E42; color: var(--gold); margin-right: 6px; vertical-align: 1px; }
+.cal-detail-item.game .cdi-k { background: #A82017; color: #fff; }
+.cal-detail-item b.cdi-t { font-size: 14.5px; font-weight: 900; color: #0B2A55; }
+.cal-detail-item .cdi-m { margin-top: 4px; font-size: 12.5px; color: #34405A; line-height: 1.6; font-weight: 700; }
+.cal-detail-item .cdi-m .score { font-size: 16px; color: #A82017; }
+.cal-detail-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.cal-detail-note { margin-top: 6px; font-size: 11px; color: var(--quiet); line-height: 1.55; }
+
+/* --- 12월 일정 요약 · 특이사항 · 이벤트 --- */
+.sch-summary { border: 1px solid var(--line); border-top: 5px solid var(--gold); background: #fff; padding: 16px 18px; margin-bottom: 14px; }
+.sch-summary-hd { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.sch-summary-hd h3 { margin: 0; font-size: 19px; font-weight: 900; color: #0B2A55; }
+.sch-summary-hd .ss-count { font-family: var(--cond); font-size: 20px; font-weight: 700; color: var(--gold-deep); }
+.sch-summary-hd .ss-count b { color: #041E42; }
+.sch-summary-hd .ss-count b.red { color: #A82017; }
+.sch-wd-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
+.sch-wd { background: #F4F7FB; border: 1px solid var(--line); border-top: 3px solid var(--gold); padding: 9px 10px; min-width: 0; }
+.sch-wd .sw-d { font-family: var(--cond); font-size: 17px; font-weight: 700; color: #0B2A55; line-height: 1.15; }
+.sch-wd .sw-d small { font-family: "Inter", "Noto Sans KR", sans-serif; font-size: 11px; color: var(--quiet); font-weight: 700; margin-left: 3px; }
+.sch-wd .sw-t { font-size: 12px; font-weight: 800; color: #0B2A55; margin-top: 2px; }
+.sch-wd .sw-p { font-size: 11px; color: var(--quiet); font-weight: 700; margin-top: 1px; line-height: 1.45; }
+.sch-notes-events { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+.sch-box { border: 1px solid var(--line); background: #fff; padding: 14px 16px; }
+.sch-box.events { border-top: 4px solid #C0392B; }
+.sch-box.notes { border-top: 4px solid #041E42; }
+.sch-box h3 { margin: 0 0 8px; font-size: 16px; font-weight: 900; color: #0B2A55; display: flex; align-items: center; gap: 6px; }
+.sch-box ul { margin: 0; padding: 0; list-style: none; }
+.sch-box.notes li { position: relative; padding: 5px 0 5px 14px; font-size: 12.8px; line-height: 1.6; color: #2C3849; font-weight: 600; }
+.sch-box.notes li::before { content: ""; position: absolute; left: 0; top: 12px; width: 5px; height: 5px; background: var(--gold); }
+.sch-box.notes li b { color: #0B2A55; font-weight: 900; }
+.sch-event { border: 1px solid var(--line); border-left: 5px solid #C0392B; background: #FDF5F4; padding: 10px 12px; }
+.sch-event + .sch-event { margin-top: 8px; }
+.sch-event .se-top { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+.sch-event .se-date { font-family: var(--cond); font-size: 17px; font-weight: 700; color: #A82017; }
+.sch-event .se-kind { font-size: 10.5px; font-weight: 900; background: #A82017; color: #fff; padding: 2px 6px; }
+.sch-event .se-title { font-size: 14px; font-weight: 900; color: #0B2A55; margin-top: 2px; }
+.sch-event .se-meta { font-size: 12px; font-weight: 700; color: #34405A; margin-top: 3px; line-height: 1.55; }
+.sch-event .se-meta .se-score { display: inline-block; font-family: var(--cond); font-size: 15px; font-weight: 700; color: #A82017; }
+.sch-empty { font-size: 12px; color: var(--quiet); font-weight: 700; }
+
+@media (max-width: 900px) {
+  .sch-notes-events { grid-template-columns: 1fr; }
+  .sch-wd-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ====== 모바일(<=768px) 간략화 ====== */
+@media (max-width: 768px) {
+  :root { --h-top: 50px; --h-nav: 40px; }
+  .pk-wrap, .mark-history-in { padding-left: 14px; padding-right: 14px; }
+  .hdr-in, .site-header-in { padding-left: 12px; padding-right: 12px; }
+
+  /* 히어로: 위 = 선명한 사진(오버레이 최소), 아래 = 흰 배경의 환영 문구·버튼 */
+  .home-top { padding-top: 0; }
+  .home-top-grid { gap: 14px; }
+  .hero-section { display: block; background: #fff; }
+  .hero-slider { aspect-ratio: 4 / 3; }
+  .hero-slide img { object-position: center 38%; }
+  .hero-shade { background: linear-gradient(180deg, rgba(4,30,66,0) 74%, rgba(4,30,66,.42) 100%); }
+  .hero-text { position: static; transform: none; width: 100%; text-align: center; background: #fff; border: 0; border-top: 3px solid var(--gold); border-bottom: 1px solid var(--line); box-shadow: none; padding: 12px 14px 14px; }
+  .hero-text .hero-banner-inner { align-items: center; }
+  .hero-eyebrow { font-size: 9.5px; letter-spacing: .08em; padding: 3px 8px; }
+  .hero-title { color: var(--navy); text-shadow: none; font-size: 38px; margin: 6px 0 3px; }
+  .hero-sub { color: #34405A; font-size: 12.5px; line-height: 1.55; margin-bottom: 10px; max-width: none; }
+  .hero-cta { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; width: 100%; }
+  .hero-cta .btn-kakao, .hero-cta .btn-class { padding: 11px 8px; font-size: 13px; min-height: 44px; }
+  .hero-cta .btn-outline { grid-column: 1 / -1; padding: 8px 8px; font-size: 12.5px; min-height: 40px; border-width: 1.5px; border-color: var(--navy); color: var(--navy); }
+  .hero-pills { display: none; }
+  .hero-arrow { width: 30px; height: 70px; background: rgba(4, 30, 66, .28); }
+  .hero-arrow svg { width: 20px; height: 40px; }
+  .hero-prev { left: 0; } .hero-next { right: 0; }
+  .hero-bottom { bottom: 6px; }
+
+  /* Quick Links: 2열 칩 + 더 보기 */
+  .quick-links { padding: 0; }
+  .ql-title { font-size: 18px; margin-bottom: 8px; }
+  .ql-list { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .ql-list li { border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+  .ql-list li:nth-child(n+7) { display: none; }
+  .quick-links.expanded .ql-list li:nth-child(n+7) { display: block; }
+  .ql-list a { padding: 11px 10px; min-height: 44px; font-size: 12.5px; font-weight: 800; line-height: 1.3; justify-content: flex-start; }
+  .ql-list a::after { display: none; }
+  .ql-more { display: block; width: 100%; margin-top: 8px; min-height: 42px; border: 1.5px solid var(--navy); background: #fff; color: var(--navy); font-size: 12.5px; font-weight: 800; cursor: pointer; font-family: inherit; }
+  .ql-more[aria-expanded="true"] { background: var(--gold); border-color: var(--gold); }
+
+  /* Highlights */
+  .hl-section { padding: 18px 0 6px; }
+  .hl-head { margin-bottom: 8px; }
+  .hl-head h2 { font-size: 20px; }
+  .program-grid { grid-auto-columns: 82%; gap: 8px; }
+  .pcard-ov { padding: 26px 10px 9px; }
+  .pcard-ov b { font-size: 18px; }
+  .pcard-ov em { font-size: 11px; }
+
+  /* 팀마크 변천사 */
+  .mark-history { padding: 16px 0 14px; }
+
+  /* 주요 안내: 2x2 카드 */
+  .feature-section { padding: 16px 0 2px; }
+  .feature-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .fcard { aspect-ratio: 1 / 1; }
+  .fcard-ov { padding: 28px 6px 8px; gap: 2px; }
+  .fcard-ov b { font-size: 14px; letter-spacing: 0; }
+  .fcard-ov em { font-size: 9.5px; line-height: 1.35; }
+
+  /* 시작하기 밴드 */
+  .promo-section { padding: 14px 0 0; }
+  .promo-brand { min-height: 86px; padding: 12px 16px; }
+  .promo-brand .pb-kicker { font-size: 10px; }
+  .promo-brand .pb-word { font-size: 34px; margin: 2px 0 0; }
+  .promo-brand .pb-sub { font-size: 12px; }
+  .promo-body { padding: 14px 14px 12px; }
+  .promo-body h2 { font-size: 15.5px; margin-bottom: 5px; }
+  .promo-body p { font-size: 12px; line-height: 1.6; }
+  .promo-actions { margin-top: 10px; gap: 6px; }
+  .promo-actions .btn-class { flex: 1 1 calc(50% - 3px); min-width: 0; height: 42px; padding: 0 6px; font-size: 12.5px; }
+  .promo-actions .btn-class:last-child { flex-basis: 100%; }
+
+  /* 환영 인사: 첫 문단만 보이고 더 보기 */
+  .about-band { padding: 22px 0 20px; margin-top: 18px; }
+  .home-greeting { row-gap: 8px; }
+  .home-greeting h2 { font-size: 19px; line-height: 1.35; }
+  .home-greeting p { font-size: 12.5px; line-height: 1.65; margin-bottom: 6px; }
+  .about-band:not(.fold-open) #greeting-body p:nth-child(n+2) { display: none; }
+  .fold-btn { display: inline-flex; align-items: center; justify-content: center; margin-top: 6px; min-height: 38px; padding: 0 14px; border: 1px solid rgba(255,255,255,.55); background: transparent; color: #fff; font-family: inherit; font-size: 12px; font-weight: 800; cursor: pointer; }
+
+  /* 전체 메뉴: 2열 컴팩트 타일 */
+  .menu-section { padding: 20px 0 22px; }
+  .menu-section .section-intro { margin-bottom: 10px; }
+  .menu-section .section-intro h2 { font-size: 19px; }
+  .menu-grid { grid-template-columns: 1fr 1fr; gap: 6px; }
+  .menu-tile { padding: 9px 8px; gap: 7px; min-height: 48px; }
+  .menu-tile .mt-ic { width: 26px; height: 26px; font-size: 13px; }
+  .menu-tile b { font-size: 12.5px; line-height: 1.25; }
+  .menu-tile .mt-body span { display: none; }
+  .menu-tile em { display: none; }
+
+  /* 최근 공지·소식: 가로 스와이프 */
+  .news-wrap { padding: 20px 0 10px; }
+  .section-badge { font-size: 15px; padding: 6px 10px; margin-bottom: 10px; }
+  .news-grid { display: flex; overflow-x: auto; gap: 8px; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 4px; }
+  .news-grid::-webkit-scrollbar { display: none; }
+  .news-card { flex: 0 0 86%; scroll-snap-align: start; padding: 12px 14px 12px; gap: 5px; border-top-width: 3px; }
+  .news-card h3 { font-size: 14.5px; line-height: 1.35; }
+  .news-card p { font-size: 12px; line-height: 1.55; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .home-feed-actions { margin-top: 10px; gap: 6px; }
+  .home-feed-actions .btn-outline, .home-feed-actions .btn-class { padding: 9px 12px; font-size: 12.5px; flex: 1 1 0; }
+
+  /* 후기·언론: 가로 스와이프 */
+  .reviews-wrap { padding: 4px 0 20px; }
+  .reviews-head { margin-bottom: 10px; }
+  .reviews-note { font-size: 11.5px; }
+  .reviews-grid { display: flex; overflow-x: auto; gap: 8px; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 4px; }
+  .reviews-grid::-webkit-scrollbar { display: none; }
+  .review-card { flex: 0 0 84%; scroll-snap-align: start; padding: 12px 13px 11px; gap: 5px; border-top-width: 3px; }
+  .review-title { font-size: 14px; }
+  .review-quote { font-size: 12px; line-height: 1.55; -webkit-line-clamp: 3; }
+  .reviews-more-wrap { margin-top: 10px; }
+  .media-box { margin-top: 12px; padding: 12px; }
+
+  /* 일정 요약·달력 */
+  .sch-summary { padding: 12px 12px; }
+  .sch-wd-grid { gap: 6px; }
+  .sch-wd { padding: 8px 8px; }
+  .sch-wd .sw-d { font-size: 16px; }
+  .sch-wd .sw-t { font-size: 11px; }
+  .sch-wd .sw-p { font-size: 10.5px; }
+  .cal-detail { padding: 12px 12px 14px; }
+
+  /* 푸터 */
+  footer.site-footer { padding-top: 28px; }
+}
+@media (max-width: 380px) {
+  .feature-grid { gap: 6px; }
+  .fcard-ov b { font-size: 12.5px; }
+  .menu-tile b { font-size: 12px; }
+}
+</style>
+
 </head>
 <body>
 
@@ -1487,6 +1696,13 @@ a.disc-item:hover .disc-name { color: var(--gold-deep); }
           <div class="hero-slider" id="hero-slider">
             <div class="hero-slides" id="hero-slides"></div>
             <div class="hero-shade"></div>
+            <button type="button" class="hero-arrow hero-prev" id="hero-prev" aria-label="이전 사진"><svg viewBox="0 0 24 48" aria-hidden="true"><path d="M20 3 4 24l16 21" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="square"/></svg></button>
+            <button type="button" class="hero-arrow hero-next" id="hero-next" aria-label="다음 사진"><svg viewBox="0 0 24 48" aria-hidden="true"><path d="M4 3l16 21L4 45" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="square"/></svg></button>
+            <div class="hero-bottom">
+              <div class="hero-caption" id="hero-caption"></div>
+              <div class="hero-dots" id="hero-dots" role="tablist" aria-label="사진 선택"></div>
+            </div>
+          </div>
             <div class="hero-text">
               <div class="hero-banner-inner">
                 <div class="hero-eyebrow">부산 아마추어 아이스하키 클럽 · SINCE 2017</div>
@@ -1505,17 +1721,10 @@ a.disc-item:hover .disc-name { color: var(--gold-deep); }
                 </div>
               </div>
             </div>
-            <button type="button" class="hero-arrow hero-prev" id="hero-prev" aria-label="이전 사진"><svg viewBox="0 0 24 48" aria-hidden="true"><path d="M20 3 4 24l16 21" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="square"/></svg></button>
-            <button type="button" class="hero-arrow hero-next" id="hero-next" aria-label="다음 사진"><svg viewBox="0 0 24 48" aria-hidden="true"><path d="M4 3l16 21L4 45" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="square"/></svg></button>
-            <div class="hero-bottom">
-              <div class="hero-caption" id="hero-caption"></div>
-              <div class="hero-dots" id="hero-dots" role="tablist" aria-label="사진 선택"></div>
-            </div>
-          </div>
         </div>
         <aside class="quick-links" aria-label="Quick Links">
           <h2 class="ql-title">Quick Links <small>바로가기</small></h2>
-          <ul class="ql-list">
+          <ul class="ql-list" id="ql-list">
             <li><a class="ql-kakao" href="https://pf.kakao.com/_hxcnxin/chat" target="_blank" rel="noopener">💬 카카오톡 채널 문의</a></li>
             <li><a href="#family">클럽 소개 · 계열 팀</a></li>
             <li><a href="#oneday">원데이클래스</a></li>
@@ -1531,6 +1740,7 @@ a.disc-item:hover .disc-name { color: var(--gold-deep); }
             <li><a href="#uniform">유니폼 주문</a></li>
             <li><a href="#join">입단서 작성</a></li>
           </ul>
+          <button type="button" class="ql-more" id="ql-more" aria-expanded="false" aria-controls="ql-list">전체 바로가기 14개 보기 ▾</button>
         </aside>
       </div>
     </section>
@@ -1655,6 +1865,7 @@ a.disc-item:hover .disc-name { color: var(--gold-deep); }
           <p>퍽커스는 아이스하키를 사랑하는 성인들을 위해 설립된 맞춤형 하키 클럽입니다. 빙판 위를 가르는 스피드와 열정, 팀원들과의 끈끈한 유대감으로 일상의 스트레스를 날려 버리세요.</p>
           <p>초보자부터 경력자까지 실력에 상관없이 누구나 즐겁고 안전하게 퍽(Puck)을 다룰 수 있도록 기초부터 차근차근 지도합니다.</p>
         </div>
+        <button type="button" class="fold-btn" id="greeting-more" aria-expanded="false" aria-controls="greeting-body">더 보기 ▾</button>
       </div>
     </section>
 
@@ -1882,10 +2093,16 @@ a.disc-item:hover .disc-name { color: var(--gold-deep); }
   </div>
   <div class="section-container" style="padding-top:14px">
     <div class="anchor" id="training-schedule">
-      <h2 class="game-stats-title" style="margin-top:0">요일별 정규 훈련</h2>
-      <div class="week-grid" id="week-grid"></div>
-      <h2 class="game-stats-title" id="cal-title">월간 훈련 달력</h2>
+      <h2 class="game-stats-title" id="cal-title" style="margin-top:0">12월 일정</h2>
+      <div class="sch-summary" id="sch-summary"></div>
+      <div class="sch-notes-events">
+        <section class="sch-box notes" id="sch-notes" aria-label="12월 특이사항"></section>
+        <section class="sch-box events" id="sch-events" aria-label="12월 이벤트"></section>
+      </div>
+      <h2 class="game-stats-title" id="sch-cal-title">12월 달력 · 날짜를 누르면 그날 일정이 열려요</h2>
       <div class="cal-wrap" id="sch-calendar"></div>
+      <h2 class="game-stats-title">요일별 정규 훈련</h2>
+      <div class="week-grid" id="week-grid"></div>
       <div class="sch-board">
         <div class="sch-board-hd"><span id="sch-title">2026년 12월 훈련 일정</span><small id="sch-updated"></small></div>
         <div id="sch-list"></div>
@@ -2294,6 +2511,12 @@ a.disc-item:hover .disc-name { color: var(--gold-deep); }
   function todayKST() { return new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10); }
   function fmtDate(iso) { var p = iso.split('-'); return p[0] + '.' + p[1] + '.' + p[2]; }
   function safeUrl(u) { u = String(u || '').trim(); return /^https?:\/\//i.test(u) ? u : ''; }
+  function cleanSchedText(t) {
+    return String(t || '')
+      .replace(/기본기\s*off\s*\/?\s*on[\s-]*ice/ig, '기본기 수업')
+      .replace(/OFF-ICE\s*([0-9:~]+)\s*\/\s*ON-ICE\s*([0-9:~]+)/ig, '기본기 $1 · 팀 훈련 $2')
+      .replace(/\s+/g, ' ').trim();
+  }
 
   function loadJson(url) {
     return fetch(url, { cache: 'no-cache' }).then(function (r) {
@@ -2811,13 +3034,152 @@ a.disc-item:hover .disc-name { color: var(--gold-deep); }
   }
 
   /* ---------- 훈련 일정 ---------- */
+  function schedEventsOn(iso) {
+    var evs = (SCHEDULE && SCHEDULE.events) ? SCHEDULE.events : [];
+    return evs.filter(function (e) { return e.date === iso; });
+  }
+  function publicGamesOn(iso) {
+    if (!GAMES) return [];
+    return (GAMES.games || []).concat(GAMES.internalGames || []).filter(function (g) { return g.date === iso; });
+  }
+  function gameMediaLinksHtml(iso) {
+    var out = [];
+    publicGamesOn(iso).forEach(function (g) {
+      (g.drivePhotos || []).forEach(function (dp) {
+        var u = safeUrl(dp.url); if (!u) return;
+        out.push('<a class="game-link" href="' + esc(u) + '" target="_blank" rel="noopener">📁 드라이브 사진' + (g.drivePhotoCount ? ' ' + esc(g.drivePhotoCount) + '장' : '') + ' ↗</a>');
+      });
+      (g.youtube || []).forEach(function (y) {
+        var u = safeUrl(y.url); if (!u) return;
+        out.push('<a class="game-link yt" href="' + esc(u) + '" target="_blank" rel="noopener">' + ytIcon(y.kind) + ' ' + esc(y.label) + (y.duration ? ' <small>' + esc(y.duration) + '</small>' : '') + '</a>');
+      });
+      (g.instagram || []).forEach(function (x) {
+        var u = safeUrl(x.url); if (!u) return;
+        out.push('<a class="game-link" href="' + esc(u) + '" target="_blank" rel="noopener">📷 인스타 ' + esc(x.label) + '</a>');
+      });
+    });
+    return out.length ? '<div class="cal-detail-links">' + out.join('') + '</div>' : '';
+  }
+  function dayDetailHtml(iso) {
+    var y = +iso.slice(0, 4), m = +iso.slice(5, 7), d = +iso.slice(8, 10);
+    var dows = ['일', '월', '화', '수', '목', '금', '토'];
+    var dow = dows[new Date(y, m - 1, d).getDay()];
+    var evs = schedEventsOn(iso);
+    var trs = ((SCHEDULE && SCHEDULE.days) || []).filter(function (x) { return x.date === iso; });
+    if (evs.length) trs = [];
+    var items = [];
+    evs.forEach(function (ev) {
+      var gs = publicGamesOn(iso), g = null;
+      for (var i = 0; i < gs.length; i++) { if (ev.gameId && gs[i].id === ev.gameId) { g = gs[i]; break; } }
+      if (!g && gs.length) g = gs[0];
+      var scoreTxt = '';
+      if (g) {
+        if (g.scoreText) scoreTxt = g.scoreText;
+        else if (g.gf != null && g.ga != null) scoreTxt = g.gf + ' : ' + g.ga + (g.res ? ' ' + g.res : '');
+      }
+      if (!scoreTxt && ev.score) scoreTxt = ev.score;
+      if (!scoreTxt && ev.result) scoreTxt = ev.result;
+      items.push('<div class="cal-detail-item game">' +
+        '<div><span class="cdi-k">' + esc(ev.kind === '이벤트 경기' ? '이벤트 경기' : '경기') + '</span><b class="cdi-t">' + esc(ev.title || ev.kind || '경기') + '</b></div>' +
+        '<div class="cdi-m">' + (ev.opp ? 'vs ' + esc(ev.opp) + ' · ' : '') + esc(ev.time || '') + ' · ' + esc(ev.place || ev.venue || '') + '</div>' +
+        '<div class="cdi-m">' + (scoreTxt ? '결과 <span class="score">' + esc(scoreTxt) + '</span>' : '<span class="muted">점수·결과 미기재</span>') + '</div>' +
+        (ev.note ? '<div class="cal-detail-note">' + esc(ev.note) + '</div>' : '') +
+      '</div>');
+    });
+    trs.forEach(function (t) {
+      items.push('<div class="cal-detail-item">' +
+        '<div><span class="cdi-k">훈련</span><b class="cdi-t">' + esc(cleanSchedText(t.title || '훈련')) + '</b></div>' +
+        '<div class="cdi-m">' + esc(t.time || '') + ' · ' + esc(t.place || '') + '</div>' +
+      '</div>');
+    });
+    var links = gameMediaLinksHtml(iso);
+    var countTxt = items.length ? ('일정 ' + items.length + '개' + (links ? ' · 사진·영상 링크 있음' : '')) : '일정 0개';
+    return '<div class="cal-detail-hd"><b>' + m + '월 ' + d + '일 (' + dow + ')</b><span>' + countTxt + '</span></div>' +
+      (items.length ? items.join('') : '<div class="cal-detail-empty">등록된 일정·영상 없음</div>') +
+      links;
+  }
+  var SELECTED_CAL_DATE = null;
+  function renderCalendarDetail(iso) {
+    SELECTED_CAL_DATE = iso;
+    var box = $('cal-detail'); if (!box) return;
+    box.innerHTML = iso ? dayDetailHtml(iso) : '<div class="cal-detail-empty">날짜를 누르면 그날 일정·사진·영상이 여기에 표시됩니다.</div>';
+    var cells = document.querySelectorAll('#sch-calendar .cal-cell[data-date]');
+    for (var i = 0; i < cells.length; i++) cells[i].classList.toggle('sel', cells[i].getAttribute('data-date') === iso);
+  }
+  function renderScheduleSummary(days) {
+    var box = $('sch-summary'); if (!box) return;
+    var month = (SCHEDULE && SCHEDULE.month) ? SCHEDULE.month : todayKST().slice(0, 7);
+    var y = +month.slice(0, 4), m = +month.slice(5, 7);
+    var events = (SCHEDULE && SCHEDULE.events) ? SCHEDULE.events : [];
+    var wdOrder = ['월', '수', '토', '일'];
+    var pats = PUBLIC.trainingPattern || [];
+    var rows = wdOrder.map(function (wd) {
+      var list = days.filter(function (d) { return (d.weekday || isoDow(d.date)) === wd; });
+      if (!list.length) return '';
+      var p = pats.filter(function (x) { return x.weekday === wd; })[0] || {};
+      var first = list[0] || {};
+      var title = cleanSchedText(p.title || first.title || '훈련');
+      var time = p.time || first.time || '';
+      var place = p.place || first.place || '';
+      return '<div class="sch-wd"><div class="sw-d">' + wd + '요일<small>' + list.length + '회</small></div>' +
+        '<div class="sw-t">' + esc(title) + '</div><div class="sw-p">' + esc(time) + ' · ' + esc(place) + '</div></div>';
+    }).join('');
+    box.innerHTML = '<div class="sch-summary-hd"><h3>' + y + '년 ' + m + '월 일정 한눈에</h3>' +
+      '<div class="ss-count">총 <b>' + days.length + '일</b> 훈련' + (events.length ? ' · <b class="red">' + events.length + '일</b> 경기' : '') + '</div></div>' +
+      '<div class="sch-wd-grid">' + rows + '</div>';
+  }
+  function renderScheduleNotes() {
+    var box = $('sch-notes'); if (!box) return;
+    var notes = (SCHEDULE && SCHEDULE.specialNotes) ? SCHEDULE.specialNotes : [];
+    box.innerHTML = '<h3>📝 12월 특이사항</h3>' + (notes.length ? '<ul>' + notes.map(function (n) {
+      var dt = n.date ? fmtDate(n.date) + ' (' + isoDow(n.date) + ') ' : '';
+      return '<li>' + (dt ? '<b>' + esc(dt) + '</b> ' : '') + esc(n.text || '') + '</li>';
+    }).join('') + '</ul>' : '<div class="sch-empty">등록된 특이사항이 없습니다.</div>');
+  }
+  function renderScheduleEvents() {
+    var box = $('sch-events'); if (!box) return;
+    var events = (SCHEDULE && SCHEDULE.events) ? SCHEDULE.events.slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; }) : [];
+    var html = events.map(function (ev) {
+      var gs = publicGamesOn(ev.date), g = null;
+      for (var i = 0; i < gs.length; i++) { if (ev.gameId && gs[i].id === ev.gameId) { g = gs[i]; break; } }
+      if (!g && gs.length) g = gs[0];
+      var scoreTxt = '';
+      if (g) {
+        if (g.scoreText) scoreTxt = g.scoreText;
+        else if (g.gf != null && g.ga != null) scoreTxt = g.gf + ' : ' + g.ga + (g.res ? ' ' + g.res : '');
+      }
+      if (!scoreTxt && ev.score) scoreTxt = ev.score;
+      var links = [];
+      if (g) {
+        (g.drivePhotos || []).forEach(function (dp) {
+          var u = safeUrl(dp.url); if (!u) return;
+          links.push('<a class="game-link" href="' + esc(u) + '" target="_blank" rel="noopener">📁 드라이브 사진' + (g.drivePhotoCount ? ' ' + esc(g.drivePhotoCount) + '장' : '') + ' ↗</a>');
+        });
+        (g.youtube || []).forEach(function (y) {
+          var u = safeUrl(y.url); if (!u) return;
+          links.push('<a class="game-link yt" href="' + esc(u) + '" target="_blank" rel="noopener">' + ytIcon(y.kind) + ' ' + esc(y.label) + (y.duration ? ' <small>' + esc(y.duration) + '</small>' : '') + '</a>');
+        });
+        (g.instagram || []).forEach(function (x) {
+          var u = safeUrl(x.url); if (!u) return;
+          links.push('<a class="game-link" href="' + esc(u) + '" target="_blank" rel="noopener">📷 인스타 ' + esc(x.label) + '</a>');
+        });
+      }
+      return '<div class="sch-event"><div class="se-top"><span class="se-date">' + esc(fmtDate(ev.date)) + ' (' + esc(isoDow(ev.date)) + ')</span><span class="se-kind">' + esc(ev.kind || '경기') + '</span></div>' +
+        '<div class="se-title">' + esc(ev.title || '') + '</div>' +
+        '<div class="se-meta">' + (ev.opp ? 'vs ' + esc(ev.opp) + ' · ' : '') + esc(ev.time || '') + ' · ' + esc(ev.place || ev.venue || '') +
+        (scoreTxt ? ' · <span class="se-score">' + esc(scoreTxt) + '</span>' : ' · <span class="muted">점수·결과 미기재</span>') + '</div>' +
+        (links.length ? '<div class="cal-detail-links">' + links.join('') + '</div>' : '') +
+      '</div>';
+    }).join('');
+    box.innerHTML = '<h3>🏒 12월 이벤트</h3>' + (html || '<div class="sch-empty">등록된 이벤트가 없습니다.</div>');
+  }
   function renderTraining() {
     $('week-grid').innerHTML = (PUBLIC.trainingPattern || []).map(function (w) {
       return '<div class="week-card">' +
-        '<div class="week-hd"><span class="week-day">' + esc(w.weekday) + '</span><b>' + esc(w.title || '정규 훈련') + '</b></div>' +
+        '<div class="week-hd"><span class="week-day">' + esc(w.weekday) + '</span><b>' + esc(cleanSchedText(w.title || '정규 훈련')) + '</b></div>' +
         '<div class="week-time">' + esc(w.time) + '</div>' +
         '<div class="week-place">' + esc(w.place) + '</div>' +
-        '<div class="week-desc">' + esc(w.desc || '') + '</div>' +
+        '<div class="week-desc">' + esc(cleanSchedText(w.desc || '')) + '</div>' +
       '</div>';
     }).join('');
 
@@ -2830,12 +3192,15 @@ a.disc-item:hover .disc-name { color: var(--gold-deep); }
       var cls = d.date === today ? ' today' : (d.date > today ? ' upcoming' : '');
       return '<div class="sch-row' + cls + '">' +
         '<div class="d">' + esc(fmtDate(d.date)) + '<small>(' + esc(d.weekday || isoDow(d.date)) + ')</small>' + (d.date === today ? '<span class="today-tag">오늘</span>' : '') + '</div>' +
-        '<div class="t">' + esc(d.title || '훈련') + '</div>' +
+        '<div class="t">' + esc(cleanSchedText(d.title || '훈련')) + '</div>' +
         '<div class="tm">' + esc(d.time || '') + '</div>' +
         '<div class="pl">' + esc(d.place || '') + '</div>' +
       '</div>';
     }).join('');
     if (!days.length) $('sch-list').innerHTML = '<div class="sch-row"><div class="t">등록된 일정이 없습니다.</div></div>';
+    renderScheduleSummary(days);
+    renderScheduleNotes();
+    renderScheduleEvents();
     renderCalendar(days);
   }
 
@@ -3634,6 +3999,13 @@ a.disc-item:hover .disc-name { color: var(--gold-deep); }
     if (b) { e.preventDefault(); copyText(b.getAttribute('data-copy'), b); }
     var rm = e.target.closest ? e.target.closest('#reviews-more') : null;
     if (rm) { e.preventDefault(); renderReviews(!REVIEWS_EXPANDED); }
+    var cc = e.target.closest ? e.target.closest('#sch-calendar .cal-cell[data-date]') : null;
+    if (cc) { renderCalendarDetail(cc.getAttribute('data-date')); }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    var cc = e.target.closest ? e.target.closest('#sch-calendar .cal-cell[data-date]') : null;
+    if (cc) { e.preventDefault(); renderCalendarDetail(cc.getAttribute('data-date')); }
   });
 
   /* ---------- 2026-12-22: 주장단(C/A) · 감독 · 선수 프로필 상세 · 공개 달력 ---------- */
@@ -3832,24 +4204,37 @@ a.disc-item:hover .disc-name { color: var(--gold-deep); }
     for (var dnum = 1; dnum <= lastDay; dnum++) {
       var iso = y + '-' + pad(m) + '-' + pad(dnum);
       var dow = new Date(y, m - 1, dnum).getDay();
-      var cls = 'cal-cell' + (dow === 0 ? ' sun' : (dow === 6 ? ' sat' : '')) + (iso === today ? ' today' : '') + (iso < today ? ' past' : '');
-      var evs = (byDate[iso] || []).map(function (e) {
-        var type = e.type === 'game' ? 'game' : 'training';
-        var lbl = type === 'game' ? '경기' : '훈련';
-        return '<span class="cal-ev ' + type + '" data-type="' + type + '" title="' + esc((e.title || lbl) + ' ' + (e.time || '') + ' ' + (e.place || '')) + '">' +
-          '<span class="t">' + esc(e.time ? String(e.time).split('–')[0] : lbl) + '</span>' +
-          '<span class="lbl">' + esc(e.title || lbl) + '</span>' +
-          '<span class="p">' + esc(e.place || '') + '</span></span>';
-      }).join('');
-      cells.push('<div class="' + cls + '" data-date="' + iso + '"><div class="cal-day">' + dnum + (iso === today ? '<span class="today-tag">오늘</span>' : '') + '</div>' + evs + '</div>');
+      var dayEvs = schedEventsOn(iso);
+      var hasGame = dayEvs.length > 0;
+      var hasTrain = (byDate[iso] || []).length > 0;
+      var cls = 'cal-cell' + (dow === 0 ? ' sun' : (dow === 6 ? ' sat' : '')) + (iso === today ? ' today' : '') + (iso < today ? ' past' : '') + (hasGame ? ' game-day' : '');
+      var evs = '';
+      dayEvs.forEach(function (ev) {
+        var lbl = ev.kind || '경기';
+        evs += '<span class="cal-ev game" data-type="game" title="' + esc((ev.title || lbl) + ' ' + (ev.time || '') + ' ' + (ev.place || '')) + '">' +
+          '<span class="t">경기</span><span class="lbl">' + esc(ev.title || lbl) + '</span><span class="p">' + esc(ev.place || '') + '</span></span>';
+      });
+      if (!hasGame) {
+        evs += (byDate[iso] || []).map(function (e) {
+          var type = e.type === 'game' ? 'game' : 'training';
+          var lbl = type === 'game' ? '경기' : '훈련';
+          return '<span class="cal-ev ' + type + '" data-type="' + type + '" title="' + esc((e.title || lbl) + ' ' + (e.time || '') + ' ' + (e.place || '')) + '">' +
+            '<span class="t">' + esc(e.time ? String(e.time).split('–')[0] : lbl) + '</span>' +
+            '<span class="lbl">' + esc(cleanSchedText(e.title || lbl)) + '</span>' +
+            '<span class="p">' + esc(e.place || '') + '</span></span>';
+        }).join('');
+      }
+      var aria = m + '월 ' + dnum + '일 ' + DOW[dow] + '요일 · ' + (hasGame ? '경기 ' + dayEvs.length + '개' : (hasTrain ? '훈련' : '일정 없음')) + ' · 눌러서 자세히 보기';
+      cells.push('<div class="' + cls + '" data-date="' + iso + '" role="button" tabindex="0" aria-label="' + esc(aria) + '"><div class="cal-day">' + dnum + (iso === today ? '<span class="today-tag">오늘</span>' : '') + '</div>' + evs + '</div>');
     }
     var tail = (7 - ((startDow + lastDay) % 7)) % 7;
     for (var k = 0; k < tail; k++) cells.push('<div class="cal-cell out" aria-hidden="true"></div>');
-    var n = (days || []).filter(function (d) { return (d.type || 'training') === 'training'; }).length;
-    var gcount = (days || []).filter(function (d) { return d.type === 'game'; }).length;
-    box.innerHTML = '<div class="cal-hd"><b>' + y + '.' + pad(m) + ' TRAINING CALENDAR</b><small>' + y + '년 ' + m + '월 · 훈련 ' + n + '일' + (gcount ? ' · 경기 ' + gcount + '일' : '') + '</small></div>' +
+    var evCount = ((SCHEDULE && SCHEDULE.events) || []).length;
+    box.innerHTML = '<div class="cal-hd"><b>' + y + '.' + pad(m) + ' CALENDAR</b><small>' + y + '년 ' + m + '월 · 훈련 ' + (days || []).length + '일' + (evCount ? ' · 경기 ' + evCount + '일' : '') + '</small></div>' +
       '<div class="cal-grid">' + DOW.map(function (w, i) { return '<div class="cal-dow' + (i === 0 ? ' sun' : (i === 6 ? ' sat' : '')) + '">' + w + '</div>'; }).join('') + cells.join('') + '</div>' +
-      '<div class="cal-legend"><span><i class="lg-train"></i>정규 훈련 · 기본기 수업</span><span><i class="lg-game"></i>경기 (추후 일정 추가)</span><span><i class="lg-today"></i>오늘</span><span>날짜별 개인 정보는 표시하지 않습니다.</span></div>';
+      '<div class="cal-legend"><span><i class="lg-train"></i>훈련</span><span><i class="lg-game-day"></i>경기 있는 날</span><span><i class="lg-today"></i>오늘</span><span>날짜를 누르면 그날 일정·사진·영상이 열립니다.</span></div>' +
+      '<div class="cal-detail" id="cal-detail" aria-live="polite"></div>';
+    renderCalendarDetail(SELECTED_CAL_DATE && SELECTED_CAL_DATE.indexOf(y + '-' + pad(m)) === 0 ? SELECTED_CAL_DATE : null);
   }
 
   /* ---------- boot ---------- */
@@ -3955,6 +4340,29 @@ a.disc-item:hover .disc-name { color: var(--gold-deep); }
     applySubAnchor();
     if (tries > 40 || lastScrolled === raw) clearInterval(timer);
   }, 150);
+})();
+</script>
+
+<script>
+/* ---------- 모바일 간략화: Quick Links 더 보기 · 환영 인사 더 보기 ---------- */
+(function () {
+  'use strict';
+  var ql = document.getElementById('ql-more');
+  if (ql) ql.addEventListener('click', function () {
+    var box = ql.closest('.quick-links');
+    if (!box) return;
+    var open = box.classList.toggle('expanded');
+    ql.setAttribute('aria-expanded', open ? 'true' : 'false');
+    ql.textContent = open ? '바로가기 접기 ▴' : '전체 바로가기 14개 보기 ▾';
+  });
+  var gm = document.getElementById('greeting-more');
+  if (gm) gm.addEventListener('click', function () {
+    var box = gm.closest('.about-band');
+    if (!box) return;
+    var open = box.classList.toggle('fold-open');
+    gm.setAttribute('aria-expanded', open ? 'true' : 'false');
+    gm.textContent = open ? '접기 ▴' : '더 보기 ▾';
+  });
 })();
 </script>
 
