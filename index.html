@@ -1137,6 +1137,7 @@ a.disc-item:hover .disc-name { color: var(--gold-deep); }
 .fam-hero .kicker { color: var(--gold); }
 .fam-hero h2 { margin: 10px 0 10px; font-size: clamp(24px, 3.2vw, 36px); font-weight: 900; line-height: 1.28; }
 .fam-hero p { margin: 0; color: #DCE4F0; font-size: 14px; line-height: 1.8; max-width: 880px; }
+.fam-hero p + p { margin-top: 8px; }
 .fam-numbers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 18px; }
 .fam-numbers > div { background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .18); border-top: 3px solid var(--gold); padding: 10px 12px; }
 .fam-numbers b { display: block; font-family: var(--cond); font-size: 26px; color: var(--gold); font-weight: 600; line-height: 1.15; }
@@ -1151,6 +1152,9 @@ a.disc-item:hover .disc-name { color: var(--gold-deep); }
 .fam-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .fam-media.logo { background: #10161f; }
 .fam-media.logo img { object-fit: contain; padding: 10px; max-height: 168px; }
+.fam-media.marina-photo img { object-position: center 45%; }
+.fam-media .fam-mark-badge { position: absolute; right: 9px; bottom: 9px; width: 48px; height: 48px; border-radius: 50%; overflow: hidden; border: 2px solid var(--gold); background: #10161f; box-shadow: 0 2px 8px rgba(2, 19, 43, .4); display: block; }
+.fam-media .fam-mark-badge img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .fam-body { padding: 12px 14px 10px; display: flex; flex-direction: column; gap: 3px; flex: 1; }
 .fam-tag { display: inline-block; align-self: flex-start; background: var(--gold); color: #041E42; font-family: var(--cond); font-size: 12px; font-weight: 700; letter-spacing: .08em; padding: 2px 7px; }
 .fam-body h3 { margin: 3px 0 0; font-size: 20px; font-weight: 900; color: #0B2A55; }
@@ -1526,25 +1530,26 @@ a.disc-item:hover .disc-name { color: var(--gold-deep); }
 <section class="view" data-view="family" id="view-family">
   <div class="view-head">
     <a class="back-link" href="#home">← 홈으로</a>
-    <div class="view-head-t">클럽 소개 · 계열 팀 <small>ABOUT · FAMILY TEAMS</small></div>
+    <div class="view-head-t">클럽 소개 <small>ABOUT · FAMILY TEAMS</small></div>
   </div>
   <div class="section-container" style="padding-top:14px">
     <div class="fam-hero">
       <span class="kicker">ABOUT BUSAN PUCKERS</span>
       <h2>빙판 위에서 시작된 인연은,<br>어른이 되어서도 이어집니다.</h2>
-      <p>퍽커스는 부산마리나 아이스하키의 성인 팀이자, 중학생 팀 브레이커스와 같은 계열입니다. 부산에서 어릴 때부터 운동하던 친구들이 성인이 되어 다시 빙판에 모여, 부산에서 더 재밌게 아이스하키를 즐길 수 있는 환경을 함께 만들어 가고 있습니다.</p>
+      <p>부산에서 어릴 때부터 빙판을 달려온 흐름이 성인까지 자연스럽게 이어지며, 즐거운 아이스하키 문화를 함께 만들어 가고 있습니다. 어린 선수들이 빙판 위에서 하키를 즐겁게 배우고, 그 마음이 퍽커스까지 이어집니다.</p>
+      <p>부산의 아이스하키 문화를 조금 더 키워 가고 싶다는 마음으로 모였습니다. 어릴 때부터 오래 타 온 친구도, 아이스하키가 처음인 입문자도 부담 없이 편하게 함께할 수 있습니다. 서로의 속도에 맞춰 가르쳐 주고 배우며, 모두가 잘 어우러져 즐기는 팀입니다.</p>
       <div class="fam-numbers">
         <div><b>2017.01</b><span>창단</span></div>
         <div><b>45<small>명</small></b><span>활동 회원 (2026.12)</span></div>
-        <div><b>22.3 → 32.3<small>명</small></b><span>월평균 활동 인원 (2025 하반기 → 2026)</span></div>
-        <div><b>24<small>경기</small></b><span>대외 경기 기록 (2025~2026)</span></div>
+        <div><b>누구나 함께</b><span>초보부터 경력자까지 · 점점 성장하는 퍽커스</span></div>
+        <div><b>꾸준히 성장</b><span>함께하는 사람이 꾸준히 늘고 있어요</span></div>
       </div>
     </div>
 
-    <!-- 한 계열 구조: 부산마리나 → 부산 브레이커스 → 부산 퍽커스 -->
-    <div class="fam-flow" aria-label="부산마리나 · 브레이커스 · 퍽커스 계열 구조">
+    <!-- 같은 빙판에서 이어지는 팀 흐름: 부산마리나 → 부산 브레이커스 → 부산 퍽커스 -->
+    <div class="fam-flow" aria-label="부산마리나 · 브레이커스 · 퍽커스 팀 소개">
       <article class="fam-card marina">
-        <div class="fam-media logo"><img src="assets/family/marina-mark.webp" alt="부산마리나 아이스하키 팀마크" loading="lazy"></div>
+        <div class="fam-media marina-photo"><img src="assets/family/marina-team.webp" alt="부산마리나 아이스하키 유치부·초등부 선수단 단체 사진" loading="lazy"><span class="fam-mark-badge"><img src="assets/family/marina-mark.webp" alt="부산마리나 팀마크"></span></div>
         <div class="fam-body">
           <span class="fam-tag">유치부 · 초등부</span>
           <h3>부산마리나</h3>
@@ -1562,7 +1567,7 @@ a.disc-item:hover .disc-name { color: var(--gold-deep); }
           <span class="en">BUSAN BREAKERS</span>
           <p>마리나와 동성초 등 부산에서 하키를 해 온 중학생 팀. 퍽커스의 뿌리이자, 퍽커스가 늘 힘을 보태는 다음 세대입니다.</p>
         </div>
-        <div class="fam-links"><span class="game-link" style="cursor:default">🏒 중등부 · 부산 브레이커스</span></div>
+        <div class="fam-links"><span class="game-link" style="cursor:default">🏒 중등부 · 부산 브레이커스</span><a class="game-link" href="https://www.instagram.com/busanmarina_icehockey/" target="_blank" rel="noopener">📷 부산마리나 인스타그램 ↗</a></div>
       </article>
       <div class="fam-chev" aria-hidden="true"><svg viewBox="0 0 94 44"><path d="M0 0h12l22 22-22 22H0l22-22Z" fill="currentColor"/><path d="M30 0h12l22 22-22 22H30l22-22Z" fill="currentColor"/><path d="M60 0h12l22 22-22 22H60l22-22Z" fill="currentColor"/></svg></div>
       <article class="fam-card puckers">
@@ -1591,26 +1596,26 @@ a.disc-item:hover .disc-name { color: var(--gold-deep); }
         </div>
       </div>
       <aside class="fam-growth" aria-label="퍽커스 회원 성장">
-        <h3>함께하는 사람이 계속 늘고 있습니다</h3>
-        <p class="fg-note">출처: 운영현황 요약 (2026-12-22 기준) · 활동 회원 45명은 공개 로스터 기준</p>
+        <h3>함께하는 사람이 해마다 늘고 있어요</h3>
+        <p class="fg-note">처음 오신 분도, 오래 함께한 분도 모두 환영합니다 · 2026-12-22 기준</p>
         <div class="bar-row">
-          <div class="bar-label"><span>2025년 하반기 (7~12월)</span><span>월평균 22.3명 · 최대 28명</span></div>
+          <div class="bar-label"><span>2025년 하반기</span><span>한 달 평균 20명 이상</span></div>
           <div class="bar-track"><div class="bar-fill" style="width:55.8%"></div></div>
         </div>
         <div class="bar-row">
-          <div class="bar-label"><span>2026년 (1~12월)</span><span>월평균 32.3명 · 최대 40명</span></div>
+          <div class="bar-label"><span>2026년</span><span>한 달 평균 30명 이상</span></div>
           <div class="bar-track"><div class="bar-fill gold" style="width:80.8%"></div></div>
         </div>
         <div class="bar-row">
-          <div class="bar-label"><span>현재 활동 회원 (2026.12)</span><span>45명</span></div>
+          <div class="bar-label"><span>지금 (2026.12)</span><span>활동 회원 45명</span></div>
           <div class="bar-track"><div class="bar-fill" style="width:100%"></div></div>
         </div>
-        <p class="pnote">막대 길이는 2026년 최대 인원(40명)을 기준으로 비교했습니다. 2025년은 7월부터 기록이 있어 하반기 6개월 평균입니다.</p>
+        <p class="pnote">처음에는 적어도 괜찮아요. 함께하는 사람이 꾸준히 늘고 있습니다. 막대 길이는 2025년 하반기·2026년의 한 달 평균 인원을 2026년에 가장 많이 함께한 달(40명) 기준으로 비교했어요.</p>
       </aside>
     </div>
 
     <!-- 공식 팀 사진 (Google Drive 「부산 퍽커스 사진」 원본) -->
-    <div class="player-sec-hd"><h3>계열 팀 사진</h3><small>Google Drive · 부산 퍽커스 사진</small></div>
+    <div class="player-sec-hd"><h3>함께하는 팀 사진</h3><small>Google Drive · 부산 퍽커스 사진</small></div>
     <div class="fam-photos">
       <figure class="fam-photo"><img src="assets/family/marina-team.webp" alt="부산마리나 아이스하키 단체 사진 (2024)" loading="lazy"><figcaption>부산마리나 단체 · 2024 마리나 프로필 사진</figcaption></figure>
       <figure class="fam-photo"><img src="assets/family/marina-team-2023.webp" alt="부산마리나 아이스하키 단체 사진 (2023)" loading="lazy"><figcaption>부산마리나 단체 · 2023 마리나 단체사진</figcaption></figure>
@@ -1631,8 +1636,9 @@ a.disc-item:hover .disc-name { color: var(--gold-deep); }
     <div class="roster-wrapper anchor" id="about-roster">
       <div class="roster-header-text" id="roster-header">PUCKERS ROSTER</div>
       <div class="roster-white-box">
-        <div id="captains-strip"></div>
         <div id="coach-strip"></div>
+        <div id="playing-coach-strip"></div>
+        <div id="captains-strip"></div>
         <div class="roster-pos-list" id="roster-grid-container"></div>
         <div class="roster-placeholder hidden" id="roster-placeholder">
           <b>선수단 명단은 준비 중입니다</b>
@@ -2123,7 +2129,7 @@ a.disc-item:hover .disc-name { color: var(--gold-deep); }
       ph.classList.add('hidden');
       $('roster-header').textContent = 'PUCKERS ROSTER (' + r.players.length + ')';
       if (suf) suf.textContent = (r.month ? r.month.slice(0, 4) + '년 ' + (+r.month.slice(5, 7)) + '월 기준 · ' : '') + r.players.length + '명';
-      if (basis) basis.textContent = (r.basis || '활동 회원 전체 기준(탈퇴·휴식 제외)') + (r.updatedAt ? ' · 기준일 ' + r.updatedAt : '');
+      if (basis) basis.textContent = (r.basis || '활동 회원 전체 기준') + (r.updatedAt ? ' · 기준일 ' + r.updatedAt : '');
       /* 포지션별 섹션: GOALIE(골리) → DEFENSE(디펜스) → FORWARD(포워드). 번호 없는 선수는 0번 표시. */
       var ROSTER_POS = [
         { key: 'G', en: 'GOALIE', ko: '골리' },
@@ -3005,20 +3011,8 @@ a.disc-item:hover .disc-name { color: var(--gold-deep); }
     } catch (e) {}
   }
   function renderRosterLeaders() {
-    var capBox = $('captains-strip'), coachBox = $('coach-strip');
+    var capBox = $('captains-strip'), coachBox = $('coach-strip'), pcBox = $('playing-coach-strip');
     if (!PLAYERS) return;
-    var caps = PLAYERS.captains || [];
-    if (capBox && caps.length) {
-      capBox.innerHTML = '<div class="lead-strip"><div class="lead-strip-hd"><b>CAPTAINS</b><span>주장단 · C 주장 / A 부주장</span></div><div class="lead-strip-body"><div class="lead-grid">' + caps.map(function (c) {
-        var rb = roleBadgeOf(c.role) || { cls: '', letter: '', label: c.role || '선수' };
-        var img = photoUrl(c.photo) || 'assets/puckers-badge.jpg';
-        return '<a class="lead-card" href="#player/' + encodeURIComponent(c.id) + '" data-captain="' + esc(c.name) + '">' +
-          '<span class="lead-avatar"><img src="' + esc(img) + '" alt="' + esc(c.name) + '" loading="lazy"><span class="role-badge ' + rb.cls + '" title="' + esc(rb.label) + '">' + rb.letter + '</span></span>' +
-          '<span class="lead-card-info"><span class="lead-card-name">' + esc(c.name) + ((c.status && c.status !== '활동') ? '<span class="lead-card-status">' + esc(c.statusNote || c.status) + '</span>' : '') + '</span>' +
-          '<span class="lead-card-role">' + esc(rb.label) + ' · ' + rb.letter + '</span>' +
-          '<span class="lead-card-num">#' + esc(c.back) + '</span></span></a>';
-      }).join('') + '</div></div></div>';
-    } else if (capBox) capBox.innerHTML = '';
     var hc = PLAYERS.headCoach;
     if (coachBox && hc) {
       coachBox.innerHTML = '<div class="lead-strip"><div class="lead-strip-hd"><b>HEAD COACH</b><span>감독 · 부산마리나 아이스하키</span></div><div class="lead-strip-body"><div class="coach-grid">' +
@@ -3027,6 +3021,32 @@ a.disc-item:hover .disc-name { color: var(--gold-deep); }
         '<span class="lead-card-info"><span class="lead-card-name">' + esc(hc.name) + '</span><span class="lead-card-role">' + esc(hc.roleKo) + ' · ' + esc(hc.role) + '</span><span class="lead-card-num">프로필 · 확인된 경력 보기 →</span></span></a>' +
         '</div></div></div>';
     } else if (coachBox) coachBox.innerHTML = '';
+    /* 플레잉 코치 — 김종현 → 강준혁 → 이세민 순서 (id·등번호·사진은 public_players.json 그대로) */
+    var pcNames = ['김종현', '강준혁', '이세민'];
+    var pcList = (PLAYERS.players || []).filter(function (p) { return pcNames.indexOf(p.name) !== -1; });
+    pcList.sort(function (a, b) { return pcNames.indexOf(a.name) - pcNames.indexOf(b.name); });
+    if (pcBox && pcList.length) {
+      pcBox.innerHTML = '<div class="lead-strip"><div class="lead-strip-hd"><b>PLAYING COACH</b><span>플레잉 코치</span></div><div class="lead-strip-body"><div class="lead-grid">' + pcList.map(function (p) {
+        var img = photoUrl(p.photo) || 'assets/puckers-badge.jpg';
+        return '<a class="lead-card" href="#player/' + encodeURIComponent(p.id) + '" data-playing-coach="' + esc(p.name) + '">' +
+          '<span class="lead-avatar"><img src="' + esc(img) + '" alt="' + esc(p.name) + '" loading="lazy"><span class="role-badge coach" title="플레잉 코치">PC</span></span>' +
+          '<span class="lead-card-info"><span class="lead-card-name">' + esc(p.name) + '</span>' +
+          '<span class="lead-card-role">플레잉 코치</span>' +
+          '<span class="lead-card-num">#' + esc(p.back) + '</span></span></a>';
+      }).join('') + '</div></div></div>';
+    } else if (pcBox) pcBox.innerHTML = '';
+    var caps = PLAYERS.captains || [];
+    if (capBox && caps.length) {
+      capBox.innerHTML = '<div class="lead-strip"><div class="lead-strip-hd"><b>CAPTAINS</b><span>주장단 · C 주장 / A 부주장</span></div><div class="lead-strip-body"><div class="lead-grid">' + caps.map(function (c) {
+        var rb = roleBadgeOf(c.role) || { cls: '', letter: '', label: c.role || '선수' };
+        var img = photoUrl(c.photo) || 'assets/puckers-badge.jpg';
+        return '<a class="lead-card" href="#player/' + encodeURIComponent(c.id) + '" data-captain="' + esc(c.name) + '">' +
+          '<span class="lead-avatar"><img src="' + esc(img) + '" alt="' + esc(c.name) + '" loading="lazy"><span class="role-badge ' + rb.cls + '" title="' + esc(rb.label) + '">' + rb.letter + '</span></span>' +
+          '<span class="lead-card-info"><span class="lead-card-name">' + esc(c.name) + '</span>' +
+          '<span class="lead-card-role">' + esc(rb.label) + ' · ' + rb.letter + '</span>' +
+          '<span class="lead-card-num">#' + esc(c.back) + '</span></span></a>';
+      }).join('') + '</div></div></div>';
+    } else if (capBox) capBox.innerHTML = '';
   }
   function playerAvatarHtml(p) {
     var img = photoUrl(p.photo) || 'assets/puckers-badge.jpg';
@@ -3053,7 +3073,6 @@ a.disc-item:hover .disc-name { color: var(--gold-deep); }
         '<h2 class="player-hero-name">' + esc(p.name) + (rb ? '<span class="role-chip ' + rb.cls + '" title="' + rb.label + '">' + rb.letter + '</span><span class="player-hero-role">' + rb.label + '</span>' : '') + '</h2>' +
         '<div class="player-hero-num">#' + esc(p.back) + '</div>' +
         '<div class="player-hero-meta">' +
-          ((p.status && p.status !== '활동') ? '<span class="gold">' + esc(p.statusNote || p.status) + '</span>' : '<span class="gold">활동 회원</span>') +
           '<span>부산 퍽커스 아이스하키</span>' +
         '</div>' +
       '</div></div>';
