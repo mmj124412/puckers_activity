@@ -412,6 +412,15 @@ footer.site-footer .copy { margin-top: 12px; font-size: 11.5px; color: #6F7783; 
 .roster-wrapper { background: #041E42; padding: clamp(18px, 3vw, 34px); border-left: 6px solid var(--gold); }
 .roster-header-text { font-family: var(--display); font-style: italic; color: var(--gold); font-size: clamp(23px, 2.9vw, 34px); font-weight: 700; letter-spacing: .05em; margin-bottom: 14px; }
 .roster-white-box { background: #fff; padding: clamp(16px, 3vw, 32px); }
+.roster-pos-list { display: block; }
+.roster-pos { margin: 0 0 26px; }
+.roster-pos:last-child { margin-bottom: 0; }
+.roster-pos-head { display: flex; align-items: center; gap: 10px; background: #041E42; border-left: 5px solid var(--gold); padding: 10px 14px; margin-bottom: 18px; }
+.roster-pos-en { font-family: var(--cond2); font-style: italic; font-weight: 700; font-size: clamp(20px, 2.4vw, 28px); letter-spacing: .07em; color: var(--gold); line-height: 1; text-transform: uppercase; }
+.roster-pos-dot { color: #fff; font-weight: 900; font-size: 13px; line-height: 1; opacity: .85; }
+.roster-pos-ko { font-size: 14.5px; font-weight: 900; color: #fff; letter-spacing: .02em; line-height: 1; }
+.roster-pos-count { margin-left: auto; display: inline-flex; align-items: baseline; gap: 2px; background: var(--gold); color: #041E42; font-family: var(--cond); font-size: 19px; font-weight: 700; line-height: 1; padding: 5px 10px; white-space: nowrap; }
+.roster-pos-count small { font-family: "Inter", "Noto Sans KR", sans-serif; font-size: 11px; font-weight: 800; letter-spacing: 0; }
 .roster-disc-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 22px 10px; }
 .disc-item { text-align: center; }
 .disc-avatar { position: relative; width: 88px; height: 88px; margin: 0 auto 8px; }
@@ -933,6 +942,11 @@ footer.site-footer .copy { margin-top: 12px; font-size: 11.5px; color: #6F7783; 
 }
 @media (max-width: 560px) {
   .roster-disc-grid { grid-template-columns: repeat(3, 1fr); }
+  .roster-pos { margin-bottom: 20px; }
+  .roster-pos-head { padding: 8px 10px; gap: 7px; margin-bottom: 14px; }
+  .roster-pos-en { font-size: 20px; }
+  .roster-pos-ko { font-size: 12.5px; }
+  .roster-pos-count { font-size: 16px; padding: 4px 8px; }
   .week-grid { grid-template-columns: 1fr; }
   .uniform-spec { grid-template-columns: 1fr; }
   .facility-buttons { flex-direction: column; }
@@ -1246,7 +1260,7 @@ footer.site-footer .copy { margin-top: 12px; font-size: 11.5px; color: #6F7783; 
     <div class="roster-wrapper anchor" id="about-roster">
       <div class="roster-header-text" id="roster-header">PUCKERS ROSTER</div>
       <div class="roster-white-box">
-        <div class="roster-disc-grid" id="roster-grid-container"></div>
+        <div class="roster-pos-list" id="roster-grid-container"></div>
         <div class="roster-placeholder hidden" id="roster-placeholder">
           <b>선수단 명단은 준비 중입니다</b>
           <span id="roster-note">선수단 명단은 공개 여부 확인 후 공개됩니다.</span>
@@ -1681,20 +1695,45 @@ footer.site-footer .copy { margin-top: 12px; font-size: 11.5px; color: #6F7783; 
       $('roster-header').textContent = 'PUCKERS ROSTER (' + r.players.length + ')';
       if (suf) suf.textContent = (r.month ? r.month.slice(0, 4) + '년 ' + (+r.month.slice(5, 7)) + '월 기준 · ' : '') + r.players.length + '명';
       if (basis) basis.textContent = (r.basis || '활동 회원 전체 기준(탈퇴·휴식 제외)') + (r.updatedAt ? ' · 기준일 ' + r.updatedAt : '');
-      var players = r.players.slice().sort(function (a, b) {
-        var an = (a.back == null) ? 1 : 0, bn = (b.back == null) ? 1 : 0;
-        if (an !== bn) return an - bn;
-        if ((a.back || 0) !== (b.back || 0)) return (a.back || 0) - (b.back || 0);
-        return String(a.name).localeCompare(String(b.name), 'ko');
+      /* 포지션별 섹션: GOALIE(골리) → DEFENSE(디펜스) → FORWARD(포워드). 번호 없는 선수는 0번 표시. */
+      var ROSTER_POS = [
+        { key: 'G', en: 'GOALIE', ko: '골리' },
+        { key: 'D', en: 'DEFENSE', ko: '디펜스' },
+        { key: 'F', en: 'FORWARD', ko: '포워드' }
+      ];
+      function rosterBack(p) { return (p.back === null || p.back === undefined || p.back === '') ? 0 : p.back; }
+      function sortRoster(list) {
+        return list.slice().sort(function (a, b) {
+          var an = rosterBack(a) || 9999, bn = rosterBack(b) || 9999; /* 0번(번호 없음)은 맨 뒤 */
+          if (an !== bn) return an - bn;
+          return String(a.name).localeCompare(String(b.name), 'ko');
+        });
+      }
+      var groups = { G: [], D: [], F: [] };
+      r.players.forEach(function (p) {
+        var k = (p.pos === 'G' || p.pos === 'D') ? p.pos : 'F';
+        groups[k].push(p);
       });
-      box.innerHTML = players.map(function (p) {
-        var img = photoUrl(p.photo) || 'assets/puckers-badge.jpg';
-        return '<div class="disc-item" data-player="' + esc(p.name) + '">' +
-          '<div class="disc-avatar"><img src="' + esc(img) + '" onerror="this.onerror=null;this.src=\'assets/puckers-badge.jpg\'" alt="' + esc(p.name) + '" loading="lazy">' +
-          (p.back != null ? '<span class="disc-num">' + esc(p.back) + '</span>' : '') +
+      box.innerHTML = ROSTER_POS.map(function (sec) {
+        var list = sortRoster(groups[sec.key]);
+        if (!list.length) return '';
+        return '<section class="roster-pos" data-pos="' + sec.key + '">' +
+          '<div class="roster-pos-head">' +
+            '<span class="roster-pos-en">' + sec.en + '</span>' +
+            '<span class="roster-pos-dot">·</span>' +
+            '<span class="roster-pos-ko">' + sec.ko + '</span>' +
+            '<span class="roster-pos-count">' + list.length + '<small>명</small></span>' +
           '</div>' +
-          '<div class="disc-name">' + esc(p.name) + '</div>' +
-        '</div>';
+          '<div class="roster-disc-grid">' + list.map(function (p) {
+            var img = photoUrl(p.photo) || 'assets/puckers-badge.jpg';
+            return '<div class="disc-item" data-player="' + esc(p.name) + '">' +
+              '<div class="disc-avatar"><img src="' + esc(img) + '" onerror="this.onerror=null;this.src=\'assets/puckers-badge.jpg\'" alt="' + esc(p.name) + '" loading="lazy">' +
+              '<span class="disc-num">' + esc(rosterBack(p)) + '</span>' +
+              '</div>' +
+              '<div class="disc-name">' + esc(p.name) + '</div>' +
+            '</div>';
+          }).join('') + '</div>' +
+        '</section>';
       }).join('');
     } else {
       box.classList.add('hidden');

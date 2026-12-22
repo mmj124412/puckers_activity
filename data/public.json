@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-21",
+ "updatedAt": "2026-12-22",
  "club": {
   "name": "부산 퍽커스 아이스하키",
   "short": "PUCKERS",
@@ -14,7 +14,7 @@
   "published": true,
   "month": "2026-12",
   "basis": "활동 회원 전체 기준(탈퇴·휴식 제외)",
-  "updatedAt": "2026-12-21",
+  "updatedAt": "2026-12-22",
   "note": "퍽커스 활동 회원 명단입니다.",
   "players": [
    {
@@ -22,315 +22,360 @@
     "name": "강철민",
     "back": 2,
     "photo": null,
-    "role": "골리"
+    "role": "골리",
+    "pos": "G"
    },
    {
     "id": 17,
     "name": "김종수",
     "back": 4,
     "photo": null,
-    "role": "정회원"
+    "role": "정회원",
+    "pos": "F"
    },
    {
     "id": 76,
     "name": "김지석",
     "back": 5,
     "photo": null,
-    "role": "정회원"
+    "role": "정회원",
+    "pos": "F"
    },
    {
     "id": 91,
     "name": "허지윤",
     "back": 6,
     "photo": null,
-    "role": "정회원"
+    "role": "정회원",
+    "pos": "F"
    },
    {
     "id": 13,
     "name": "임현재",
     "back": 7,
     "photo": null,
-    "role": "부주장"
+    "role": "부주장",
+    "pos": "F"
    },
    {
     "id": 14,
     "name": "구동현",
     "back": 9,
     "photo": "assets/members/14.jpg",
-    "role": "정회원"
+    "role": "정회원",
+    "pos": "D"
    },
    {
     "id": 66,
     "name": "박민찬",
     "back": 11,
     "photo": null,
-    "role": "정회원"
+    "role": "정회원",
+    "pos": "F"
    },
    {
     "id": 5,
     "name": "이준신",
     "back": 12,
     "photo": null,
-    "role": "총무"
+    "role": "총무",
+    "pos": "D"
    },
    {
     "id": 60,
     "name": "김종수B",
     "back": 14,
     "photo": null,
-    "role": "정회원"
+    "role": "정회원",
+    "pos": "F"
    },
    {
     "id": 97,
     "name": "강민준",
     "back": 18,
     "photo": null,
-    "role": "정회원"
+    "role": "정회원",
+    "pos": "F"
    },
    {
     "id": 15,
     "name": "김다훈",
     "back": 19,
     "photo": null,
-    "role": "정회원"
+    "role": "정회원",
+    "pos": "F"
    },
    {
     "id": 19,
     "name": "신준이",
     "back": 21,
     "photo": null,
-    "role": "정회원"
+    "role": "정회원",
+    "pos": "F"
    },
    {
     "id": 32,
     "name": "이소연",
     "back": 23,
     "photo": null,
-    "role": "정회원"
+    "role": "정회원",
+    "pos": "F"
    },
    {
     "id": 34,
     "name": "전유원",
     "back": 25,
     "photo": null,
-    "role": "정회원"
+    "role": "정회원",
+    "pos": "F"
    },
    {
     "id": 23,
     "name": "이기문",
     "back": 26,
     "photo": null,
-    "role": "정회원"
+    "role": "정회원",
+    "pos": "D"
    },
    {
     "id": 95,
     "name": "한민기",
     "back": 33,
     "photo": null,
-    "role": "정회원"
+    "role": "정회원",
+    "pos": "F"
    },
    {
     "id": 75,
     "name": "손예림",
     "back": 37,
     "photo": null,
-    "role": "정회원"
+    "role": "정회원",
+    "pos": "F"
    },
    {
     "id": 29,
     "name": "권예원",
     "back": 43,
     "photo": null,
-    "role": "정회원"
+    "role": "정회원",
+    "pos": "F"
    },
    {
     "id": 81,
     "name": "박정빈",
     "back": 48,
     "photo": null,
-    "role": "정회원"
+    "role": "정회원",
+    "pos": "F"
    },
    {
     "id": 18,
     "name": "김태윤",
     "back": 59,
     "photo": null,
-    "role": "정회원"
+    "role": "정회원",
+    "pos": "F"
    },
    {
     "id": 88,
     "name": "박찬흠",
     "back": 61,
     "photo": null,
-    "role": "정회원"
+    "role": "정회원",
+    "pos": "F"
    },
    {
     "id": 30,
     "name": "김민서",
     "back": 73,
     "photo": null,
-    "role": "정회원"
+    "role": "정회원",
+    "pos": "F"
    },
    {
     "id": 61,
     "name": "강준혁",
     "back": 76,
     "photo": null,
-    "role": "코치"
+    "role": "코치",
+    "pos": "F"
    },
    {
     "id": 89,
     "name": "최현우",
     "back": 77,
     "photo": null,
-    "role": "정회원"
+    "role": "정회원",
+    "pos": "F"
    },
    {
     "id": 86,
     "name": "문인기",
     "back": 81,
     "photo": null,
-    "role": "정회원"
+    "role": "정회원",
+    "pos": "F"
    },
    {
     "id": 12,
     "name": "강동훈",
     "back": 84,
     "photo": null,
-    "role": "부주장"
+    "role": "부주장",
+    "pos": "F"
    },
    {
     "id": 45,
     "name": "김종빈",
     "back": 85,
     "photo": null,
-    "role": "골리"
+    "role": "골리",
+    "pos": "G"
    },
    {
     "id": 82,
     "name": "손희영",
     "back": 86,
     "photo": null,
-    "role": "정회원"
+    "role": "정회원",
+    "pos": "F"
    },
    {
     "id": 85,
     "name": "박진우",
     "back": 90,
     "photo": null,
-    "role": "정회원"
+    "role": "정회원",
+    "pos": "F"
    },
    {
     "id": 36,
     "name": "김형기",
     "back": 92,
     "photo": null,
-    "role": "정회원"
+    "role": "정회원",
+    "pos": "F"
    },
    {
     "id": 73,
     "name": "황재정",
     "back": 93,
     "photo": null,
-    "role": "골리"
+    "role": "골리",
+    "pos": "G"
    },
    {
     "id": 24,
     "name": "이태훈",
     "back": 94,
     "photo": null,
-    "role": "정회원"
+    "role": "정회원",
+    "pos": "F"
    },
    {
     "id": 9,
     "name": "이세민",
     "back": 97,
     "photo": null,
-    "role": "코치"
+    "role": "코치",
+    "pos": "D"
    },
    {
     "id": 1,
     "name": "김종현",
     "back": 98,
     "photo": "assets/members/1.jpg",
-    "role": "코치"
+    "role": "코치",
+    "pos": "D"
    },
    {
     "id": 98,
     "name": "김서율",
-    "back": null,
+    "back": 0,
     "photo": null,
-    "role": "정회원"
+    "role": "정회원",
+    "pos": "D"
    },
    {
     "id": 64,
     "name": "김정원",
-    "back": null,
+    "back": 0,
     "photo": null,
-    "role": "정회원"
+    "role": "정회원",
+    "pos": "F"
    },
    {
     "id": 100,
     "name": "김태형",
-    "back": null,
+    "back": 0,
     "photo": null,
-    "role": "정회원"
+    "role": "정회원",
+    "pos": "F"
    },
    {
     "id": 99,
     "name": "김환영",
-    "back": null,
+    "back": 0,
     "photo": null,
-    "role": "정회원"
+    "role": "정회원",
+    "pos": "F"
    },
    {
     "id": 57,
     "name": "손준혁",
-    "back": null,
+    "back": 0,
     "photo": null,
-    "role": "정회원"
+    "role": "정회원",
+    "pos": "D"
    },
    {
     "id": 94,
     "name": "이승민",
-    "back": null,
+    "back": 0,
     "photo": null,
-    "role": "정회원"
+    "role": "정회원",
+    "pos": "F"
    },
    {
     "id": 74,
     "name": "이창형",
-    "back": null,
+    "back": 0,
     "photo": null,
-    "role": "정회원"
+    "role": "정회원",
+    "pos": "F"
    },
    {
     "id": 96,
     "name": "이하림",
-    "back": null,
+    "back": 0,
     "photo": null,
-    "role": "정회원"
+    "role": "정회원",
+    "pos": "F"
    },
    {
     "id": 67,
     "name": "장우혁",
-    "back": null,
+    "back": 0,
     "photo": null,
-    "role": "정회원"
+    "role": "정회원",
+    "pos": "F"
    },
    {
     "id": 63,
-    "name": "주아 어머님",
-    "back": null,
+    "name": "정혜인",
+    "back": 0,
     "photo": null,
-    "role": "정회원"
+    "role": "정회원",
+    "pos": "F"
    },
    {
     "id": 71,
     "name": "허지수",
-    "back": null,
+    "back": 0,
     "photo": null,
-    "role": "정회원"
+    "role": "정회원",
+    "pos": "D"
    }
   ]
  },
