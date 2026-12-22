@@ -9,8 +9,6 @@
    "back": 88,
    "role": "주장",
    "badge": "C",
-   "status": "휴식",
-   "statusNote": "휴식 1개월차",
    "photo": null,
    "pos": ""
   },
@@ -20,8 +18,6 @@
    "back": 7,
    "role": "부주장",
    "badge": "A",
-   "status": "활동",
-   "statusNote": "",
    "photo": null,
    "pos": "F"
   },
@@ -31,8 +27,6 @@
    "back": 84,
    "role": "부주장",
    "badge": "A",
-   "status": "활동",
-   "statusNote": "",
    "photo": null,
    "pos": "F"
   }
@@ -93,8 +87,6 @@
    "role": "골리",
    "badge": null,
    "photo": null,
-   "status": "활동",
-   "statusNote": "",
    "totals": {
     "games": 0,
     "goals": 0,
@@ -117,8 +109,6 @@
    "role": "정회원",
    "badge": null,
    "photo": null,
-   "status": "활동",
-   "statusNote": "",
    "totals": {
     "games": 1,
     "goals": 1,
@@ -208,8 +198,6 @@
    "role": "정회원",
    "badge": null,
    "photo": null,
-   "status": "활동",
-   "statusNote": "",
    "totals": {
     "games": 0,
     "goals": 0,
@@ -232,8 +220,6 @@
    "role": "정회원",
    "badge": null,
    "photo": null,
-   "status": "활동",
-   "statusNote": "",
    "totals": {
     "games": 0,
     "goals": 0,
@@ -256,8 +242,6 @@
    "role": "부주장",
    "badge": "A",
    "photo": null,
-   "status": "활동",
-   "statusNote": "",
    "totals": {
     "games": 1,
     "goals": 0,
@@ -349,8 +333,6 @@
    "role": "정회원",
    "badge": null,
    "photo": "assets/members/14.jpg",
-   "status": "활동",
-   "statusNote": "",
    "totals": {
     "games": 0,
     "goals": 0,
@@ -373,8 +355,6 @@
    "role": "정회원",
    "badge": null,
    "photo": null,
-   "status": "활동",
-   "statusNote": "",
    "totals": {
     "games": 0,
     "goals": 0,
@@ -397,8 +377,6 @@
    "role": "총무",
    "badge": null,
    "photo": null,
-   "status": "활동",
-   "statusNote": "",
    "totals": {
     "games": 0,
     "goals": 0,
@@ -421,8 +399,6 @@
    "role": "정회원",
    "badge": null,
    "photo": null,
-   "status": "활동",
-   "statusNote": "",
    "totals": {
     "games": 0,
     "goals": 0,
@@ -445,8 +421,6 @@
    "role": "정회원",
    "badge": null,
    "photo": null,
-   "status": "활동",
-   "statusNote": "",
    "totals": {
     "games": 0,
     "goals": 0,
@@ -469,8 +443,6 @@
    "role": "정회원",
    "badge": null,
    "photo": null,
-   "status": "활동",
-   "statusNote": "",
    "totals": {
     "games": 0,
     "goals": 0,
@@ -493,8 +465,6 @@
    "role": "정회원",
    "badge": null,
    "photo": null,
-   "status": "활동",
-   "statusNote": "",
    "totals": {
     "games": 0,
     "goals": 0,
@@ -544,8 +514,6 @@
    "role": "정회원",
    "badge": null,
    "photo": null,
-   "status": "활동",
-   "statusNote": "",
    "totals": {
     "games": 0,
     "goals": 0,
@@ -568,8 +536,6 @@
    "role": "정회원",
    "badge": null,
    "photo": null,
-   "status": "활동",
-   "statusNote": "",
    "totals": {
     "games": 0,
     "goals": 0,
@@ -592,8 +558,6 @@
    "role": "정회원",
    "badge": null,
    "photo": null,
-   "status": "활동",
-   "statusNote": "",
    "totals": {
     "games": 0,
     "goals": 0,
@@ -616,8 +580,6 @@
    "role": "정회원",
    "badge": null,
    "photo": null,
-   "status": "활동",
-   "statusNote": "",
    "totals": {
     "games": 0,
     "goals": 0,
@@ -640,8 +602,6 @@
    "role": "정회원",
    "badge": null,
    "photo": null,
-   "status": "활동",
-   "statusNote": "",
    "totals": {
     "games": 0,
     "goals": 0,
@@ -664,8 +624,6 @@
    "role": "정회원",
    "badge": null,
    "photo": null,
-   "status": "활동",
-   "statusNote": "",
    "totals": {
     "games": 0,
     "goals": 0,
@@ -688,8 +646,6 @@
    "role": "정회원",
    "badge": null,
    "photo": null,
-   "status": "활동",
-   "statusNote": "",
    "totals": {
     "games": 1,
     "goals": 1,
@@ -757,8 +713,6 @@
    "role": "정회원",
    "badge": null,
    "photo": null,
-   "status": "활동",
-   "statusNote": "",
    "totals": {
     "games": 1,
     "goals": 1,
@@ -832,8 +786,6 @@
    "role": "정회원",
    "badge": null,
    "photo": null,
-   "status": "활동",
-   "statusNote": "",
    "totals": {
     "games": 0,
     "goals": 0,
@@ -856,8 +808,6 @@
    "role": "정회원",
    "badge": null,
    "photo": null,
-   "status": "활동",
-   "statusNote": "",
    "totals": {
     "games": 0,
     "goals": 0,
@@ -880,8 +830,6 @@
    "role": "코치",
    "badge": null,
    "photo": null,
-   "status": "활동",
-   "statusNote": "",
    "totals": {
     "games": 0,
     "goals": 0,
@@ -904,8 +852,6 @@
    "role": "정회원",
    "badge": null,
    "photo": null,
-   "status": "활동",
-   "statusNote": "",
    "totals": {
     "games": 0,
     "goals": 0,
@@ -928,8 +874,6 @@
    "role": "정회원",
    "badge": null,
    "photo": null,
-   "status": "활동",
-   "statusNote": "",
    "totals": {
     "games": 0,
     "goals": 0,
@@ -952,8 +896,6 @@
    "role": "부주장",
    "badge": "A",
    "photo": null,
-   "status": "활동",
-   "statusNote": "",
    "totals": {
     "games": 3,
     "goals": 5,
@@ -1119,8 +1061,6 @@
    "role": "골리",
    "badge": null,
    "photo": null,
-   "status": "활동",
-   "statusNote": "",
    "totals": {
     "games": 5,
     "goals": 0,
@@ -1366,8 +1306,6 @@
    "role": "정회원",
    "badge": null,
    "photo": null,
-   "status": "활동",
-   "statusNote": "",
    "totals": {
     "games": 0,
     "goals": 0,
@@ -1390,8 +1328,6 @@
    "role": "정회원",
    "badge": null,
    "photo": null,
-   "status": "활동",
-   "statusNote": "",
    "totals": {
     "games": 0,
     "goals": 0,
@@ -1414,8 +1350,6 @@
    "role": "정회원",
    "badge": null,
    "photo": null,
-   "status": "활동",
-   "statusNote": "",
    "totals": {
     "games": 1,
     "goals": 1,
@@ -1483,8 +1417,6 @@
    "role": "골리",
    "badge": null,
    "photo": null,
-   "status": "활동",
-   "statusNote": "",
    "totals": {
     "games": 2,
     "goals": 0,
@@ -1613,8 +1545,6 @@
    "role": "정회원",
    "badge": null,
    "photo": null,
-   "status": "활동",
-   "statusNote": "",
    "totals": {
     "games": 0,
     "goals": 0,
@@ -1637,8 +1567,6 @@
    "role": "코치",
    "badge": null,
    "photo": null,
-   "status": "활동",
-   "statusNote": "",
    "totals": {
     "games": 2,
     "goals": 2,
@@ -1768,8 +1696,6 @@
    "role": "코치",
    "badge": null,
    "photo": "assets/members/1.jpg",
-   "status": "활동",
-   "statusNote": "",
    "totals": {
     "games": 1,
     "goals": 2,
@@ -1854,8 +1780,6 @@
    "role": "정회원",
    "badge": null,
    "photo": null,
-   "status": "활동",
-   "statusNote": "",
    "totals": {
     "games": 0,
     "goals": 0,
@@ -1878,8 +1802,6 @@
    "role": "정회원",
    "badge": null,
    "photo": null,
-   "status": "활동",
-   "statusNote": "",
    "totals": {
     "games": 2,
     "goals": 3,
@@ -2020,8 +1942,6 @@
    "role": "정회원",
    "badge": null,
    "photo": null,
-   "status": "활동",
-   "statusNote": "",
    "totals": {
     "games": 0,
     "goals": 0,
@@ -2044,8 +1964,6 @@
    "role": "정회원",
    "badge": null,
    "photo": null,
-   "status": "활동",
-   "statusNote": "",
    "totals": {
     "games": 0,
     "goals": 0,
@@ -2068,8 +1986,6 @@
    "role": "정회원",
    "badge": null,
    "photo": null,
-   "status": "활동",
-   "statusNote": "",
    "totals": {
     "games": 0,
     "goals": 0,
@@ -2092,8 +2008,6 @@
    "role": "정회원",
    "badge": null,
    "photo": null,
-   "status": "활동",
-   "statusNote": "",
    "totals": {
     "games": 0,
     "goals": 0,
@@ -2116,8 +2030,6 @@
    "role": "정회원",
    "badge": null,
    "photo": null,
-   "status": "활동",
-   "statusNote": "",
    "totals": {
     "games": 0,
     "goals": 0,
@@ -2140,8 +2052,6 @@
    "role": "정회원",
    "badge": null,
    "photo": null,
-   "status": "활동",
-   "statusNote": "",
    "totals": {
     "games": 1,
     "goals": 4,
@@ -2214,8 +2124,6 @@
    "role": "정회원",
    "badge": null,
    "photo": null,
-   "status": "활동",
-   "statusNote": "",
    "totals": {
     "games": 1,
     "goals": 1,
@@ -2283,8 +2191,6 @@
    "role": "정회원",
    "badge": null,
    "photo": null,
-   "status": "활동",
-   "statusNote": "",
    "totals": {
     "games": 0,
     "goals": 0,
@@ -2307,8 +2213,6 @@
    "role": "정회원",
    "badge": null,
    "photo": null,
-   "status": "활동",
-   "statusNote": "",
    "totals": {
     "games": 0,
     "goals": 0,
@@ -2331,8 +2235,6 @@
    "role": "주장",
    "badge": "C",
    "photo": null,
-   "status": "휴식",
-   "statusNote": "휴식 1개월차",
    "totals": {
     "games": 0,
     "goals": 0,
