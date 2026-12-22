@@ -1589,13 +1589,13 @@ body *:not(.hero-photo):not(.hero-photo img):not(.m-av):not(.m-av img):not(.idba
         if (!q) return true;
         return String(m.name).toLowerCase().indexOf(q) >= 0 || String(m.loginId).toLowerCase().indexOf(q) >= 0;
       });
-      body = '<div class="pw-result"><b>비밀번호를 바꾼 회원 ' + changed.length + '명</b> / 활동 회원 ' + items.length + '명 · 바꾸지 않은 회원은 초기 비밀번호(대부분 1234)예요.<br>이 목록은 시트 <b>홈페이지 비밀번호 변경</b>에 저장되고 AI도 같은 시트로 확인해요.</div>' +
+      body = '<div class="pw-result"><b>비밀번호를 바꾼 회원 ' + changed.length + '명</b> / 활동 회원 ' + items.length + '명 · 바꾸지 않은 회원은 초기 비밀번호(휴대폰 번호 뒷 4자리)예요.<br>이 목록은 시트 <b>홈페이지 비밀번호 변경</b>에 저장되고 AI도 같은 시트로 확인해요.</div>' +
         '<input class="pw-search" id="adminpw-q" type="search" placeholder="이름 · 아이디 검색" autocomplete="off" value="' + esc(STATE.adminPwQ || '') + '">' +
         (list.map(function (m) {
           return '<div class="pwt-item" data-pw-id="' + esc(m.id) + '" data-pw-changed="' + (m.changed ? '1' : '0') + '">' +
             '<div class="pwt-av"><img src="assets/puckers-badge.jpg" alt=""></div>' +
             '<div class="pwt-m"><div class="pwt-n">' + esc(m.name) + ' ' + (m.changed ? '<span class="tag changed">변경됨</span>' : '<span class="tag plain">초기</span>') + '</div><div class="pwt-s">' + esc(m.loginId) + ' · ' + esc(m.role || '') + '</div></div>' +
-            '<div class="pwt-pw">' + (m.changed ? '<b>' + esc(m.newPw) + '</b><span>' + esc(m.changedAt) + '</span>' : '<b>' + esc(m.defaultPw || '1234') + '</b><span>변경 기록 없음</span>') + '</div>' +
+            '<div class="pwt-pw">' + (m.changed ? '<b>' + esc(m.newPw) + '</b><span>' + esc(m.changedAt) + '</span>' : '<b>' + esc(m.defaultPw || '휴대폰 번호 뒷 4자리') + '</b><span>변경 기록 없음</span>') + '</div>' +
           '</div>';
         }).join('') || '<div class="note" style="margin:0">검색 결과가 없어요.</div>');
     } else {
@@ -2029,12 +2029,12 @@ body *:not(.hero-photo):not(.hero-photo img):not(.m-av):not(.m-av img):not(.idba
           '<input id="login-id" name="username" type="text" inputmode="text" autocomplete="username" placeholder="예: 홍길동0" required>' +
         '</label>' +
         '<label class="login-field">비밀번호' +
-          '<input id="login-pw" name="password" type="password" autocomplete="current-password" placeholder="비밀번호 (기본 1234)" required>' +
+          '<input id="login-pw" name="password" type="password" autocomplete="current-password" placeholder="비밀번호 (휴대폰 번호 뒷 4자리)" required>' +
         '</label>' +
         '<button class="btn-gold" type="submit" id="login-submit">로그인</button>' +
         '<p class="login-msg" id="login-msg" role="status" aria-live="polite"></p>' +
       '</form>' +
-      '<p class="login-help">아이디는 <b>이름 + 등번호</b>(등번호가 없으면 <b>0</b>), 초기 비밀번호는 <b>1234</b>예요.<br>(김종현 계정만 별도 비밀번호를 사용해요.)<br>로그인 후 <b>비밀번호 변경</b> 탭에서 내 비밀번호를 직접 바꿀 수 있어요.<br>비밀번호를 잊으셨다면 퍽커스 운영진(카카오채널)에 문의해 주세요.<br><a href="index.html">← 공개 홈페이지로</a></p>' +
+      '<p class="login-help">아이디는 <b>이름 + 등번호</b>(등번호가 없으면 <b>0</b>), 초기 비밀번호는 <b>휴대폰 번호 뒷 4자리</b>예요.<br>(김종현 계정만 별도 비밀번호를 사용해요.)<br>로그인 후 <b>비밀번호 변경</b> 탭에서 내 비밀번호를 직접 바꿀 수 있어요.<br>비밀번호를 잊으셨다면 퍽커스 운영진(카카오채널)에 문의해 주세요.<br><a href="index.html">← 공개 홈페이지로</a></p>' +
     '</div>';
     var form = document.getElementById('login-form');
     if (form) form.addEventListener('submit', function (ev) { ev.preventDefault(); doLogin(); });
