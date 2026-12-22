@@ -1236,6 +1236,187 @@ a.disc-item:hover .disc-name { color: var(--gold-deep); }
 
 </style>
 
+<style id="news-notices-theme">
+/* =====================================================================
+   2026-12-22 — 공지 · 소식 피드 · 상세 기사 모달 · 원데이 가이드 ·
+   클럽 소개 블로그 참고 · 슈팅센터 카드
+   ===================================================================== */
+
+/* --- 공지·소식 공통: 원데이 가이드 요약 --- */
+.guide-card { background:#F7F9FC; border:1px solid var(--line); border-left:6px solid var(--gold); padding:15px 17px 14px; margin:0 0 16px; }
+.guide-card.compact { padding:13px 15px 12px; margin-bottom:14px; }
+.guide-hd { display:flex; align-items:center; flex-wrap:wrap; gap:6px 10px; margin-bottom:7px; }
+.guide-kicker { font-family:var(--cond2); font-style:italic; font-size:12px; font-weight:700; letter-spacing:.14em; color:var(--gold-deep); }
+.guide-hd h3 { margin:0; font-size:17px; font-weight:900; color:#0B2A55; line-height:1.35; }
+.guide-badge { background:var(--gold); color:#041E42; padding:2px 7px; font-size:10.5px; font-weight:800; white-space:nowrap; }
+.guide-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(215px, 1fr)); gap:7px 10px; margin:7px 0 0; }
+.guide-item { background:#fff; border:1px solid var(--line); padding:8px 10px; min-width:0; }
+.guide-item > b { display:block; font-size:11px; font-weight:900; color:var(--gold-deep); letter-spacing:.02em; margin-bottom:2px; }
+.guide-item span, .guide-item p { display:block; margin:0; font-size:12.3px; color:#2C3849; line-height:1.62; }
+.guide-item strong { color:#0B2A55; font-weight:900; }
+.guide-actions { display:flex; flex-wrap:wrap; align-items:center; gap:7px; margin-top:10px; }
+.guide-btn { display:inline-flex; align-items:center; gap:5px; padding:8px 12px; background:var(--navy); color:var(--gold); border:1px solid var(--navy); font-size:12.5px; font-weight:800; line-height:1.3; }
+.guide-btn:hover { background:var(--gold); color:var(--navy); border-color:var(--gold); }
+.guide-btn.gold { background:var(--gold); color:#041E42; border-color:var(--gold); }
+.guide-btn.gold:hover { background:var(--navy); color:var(--gold); border-color:var(--navy); }
+.guide-note { margin:8px 0 0; font-size:11.5px; color:var(--quiet); line-height:1.55; }
+
+/* --- 공지 화면 --- */
+.notices-intro { margin:0 0 12px; font-size:13px; color:var(--quiet); font-weight:600; line-height:1.65; }
+.notice-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:12px; align-items:start; }
+.notice-card { background:#fff; border:1px solid var(--line); border-top:4px solid var(--navy); padding:15px 17px 17px; min-width:0; }
+.notice-card.featured { border-top-color:var(--gold); }
+.notice-meta { display:flex; flex-wrap:wrap; align-items:center; gap:5px 7px; margin-bottom:7px; }
+.notice-cat { background:var(--navy); color:var(--gold); padding:2px 8px; font-size:11px; font-weight:800; white-space:nowrap; }
+.notice-cat.cat-oneday { background:var(--gold); color:#041E42; }
+.notice-cat.cat-place { background:#0E6B42; color:#fff; }
+.notice-date { font-family:var(--cond); font-size:12.5px; font-weight:600; color:var(--quiet); letter-spacing:.03em; }
+.notice-period { font-size:10.5px; font-weight:800; color:var(--gold-ink); border:1px solid var(--gold-line); padding:1px 6px; background:var(--gold-soft); }
+.notice-card h3 { margin:0 0 6px; font-size:17px; font-weight:900; line-height:1.4; color:#0B2A55; }
+.notice-summary { margin:0 0 8px; font-size:12.8px; font-weight:700; color:#263243; line-height:1.68; }
+.notice-body p { margin:0 0 7px; font-size:12.8px; color:#3B4756; line-height:1.78; }
+.notice-body p:last-child { margin-bottom:0; }
+.notice-extra { margin-top:10px; }
+.notice-week { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:6px; }
+.notice-week > div { background:#F8FAFD; border:1px solid var(--line); border-left:4px solid var(--gold); padding:7px 9px; min-width:0; }
+.notice-week b { display:block; font-size:12.3px; font-weight:900; color:#0B2A55; }
+.notice-week span { display:block; font-size:11.3px; color:#46505E; line-height:1.5; margin-top:1px; }
+.notice-days { display:flex; flex-wrap:wrap; gap:4px; }
+.nday-chip { display:inline-flex; gap:4px; align-items:center; border:1px solid var(--line); background:#F8FAFD; padding:3px 7px; font-size:11px; color:#3B4756; font-weight:700; white-space:nowrap; }
+.nday-chip b { font-family:var(--cond); font-size:12px; font-weight:600; color:#0B2A55; }
+.nevent-row { display:flex; flex-wrap:wrap; gap:4px 8px; align-items:center; background:#F8FAFD; border:1px solid var(--line); border-left:4px solid var(--navy); padding:7px 9px; margin-top:5px; font-size:12px; font-weight:700; color:#2C3849; }
+.nevent-row b { font-family:var(--cond); font-size:13px; color:#0B2A55; }
+.nplace { border:1px solid var(--line); background:#F8FAFD; padding:8px 10px; margin-top:5px; font-size:12.3px; line-height:1.6; color:#2C3849; }
+.nplace b { display:block; font-size:13px; font-weight:900; color:#0B2A55; }
+.nplace .nplace-addr { display:block; font-size:11.5px; color:var(--quiet); font-weight:700; }
+.nfact-list { margin:8px 0 0; padding:0; list-style:none; display:flex; flex-direction:column; gap:4px; }
+.nfact-list li { font-size:12.3px; color:#3B4756; line-height:1.62; }
+.nfact-list li b { color:#0B2A55; }
+.notice-links { display:flex; flex-wrap:wrap; gap:6px; margin-top:11px; padding-top:10px; border-top:1px solid #EDF0F4; }
+
+/* --- 소식 화면 --- */
+.news-tabs { display:flex; flex-wrap:wrap; gap:5px; margin:0 0 9px; }
+.news-tab { display:inline-flex; align-items:center; gap:5px; border:1px solid var(--navy); background:#fff; color:var(--navy); padding:8px 12px; font-size:12.8px; font-weight:800; cursor:pointer; line-height:1.2; font-family:inherit; }
+.news-tab small { font-family:var(--cond); font-size:12.5px; font-weight:600; opacity:.72; }
+.news-tab:hover { background:#EEF2F8; }
+.news-tab.on { background:var(--navy); color:var(--gold); }
+.news-tab.on small { opacity:.95; }
+.news-count { margin:0 0 9px; font-size:11.8px; font-weight:700; color:var(--quiet); }
+.news-feed { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:11px; }
+.news-item { display:grid; grid-template-columns:158px minmax(0, 1fr); background:#fff; border:1px solid var(--line); border-left:5px solid var(--navy); min-width:0; cursor:pointer; transition:border-color .15s, box-shadow .15s; }
+.news-item:hover, .news-item:focus-visible { border-color:var(--gold); border-left-color:var(--gold); box-shadow:0 4px 14px rgba(4, 30, 66, .13); outline:none; }
+.news-thumb { position:relative; min-height:124px; background:linear-gradient(135deg, #041E42 0%, #0B2A55 58%, #123468 100%); overflow:hidden; display:flex; align-items:center; justify-content:center; }
+.news-thumb img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
+.news-thumb.alt .nt-wrap { display:flex; flex-direction:column; align-items:center; gap:2px; padding:6px; }
+.news-thumb .nt-icon { font-size:32px; line-height:1; }
+.news-thumb .nt-label { font-family:var(--cond2); font-style:italic; font-size:11.5px; font-weight:700; letter-spacing:.12em; color:var(--gold); text-align:center; }
+.news-thumb .nt-kind { position:absolute; left:0; bottom:0; background:rgba(4, 30, 66, .9); color:var(--gold); font-size:10px; font-weight:800; padding:3px 6px; letter-spacing:.02em; }
+.news-body { display:flex; flex-direction:column; gap:4px; padding:10px 12px 10px; min-width:0; }
+.news-meta-line { display:flex; flex-wrap:wrap; align-items:center; gap:4px 6px; font-size:10.8px; font-weight:700; color:var(--quiet); }
+.news-cat-badge { background:var(--navy); color:var(--gold); padding:1.5px 6px; font-size:10.3px; font-weight:800; white-space:nowrap; }
+.news-cat-badge.friendly { background:#0E6B42; color:#fff; }
+.news-cat-badge.dinner { background:#7A4E00; color:#FFF1CF; }
+.news-cat-badge.training { background:#123468; color:#fff; }
+.news-cat-badge.notice { background:#5B6370; color:#fff; }
+.news-item h3 { margin:0; font-size:14.6px; font-weight:900; line-height:1.4; color:var(--ink); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+.news-sum { margin:0; font-size:12.1px; color:#3B4756; line-height:1.62; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+.news-badges { display:flex; flex-wrap:wrap; gap:4px; margin-top:auto; padding-top:2px; }
+.nbadge { display:inline-flex; align-items:center; gap:3px; font-size:10.3px; font-weight:800; padding:2px 6px; border:1px solid var(--line); background:#F7F9FC; color:#34405A; white-space:nowrap; }
+.nbadge.video { border-color:#E3B5B1; color:#A82017; background:#FBEFEE; }
+.nbadge.game { border-color:var(--gold-line); color:var(--gold-ink); background:var(--gold-soft); }
+.news-more-wrap { margin-top:14px; text-align:center; }
+.news-empty { grid-column:1/-1; padding:24px 14px; text-align:center; border:1px dashed var(--line); background:#F7F9FC; color:var(--quiet); font-weight:700; font-size:13px; }
+
+/* --- 소식 상세 기사 모달 --- */
+.news-modal .gmodal-hd { padding-bottom:15px; }
+.nmodal-meta { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-bottom:5px; }
+.nmodal-cat { background:var(--gold); color:#041E42; padding:2px 8px; font-size:11px; font-weight:900; }
+.nmodal-cat.friendly { background:#0E6B42; color:#fff; }
+.nmodal-cat.dinner { background:#7A4E00; color:#FFF1CF; }
+.nmodal-cat.training { background:#123468; color:#fff; }
+.nmodal-cat.notice { background:#5B6370; color:#fff; }
+.nmodal-hero { margin:0 0 13px; }
+.nmodal-hero img { width:100%; max-height:390px; object-fit:cover; display:block; border:1px solid var(--line); }
+.nmodal-hero figcaption { margin-top:4px; font-size:11px; color:var(--quiet); font-weight:700; }
+.nmodal-body p { margin:0 0 10px; font-size:13.4px; line-height:1.86; color:#263243; }
+.nmodal-body p:last-child { margin-bottom:0; }
+.nmodal-sec { margin:15px 0 0; }
+.nmodal-sec h4 { margin:0 0 7px; font-size:14px; font-weight:900; color:#0B2A55; border-left:4px solid var(--gold); padding-left:8px; line-height:1.3; }
+.nmodal-facts { display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:6px; }
+.nf-item { background:#F7F9FC; border:1px solid var(--line); padding:7px 9px; font-size:12.3px; line-height:1.55; color:#2C3849; min-width:0; }
+.nf-item b { display:block; font-size:10.8px; font-weight:900; color:var(--gold-deep); margin-bottom:1px; }
+.nf-notes { margin:7px 0 0; padding-left:16px; font-size:12.3px; color:#3B4756; line-height:1.7; }
+.nmodal-game { background:#041E42; color:#fff; border-top:4px solid var(--gold); padding:13px 15px; }
+.nmg-top { display:flex; flex-wrap:wrap; align-items:center; gap:7px 9px; }
+.nmg-res { padding:2px 8px; font-size:11.5px; font-weight:900; background:var(--gold); color:#041E42; }
+.nmg-res.loss { background:#A82017; color:#fff; }
+.nmg-res.draw { background:#5B6370; color:#fff; }
+.nmg-score { font-family:var(--cond); font-size:26px; font-weight:700; color:var(--gold); line-height:1.1; }
+.nmg-opp { font-size:14px; font-weight:800; }
+.nmg-meta { display:flex; flex-wrap:wrap; gap:4px 10px; margin-top:5px; font-size:11.5px; color:#C9D2DF; font-weight:700; line-height:1.5; }
+.nmg-list { list-style:none; margin:9px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:5px; }
+.nmg-list li { background:rgba(255,255,255,.09); border:1px solid rgba(255,255,255,.22); padding:3px 8px; font-size:11.5px; font-weight:700; line-height:1.45; }
+.nmg-log { margin:8px 0 0; padding-left:17px; font-size:11.8px; color:#DCE4F0; line-height:1.65; }
+.nmg-links { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+.nmg-links a { display:inline-flex; align-items:center; gap:4px; background:var(--gold); color:#041E42; padding:6px 10px; font-size:12px; font-weight:800; }
+.nmg-links a:hover { background:#fff; }
+.nmg-games-link { display:inline-block; margin-top:9px; font-size:11.5px; font-weight:800; color:var(--gold); text-decoration:underline; text-underline-offset:3px; }
+.nmodal-videos { display:flex; flex-wrap:wrap; gap:6px; }
+.nmodal-links { display:flex; flex-wrap:wrap; gap:6px; }
+.nmodal-link { display:inline-flex; align-items:center; gap:5px; border:1px solid var(--navy); background:#fff; color:var(--navy); padding:7px 11px; font-size:12.3px; font-weight:800; line-height:1.35; }
+.nmodal-link:hover { background:var(--navy); color:var(--gold); }
+.nmodal-link.primary { background:var(--gold); border-color:var(--gold); color:#041E42; }
+.nmodal-link.primary:hover { background:var(--navy); border-color:var(--navy); color:var(--gold); }
+
+/* --- 홈 최근 공지·소식 --- */
+.home-feed-card { color:inherit; transition:border-color .15s, box-shadow .15s; }
+.home-feed-card:hover { border-color:var(--navy); box-shadow:0 4px 12px rgba(4, 30, 66, .1); }
+.home-feed-card .hfc-more { margin-top:auto; padding-top:4px; font-size:11.5px; font-weight:800; color:var(--gold-deep); }
+.home-feed-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:14px; }
+
+/* --- 클럽 소개: 공식 블로그 참고 --- */
+.fam-blog-note { margin-top:20px; background:#F7F9FC; border:1px solid var(--line); border-left:5px solid var(--gold); padding:13px 15px 14px; }
+.fbn-hd { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 9px; margin-bottom:5px; }
+.fbn-kicker { font-family:var(--cond2); font-style:italic; font-size:12px; font-weight:700; letter-spacing:.14em; color:var(--gold-deep); }
+.fam-blog-note h3 { margin:0; font-size:16px; font-weight:900; color:#0B2A55; line-height:1.4; }
+.fam-blog-note p { margin:0 0 8px; font-size:12.8px; line-height:1.75; color:#2C3849; }
+.fbn-links { display:flex; flex-wrap:wrap; gap:6px; }
+
+/* --- 훈련장: 슈팅센터 카드 --- */
+.shooting-card { display:grid; grid-template-columns:250px minmax(0, 1fr); margin-top:4px; background:#fff; border:1px solid var(--line); border-top:4px solid var(--gold); }
+.shooting-media { background:#041E42; min-height:210px; }
+.shooting-media img { width:100%; height:100%; object-fit:cover; display:block; }
+.shooting-body { padding:15px 17px 16px; min-width:0; }
+.shooting-body .st-tag { display:inline-block; background:var(--gold); color:#041E42; font-family:var(--cond); font-size:11.5px; font-weight:700; letter-spacing:.08em; padding:2px 7px; }
+.shooting-body h3 { margin:6px 0 3px; font-size:19px; font-weight:900; color:#0B2A55; line-height:1.35; }
+.shooting-addr { font-size:12.3px; font-weight:700; color:var(--quiet); margin-bottom:8px; line-height:1.55; }
+.shooting-body p { margin:0 0 7px; font-size:12.8px; line-height:1.76; color:#2C3849; }
+.shooting-body ul { margin:0 0 10px; padding-left:16px; font-size:12.3px; color:#3B4756; line-height:1.72; }
+.shooting-body ul b { color:#0B2A55; }
+.shooting-links { display:flex; flex-wrap:wrap; gap:6px; }
+
+@media (max-width: 1040px) {
+  .news-feed { grid-template-columns:1fr; }
+}
+@media (max-width: 900px) {
+  .notice-grid { grid-template-columns:1fr; }
+  .shooting-card { grid-template-columns:1fr; }
+  .shooting-media { min-height:0; height:190px; }
+  .notice-week { grid-template-columns:1fr; }
+}
+@media (max-width: 560px) {
+  .news-item { grid-template-columns:112px minmax(0, 1fr); }
+  .news-thumb { min-height:100px; }
+  .news-thumb .nt-icon { font-size:26px; }
+  .news-item h3 { font-size:13.8px; }
+  .news-sum { font-size:11.7px; }
+  .news-tab { padding:8px 10px; font-size:12.3px; }
+  .guide-card { padding:12px 12px 12px; }
+  .nmodal-facts { grid-template-columns:1fr; }
+  .nmg-score { font-size:23px; }
+}
+</style>
+
 </head>
 <body>
 
@@ -1282,6 +1463,8 @@ a.disc-item:hover .disc-name { color: var(--gold-deep); }
       <a class="nav-link" href="#levels" data-nav="levels">수준별</a>
       <a class="nav-link" href="#games" data-nav="games">GAME</a>
       <a class="nav-link" href="#schedule" data-nav="schedule">일정</a>
+      <a class="nav-link" href="#notices" data-nav="notices">공지</a>
+      <a class="nav-link" href="#news" data-nav="news">소식</a>
       <a class="nav-link" href="#uniform" data-nav="uniform">유니폼</a>
       <a class="nav-link" href="#join" data-nav="join">입단서</a>
       <a class="nav-link" href="#rules" data-nav="rules">운영규정</a>
@@ -1338,6 +1521,8 @@ a.disc-item:hover .disc-name { color: var(--gold-deep); }
             <li><a href="#oneday">원데이클래스</a></li>
             <li><a href="#roster">선수단 로스터</a></li>
             <li><a href="#schedule">훈련 일정</a></li>
+            <li><a href="#notices">공지 · 훈련 시간표</a></li>
+            <li><a href="#news">소식 · 경기 · 이벤트</a></li>
             <li><a href="#facilities">훈련장 안내</a></li>
             <li><a href="#fees">월회비 · 연회비</a></li>
             <li><a href="#gear">장비 대여 · 보관</a></li>
@@ -1363,7 +1548,7 @@ a.disc-item:hover .disc-name { color: var(--gold-deep); }
         </div>
         <div class="program-grid" id="program-grid">
           <a class="pcard" href="#oneday">
-            <img src="assets/hero/hero-4.webp" alt="12월 6일 정규훈련 유니폼을 입고 선수들" loading="lazy" decoding="async">
+            <img src="assets/hero/hero-4.webp" alt="11월 25일 정규훈련 유니폼을 입고 선수들" loading="lazy" decoding="async">
             <span class="pcard-ov"><b>ONEDAY CLASS</b><em>원데이클래스 · 장비 대여 가능</em></span>
           </a>
           <a class="pcard" href="#roster">
@@ -1420,7 +1605,7 @@ a.disc-item:hover .disc-name { color: var(--gold-deep); }
       <div class="pk-wrap">
         <div class="feature-grid">
           <a class="fcard" href="#oneday">
-            <img src="assets/hero/hero-5.webp" alt="12월 6일 정규훈련 스냅" loading="lazy" decoding="async">
+            <img src="assets/hero/hero-5.webp" alt="11월 25일 정규훈련 스냅" loading="lazy" decoding="async">
             <span class="fcard-ov"><b>ONEDAY CLASS</b><em>원데이클래스 · 처음이어도 괜찮습니다</em></span>
           </a>
           <a class="fcard" href="#roster">
@@ -1481,11 +1666,15 @@ a.disc-item:hover .disc-name { color: var(--gold-deep); }
       </div>
     </section>
 
-    <!-- 최근 소식 -->
-    <section class="news-wrap" id="news">
+    <!-- 최근 공지·소식 -->
+    <section class="news-wrap" id="home-feed" aria-labelledby="home-feed-heading">
       <div class="pk-wrap">
-        <div class="section-badge">LATEST NEWS · 최근 소식</div>
+        <div class="section-badge" id="home-feed-heading">NOTICES &amp; NEWS · 최근 공지 · 소식</div>
         <div class="news-grid" id="news-grid"></div>
+        <div class="home-feed-actions">
+          <a class="btn-outline" href="#notices">공지 전체 보기 →</a>
+          <a class="btn-class" href="#news">소식 전체 보기 →</a>
+        </div>
       </div>
     </section>
 
@@ -1591,6 +1780,17 @@ a.disc-item:hover .disc-name { color: var(--gold-deep); }
         <div class="fam-links"><a class="game-link" href="#roster">🏒 선수단 로스터 보기 →</a><a class="game-link" href="#oneday">⛸️ 원데이클래스</a></div>
       </article>
     </div>
+
+    <!-- 공식 블로그 참고: 초등 마리나 → 중·고등 브레이커스 → 성인 퍽커스 -->
+    <aside class="fam-blog-note" aria-label="공식 블로그 팀 소개 참고">
+      <div class="fbn-hd"><span class="fbn-kicker">FROM THE OFFICIAL BLOG</span><h3>부산마리나 → 부산 브레이커스 → 부산 퍽커스, 이어지는 흐름</h3></div>
+      <p>2023년 9월 4일 공식 블로그 글에서도 이 흐름을 소개했습니다. 부산마리나(유치부·초등부)를 졸업하면 중·고등부 ‘부산 브레이커스’에서, 중·고등학교를 졸업하면 성인 ‘부산 퍽커스’에서 취미로 아이스하키를 이어 갈 수 있습니다. 같은 글에는 스케이트가 처음인 아이도 체험할 수 있고, 등록 시 아이스하키 장비를 지원한다는 안내도 함께 있습니다.</p>
+      <div class="fbn-links">
+        <a class="game-link" href="https://blog.naver.com/busanpuckers/223201938114" target="_blank" rel="noopener">📄 2023-09-04 세 클럽 소개 글 원문 보기 ↗</a>
+        <a class="game-link" href="https://blog.naver.com/busanpuckers/224217321440" target="_blank" rel="noopener">📄 부산마리나 소개 글 (2026-03-15) ↗</a>
+        <a class="game-link" href="https://blog.naver.com/busanpuckers/224216200147" target="_blank" rel="noopener">📄 부산 퍽커스 소개 글 (2026-03-14) ↗</a>
+      </div>
+    </aside>
 
     <!-- 스토리 + 성장 숫자 -->
     <div class="fam-story">
@@ -1707,6 +1907,26 @@ a.disc-item:hover .disc-name { color: var(--gold-deep); }
       <h2 class="game-stats-title" style="margin-top:0">훈련 장소</h2>
       <div class="facility-grid" id="facility-grid"></div>
       <p class="rules-note" style="margin-top:14px">도로명·지번 주소는 <b>복사</b> 버튼으로 복사할 수 있고, <b>지도 열기</b>로 바로 지도를 확인할 수 있어요.</p>
+
+      <h2 class="game-stats-title">부산 아이스하키 슈팅센터</h2>
+      <article class="shooting-card" id="shooting-center">
+        <div class="shooting-media"><img src="assets/facilities/shooting-center.webp" alt="부산 아이스하키 슈팅센터 내부 — 골대와 훈련 매트, 장비 보관 공간" loading="lazy" decoding="async"></div>
+        <div class="shooting-body">
+          <span class="st-tag">SHOOTING CENTER · 동래아이스링크 건물 5층</span>
+          <h3>부산 아이스하키 슈팅센터</h3>
+          <div class="shooting-addr">부산광역시 동래구 충렬대로 420 안락종합타운 5층 (동래아이스링크는 같은 건물 6층)</div>
+          <p>부산마리나·부산동성초·부산 퍽커스가 함께 사용하는 슈팅장입니다. 5층에는 아이스하키 트레이닝 센터(슈팅장)와 세렌디피티(스케이트 연마샵)가, 6층에는 동래아이스링크가 있습니다.</p>
+          <ul>
+            <li>골대와 퍽, 러닝머신·사이클 등 지상훈련 도구, 장비 보관 공간, 냉장고, 체험 장비 구비. 부산마리나의 국내외 대회 트로피가 전시되어 있습니다.</li>
+            <li><b>이용 안내</b> — 일반인 대상 오픈 시설은 아니고 부산마리나·부산동성초·부산 퍽커스·부산 미스틱스 소속 인원만 이용할 수 있습니다. 소속이라면 감독님께 말씀드린 후 사용해 주세요.</li>
+            <li><b>주차</b> — 1층·지하주차장 이용, 아이스링크·슈팅장 방문 시 3시간 무료주차. 버스정류장이 바로 앞이고 지하철역도 가깝습니다.</li>
+          </ul>
+          <div class="shooting-links">
+            <a class="game-link" href="https://blog.naver.com/busanpuckers/224224512779" target="_blank" rel="noopener">📝 공식 블로그 슈팅센터 소개 글 보기 ↗</a>
+            <a class="game-link" href="https://blog.naver.com/busanpuckers/223195148201" target="_blank" rel="noopener">📝 2023 아이스하키 트레이닝 센터 글 ↗</a>
+          </div>
+        </div>
+      </article>
     </div>
     <div class="other-menu" data-for="facilities"></div>
   </div>
@@ -1773,6 +1993,52 @@ a.disc-item:hover .disc-name { color: var(--gold-deep); }
   </div>
 </div>
 
+<!-- ================= 6-1. 공지 ================= -->
+<section class="view" data-view="notices" id="view-notices">
+  <div class="view-head">
+    <a class="back-link" href="#home">← 홈으로</a>
+    <div class="view-head-t">공지 <small>NOTICES · 훈련 시간표 · 일정 · 안내</small></div>
+  </div>
+  <div class="section-container" style="padding-top:14px">
+    <div class="anchor" id="notices-content">
+      <p class="notices-intro">주간 훈련 시간표·월간 일정·원데이클래스·장소 안내를 모은 공지입니다. 시간과 장소는 변경될 수 있으며, 최신 안내는 인스타그램·카카오채널에서도 확인할 수 있습니다.</p>
+      <div class="guide-card" id="notices-guide"></div>
+      <div class="notice-grid" id="notice-grid"></div>
+    </div>
+    <div class="other-menu" data-for="notices"></div>
+  </div>
+</section>
+
+<!-- ================= 6-2. 소식 ================= -->
+<section class="view" data-view="news" id="view-news">
+  <div class="view-head">
+    <a class="back-link" href="#home">← 홈으로</a>
+    <div class="view-head-t">소식 <small>NEWS · 이벤트 경기 · 친선 경기 · 회식 · 클럽 소식</small></div>
+  </div>
+  <div class="section-container" style="padding-top:14px">
+    <div class="anchor" id="news-content">
+      <div class="guide-card compact" id="news-guide"></div>
+      <div class="news-tabs" id="news-tabs" role="tablist" aria-label="소식 분류"></div>
+      <div class="news-count" id="news-count"></div>
+      <div class="news-feed" id="news-feed"></div>
+      <div class="news-more-wrap"><button type="button" class="reviews-more" id="news-more" aria-expanded="false">더 보기 ▾</button></div>
+    </div>
+    <div class="other-menu" data-for="news"></div>
+  </div>
+</section>
+
+<!-- 소식 상세 기사 모달 -->
+<div class="modal-backdrop" id="news-modal" hidden>
+  <div class="gmodal news-modal" role="dialog" aria-modal="true" aria-labelledby="news-modal-title">
+    <div class="gmodal-hd">
+      <div class="nmodal-meta"><span class="nmodal-cat" id="news-modal-cat"></span><span class="m-date" id="news-modal-date"></span></div>
+      <h3 id="news-modal-title">소식 상세</h3>
+      <button type="button" class="gmodal-close" id="news-modal-close" aria-label="닫기">×</button>
+    </div>
+    <div class="gmodal-body" id="news-modal-body"></div>
+  </div>
+</div>
+
 <!-- ================= 7. 원데이클래스 ================= -->
 <section class="view" data-view="oneday" id="view-oneday">
   <div class="view-head">
@@ -1781,6 +2047,7 @@ a.disc-item:hover .disc-name { color: var(--gold-deep); }
   </div>
   <div class="section-container" style="padding-top:14px">
     <div class="anchor" id="oneday">
+      <div class="guide-card" id="oneday-guide-card"></div>
       <div class="apply-grid">
         <div class="info-card" id="oneday-info"></div>
         <div class="form-card">
@@ -1987,6 +2254,8 @@ a.disc-item:hover .disc-name { color: var(--gold-deep); }
       <a href="#oneday">원데이클래스</a>
       <a href="#roster">로스터</a>
       <a href="#schedule">훈련 일정</a>
+      <a href="#notices">공지</a>
+      <a href="#news">소식</a>
       <a href="#facilities">훈련장</a>
       <a href="#fees">월회비</a>
       <a href="#gear">장비 대여·보관</a>
@@ -2011,6 +2280,7 @@ a.disc-item:hover .disc-name { color: var(--gold-deep); }
 (function () {
   'use strict';
   var PUBLIC = null, SCHEDULE = null, PAYMENT = null, GAMES = null, PLAYERS = null, PLAYER_TITLE = '';
+  var NOTICES = null, NEWS = null, ONEDAY_GUIDE = null;
   var els = {};
 
   function $(id) { return document.getElementById(id); }
@@ -2080,16 +2350,364 @@ a.disc-item:hover .disc-name { color: var(--gold-deep); }
     }
   }
 
-  /* ---------- 최근 소식 ---------- */
-  function renderNews() {
-    var list = (PUBLIC.news || []);
-    $('news-grid').innerHTML = list.map(function (n) {
-      return '<article class="news-card">' +
-        '<div class="news-meta"><span class="news-tag">' + esc(n.tag || '공지') + '</span><span>' + esc(n.date || '') + '</span></div>' +
+  /* ---------- 공지 · 소식 · 원데이 가이드 ---------- */
+  var NEWS_STATE = { filter: 'all', shown: 12 };
+  var NEWS_BY_ID = {};
+  var NEWS_FILTERS = [
+    { id: 'all', label: '전체', icon: '📰', match: function () { return true; } },
+    { id: 'event', label: '이벤트 경기', icon: '🏆', match: function (a) { return a.category === '이벤트경기'; } },
+    { id: 'friendly', label: '친선 경기', icon: '🤝', match: function (a) { return a.category === '친선경기'; } },
+    { id: 'dinner', label: '회식', icon: '🍽️', match: function (a) { return a.category === '회식'; } },
+    { id: 'etc', label: '안내/기타', icon: '📣', match: function (a) { return a.category === '정규훈련' || a.category === '공지성소식'; } }
+  ];
+  function newsCatLabel(c) {
+    return { '이벤트경기': '이벤트 경기', '친선경기': '친선 경기', '회식': '회식', '정규훈련': '정규 훈련', '공지성소식': '안내/기타' }[c] || c || '소식';
+  }
+  function newsCatClass(c) {
+    return { '이벤트경기': 'event', '친선경기': 'friendly', '회식': 'dinner', '정규훈련': 'training', '공지성소식': 'notice' }[c] || 'event';
+  }
+  function newsCatIcon(c) {
+    return { '이벤트경기': '🏆', '친선경기': '🤝', '회식': '🍽️', '정규훈련': '⛸️', '공지성소식': '📰' }[c] || '📰';
+  }
+  function newsCatEn(c) {
+    return { '이벤트경기': 'EVENT GAME', '친선경기': 'FRIENDLY GAME', '회식': 'TEAM DINNER', '정규훈련': 'TRAINING', '공지성소식': 'CLUB NEWS' }[c] || 'NEWS';
+  }
+  function guideUrl() { return 'https://blog.naver.com/busanpuckers/224225550716'; }
+  function guideFormUrl() {
+    return ((ONEDAY_GUIDE && ONEDAY_GUIDE.links) || {}).form || 'https://docs.google.com/forms/d/e/1FAIpQLSc-lM4wLgmUQFJ8mlzdsbyD6O77GgShFb_1Q9HvRH3px7huxV/viewform';
+  }
+  function guideSummaryHtml(compact) {
+    var g = ONEDAY_GUIDE || {};
+    var days = g.days || [];
+    var daysHtml;
+    if (days.length) {
+      daysHtml = days.map(function (d) {
+        var arrive = String(d.arriveBy || '').replace(/\s*\(.*\)\s*$/, '');
+        return '<span><strong>' + esc(d.day) + '</strong> · ' + esc(d.eligibility) + ' · ' + esc(d.time) + ' · ' + esc(d.place) + ' · <strong>' + esc(arrive) + '</strong>까지 도착</span>';
+      }).join('');
+    } else {
+      daysHtml = '<span><strong>월</strong> · 아이스하키 경험자만 · 22:00~24:00 · 부산 실내빙상장(북구) · <strong>21:30</strong>까지 도착</span>' +
+        '<span><strong>수·일</strong> · 처음이어도 참석 가능 · 21:00~23:00 · 동래아이스링크 · <strong>20:30</strong>까지 도착</span>';
+    }
+    return '<div class="guide-hd"><span class="guide-kicker">ONEDAY CLASS GUIDE</span><h3>원데이클래스 · 게스트 참여 가이드</h3><span class="guide-badge">공식 블로그 요약</span></div>' +
+      '<div class="guide-grid">' +
+        '<div class="guide-item"><b>신청 방법</b><span>인스타그램 프로필 링크 또는 카카오채널의 ‘원데이클래스’ 신청 폼으로 신청 → 운영진이 신청·입금 확인 → 예약 완료 문자를 받으면 신청 완료</span></div>' +
+        '<div class="guide-item"><b>요일별 구분 · 도착 시간</b>' + daysHtml + '</div>' +
+        '<div class="guide-item"><b>진행 순서</b><span>수·일: 스케이팅 → 퍽 컨트롤 → 1대1·패스 → 마무리 미니게임(4개 조, 4조는 초보 중심). 월: 스케이팅·팀 훈련 1시간 30분 + 미니게임 30분(경험자 대상, 조금 더 높은 강도).</span></div>' +
+        '<div class="guide-item"><b>장비 · 사진 안내</b><span>코치진이 장비를 미리 세팅해 두고 착용을 안내합니다. 개인 장비는 링크장 안에서 직접 착용해도 됩니다. 훈련 후 카카오채널 링크가 담긴 안내 문자를 보내드리고, 카카오채널에서 훈련 사진 드라이브를 확인할 수 있습니다(늦어도 7일 이내 업로드).</span></div>' +
+        '<div class="guide-item"><b>후기 이벤트</b><span>후기 이벤트에 참여하면 원데이클래스 1회 무료 추가 체험을 받을 수 있습니다.</span></div>' +
+      '</div>' +
+      '<div class="guide-actions">' +
+        '<a class="guide-btn gold" href="' + esc(guideUrl()) + '" target="_blank" rel="noopener">공식 원데이 가이드 보기 ↗</a>' +
+        '<a class="guide-btn" href="' + esc(guideFormUrl()) + '" target="_blank" rel="noopener">원데이 신청서 열기 ↗</a>' +
+      '</div>' +
+      (compact ? '' : '<p class="guide-note">월요일은 아이스하키 경험자만 참석할 수 있습니다. 도착 시간은 운동 시작 30분 전(월 21:30 / 수·일 20:30)입니다. · 2026-03-22 공식 블로그 글 기준</p>');
+  }
+  function renderGuideCards() {
+    var html = guideSummaryHtml(false);
+    ['oneday-guide-card', 'notices-guide', 'news-guide'].forEach(function (id) {
+      var el = $(id); if (el) el.innerHTML = html;
+    });
+  }
+
+  /* ---------- 공지 ---------- */
+  function noticeExtraHtml(n) {
+    var f = n.facts || {};
+    var out = '';
+    if (n.id === 'notice-weekly-training-2026-12' && f.weekdays) {
+      out += '<div class="notice-extra"><div class="notice-week">' + f.weekdays.map(function (w) {
+        return '<div><b>' + esc(w.weekday) + '요일 · ' + esc(w.time) + '</b><span>' + esc(w.place) + ' · ' + esc(w.title) + '</span><span>' + esc(w.desc) + '</span></div>';
+      }).join('') + '</div></div>';
+    } else if (n.id === 'notice-2026-12-training-schedule' && f.days) {
+      out += '<div class="notice-extra"><div class="notice-days">' + f.days.map(function (d) {
+        return '<span class="nday-chip"><b>' + esc(fmtDate(d.date)) + '</b>(' + esc(d.weekday) + ') ' + esc(d.time) + ' ' + esc(d.place) + '</span>';
+      }).join('') + '</div></div>';
+    } else if (n.id === 'notice-2026-12-special-events' && f.events) {
+      out += '<div class="notice-extra">' + f.events.map(function (ev) {
+        return '<div class="nevent-row"><b>' + esc(fmtDate(ev.date)) + ' (' + esc(isoDow(ev.date)) + ')</b><span>' + esc(ev.title) + '</span><span>' + esc(ev.time) + ' · ' + esc(ev.venue) + '</span></div>';
+      }).join('') + '</div>';
+    } else if (n.id === 'notice-oneday-class-2026') {
+      out += '<div class="notice-extra">' + guideSummaryHtml(true) + '</div>';
+    } else if (n.id === 'notice-locations-2026-12' && f.facilities) {
+      out += '<div class="notice-extra">' + f.facilities.map(function (fc) {
+        var map = safeUrl(fc.mapUrl);
+        return '<div class="nplace"><b>' + esc(fc.name) + '</b><span class="nplace-addr">' + esc(fc.addressRoad || fc.address || '') + '</span><span>' + esc(fc.desc || '') + '</span>' +
+          (map ? ' <a class="game-link" href="' + esc(map) + '" target="_blank" rel="noopener">🗺 지도 열기 ↗</a>' : '') + '</div>';
+      }).join('') + '</div>';
+    } else if (n.id === 'notice-shooting-center-2026') {
+      var rows = [];
+      if (f.address) rows.push('<li><b>주소</b> — ' + esc(f.address) + '</li>');
+      if (f.users && f.users.length) rows.push('<li><b>이용 팀</b> — ' + esc(f.users.join(' · ')) + '</li>');
+      if (f.openToPublic === false) rows.push('<li><b>이용 안내</b> — 일반인 대상 오픈 시설이 아니고 소속 팀 인원만 이용합니다. 소속이면 감독님께 말씀드린 후 사용해 주세요.</li>');
+      if (f.parking) rows.push('<li><b>주차</b> — ' + esc(f.parking) + '</li>');
+      if (f.other) rows.push('<li><b>참고</b> — ' + esc(f.other) + '</li>');
+      if (rows.length) out += '<div class="notice-extra"><ul class="nfact-list">' + rows.join('') + '</ul></div>';
+    }
+    return out;
+  }
+  function noticeLinksHtml(n) {
+    var l = n.links || {};
+    var out = [];
+    if (n.id === 'notice-weekly-training-2026-12' || n.id === 'notice-2026-12-training-schedule') out.push('<a class="guide-btn" href="#schedule">훈련 일정 화면 보기 →</a>');
+    if (n.id === 'notice-locations-2026-12' || n.id === 'notice-shooting-center-2026') out.push('<a class="guide-btn" href="#facilities">훈련장 화면 보기 →</a>');
+    if (n.id === 'notice-2026-12-special-events') out.push('<a class="guide-btn" href="#games">GAME 경기 기록 보기 →</a>');
+    if (n.id === 'notice-oneday-class-2026') out.push('<a class="guide-btn" href="#oneday">원데이클래스 화면으로 →</a>');
+    if (safeUrl(l.dongraeBlog)) out.push('<a class="guide-btn" href="' + esc(safeUrl(l.dongraeBlog)) + '" target="_blank" rel="noopener">동래아이스링크 블로그 소개 ↗</a>');
+    if (safeUrl(l.blog)) out.push('<a class="guide-btn" href="' + esc(safeUrl(l.blog)) + '" target="_blank" rel="noopener">슈팅센터 블로그 글 보기 ↗</a>');
+    if (safeUrl(l.blogOld)) out.push('<a class="guide-btn" href="' + esc(safeUrl(l.blogOld)) + '" target="_blank" rel="noopener">2023 트레이닝 센터 글 ↗</a>');
+    return out.length ? '<div class="notice-links">' + out.join('') + '</div>' : '';
+  }
+  function renderNotices() {
+    var grid = $('notice-grid'); if (!grid) return;
+    var list = NOTICES || [];
+    grid.innerHTML = list.map(function (n, i) {
+      var catCls = n.category === '원데이' ? 'cat-oneday' : (n.category === '장소' ? 'cat-place' : '');
+      return '<article class="notice-card' + (i === 0 ? ' featured' : '') + '" data-notice-id="' + esc(n.id) + '">' +
+        '<div class="notice-meta"><span class="notice-cat ' + catCls + '">' + esc(n.category || '공지') + '</span>' +
+        '<span class="notice-date">' + esc(fmtDate(n.date)) + '</span>' +
+        (n.applicablePeriod ? '<span class="notice-period">' + esc(n.applicablePeriod) + '</span>' : '') + '</div>' +
         '<h3>' + esc(n.title) + '</h3>' +
-        '<p>' + esc(n.body).replace(/\n/g, '<br>') + '</p>' +
+        '<p class="notice-summary">' + esc(n.summary || '') + '</p>' +
+        '<div class="notice-body">' + (n.body || []).map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') + '</div>' +
+        noticeExtraHtml(n) + noticeLinksHtml(n) +
       '</article>';
     }).join('');
+  }
+
+  /* ---------- 홈 최근 공지·소식 ---------- */
+  function renderHomeFeed() {
+    var grid = $('news-grid'); if (!grid) return;
+    var cards = [];
+    (NOTICES || []).slice(0, 1).forEach(function (n) {
+      cards.push({ kind: 'notice', tag: '공지 · ' + (n.category || '안내'), date: n.date, title: n.title, body: n.summary || '', href: '#notices' });
+    });
+    ((NEWS && NEWS.articles) || []).slice(0, 2).forEach(function (a) {
+      cards.push({ kind: 'news', tag: '소식 · ' + newsCatLabel(a.category), date: a.date, title: a.title, body: a.summary || '', href: '#news' });
+    });
+    if (!cards.length) {
+      cards = (PUBLIC.news || []).map(function (n) {
+        return { kind: 'notice', tag: n.tag || '공지', date: n.date || '', title: n.title, body: n.body || '', href: '#notices' };
+      });
+    }
+    grid.innerHTML = cards.map(function (c) {
+      return '<a class="news-card home-feed-card" href="' + c.href + '">' +
+        '<div class="news-meta"><span class="news-tag">' + esc(c.tag) + '</span><span>' + esc(c.date ? fmtDate(c.date) : '') + '</span></div>' +
+        '<h3>' + esc(c.title) + '</h3>' +
+        '<p>' + esc(c.body) + '</p>' +
+        '<span class="hfc-more">' + (c.kind === 'notice' ? '공지 전체 보기 →' : '소식 전체 보기 →') + '</span>' +
+      '</a>';
+    }).join('');
+  }
+
+  /* ---------- 소식 피드 ---------- */
+  function newsFilterCount(f) { return ((NEWS && NEWS.articles) || []).filter(f.match).length; }
+  function renderNewsTabs() {
+    var box = $('news-tabs'); if (!box) return;
+    box.innerHTML = NEWS_FILTERS.map(function (f) {
+      var on = NEWS_STATE.filter === f.id;
+      return '<button type="button" class="news-tab' + (on ? ' on' : '') + '" data-nfilter="' + f.id + '" role="tab" aria-selected="' + (on ? 'true' : 'false') + '">' + f.icon + ' ' + esc(f.label) + ' <small>' + newsFilterCount(f) + '</small></button>';
+    }).join('');
+  }
+  function newsThumbHtml(a) {
+    var img = photoUrl(a.image);
+    var kind = a.subcategory || newsCatLabel(a.category);
+    if (img) {
+      return '<div class="news-thumb"><img src="' + esc(img) + '" alt="' + esc(a.title) + '" loading="lazy" decoding="async"><span class="nt-kind">' + esc(kind) + '</span></div>';
+    }
+    return '<div class="news-thumb alt"><span class="nt-wrap"><span class="nt-icon">' + newsCatIcon(a.category) + '</span><span class="nt-label">' + esc(newsCatEn(a.category)) + '</span></span><span class="nt-kind">' + esc(fmtDate(a.date)) + '</span></div>';
+  }
+  function newsBadgesHtml(a) {
+    var out = '';
+    var vc = (a.videos && a.videos.length) ? a.videos.length : (a.videoUrl ? 1 : 0);
+    if (vc) out += '<span class="nbadge video">▶ 영상 ' + vc + '</span>';
+    var g = a.gameRef || null;
+    if (g && (g.scoreText || g.gf != null || g.resDetail || g.opp || g.res || (g.scorers && g.scorers.length))) out += '<span class="nbadge game">🏆 경기 기록</span>';
+    return out;
+  }
+  function renderNewsFeed(reset) {
+    var box = $('news-feed'); if (!box) return;
+    var f = NEWS_FILTERS.filter(function (x) { return x.id === NEWS_STATE.filter; })[0] || NEWS_FILTERS[0];
+    var list = ((NEWS && NEWS.articles) || []).filter(f.match);
+    if (reset) NEWS_STATE.shown = 12;
+    var shown = list.slice(0, NEWS_STATE.shown);
+    box.innerHTML = shown.length ? shown.map(function (a) {
+      return '<article class="news-item" role="button" tabindex="0" data-news-id="' + esc(a.id) + '" aria-label="' + esc(a.title) + ' — 상세 기사 열기">' +
+        newsThumbHtml(a) +
+        '<div class="news-body">' +
+          '<div class="news-meta-line"><span class="news-cat-badge ' + newsCatClass(a.category) + '">' + esc(newsCatLabel(a.category)) + '</span>' +
+            (a.subcategory ? '<span>' + esc(a.subcategory) + '</span>' : '') + '<span>' + esc(fmtDate(a.date)) + '</span></div>' +
+          '<h3>' + esc(a.title) + '</h3>' +
+          '<span class="news-sum">' + esc(a.summary || '') + '</span>' +
+          '<span class="news-badges">' + newsBadgesHtml(a) + '</span>' +
+        '</div></article>';
+    }).join('') : '<div class="news-empty">이 분류의 소식이 없습니다.</div>';
+    var cnt = $('news-count');
+    if (cnt) cnt.textContent = f.label + ' ' + list.length + '건 · ' + shown.length + '건 표시 (최신순)';
+    var more = $('news-more');
+    if (more) {
+      var rest = list.length - shown.length;
+      if (rest > 0) { more.style.display = ''; more.textContent = '더 보기 ▾ (남은 ' + rest + '건)'; more.setAttribute('aria-expanded', 'false'); }
+      else { more.style.display = 'none'; more.setAttribute('aria-expanded', 'true'); }
+    }
+  }
+  function renderNewsView() {
+    NEWS_BY_ID = {};
+    ((NEWS && NEWS.articles) || []).forEach(function (a) { NEWS_BY_ID[a.id] = a; });
+    renderNewsTabs();
+    renderNewsFeed(true);
+  }
+
+  /* ---------- 소식 상세 기사 모달 ---------- */
+  var FACT_LABELS = { venue: '장소', time: '시간', format: '경기 형식', attendance: '참여 인원', teamSupport: '팀 지원', score: '점수', announcedBy: '안내' };
+  function factValue(v) {
+    if (v == null) return '';
+    if (Array.isArray(v)) return v.filter(function (x) { return x != null && x !== ''; }).join(' · ');
+    if (typeof v === 'boolean') return v ? '예' : '아니요';
+    return String(v);
+  }
+  function newsFactsHtml(facts) {
+    facts = facts || {};
+    var items = [];
+    Object.keys(FACT_LABELS).forEach(function (k) {
+      var v = factValue(facts[k]);
+      if (v) items.push('<div class="nf-item"><b>' + FACT_LABELS[k] + '</b>' + esc(v) + '</div>');
+    });
+    var notes = (facts.notes || []).filter(Boolean);
+    if (!items.length && !notes.length) return '';
+    return '<div class="nmodal-sec"><h4>확인된 정보</h4>' +
+      (items.length ? '<div class="nmodal-facts">' + items.join('') + '</div>' : '') +
+      (notes.length ? '<ul class="nf-notes">' + notes.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul>' : '') +
+    '</div>';
+  }
+  function newsGameHtml(a) {
+    var g = a.gameRef; if (!g) return '';
+    var isInt = (g.type === 'internal');
+    var score = '';
+    if (g.scoreText) score = g.scoreText;
+    else if (g.gf != null && g.ga != null) score = g.gf + ' : ' + g.ga;
+    else if (g.resDetail) score = g.resDetail;
+    var resCls = g.res === '승' ? '' : (g.res === '패' ? ' loss' : (g.res === '무' ? ' draw' : ''));
+    var opp = g.opp ? ('vs ' + g.opp) : (g.kind || (isInt ? '자체 경기' : '경기'));
+    var meta = [];
+    if (g.kind) meta.push('<span>' + esc(g.kind) + '</span>');
+    if (g.homeAway) meta.push('<span>' + esc(g.homeAway) + '</span>');
+    if (g.venue) meta.push('<span>' + esc(g.venue) + '</span>');
+    if (g.date) meta.push('<span>' + esc(fmtDate(g.date)) + '</span>');
+    if (g.format) meta.push('<span>' + esc(g.format) + '</span>');
+    if (g.mvp) meta.push('<span>🏆 MVP ' + esc(g.mvp) + '</span>');
+    if (g.goalie) meta.push('<span>🧤 골리 ' + esc(g.goalie) + '</span>');
+    if (g.drivePhotoCount) meta.push('<span>📷 드라이브 사진 ' + esc(g.drivePhotoCount) + '장</span>');
+    var scorers = (g.scorers || []).map(function (s) {
+      return '<li>⚽ ' + esc(s.name) + ' ' + (+s.goals || 0) + '골' + ((+s.assists) ? ' · ' + (+s.assists) + '어시' : '') + '</li>';
+    }).join('');
+    var log = (g.scoringLog || []).map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('');
+    var drives = (g.drive || []).filter(function (d) { return safeUrl(d.url); }).map(function (d) {
+      return '<a href="' + esc(safeUrl(d.url)) + '" target="_blank" rel="noopener">📁 드라이브 사진 폴더' + (g.drivePhotoCount ? ' · ' + esc(g.drivePhotoCount) + '장' : '') + ' ↗</a>';
+    }).join('');
+    var html = '<div class="nmodal-sec"><h4>경기 기록</h4><div class="nmodal-game">' +
+      '<div class="nmg-top">' + (g.res ? '<span class="nmg-res' + resCls + '">' + esc(g.res) + '</span>' : '') +
+        (score ? '<span class="nmg-score">' + esc(score) + '</span>' : '') +
+        '<span class="nmg-opp">' + esc(opp) + '</span></div>';
+    if (meta.length) html += '<div class="nmg-meta">' + meta.join('') + '</div>';
+    if (scorers) html += '<ul class="nmg-list">' + scorers + '</ul>';
+    if (log) html += '<ul class="nmg-log">' + log + '</ul>';
+    if (g.scoreNote) html += '<div class="nmg-meta"><span>' + esc(g.scoreNote) + '</span></div>';
+    if (drives) html += '<div class="nmg-links">' + drives + '</div>';
+    html += '<a class="nmg-games-link" href="#games">GAME 탭에서 전체 경기 기록 보기 →</a></div></div>';
+    return html;
+  }
+  function newsVideosHtml(a) {
+    var vids = (a.videos || []).filter(function (v) { return safeUrl(v.url); });
+    if (!vids.length && a.videoUrl && safeUrl(a.videoUrl)) vids = [{ label: '영상', url: a.videoUrl }];
+    if (!vids.length) return '';
+    return '<div class="nmodal-sec"><h4>영상 (' + vids.length + ')</h4><div class="nmodal-videos">' + vids.map(function (v) {
+      return '<a class="nmodal-link primary" href="' + esc(safeUrl(v.url)) + '" target="_blank" rel="noopener" title="' + esc(v.title || v.label || '영상') + '">▶ ' + esc(v.label || '영상') + (v.duration ? ' · ' + esc(v.duration) : '') + ' ↗</a>';
+    }).join('') + '</div></div>';
+  }
+  function newsLinksHtml(a) {
+    var s = a.sources || {};
+    var out = [];
+    var seen = {};
+    function add(icon, label, url) {
+      url = safeUrl(url);
+      if (!url || seen[url]) return;
+      seen[url] = true;
+      out.push('<a class="nmodal-link" href="' + esc(url) + '" target="_blank" rel="noopener">' + icon + ' ' + esc(label) + ' ↗</a>');
+    }
+    (s.instagram || []).forEach(function (x) { add('📷', '인스타 · ' + (x.label || '게시물'), x.url); });
+    (s.blog || []).forEach(function (x) { add('📝', '블로그 · ' + (x.title || '글'), x.url); });
+    (s.drive || []).forEach(function (x) { add('📁', '드라이브 · ' + (x.folder || '사진 폴더'), x.url); });
+    if (a.sourceUrl) add('🔗', '원문 게시물', a.sourceUrl);
+    if (!out.length) return '';
+    return '<div class="nmodal-sec"><h4>원문 · 출처 링크</h4><div class="nmodal-links">' + out.join('') + '</div></div>';
+  }
+  function openNewsModal(id) {
+    var a = NEWS_BY_ID[id]; if (!a) return;
+    var img = photoUrl(a.image);
+    var body = '';
+    if (img) {
+      var gcap = '';
+      var gal = a.gallery || [];
+      for (var i = 0; i < gal.length; i++) { if (gal[i].src === a.image && gal[i].caption) { gcap = gal[i].caption; break; } }
+      body += '<figure class="nmodal-hero"><img src="' + esc(img) + '" alt="' + esc(a.title) + '" loading="lazy"><figcaption>' + esc(gcap || (newsCatLabel(a.category) + ' · ' + fmtDate(a.date))) + '</figcaption></figure>';
+    }
+    body += (a.body || []).map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('');
+    if (a.id === '2026-03-22-oneday-class-guide') body += '<div class="nmodal-sec">' + guideSummaryHtml(true) + '</div>';
+    body += newsFactsHtml(a.facts);
+    body += newsGameHtml(a);
+    body += newsVideosHtml(a);
+    body += newsLinksHtml(a);
+    var cat = $('news-modal-cat');
+    if (cat) { cat.textContent = newsCatLabel(a.category); cat.className = 'nmodal-cat ' + newsCatClass(a.category); }
+    $('news-modal-date').textContent = fmtDate(a.date) + ' (' + isoDow(a.date) + ')' + (a.subcategory ? ' · ' + a.subcategory : '');
+    $('news-modal-title').textContent = a.title;
+    $('news-modal-body').innerHTML = body;
+    $('news-modal').hidden = false;
+    $('news-modal').scrollTop = 0;
+    document.body.style.overflow = 'hidden';
+    try { $('news-modal-close').focus(); } catch (e) {}
+  }
+  function closeNewsModal() {
+    var m = $('news-modal'); if (!m || m.hidden) return;
+    m.hidden = true;
+    document.body.style.overflow = '';
+  }
+  function initNewsEvents() {
+    var tabs = $('news-tabs');
+    if (tabs) tabs.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-nfilter]') : null;
+      if (!b) return;
+      NEWS_STATE.filter = b.getAttribute('data-nfilter');
+      renderNewsTabs();
+      renderNewsFeed(true);
+    });
+    var feed = $('news-feed');
+    if (feed) {
+      feed.addEventListener('click', function (e) {
+        var c = e.target.closest ? e.target.closest('[data-news-id]') : null;
+        if (c) openNewsModal(c.getAttribute('data-news-id'));
+      });
+      feed.addEventListener('keydown', function (e) {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        var c = e.target.closest ? e.target.closest('[data-news-id]') : null;
+        if (c) { e.preventDefault(); openNewsModal(c.getAttribute('data-news-id')); }
+      });
+    }
+    var more = $('news-more');
+    if (more) more.addEventListener('click', function () {
+      NEWS_STATE.shown += 12;
+      renderNewsFeed(false);
+    });
+    var modal = $('news-modal');
+    if (modal) {
+      $('news-modal-close').addEventListener('click', closeNewsModal);
+      modal.addEventListener('click', function (e) {
+        if (e.target === modal) closeNewsModal();
+        var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+        if (a) closeNewsModal();
+      });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) closeNewsModal(); });
+    }
   }
 
   /* ---------- 인사말 ---------- */
@@ -2868,6 +3486,8 @@ a.disc-item:hover .disc-name { color: var(--gold-deep); }
     { id: 'rules', label: '운영규정', short: '운영규정', icon: '📌', desc: '클럽 소개 · 회원 구분 · 운영규정 요약과 PDF' },
     { id: 'roster', label: '선수단', short: '선수단', icon: '🏒', desc: '활동 회원 원형 선수 명단' },
     { id: 'schedule', label: '훈련 일정', short: '일정', icon: '📅', desc: '요일별 정규 훈련과 이번 달 일정' },
+    { id: 'notices', label: '공지', short: '공지', icon: '📢', desc: '주간 훈련 시간표 · 월간 일정 · 원데이 · 장소 안내' },
+    { id: 'news', label: '소식', short: '소식', icon: '📰', desc: '이벤트 경기 · 친선 경기 · 회식 · 클럽 소식' },
     { id: 'facilities', label: '훈련 장소', short: '훈련장소', icon: '📍', desc: '동래아이스링크 · 북구문화빙상센터 주소·지도·홈페이지' },
     { id: 'games', label: '경기 기록', short: '경기기록', icon: '🏆', desc: '월별 경기 결과 · 상대전적 · 기록실' },
     { id: 'oneday', label: '원데이클래스', short: '원데이', icon: '⛸️', desc: '체험 신청 · 참가비 · 환불 안내' },
@@ -2881,7 +3501,7 @@ a.disc-item:hover .disc-name { color: var(--gold-deep); }
   var VIEW_MAP = {};
   VIEWS.forEach(function (v) { VIEW_MAP[v.id] = v; });
   VIEW_MAP.player = { id: 'player', label: '선수 프로필', short: '프로필', icon: '🏒', desc: '선수 프로필 상세' };
-  var VIEW_ALIAS = { 'club': 'family', 'story': 'family', 'teams': 'family', 'about-puckers': 'family', 'about': 'rules', 'about-rules': 'rules', 'about-roster': 'roster', 'training': 'schedule', 'training-schedule': 'schedule', 'training-facility': 'facilities', 'game-schedule': 'games', 'game-stats': 'games', 'news': 'home', 'start': 'home', 'gear-rental': 'gear', 'gear-storage': 'gear' };
+  var VIEW_ALIAS = { 'club': 'family', 'story': 'family', 'teams': 'family', 'about-puckers': 'family', 'about': 'rules', 'about-rules': 'rules', 'about-roster': 'roster', 'training': 'schedule', 'training-schedule': 'schedule', 'training-facility': 'facilities', 'game-schedule': 'games', 'game-stats': 'games', 'start': 'home', 'gear-rental': 'gear', 'gear-storage': 'gear' };
 
   function renderMenuGrid() {
     var el = $('menu-grid');
@@ -3238,11 +3858,19 @@ a.disc-item:hover .disc-name { color: var(--gold-deep); }
     loadJson('data/schedule.json'),
     loadJson('data/payment.json'),
     loadJson('data/public_games.json'),
-    loadJson('data/public_players.json')
+    loadJson('data/public_players.json'),
+    loadJson('data/notices.json').catch(function () { return []; }),
+    loadJson('data/news.json').catch(function () { return { articles: [] }; }),
+    loadJson('data/oneday_guide.json').catch(function () { return null; })
   ]).then(function (res) {
     PUBLIC = res[0]; SCHEDULE = res[1]; PAYMENT = res[2]; GAMES = res[3]; PLAYERS = res[4];
+    NOTICES = res[5] || []; NEWS = res[6] || { articles: [] }; ONEDAY_GUIDE = res[7] || null;
     renderGreeting();
-    renderNews();
+    renderGuideCards();
+    renderNotices();
+    renderNewsView();
+    renderHomeFeed();
+    initNewsEvents();
     renderReviews();
     renderRules();
     renderRoster();
