@@ -347,6 +347,34 @@ button { font-family: inherit; }
 .news-card h3 { margin: 0; font-size: 17px; font-weight: 800; line-height: 1.4; color: var(--ink); }
 .news-card p { margin: 0; font-size: 13px; color: #3B4656; line-height: 1.7; }
 
+/* ===== 실제 후기 · 언론 (REVIEWS & MEDIA) ===== */
+.reviews-wrap { padding: 6px 0 46px; background: #fff; }
+.reviews-head { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin-bottom: 16px; }
+.reviews-note { margin: 0; font-size: 12.5px; color: var(--quiet); font-weight: 600; line-height: 1.6; }
+.reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.review-card { background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--gold); padding: 16px 16px 14px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.review-meta { display: flex; align-items: center; gap: 7px; font-size: 11.5px; color: var(--quiet); font-weight: 700; flex-wrap: wrap; }
+.review-tag { background: var(--navy); color: var(--gold); padding: 2px 7px; font-size: 10.5px; font-weight: 800; white-space: nowrap; }
+.review-title { margin: 0; font-size: 15.5px; font-weight: 800; line-height: 1.42; color: var(--navy); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.review-quote { margin: 0; font-size: 13px; color: #2F3A4A; line-height: 1.68; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.review-foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 8px; border-top: 1px solid #E7EBF0; font-size: 12px; color: var(--quiet); font-weight: 700; }
+.review-author { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.review-link { flex: none; color: var(--navy); font-weight: 800; white-space: nowrap; }
+.review-link:hover { color: var(--gold-deep); }
+.reviews-more-wrap { margin-top: 14px; text-align: center; }
+.reviews-more { background: var(--navy); color: var(--gold); border: 0; padding: 12px 22px; min-height: 44px; font-size: 13.5px; font-weight: 800; letter-spacing: .01em; cursor: pointer; }
+.reviews-more:hover { background: var(--navy-2); }
+.media-box { margin-top: 22px; display: flex; gap: 18px; align-items: flex-start; background: #F5F7FA; border: 1px solid var(--line); border-left: 5px solid var(--navy); padding: 16px 18px; }
+.media-box-head { flex: none; min-width: 108px; display: flex; flex-direction: column; gap: 3px; }
+.media-box-en { font-family: var(--cond2); font-style: italic; font-weight: 700; font-size: 22px; letter-spacing: .08em; color: var(--navy); line-height: 1; }
+.media-box-ko { font-size: 13px; font-weight: 900; color: var(--navy); }
+.media-item { min-width: 0; }
+.media-meta { font-size: 11.5px; font-weight: 700; color: var(--quiet); }
+.media-meta b { color: var(--navy); }
+.media-title { margin: 4px 0 6px; font-size: 16px; font-weight: 900; line-height: 1.42; color: var(--navy); }
+.media-excerpt { margin: 0 0 6px; font-size: 13px; color: #2F3A4A; line-height: 1.68; }
+.media-summary { margin: 0 0 8px; font-size: 12.5px; color: #526074; line-height: 1.65; }
+
 /* =====================================================================
    8. FOOTER — Ford dark footer
    ===================================================================== */
@@ -842,6 +870,11 @@ footer.site-footer .copy { margin-top: 12px; font-size: 11.5px; color: #6F7783; 
   .menu-grid { grid-template-columns: repeat(2, 1fr); }
   .news-wrap { padding: 34px 0 18px; }
   .news-grid { grid-template-columns: 1fr; }
+  .reviews-wrap { padding: 2px 0 34px; }
+  .reviews-grid { grid-template-columns: 1fr; }
+  .media-box { flex-direction: column; gap: 10px; padding: 14px; }
+  .media-box-head { flex-direction: row; align-items: baseline; gap: 8px; min-width: 0; }
+  .media-box-en { font-size: 19px; }
   .ft-sponsors { gap: 10px 26px; }
   .ft-sponsors a, .ft-sponsors span { font-size: 18px; }
   .ft-nav { gap: 8px 16px; }
@@ -1215,6 +1248,21 @@ footer.site-footer .copy { margin-top: 12px; font-size: 11.5px; color: #6F7783; 
       <div class="ford-wrap">
         <div class="section-badge">LATEST NEWS · 최근 소식</div>
         <div class="news-grid" id="news-grid"></div>
+      </div>
+    </section>
+
+    <!-- 실제 후기 · 언론 (외부 블로그 후기 + 2018 국제신문) -->
+    <section class="reviews-wrap" id="reviews" aria-labelledby="reviews-heading">
+      <div class="ford-wrap">
+        <div class="reviews-head">
+          <div class="section-badge" id="reviews-heading">REVIEWS &amp; MEDIA · 실제 후기 · 언론</div>
+          <p class="reviews-note" id="reviews-note"></p>
+        </div>
+        <div class="reviews-grid" id="reviews-grid"></div>
+        <div class="reviews-more-wrap">
+          <button type="button" class="reviews-more" id="reviews-more" aria-expanded="false">전체 후기 11건 보기 ▾</button>
+        </div>
+        <div class="media-box" id="reviews-media"></div>
       </div>
     </section>
   </div>
@@ -1635,6 +1683,54 @@ footer.site-footer .copy { margin-top: 12px; font-size: 11.5px; color: #6F7783; 
       if (!r.ok) throw new Error(url + ' HTTP ' + r.status);
       return r.json();
     });
+  }
+
+  /* ---------- 실제 후기 · 언론 ---------- */
+  var REVIEWS_EXPANDED = false;
+  function renderReviews(expand) {
+    var rv = PUBLIC.reviews || {};
+    var items = rv.items || [];
+    var note = $('reviews-note'), grid = $('reviews-grid'), more = $('reviews-more'), mediaBox = $('reviews-media');
+    if (note) note.textContent = rv.notice || '';
+    if (!grid) return;
+    if (typeof expand === 'boolean') REVIEWS_EXPANDED = expand;
+    var featured = items.filter(function (n) { return n.featured; });
+    var list = REVIEWS_EXPANDED ? items : (featured.length ? featured : items);
+    grid.innerHTML = list.map(function (n) {
+      var url = safeUrl(n.url);
+      return '<article class="review-card" data-review-id="' + esc(n.id) + '">' +
+        '<div class="review-meta"><span class="review-tag">' + esc(n.tag || '원데이 체험 후기') + '</span><span>' + esc(n.date || '') + '</span></div>' +
+        '<h3 class="review-title">' + esc(n.title) + '</h3>' +
+        '<p class="review-quote">“' + esc(n.excerpt) + '”</p>' +
+        '<div class="review-foot"><span class="review-author" title="' + esc(n.author) + '">' + esc(n.author) + '</span>' +
+        (url ? '<a class="review-link" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">원문 보기 ↗</a>' : '') +
+        '</div></article>';
+    }).join('');
+    if (more) {
+      if (items.length > list.length || REVIEWS_EXPANDED) {
+        more.style.display = '';
+        more.textContent = REVIEWS_EXPANDED ? '후기 접기 ▴' : ('전체 후기 ' + items.length + '건 보기 ▾');
+        more.setAttribute('aria-expanded', REVIEWS_EXPANDED ? 'true' : 'false');
+      } else {
+        more.style.display = 'none';
+      }
+    }
+    if (mediaBox && rv.media && rv.media.length) {
+      mediaBox.classList.remove('hidden');
+      mediaBox.innerHTML = '<div class="media-box-head"><span class="media-box-en">PRESS</span><span class="media-box-ko">언론 보도</span></div>' +
+        rv.media.map(function (m) {
+          var url = safeUrl(m.url);
+          return '<div class="media-item">' +
+            '<div class="media-meta"><b>' + esc(m.outlet) + '</b> · ' + esc(m.date) + (m.author ? ' · ' + esc(m.author) : '') + '</div>' +
+            '<h3 class="media-title">' + esc(m.title) + '</h3>' +
+            (m.excerpt ? '<p class="media-excerpt">“' + esc(m.excerpt) + '”</p>' : '') +
+            (m.summary ? '<p class="media-summary">' + esc(m.summary) + '</p>' : '') +
+            (url ? '<a class="review-link" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">기사 보기 ↗</a>' : '') +
+          '</div>';
+        }).join('');
+    } else if (mediaBox) {
+      mediaBox.classList.add('hidden');
+    }
   }
 
   /* ---------- 최근 소식 ---------- */
@@ -2528,6 +2624,8 @@ footer.site-footer .copy { margin-top: 12px; font-size: 11.5px; color: #6F7783; 
   document.addEventListener('click', function (e) {
     var b = e.target.closest ? e.target.closest('[data-copy]') : null;
     if (b) { e.preventDefault(); copyText(b.getAttribute('data-copy'), b); }
+    var rm = e.target.closest ? e.target.closest('#reviews-more') : null;
+    if (rm) { e.preventDefault(); renderReviews(!REVIEWS_EXPANDED); }
   });
 
   /* ---------- boot ---------- */
@@ -2540,6 +2638,7 @@ footer.site-footer .copy { margin-top: 12px; font-size: 11.5px; color: #6F7783; 
     PUBLIC = res[0]; SCHEDULE = res[1]; PAYMENT = res[2]; GAMES = res[3];
     renderGreeting();
     renderNews();
+    renderReviews();
     renderRules();
     renderRoster();
     renderTraining();
