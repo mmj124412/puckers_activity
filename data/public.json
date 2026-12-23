@@ -438,7 +438,107 @@
    "desc": "정규 훈련 및 원데이 클래스가 진행되는 퍽커스의 홈 구장입니다. (미니링크 · 수·토·일 훈련)",
    "url": "http://www.dongraeicerink.com/",
    "mapUrl": "https://map.naver.com/p/search/%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%8F%99%EB%9E%98%EA%B5%AC%20%EC%B6%A9%EB%A0%AC%EB%8C%80%EB%A1%9C%20420%20%EB%8F%99%EB%9E%98%EC%95%84%EC%9D%B4%EC%8A%A4%EB%A7%81%ED%81%AC",
-   "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%EB%8F%99%EB%9E%98%EC%95%84%EC%9D%B4%EC%8A%A4%EB%A7%81%ED%81%AC%20%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%8F%99%EB%9E%98%EA%B5%AC%20%EC%B6%A9%EB%A0%AC%EB%8C%80%EB%A1%9C%20420"
+   "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%EB%8F%99%EB%9E%98%EC%95%84%EC%9D%B4%EC%8A%A4%EB%A7%81%ED%81%AC%20%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%8F%99%EB%9E%98%EA%B5%AC%20%EC%B6%A9%EB%A0%AC%EB%8C%80%EB%A1%9C%20420",
+   "id": "dongrae",
+   "photo": "assets/rinks/dongrae-rink.webp",
+   "photoAlt": "동래아이스링크 링크장 내부",
+   "photoTag": "홈 구장 · 미니링크",
+   "dirBtn": "오시는 길 · 주차 안내",
+   "directions": {
+    "tag": "홈 구장 · 미니링크",
+    "kicker": "DIRECTIONS · 동래아이스링크",
+    "title": "동래아이스링크 오시는 길",
+    "lead": "수·일요일 정규 훈련과 원데이클래스가 진행되는 퍽커스의 홈 구장입니다. 동해선 지하철역과 버스정류장이 도보 1~2분 거리이고, 1층·지하주차장을 이용할 수 있어요.",
+    "arrive": "운동 시작 30분 전인 20:30까지 도착해 주세요.",
+    "rows": [
+     {
+      "k": "주소",
+      "v": "부산광역시 동래구 충렬대로 420 안락종합타운 6층 (지번: 부산광역시 동래구 안락동 606-4)"
+     },
+     {
+      "k": "사용",
+      "v": "정규 훈련 · 원데이클래스 (수·토·일 훈련)"
+     },
+     {
+      "k": "주차",
+      "v": "1층·지하주차장 이용 가능 · 링크장 이용 시 3시간 무료주차(주차 도장 필요)"
+     },
+     {
+      "k": "대중교통",
+      "v": "버스정류장과 동해선 지하철역이 도보 1~2분 거리"
+     }
+    ],
+    "stepsTitle": "단계별로 따라오세요",
+    "steps": [
+     {
+      "no": "01",
+      "title": "안락종합타운 6층 — 위치",
+      "text": "부산광역시 동래구 충렬대로 420 안락종합타운 6층(지번: 안락동 606-4)입니다. 버스정류장과 동해선 지하철역이 도보 1~2분 거리이고, 건물 안내판에서도 6F 동래아이스링크 · B1 지하주차장을 확인할 수 있어요."
+     },
+     {
+      "no": "02",
+      "title": "주차 — 1층 · 지하주차장",
+      "text": "1층과 지하주차장을 이용할 수 있습니다. 주차권을 받았다면 나갈 때 링크장 도장을 찍으면 되고, 주차권을 받지 못했다면 출차 시 아이스링크를 이용했다고 말하면 됩니다. 링크장 이용 시 3시간 무료주차예요."
+     },
+     {
+      "no": "03",
+      "title": "입구 — 6층 동래아이스링크 문",
+      "text": "건물 6층 동래아이스링크 입구로 들어가 주세요. 문 옆에 운영시간·이용요금 안내가 붙어 있습니다."
+     },
+     {
+      "no": "04",
+      "title": "계단 위 2층 — 장비 세팅 공간",
+      "text": "안으로 들어오면 계단이 보입니다. 계단 위 매점 쪽으로 올라오면 넓은 2층 공간에 코치진이 장비를 세팅해 두고 기다리고 있어요. 개인 장비가 있으면 링크장 안 편한 자리에서 직접 착용해도 됩니다."
+     },
+     {
+      "no": "05",
+      "title": "20:30 장비 착용 → 21:00 링크장 입장",
+      "text": "20:30부터 코치님들이 장비 착용을 도와드리고, 9시 전까지 준비가 끝나면 링크장에 들어갑니다. 시작 전 간단한 주의사항과 기본 안내를 전달하고, 준비·스트레칭 후 21:00부터 23:00까지 훈련을 진행해요."
+     }
+    ],
+    "galleryTitle": "사진으로 보는 오시는 길",
+    "gallery": [
+     {
+      "src": "assets/rinks/dongrae-location.webp",
+      "cap": "안락종합타운 입구 쪽 도로와 버스정류장"
+     },
+     {
+      "src": "assets/rinks/dongrae-sign.webp",
+      "cap": "안락종합타운 층별 안내판 — 6F 동래아이스링크 · B1 지하주차장"
+     },
+     {
+      "src": "assets/rinks/dongrae-parking-street.webp",
+      "cap": "동래아이스링크 1층 주차장"
+     },
+     {
+      "src": "assets/rinks/dongrae-parking-underground.webp",
+      "cap": "동래아이스링크 지하 주차장"
+     },
+     {
+      "src": "assets/rinks/dongrae-entrance.webp",
+      "cap": "6층 동래아이스링크 입구"
+     },
+     {
+      "src": "assets/rinks/dongrae-stairs.webp",
+      "cap": "입구 안쪽 계단 — 계단 위 매점 쪽으로 올라가요"
+     },
+     {
+      "src": "assets/rinks/dongrae-2f-lounge.webp",
+      "cap": "계단 위 넓은 2층 공간"
+     },
+     {
+      "src": "assets/rinks/dongrae-2f-snack.webp",
+      "cap": "2층 매점 쪽 — 코치진이 장비를 세팅해 두는 공간"
+     },
+     {
+      "src": "assets/rinks/dongrae-rink.webp",
+      "cap": "동래아이스링크 링크장 내부"
+     }
+    ],
+    "siteLabel": "동래 아이스링크 홈페이지 ↗",
+    "sourceLabel": "사진·내용 출처: 퍽커스 공식 블로그 — 원데이클래스 / 게스트 참여 전 꼭 읽어보세요! (2026-03-22)",
+    "sourceUrl": "https://blog.naver.com/busanpuckers/224225550716"
+   }
   },
   {
    "name": "북구 문화빙상센터",
@@ -448,7 +548,78 @@
    "desc": "부산실내빙상장. 월요일 정규 훈련과 교류전·특별 훈련에 이용하는 정규 규격 링크장입니다.",
    "url": "http://icerink.busan.kr/html/",
    "mapUrl": "https://map.naver.com/p/search/%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%B6%81%EA%B5%AC%20%EA%B8%88%EA%B3%A1%EB%8C%80%EB%A1%9C46%EB%B2%88%EA%B8%B8%2050%20%EB%B6%80%EC%82%B0%EC%8B%A4%EB%82%B4%EB%B9%99%EC%83%81%EC%9E%A5",
-   "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%EB%B6%80%EC%82%B0%EC%8B%A4%EB%82%B4%EB%B9%99%EC%83%81%EC%9E%A5%20%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%B6%81%EA%B5%AC%20%EA%B8%88%EA%B3%A1%EB%8C%80%EB%A1%9C46%EB%B2%88%EA%B8%B8%2050"
+   "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=%EB%B6%80%EC%82%B0%EC%8B%A4%EB%82%B4%EB%B9%99%EC%83%81%EC%9E%A5%20%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%B6%81%EA%B5%AC%20%EA%B8%88%EA%B3%A1%EB%8C%80%EB%A1%9C46%EB%B2%88%EA%B8%B8%2050",
+   "id": "bukgu",
+   "photo": "assets/rinks/bukgu-rink.webp",
+   "photoAlt": "북구 문화빙상센터(부산실내빙상장) 안쪽 — 창밖으로 링크장이 보이는 준비 공간",
+   "photoTag": "정규 규격 링크 · 월요일",
+   "dirBtn": "오시는 길 안내",
+   "directions": {
+    "tag": "정규 규격 링크 · 월요일",
+    "kicker": "DIRECTIONS · 북구 문화빙상센터",
+    "title": "북구 문화빙상센터 오시는 길",
+    "lead": "월요일 정규 훈련과 원데이클래스가 진행되는 부산실내빙상장입니다. 훈련은 22:00~24:00, 아이스하키 경험자만 참석할 수 있어요.",
+    "arrive": "운동 시작 30분 전인 21:30까지 도착해 주세요.",
+    "rows": [
+     {
+      "k": "주소",
+      "v": "부산광역시 북구 금곡대로46번길 50, 덕천공원 내 (지번: 부산광역시 북구 덕천동 434)"
+     },
+     {
+      "k": "사용",
+      "v": "월요일 정규 훈련과 교류전 · 특별 훈련"
+     },
+     {
+      "k": "주차",
+      "v": "주차 요금·운영시간 미확인 — 시설 홈페이지에서 확인해 주세요"
+     },
+     {
+      "k": "도착",
+      "v": "21:30까지 (운동 시작 30분 전)"
+     }
+    ],
+    "stepsTitle": "단계별로 따라오세요",
+    "steps": [
+     {
+      "no": "01",
+      "title": "21:30까지 도착 — 부산실내빙상장",
+      "text": "훈련 장소는 부산 덕천동에 있는 부산실내빙상장(북구 금곡대로46번길 50, 덕천공원 내)입니다. 장비 착용과 준비 시간이 필요해서 운동 시작 30분 전인 21:30까지 도착해 주세요."
+     },
+     {
+      "no": "02",
+      "title": "안쪽으로 들어가면 코치진이 장비 세팅",
+      "text": "부산실내빙상장에 들어가 안쪽으로 들어오시면 코치진이 장비를 미리 세팅해 두고 안내를 도와드립니다. 개인 장비가 있으면 링크장 안 편한 자리에서 직접 착용해도 됩니다."
+     },
+     {
+      "no": "03",
+      "title": "장비 착용 후 몸풀기 · 게스트 인사",
+      "text": "장비 착용이 끝나면 링크장에 들어가 개인적으로 스트레칭·몸풀기를 하고, 게스트 인사와 당일 훈련 진행 방식 설명을 들은 뒤 수업이 시작됩니다."
+     },
+     {
+      "no": "04",
+      "title": "22:00~24:00 훈련 — 팀 훈련 1시간 30분 + 미니게임 30분",
+      "text": "보통 1시간 30분은 스케이팅과 다양한 팀 훈련, 마지막 30분은 미니게임으로 진행합니다. 1대1·2대1·3대0·5대0 같은 실전적인 훈련도 자주 하고, 참여자 수준에 맞춰 보완 수업과 코치의 집중 케어도 함께 진행해요. 월요일 훈련은 아이스하키 경험자만 참석할 수 있습니다."
+     }
+    ],
+    "galleryTitle": "사진으로 보는 오시는 길",
+    "gallery": [
+     {
+      "src": "assets/rinks/bukgu-gear-setup.webp",
+      "cap": "부산실내빙상장 안쪽 — 코치진이 장비를 세팅해 두는 공간"
+     },
+     {
+      "src": "assets/rinks/bukgu-own-gear.webp",
+      "cap": "개인 장비(스틱) — 링크장 안 편한 자리에서 직접 착용해도 됩니다"
+     },
+     {
+      "src": "assets/rinks/bukgu-rink.webp",
+      "cap": "창밖으로 링크장이 보이는 준비 공간 — 헬멧과 유니폼"
+     }
+    ],
+    "siteLabel": "시설 홈페이지 ↗",
+    "sourceLabel": "사진·내용 출처: 퍽커스 공식 블로그 — 원데이클래스 / 게스트 참여 전 꼭 읽어보세요! (2026-03-22)",
+    "sourceUrl": "https://blog.naver.com/busanpuckers/224225550716"
+   }
   }
  ],
  "rulesSummary": {
