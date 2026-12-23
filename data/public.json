@@ -1,12 +1,12 @@
 {
- "updatedAt": "2026-12-22",
+ "updatedAt": "2026-12-23",
  "club": {
   "name": "부산 퍽커스 아이스하키",
   "short": "PUCKERS",
   "tagline": "Busan Amateur Ice Hockey Club",
   "greetingTitle": "부산 아마추어 아이스하키의 중심, PUCKERS입니다",
   "greeting": [
-   "퍽커스는 아이스하키를 사랑하는 성인들을 위해 설립된 맞춤형 하키 클럽입니다. 빙판 위를 가르는 스피드와 열정, 팀원들과의 끈끈한 유대감으로 일상의 스트레스를 날려 버리세요.",
+   "퍽커스는 일상 속에서 아이스하키를 즐기는 성인 아마추어 클럽입니다. 빙판 위의 스피드와 팀원들과의 끈끈한 유대감으로 일상의 스트레스를 날려 버리세요. 성인이 되어 처음 시작해도 평생 즐길 수 있는 생활 스포츠입니다.",
    "초보자부터 경력자까지 실력에 상관없이 누구나 즐겁고 안전하게 퍽(Puck)을 다룰 수 있도록 기초부터 차근차근 지도합니다. 처음 아이스하키를 시작하는 분도 부담 없이 원데이클래스로 먼저 경험해 보세요."
   ]
  },
@@ -14,7 +14,7 @@
   "published": true,
   "month": "2026-12",
   "basis": "활동 회원 전체 기준",
-  "updatedAt": "2026-12-22",
+  "updatedAt": "2026-12-23",
   "note": "퍽커스 활동 회원 명단입니다.",
   "players": [
    {
@@ -39,7 +39,7 @@
     "back": 5,
     "photo": "assets/members/76.webp",
     "role": "정회원",
-    "pos": "F"
+    "pos": "D"
    },
    {
     "id": 91,
@@ -167,7 +167,7 @@
     "back": 48,
     "photo": "assets/members/81.webp",
     "role": "정회원",
-    "pos": "F"
+    "pos": "D"
    },
    {
     "id": 18,
@@ -221,7 +221,7 @@
     "id": 12,
     "name": "강동훈",
     "back": 84,
-    "photo": "assets/members/12.webp",
+    "photo": null,
     "role": "부주장",
     "pos": "F"
    },
@@ -285,7 +285,7 @@
     "id": 1,
     "name": "김종현",
     "back": 98,
-    "photo": "assets/members/1.webp",
+    "photo": null,
     "role": "코치",
     "pos": "D"
    },
@@ -293,7 +293,7 @@
     "id": 98,
     "name": "김서율",
     "back": 0,
-    "photo": "assets/members/98.webp",
+    "photo": null,
     "role": "정회원",
     "pos": "D"
    },
@@ -317,7 +317,7 @@
     "id": 99,
     "name": "김환영",
     "back": 0,
-    "photo": "assets/members/99.webp",
+    "photo": null,
     "role": "정회원",
     "pos": "F"
    },
@@ -325,7 +325,7 @@
     "id": 57,
     "name": "손준혁",
     "back": 0,
-    "photo": "assets/members/57.webp",
+    "photo": null,
     "role": "정회원",
     "pos": "D"
    },
@@ -333,7 +333,7 @@
     "id": 94,
     "name": "이승민",
     "back": 0,
-    "photo": "assets/members/94.webp",
+    "photo": null,
     "role": "정회원",
     "pos": "F"
    },
@@ -341,7 +341,7 @@
     "id": 74,
     "name": "이창형",
     "back": 0,
-    "photo": "assets/members/74.webp",
+    "photo": null,
     "role": "정회원",
     "pos": "F"
    },
@@ -357,7 +357,7 @@
     "id": 67,
     "name": "장우혁",
     "back": 0,
-    "photo": "assets/members/67.webp",
+    "photo": null,
     "role": "정회원",
     "pos": "F"
    },
@@ -669,9 +669,9 @@
  },
  "reviews": {
   "notice": "공식 계정이 아닌 실제 체험자분들이 직접 작성하신 후기입니다. · 공개 글 본문 일부 발췌 · 원문 링크에서 전문 확인",
-  "updatedAt": "2026-12-22",
+  "updatedAt": "2026-12-23",
   "featuredCount": 6,
-  "sourceNote": "출처: 네이버 블로그 11건 + 당근 동네업체 후기 6건(평점 5.0, 2026-12-22 조회) · 공식 계정(busanpuckers) 제외",
+  "sourceNote": "출처: 네이버 블로그 11건(원데이 체험 후기) · 공식 계정(busanpuckers) 제외 · 2026-12-22 확인",
   "items": [
    {
     "id": 1,
@@ -793,84 +793,6 @@
     "excerpt": "아무도 없는 아이스링크장 여기에는 아이스하키로 뜨겁게 달궈주실 회원분들이 미리 와서 준비하고 계시네요!!",
     "url": "https://blog.naver.com/fefelife/223729035174",
     "featured": false
-   },
-   {
-    "id": 12,
-    "date": "약 9개월 전",
-    "published": null,
-    "tag": "당근 동네업체 후기 · 원데이 체험",
-    "source": "당근",
-    "author": "뇨끼 (경남 김해시 장유1동 · 인증 13회)",
-    "title": "여자도, 처음이어도 괜찮아요 — 기초부터 차근차근",
-    "excerpt": "초보자들은 따로 분리해서 스케이트 타는 자세부터 앞으로 가는 법, 스틱 잡는 법 등 기초부터 차근차근 설명해주셔서 하나도 어렵지 않았어요!",
-    "url": "https://www.daangn.com/kr/local-profile/%ED%94%8D%EC%BB%A4%EC%8A%A4-%EC%95%84%EC%9D%B4%EC%8A%A4%ED%95%98%ED%82%A4-x381ssngxj3g/",
-    "featured": false,
-    "rating": 5.0
-   },
-   {
-    "id": 13,
-    "date": "약 9개월 전",
-    "published": null,
-    "tag": "당근 동네업체 후기 · 원데이 체험",
-    "source": "당근",
-    "author": "미니멀리스트 (부산 해운대구 재송동)",
-    "title": "코치님 너무 친절하시고, 사진도 멋지게 찍어주셔서 감사합니다",
-    "excerpt": "가르쳐주신 코치님 너무 친절하시고 멋진 사진 찍어주셔서 너무 감사합니다!",
-    "url": "https://www.daangn.com/kr/local-profile/%ED%94%8D%EC%BB%A4%EC%8A%A4-%EC%95%84%EC%9D%B4%EC%8A%A4%ED%95%98%ED%82%A4-x381ssngxj3g/",
-    "featured": false,
-    "rating": 5.0
-   },
-   {
-    "id": 14,
-    "date": "약 10개월 전",
-    "published": null,
-    "tag": "당근 동네업체 후기 · 원데이 체험",
-    "source": "당근",
-    "author": "호랑이 (울산 중구 태화동 · 인증 11회)",
-    "title": "하키가 처음이었는데 쉽고 재밌게, 만족 100%",
-    "excerpt": "저는 하키가 처음이었는데 쉽고 재밌게 알려주셔서 안 다치고 잘 배웠어요!",
-    "url": "https://www.daangn.com/kr/local-profile/%ED%94%8D%EC%BB%A4%EC%8A%A4-%EC%95%84%EC%9D%B4%EC%8A%A4%ED%95%98%ED%82%A4-x381ssngxj3g/",
-    "featured": false,
-    "rating": 5.0
-   },
-   {
-    "id": 15,
-    "date": "약 10개월 전",
-    "published": null,
-    "tag": "당근 동네업체 후기 · 원데이 체험",
-    "source": "당근",
-    "author": "우리집고양이 (부산 부산진구 부전동)",
-    "title": "퇴근 후 즐기는 아이스하키 — 장비 대여·보관까지, 몸만 오세요",
-    "excerpt": "무거운 장비들고 이동할 필요 없이, 가벼운 마음으로 몸만 오면 되니까 너무 편할거 같아요.",
-    "url": "https://www.daangn.com/kr/local-profile/%ED%94%8D%EC%BB%A4%EC%8A%A4-%EC%95%84%EC%9D%B4%EC%8A%A4%ED%95%98%ED%82%A4-x381ssngxj3g/",
-    "featured": false,
-    "rating": 5.0
-   },
-   {
-    "id": 16,
-    "date": "약 11개월 전",
-    "published": null,
-    "tag": "당근 동네업체 후기 · 원데이 체험",
-    "source": "당근",
-    "author": "데굴데굴곰돌이 (부산 해운대구 반여제4동)",
-    "title": "스케이트도 못 타는 둘이서 원데이 클래스 — 2시간이 엄청 빠르게",
-    "excerpt": "스케이트도 못타는 둘이서 아이스하키를 처음 접하는 거라 걱정이 많았는데, 너무 재밌었어요!",
-    "url": "https://www.daangn.com/kr/local-profile/%ED%94%8D%EC%BB%A4%EC%8A%A4-%EC%95%84%EC%9D%B4%EC%8A%A4%ED%95%98%ED%82%A4-x381ssngxj3g/",
-    "featured": false,
-    "rating": 5.0
-   },
-   {
-    "id": 17,
-    "date": "약 11개월 전",
-    "published": null,
-    "tag": "당근 동네업체 후기 · 원데이 체험",
-    "source": "당근",
-    "author": "jong (부산 동래구 안락동)",
-    "title": "인스타 보고 시작해 세 달째 — 초보자는 따로 수업, 분위기도 편해요",
-    "excerpt": "초보자들은 따로 수업을 진행해 주셔서 처음부터 부담 없이 배울 수 있었습니다.",
-    "url": "https://www.daangn.com/kr/local-profile/%ED%94%8D%EC%BB%A4%EC%8A%A4-%EC%95%84%EC%9D%B4%EC%8A%A4%ED%95%98%ED%82%A4-x381ssngxj3g/",
-    "featured": false,
-    "rating": 5.0
    }
   ],
   "media": [
@@ -883,14 +805,6 @@
     "summary": "평창올림픽 이후 부산 유일의 아이스하키 동호회 '퍽커스'를 취재한 기사. 회원 인터뷰(강동훈·이준신), 김동엽 감독·김재성 코치 인터뷰와 장비 비용·체험 장비·빙상장 부족 문제를 다룸.",
     "excerpt": "부산 아이스하키 동호회인 '퍽커스'는 매주 수요일 밤 10시부터 11시30분까지 훈련을 한다. 동호회 연령대는 20대부터 50대까지 다양하다."
    }
-  ],
-  "danggeun": {
-   "profileUrl": "https://www.daangn.com/kr/local-profile/%ED%94%8D%EC%BB%A4%EC%8A%A4-%EC%95%84%EC%9D%B4%EC%8A%A4%ED%95%98%ED%82%A4-x381ssngxj3g/",
-   "name": "퍽커스 아이스하키 (당근 동네업체)",
-   "rating": 5.0,
-   "reviewCount": 6,
-   "followers": 5,
-   "checkedAt": "2026-12-22"
-  }
+  ]
  }
 }
