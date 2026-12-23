@@ -144,6 +144,7 @@
 | `assets/puckers-badge.jpg` | 퍽커스 팀마크 — 사진이 없는 회원의 기본 사진, 파비콘 |
 | `assets/members/1.jpg`, `14.jpg` | 회원 정보 시트 K열(사진)과 이름이 일치하는 활동 회원(김종현·구동현)의 실제 사진 — 원형 아바타용 320x320 JPEG |
 | `assets/hero/hero-1~8.webp` | 메인 히어로 슬라이드쇼용 실제 팀 사진 8장 (드라이브 `부산 퍽커스 사진` 2026년, 1600px WebP) |
+| `assets/hero/oneday-758.webp`, `oneday-758-close.webp` | 원데이클래스 대표 사진 (드라이브 `훈련 & 경기사진/2026년/6월/6월 1일 월요일 #정규훈련/6M3A0758.jpg` 유래 16:9 크롭 2종, 1600×900 WebP) — 홈 원데이클래스 카드·히어로 슬라이드 4·5번 |
 | `assets/uniform.png` | 퍽커스 유니폼 디자인(홈 검정·어웨이 흰색, 스타킹) |
 | `assets/puckers-rules.pdf` | `퍽커스 아이스하키팀 운영규정.pdf` (6쪽) — 운영 규정은 추후 수정 예정 |
 
