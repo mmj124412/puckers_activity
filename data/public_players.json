@@ -18,7 +18,7 @@
    "back": 7,
    "role": "부주장",
    "badge": "A",
-   "photo": null,
+   "photo": "assets/members/13.webp",
    "pos": "F"
   },
   {
@@ -27,7 +27,7 @@
    "back": 84,
    "role": "부주장",
    "badge": "A",
-   "photo": null,
+   "photo": "assets/members/12.webp",
    "pos": "F"
   }
  ],
@@ -86,7 +86,7 @@
    "pos": "G",
    "role": "골리",
    "badge": null,
-   "photo": null,
+   "photo": "assets/members/10.webp",
    "totals": {
     "games": 0,
     "goals": 0,
@@ -108,7 +108,7 @@
    "pos": "F",
    "role": "정회원",
    "badge": null,
-   "photo": null,
+   "photo": "assets/members/17.webp",
    "totals": {
     "games": 1,
     "goals": 1,
@@ -197,7 +197,7 @@
    "pos": "F",
    "role": "정회원",
    "badge": null,
-   "photo": null,
+   "photo": "assets/members/76.webp",
    "totals": {
     "games": 0,
     "goals": 0,
@@ -219,7 +219,7 @@
    "pos": "F",
    "role": "정회원",
    "badge": null,
-   "photo": null,
+   "photo": "assets/members/91.webp",
    "totals": {
     "games": 0,
     "goals": 0,
@@ -241,7 +241,7 @@
    "pos": "F",
    "role": "부주장",
    "badge": "A",
-   "photo": null,
+   "photo": "assets/members/13.webp",
    "totals": {
     "games": 1,
     "goals": 0,
@@ -332,7 +332,7 @@
    "pos": "D",
    "role": "정회원",
    "badge": null,
-   "photo": "assets/members/14.jpg",
+   "photo": "assets/members/14.webp",
    "totals": {
     "games": 0,
     "goals": 0,
@@ -376,7 +376,7 @@
    "pos": "D",
    "role": "총무",
    "badge": null,
-   "photo": null,
+   "photo": "assets/members/5.webp",
    "totals": {
     "games": 0,
     "goals": 0,
@@ -398,7 +398,7 @@
    "pos": "F",
    "role": "정회원",
    "badge": null,
-   "photo": null,
+   "photo": "assets/members/60.webp",
    "totals": {
     "games": 0,
     "goals": 0,
@@ -442,7 +442,7 @@
    "pos": "F",
    "role": "정회원",
    "badge": null,
-   "photo": null,
+   "photo": "assets/members/15.webp",
    "totals": {
     "games": 0,
     "goals": 0,
@@ -464,7 +464,7 @@
    "pos": "F",
    "role": "정회원",
    "badge": null,
-   "photo": null,
+   "photo": "assets/members/19.webp",
    "totals": {
     "games": 0,
     "goals": 0,
@@ -513,7 +513,7 @@
    "pos": "F",
    "role": "정회원",
    "badge": null,
-   "photo": null,
+   "photo": "assets/members/32.webp",
    "totals": {
     "games": 0,
     "goals": 0,
@@ -535,7 +535,7 @@
    "pos": "F",
    "role": "정회원",
    "badge": null,
-   "photo": null,
+   "photo": "assets/members/34.webp",
    "totals": {
     "games": 0,
     "goals": 0,
@@ -557,7 +557,7 @@
    "pos": "D",
    "role": "정회원",
    "badge": null,
-   "photo": null,
+   "photo": "assets/members/23.webp",
    "totals": {
     "games": 0,
     "goals": 0,
@@ -579,7 +579,7 @@
    "pos": "F",
    "role": "정회원",
    "badge": null,
-   "photo": null,
+   "photo": "assets/members/95.webp",
    "totals": {
     "games": 0,
     "goals": 0,
@@ -623,7 +623,7 @@
    "pos": "F",
    "role": "정회원",
    "badge": null,
-   "photo": null,
+   "photo": "assets/members/29.webp",
    "totals": {
     "games": 0,
     "goals": 0,
@@ -645,7 +645,7 @@
    "pos": "F",
    "role": "정회원",
    "badge": null,
-   "photo": null,
+   "photo": "assets/members/81.webp",
    "totals": {
     "games": 1,
     "goals": 1,
@@ -712,7 +712,7 @@
    "pos": "F",
    "role": "정회원",
    "badge": null,
-   "photo": null,
+   "photo": "assets/members/18.webp",
    "totals": {
     "games": 1,
     "goals": 1,
@@ -785,7 +785,7 @@
    "pos": "F",
    "role": "정회원",
    "badge": null,
-   "photo": null,
+   "photo": "assets/members/88.webp",
    "totals": {
     "games": 0,
     "goals": 0,
@@ -807,7 +807,7 @@
    "pos": "F",
    "role": "정회원",
    "badge": null,
-   "photo": null,
+   "photo": "assets/members/30.webp",
    "totals": {
     "games": 0,
     "goals": 0,
@@ -851,7 +851,7 @@
    "pos": "F",
    "role": "정회원",
    "badge": null,
-   "photo": null,
+   "photo": "assets/members/89.webp",
    "totals": {
     "games": 0,
     "goals": 0,
@@ -873,7 +873,7 @@
    "pos": "F",
    "role": "정회원",
    "badge": null,
-   "photo": null,
+   "photo": "assets/members/86.webp",
    "totals": {
     "games": 0,
     "goals": 0,
@@ -895,7 +895,7 @@
    "pos": "F",
    "role": "부주장",
    "badge": "A",
-   "photo": null,
+   "photo": "assets/members/12.webp",
    "totals": {
     "games": 3,
     "goals": 5,
@@ -1060,7 +1060,7 @@
    "pos": "G",
    "role": "골리",
    "badge": null,
-   "photo": null,
+   "photo": "assets/members/45.webp",
    "totals": {
     "games": 5,
     "goals": 0,
@@ -1327,7 +1327,7 @@
    "pos": "F",
    "role": "정회원",
    "badge": null,
-   "photo": null,
+   "photo": "assets/members/85.webp",
    "totals": {
     "games": 0,
     "goals": 0,
@@ -1349,7 +1349,7 @@
    "pos": "F",
    "role": "정회원",
    "badge": null,
-   "photo": null,
+   "photo": "assets/members/36.webp",
    "totals": {
     "games": 1,
     "goals": 1,
@@ -1544,7 +1544,7 @@
    "pos": "F",
    "role": "정회원",
    "badge": null,
-   "photo": null,
+   "photo": "assets/members/24.webp",
    "totals": {
     "games": 0,
     "goals": 0,
@@ -1695,7 +1695,7 @@
    "pos": "D",
    "role": "코치",
    "badge": null,
-   "photo": "assets/members/1.jpg",
+   "photo": "assets/members/1.webp",
    "totals": {
     "games": 1,
     "goals": 2,
@@ -1779,7 +1779,7 @@
    "pos": "D",
    "role": "정회원",
    "badge": null,
-   "photo": null,
+   "photo": "assets/members/98.webp",
    "totals": {
     "games": 0,
     "goals": 0,
@@ -1963,7 +1963,7 @@
    "pos": "F",
    "role": "정회원",
    "badge": null,
-   "photo": null,
+   "photo": "assets/members/99.webp",
    "totals": {
     "games": 0,
     "goals": 0,
@@ -1985,7 +1985,7 @@
    "pos": "D",
    "role": "정회원",
    "badge": null,
-   "photo": null,
+   "photo": "assets/members/57.webp",
    "totals": {
     "games": 0,
     "goals": 0,
@@ -2007,7 +2007,7 @@
    "pos": "F",
    "role": "정회원",
    "badge": null,
-   "photo": null,
+   "photo": "assets/members/94.webp",
    "totals": {
     "games": 0,
     "goals": 0,
@@ -2029,7 +2029,7 @@
    "pos": "F",
    "role": "정회원",
    "badge": null,
-   "photo": null,
+   "photo": "assets/members/74.webp",
    "totals": {
     "games": 0,
     "goals": 0,
@@ -2051,7 +2051,7 @@
    "pos": "F",
    "role": "정회원",
    "badge": null,
-   "photo": null,
+   "photo": "assets/members/96.webp",
    "totals": {
     "games": 1,
     "goals": 4,
@@ -2123,7 +2123,7 @@
    "pos": "F",
    "role": "정회원",
    "badge": null,
-   "photo": null,
+   "photo": "assets/members/67.webp",
    "totals": {
     "games": 1,
     "goals": 1,
