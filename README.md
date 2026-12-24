@@ -144,7 +144,7 @@
 | 파일 | 내용 |
 | --- | --- |
 | `data/public.json` | 클럽 인사말·최근 소식(`news`)·**외부 후기·언론(`reviews`: 실제 체험자 블로그 후기 11건(기본 6건 + 펼치기) + 2018 국제신문 기사 1건)**·요일별 훈련(`trainingPattern`)·훈련 장소(`facilities`: 도로명/지번 주소·사진·지도 URL·웹사이트·**오시는 길 `directions` 단계·갤러리** )·운영규정 요약(`rulesSummary`, `notice`에 "추후 수정 예정")·**회비(`fees`)·장비(`gear`)·유니폼 표기(`uniform`)·히어로 사진(`hero`)**·선수단(`roster`: 활동 회원 45명)·폼 URL(`forms`)·SNS(`social`) |
-| `data/payment.json` | 계좌이체 계좌(원데이·유니폼·**월회비 `membership`(부산은행 101-2038-8871-02 부산퍽커스)**·**연회비·기타 `annual`(부산은행 112-2197-6644-04 김종현)**), 가격·환불 정책 |
+| `data/payment.json` | 계좌이체 계좌(원데이·유니폼·**월회비 `membership`(부산은행 101-2038-8871-02 퍽커스 아이스하키)**·**연회비·기타 `annual`(부산은행 112-2197-6644-04 김종현)**), 가격·환불 정책 |
 | `data/public_games.json` | 2025~2026 실제 경기 기록 — `games`(대외 24경기), `internalGames`(청백전·흑백전·이벤트 28건), `pending`(결과 미확인 예고 1건), 경기별 `youtube[]`·`instagram[]`·`review`·`scorers`·`mvp`·`note` |
 | `data/schedule.json` | 월 훈련 일정 (공개 홈페이지에는 날짜·요일·제목·시간·장소만 표시, note는 표시하지 않음) |
 
