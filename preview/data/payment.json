@@ -1,0 +1,72 @@
+{
+ "updatedAt": "2026-12-23",
+ "method": "계좌이체만",
+ "methodNote": "카드결제·카카오페이 등 간편결제는 사용하지 않습니다. 아래 계좌로 직접 이체해 주세요.",
+ "accounts": {
+  "oneday": {
+   "bank": "부산은행",
+   "number": "101-2038-8871-02",
+   "holder": "퍽커스 아이스하키",
+   "confirmed": true,
+   "source": "퍽커스 원데이클래스 신청서 안내문에서 확인 (2026-12-21)"
+  },
+  "uniform": {
+   "bank": "부산은행",
+   "number": "112-2197-6644-04",
+   "holder": "김종현",
+   "confirmed": true,
+   "source": "퍽커스 유니폼 주문지 안내문에서 확인 (2026-12-21)"
+  },
+  "membership": {
+   "bank": "부산은행",
+   "number": "101-2038-8871-02",
+   "holder": "퍽커스 아이스하키",
+   "confirmed": true,
+   "source": "총무 월초 회비 공지 계좌 (2026-12)"
+  },
+  "annual": {
+   "bank": "부산은행",
+   "number": "112-2197-6644-04",
+   "holder": "김종현",
+   "confirmed": true,
+   "source": "연회비·기타 금액(연마비·유니폼) 입금 계좌"
+  }
+ },
+ "prices": {
+  "oneday": {
+   "withGearRental": 40000,
+   "withOwnGear": 30000,
+   "note": "장비대여자 40,000원(장비대여료 포함) / 장비지참자 30,000원 · 체험 후 입단 시 체험비 감면"
+  },
+  "uniform": {
+   "jersey": 55000,
+   "stockings": 25000,
+   "unit": "개당",
+   "note": "Game Jersey(홈 검정 / 어웨이 흰색) · Practice Jersey(홈 검정 / 어웨이 흰색) · 스타킹",
+   "nameGuide": "한글 이름과 영문 표기를 함께 적어 주세요. (예: 퍽커스 / PUCKERS)"
+  },
+  "membership": {
+   "monthly4": 120000,
+   "monthly8": 200000,
+   "monthly12": 270000,
+   "annualMonthly": 15000,
+   "annualYearly": 150000,
+   "gearRental": 50000,
+   "gearStorage": 10000,
+   "note": "회비 납부일은 매월 1일~5일, 구입한 회원권은 다음 달로 이월되지 않습니다."
+  }
+ },
+ "refundPolicy": {
+  "oneday": [
+   {
+    "when": "환불",
+    "rate": "불가"
+   },
+   {
+    "when": "일정 변경",
+    "rate": "이월 가능"
+   }
+  ],
+  "note": "환불 불가 · 다음 일정으로 이월 가능 (변경/이월 문의: 카카오톡 채널)"
+ }
+}

@@ -1,0 +1,2290 @@
+{
+ "updatedAt": "2026-12-24",
+ "note": "2025~2026 대외 경기 24경기의 공개 게시물·경기 기록에 이름이 확인된 기록만 선수별로 모았습니다. 출전 명단이 남아 있지 않은 경기는 집계에 포함되지 않으므로, 경기 수는 「기록이 확인된 경기」 수입니다. 청백전·흑백전 등 자체 경기는 통산 기록에 합산하지 않고 확인된 경우에만 따로 표시합니다.",
+ "privacyNote": "이 파일에는 회원 개인의 회비·이용 내역 정보가 전혀 들어 있지 않습니다(공개용). 해당 정보는 회원 로그인 페이지(member.html)에서만 확인할 수 있습니다.",
+ "captains": [
+  {
+   "id": 11,
+   "name": "허광현",
+   "back": 88,
+   "role": "주장",
+   "badge": "C",
+   "photo": null,
+   "pos": ""
+  },
+  {
+   "id": 13,
+   "name": "임현재",
+   "back": 7,
+   "role": "부주장",
+   "badge": "A",
+   "photo": "assets/members/13.webp",
+   "pos": "F"
+  },
+  {
+   "id": 12,
+   "name": "강동훈",
+   "back": 84,
+   "role": "부주장",
+   "badge": "A",
+   "photo": "assets/members/12.webp",
+   "pos": "F"
+  }
+ ],
+ "headCoach": {
+  "id": "coach-kimdongyeop",
+  "name": "김동엽",
+  "role": "HEAD COACH",
+  "roleKo": "감독",
+  "photo": null,
+  "badge": null,
+  "photoNote": "본인 사진 확인 불가 — 기본 배지로 표시",
+  "summary": "부산마리나 아이스하키(유치부·초등부·중등부·성인부 퍽커스 계열)를 이끄는 감독. 2018년 국제신문 취재 당시 퍽커스 감독으로 인터뷰했고, 2026년 구미 전국 유소년 아이스하키대회에서는 U-8 우승팀 부산마리나 감독으로 참가했습니다.",
+  "timeline": [
+   {
+    "year": "2018",
+    "title": "퍽커스 아이스하키 감독",
+    "desc": "국제신문 2018-03-11 기사 「이젠 1인 1스포츠클럽 시대 <1> 아이스하키·컬링 동호회」에서 부산 아이스하키 동호회 ‘퍽커스’ 감독으로 인터뷰. 평창올림픽 이후 강습 문의가 하루 3건으로 늘며 빙상장 확보의 어려움을 짚었다.",
+    "source": "국제신문 2018-03-11",
+    "url": "https://www.kookje.co.kr/news2011/asp/newsbody.asp?code=0300&key=20180312.22003003383"
+   },
+   {
+    "year": "2026",
+    "title": "부산마리나 감독 · 2026 구미 전국 유소년 아이스하키대회 U-8 우승",
+    "desc": "대구일보 2026-11-23 기사에서 U-8리그 우승팀 부산마리나의 감독으로 소개. “아이스하키는 개인 기량만으로 이길 수 없는 스포츠로, 서로를 믿고 동료를 위해 희생해야만 결과를 만들어낼 수 있다”는 소감을 전했다.",
+    "source": "대구일보 2026-11-23",
+    "url": "https://www.idaegu.com/news/articleView.html?idxno=667180"
+   }
+  ],
+  "quotes": [
+   {
+    "text": "아이스하키는 개인 기량만으로 이길 수 없는 스포츠로, 서로를 믿고 동료를 위해 희생해야만 결과를 만들어낼 수 있다.",
+    "source": "대구일보 2026-11-23"
+   },
+   {
+    "text": "관심 밖이던 아이스하키가 인기를 얻으니 얼떨떨하다. 이러한 관심이 반짝 특수가 아니라 지속돼서 쇼트트랙처럼 아이스하키 종목도 강국이 되길 꿈꾼다.",
+    "source": "국제신문 2018-03-11"
+   }
+  ],
+  "sources": [
+   {
+    "label": "국제신문 2018-03-11",
+    "url": "https://www.kookje.co.kr/news2011/asp/newsbody.asp?code=0300&key=20180312.22003003383"
+   },
+   {
+    "label": "대구일보 2026-11-23",
+    "url": "https://www.idaegu.com/news/articleView.html?idxno=667180"
+   }
+  ],
+  "unverifiedNote": "「연세대 출신 아이스하키 선수·하이원·국가대표」 경력은 공개 자료에서 김동엽 감독 개인과 직접 연결된 출처를 확인하지 못해 프로필에 넣지 않았습니다. (2002년 기사에 같은 이름의 연세대·경복고 출신 수비수 기록이 있으나 동일인 여부 미확인)"
+ },
+ "players": [
+  {
+   "id": 10,
+   "name": "강철민",
+   "back": 2,
+   "pos": "G",
+   "role": "골리",
+   "badge": null,
+   "photo": "assets/members/10.webp",
+   "totals": {
+    "games": 0,
+    "goals": 0,
+    "assists": 0,
+    "points": 0,
+    "mvp": 0,
+    "goalie": 0,
+    "seasons": 0
+   },
+   "seasons": [],
+   "games": [],
+   "internalGames": [],
+   "note": ""
+  },
+  {
+   "id": 17,
+   "name": "김종수",
+   "back": 4,
+   "pos": "F",
+   "role": "정회원",
+   "badge": null,
+   "photo": "assets/members/17.webp",
+   "totals": {
+    "games": 1,
+    "goals": 1,
+    "assists": 0,
+    "points": 1,
+    "mvp": 0,
+    "goalie": 0,
+    "seasons": 1
+   },
+   "seasons": [
+    {
+     "season": 2026,
+     "games": 1,
+     "goals": 1,
+     "assists": 0,
+     "points": 1,
+     "mvp": 0,
+     "goalie": 0
+    }
+   ],
+   "games": [
+    {
+     "id": "2026-11-02-changwon",
+     "date": "2026-11-02",
+     "season": 2026,
+     "kind": "friendly",
+     "label": "친선 경기",
+     "opp": "창원 퍽커스",
+     "homeAway": "홈",
+     "venue": "북구문화빙상센터",
+     "gf": 4,
+     "ga": 3,
+     "res": "승",
+     "scoreText": "4 : 3",
+     "scoreNote": "정규 시간 3 : 3 무승부 후 슛아웃 승",
+     "goals": 1,
+     "assists": 0,
+     "mvp": false,
+     "goalie": false,
+     "notes": [],
+     "gameMvp": "",
+     "gameGoalie": "황재정",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=pGno__DSS9Q",
+       "kind": "highlight"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=GQm-eeHGzO4",
+       "kind": "full"
+      },
+      {
+       "type": "instagram",
+       "label": "결과",
+       "url": "https://www.instagram.com/p/DfQwGzhzKm8/"
+      },
+      {
+       "type": "instagram",
+       "label": "현장 릴스",
+       "url": "https://www.instagram.com/p/DfWKBSMsVro/"
+      },
+      {
+       "type": "instagram",
+       "label": "경기 사진",
+       "url": "https://www.instagram.com/p/DfZE2BTj9F_/"
+      },
+      {
+       "type": "instagram",
+       "label": "예고",
+       "url": "https://www.instagram.com/p/DfOdPlHTgpq/"
+      }
+     ]
+    }
+   ],
+   "internalGames": [],
+   "note": ""
+  },
+  {
+   "id": 76,
+   "name": "김지석",
+   "back": 5,
+   "pos": "D",
+   "role": "정회원",
+   "badge": null,
+   "photo": "assets/members/76.webp",
+   "totals": {
+    "games": 0,
+    "goals": 0,
+    "assists": 0,
+    "points": 0,
+    "mvp": 0,
+    "goalie": 0,
+    "seasons": 0
+   },
+   "seasons": [],
+   "games": [],
+   "internalGames": [],
+   "note": ""
+  },
+  {
+   "id": 91,
+   "name": "허지윤",
+   "back": 6,
+   "pos": "F",
+   "role": "정회원",
+   "badge": null,
+   "photo": "assets/members/91.webp",
+   "totals": {
+    "games": 0,
+    "goals": 0,
+    "assists": 0,
+    "points": 0,
+    "mvp": 0,
+    "goalie": 0,
+    "seasons": 0
+   },
+   "seasons": [],
+   "games": [],
+   "internalGames": [],
+   "note": ""
+  },
+  {
+   "id": 13,
+   "name": "임현재",
+   "back": 7,
+   "pos": "F",
+   "role": "부주장",
+   "badge": "A",
+   "photo": "assets/members/13.webp",
+   "totals": {
+    "games": 1,
+    "goals": 0,
+    "assists": 1,
+    "points": 1,
+    "mvp": 0,
+    "goalie": 0,
+    "seasons": 1
+   },
+   "seasons": [
+    {
+     "season": 2026,
+     "games": 1,
+     "goals": 0,
+     "assists": 1,
+     "points": 1,
+     "mvp": 0,
+     "goalie": 0
+    }
+   ],
+   "games": [
+    {
+     "id": "2026-11-02-changwon",
+     "date": "2026-11-02",
+     "season": 2026,
+     "kind": "friendly",
+     "label": "친선 경기",
+     "opp": "창원 퍽커스",
+     "homeAway": "홈",
+     "venue": "북구문화빙상센터",
+     "gf": 4,
+     "ga": 3,
+     "res": "승",
+     "scoreText": "4 : 3",
+     "scoreNote": "정규 시간 3 : 3 무승부 후 슛아웃 승",
+     "goals": 0,
+     "assists": 1,
+     "mvp": false,
+     "goalie": false,
+     "notes": [
+      "강동훈 역전골 — 어시 임현재 (경기 기록 scoringLog·인스타 캡션 「임현재의 어시스트를 받은 강동훈의 역전골」)"
+     ],
+     "gameMvp": "",
+     "gameGoalie": "황재정",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=pGno__DSS9Q",
+       "kind": "highlight"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=GQm-eeHGzO4",
+       "kind": "full"
+      },
+      {
+       "type": "instagram",
+       "label": "결과",
+       "url": "https://www.instagram.com/p/DfQwGzhzKm8/"
+      },
+      {
+       "type": "instagram",
+       "label": "현장 릴스",
+       "url": "https://www.instagram.com/p/DfWKBSMsVro/"
+      },
+      {
+       "type": "instagram",
+       "label": "경기 사진",
+       "url": "https://www.instagram.com/p/DfZE2BTj9F_/"
+      },
+      {
+       "type": "instagram",
+       "label": "예고",
+       "url": "https://www.instagram.com/p/DfOdPlHTgpq/"
+      }
+     ]
+    }
+   ],
+   "internalGames": [],
+   "note": ""
+  },
+  {
+   "id": 14,
+   "name": "구동현",
+   "back": 9,
+   "pos": "D",
+   "role": "정회원",
+   "badge": null,
+   "photo": "assets/members/14.webp",
+   "totals": {
+    "games": 0,
+    "goals": 0,
+    "assists": 0,
+    "points": 0,
+    "mvp": 0,
+    "goalie": 0,
+    "seasons": 0
+   },
+   "seasons": [],
+   "games": [],
+   "internalGames": [],
+   "note": ""
+  },
+  {
+   "id": 66,
+   "name": "박민찬",
+   "back": 11,
+   "pos": "F",
+   "role": "정회원",
+   "badge": null,
+   "photo": null,
+   "totals": {
+    "games": 0,
+    "goals": 0,
+    "assists": 0,
+    "points": 0,
+    "mvp": 0,
+    "goalie": 0,
+    "seasons": 0
+   },
+   "seasons": [],
+   "games": [],
+   "internalGames": [],
+   "note": ""
+  },
+  {
+   "id": 5,
+   "name": "이준신",
+   "back": 12,
+   "pos": "D",
+   "role": "총무",
+   "badge": null,
+   "photo": "assets/members/5.webp",
+   "totals": {
+    "games": 0,
+    "goals": 0,
+    "assists": 0,
+    "points": 0,
+    "mvp": 0,
+    "goalie": 0,
+    "seasons": 0
+   },
+   "seasons": [],
+   "games": [],
+   "internalGames": [],
+   "note": ""
+  },
+  {
+   "id": 60,
+   "name": "김종수B",
+   "back": 14,
+   "pos": "F",
+   "role": "정회원",
+   "badge": null,
+   "photo": "assets/members/60.webp",
+   "totals": {
+    "games": 0,
+    "goals": 0,
+    "assists": 0,
+    "points": 0,
+    "mvp": 0,
+    "goalie": 0,
+    "seasons": 0
+   },
+   "seasons": [],
+   "games": [],
+   "internalGames": [],
+   "note": "경기 기록의 「김종수」는 같은 이름의 다른 회원(김종수 #4)과 구분할 근거가 없어 기본 이름 회원으로 매핑했습니다."
+  },
+  {
+   "id": 97,
+   "name": "강민준",
+   "back": 18,
+   "pos": "F",
+   "role": "정회원",
+   "badge": null,
+   "photo": null,
+   "totals": {
+    "games": 0,
+    "goals": 0,
+    "assists": 0,
+    "points": 0,
+    "mvp": 0,
+    "goalie": 0,
+    "seasons": 0
+   },
+   "seasons": [],
+   "games": [],
+   "internalGames": [],
+   "note": ""
+  },
+  {
+   "id": 15,
+   "name": "김다훈",
+   "back": 19,
+   "pos": "F",
+   "role": "정회원",
+   "badge": null,
+   "photo": "assets/members/15.webp",
+   "totals": {
+    "games": 0,
+    "goals": 0,
+    "assists": 0,
+    "points": 0,
+    "mvp": 0,
+    "goalie": 0,
+    "seasons": 0
+   },
+   "seasons": [],
+   "games": [],
+   "internalGames": [],
+   "note": ""
+  },
+  {
+   "id": 19,
+   "name": "신준이",
+   "back": 21,
+   "pos": "F",
+   "role": "정회원",
+   "badge": null,
+   "photo": "assets/members/19.webp",
+   "totals": {
+    "games": 0,
+    "goals": 0,
+    "assists": 0,
+    "points": 0,
+    "mvp": 0,
+    "goalie": 0,
+    "seasons": 0
+   },
+   "seasons": [],
+   "games": [],
+   "internalGames": [
+    {
+     "id": "2025-09-29-cb",
+     "date": "2025-09-29",
+     "kind": "북구 흑백전",
+     "title": "북구 흑백전",
+     "scoreText": "",
+     "record": "골 릴스 확인 (골 수는 게시물에 미기재)",
+     "note": "인스타그램 골 릴스에 No.21 신준이 이름이 확인됨",
+     "links": [
+      {
+       "type": "instagram",
+       "label": "골 릴스 No.21 신준이",
+       "url": "https://www.instagram.com/p/DPwQxaQj1ws/"
+      },
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=7IIaesIivh0"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=NsYzDOi9Ta0"
+      }
+     ]
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": 32,
+   "name": "이소연",
+   "back": 23,
+   "pos": "F",
+   "role": "정회원",
+   "badge": null,
+   "photo": "assets/members/32.webp",
+   "totals": {
+    "games": 0,
+    "goals": 0,
+    "assists": 0,
+    "points": 0,
+    "mvp": 0,
+    "goalie": 0,
+    "seasons": 0
+   },
+   "seasons": [],
+   "games": [],
+   "internalGames": [],
+   "note": ""
+  },
+  {
+   "id": 34,
+   "name": "전유원",
+   "back": 25,
+   "pos": "F",
+   "role": "정회원",
+   "badge": null,
+   "photo": "assets/members/34.webp",
+   "totals": {
+    "games": 0,
+    "goals": 0,
+    "assists": 0,
+    "points": 0,
+    "mvp": 0,
+    "goalie": 0,
+    "seasons": 0
+   },
+   "seasons": [],
+   "games": [],
+   "internalGames": [],
+   "note": ""
+  },
+  {
+   "id": 23,
+   "name": "이기문",
+   "back": 26,
+   "pos": "D",
+   "role": "정회원",
+   "badge": null,
+   "photo": "assets/members/23.webp",
+   "totals": {
+    "games": 0,
+    "goals": 0,
+    "assists": 0,
+    "points": 0,
+    "mvp": 0,
+    "goalie": 0,
+    "seasons": 0
+   },
+   "seasons": [],
+   "games": [],
+   "internalGames": [],
+   "note": ""
+  },
+  {
+   "id": 95,
+   "name": "한민기",
+   "back": 33,
+   "pos": "F",
+   "role": "정회원",
+   "badge": null,
+   "photo": "assets/members/95.webp",
+   "totals": {
+    "games": 0,
+    "goals": 0,
+    "assists": 0,
+    "points": 0,
+    "mvp": 0,
+    "goalie": 0,
+    "seasons": 0
+   },
+   "seasons": [],
+   "games": [],
+   "internalGames": [],
+   "note": ""
+  },
+  {
+   "id": 75,
+   "name": "손예림",
+   "back": 37,
+   "pos": "F",
+   "role": "정회원",
+   "badge": null,
+   "photo": "assets/members/75.webp",
+   "totals": {
+    "games": 0,
+    "goals": 0,
+    "assists": 0,
+    "points": 0,
+    "mvp": 0,
+    "goalie": 0,
+    "seasons": 0
+   },
+   "seasons": [],
+   "games": [],
+   "internalGames": [],
+   "note": ""
+  },
+  {
+   "id": 29,
+   "name": "권예원",
+   "back": 43,
+   "pos": "F",
+   "role": "정회원",
+   "badge": null,
+   "photo": "assets/members/29.webp",
+   "totals": {
+    "games": 0,
+    "goals": 0,
+    "assists": 0,
+    "points": 0,
+    "mvp": 0,
+    "goalie": 0,
+    "seasons": 0
+   },
+   "seasons": [],
+   "games": [],
+   "internalGames": [],
+   "note": ""
+  },
+  {
+   "id": 81,
+   "name": "박정빈",
+   "back": 48,
+   "pos": "D",
+   "role": "정회원",
+   "badge": null,
+   "photo": "assets/members/81.webp",
+   "totals": {
+    "games": 1,
+    "goals": 1,
+    "assists": 0,
+    "points": 1,
+    "mvp": 0,
+    "goalie": 0,
+    "seasons": 1
+   },
+   "seasons": [
+    {
+     "season": 2026,
+     "games": 1,
+     "goals": 1,
+     "assists": 0,
+     "points": 1,
+     "mvp": 0,
+     "goalie": 0
+    }
+   ],
+   "games": [
+    {
+     "id": "2026-07-20-changwon",
+     "date": "2026-07-20",
+     "season": 2026,
+     "kind": "friendly",
+     "label": "친선 경기",
+     "opp": "창원 퍽커스",
+     "homeAway": "홈",
+     "venue": "북구문화빙상센터",
+     "gf": 5,
+     "ga": 4,
+     "res": "승",
+     "scoreText": "5 : 4",
+     "scoreNote": "정규 시간 4 : 4 무승부 후 슛아웃 승",
+     "goals": 1,
+     "assists": 0,
+     "mvp": false,
+     "goalie": false,
+     "notes": [],
+     "gameMvp": "장우혁",
+     "gameGoalie": "",
+     "links": [
+      {
+       "type": "instagram",
+       "label": "결과",
+       "url": "https://www.instagram.com/p/DbIgM2SvYQN/"
+      },
+      {
+       "type": "instagram",
+       "label": "예고",
+       "url": "https://www.instagram.com/p/DbABBezPNyv/"
+      }
+     ]
+    }
+   ],
+   "internalGames": [],
+   "note": ""
+  },
+  {
+   "id": 18,
+   "name": "김태윤",
+   "back": 59,
+   "pos": "F",
+   "role": "정회원",
+   "badge": null,
+   "photo": "assets/members/18.webp",
+   "totals": {
+    "games": 1,
+    "goals": 1,
+    "assists": 0,
+    "points": 1,
+    "mvp": 0,
+    "goalie": 0,
+    "seasons": 1
+   },
+   "seasons": [
+    {
+     "season": 2026,
+     "games": 1,
+     "goals": 1,
+     "assists": 0,
+     "points": 1,
+     "mvp": 0,
+     "goalie": 0
+    }
+   ],
+   "games": [
+    {
+     "id": "2026-04-19-changwon",
+     "date": "2026-04-19",
+     "season": 2026,
+     "kind": "friendly",
+     "label": "친선 경기",
+     "opp": "창원 퍽커스",
+     "homeAway": "홈",
+     "venue": "동래아이스링크",
+     "gf": 4,
+     "ga": 4,
+     "res": "무",
+     "scoreText": "",
+     "scoreNote": "",
+     "goals": 1,
+     "assists": 0,
+     "mvp": false,
+     "goalie": false,
+     "notes": [],
+     "gameMvp": "강동훈",
+     "gameGoalie": "김종빈",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=w29o9LF2XSY",
+       "kind": "full"
+      },
+      {
+       "type": "instagram",
+       "label": "결과",
+       "url": "https://www.instagram.com/p/DX1Eys7Di20/"
+      },
+      {
+       "type": "instagram",
+       "label": "예고",
+       "url": "https://www.instagram.com/p/DXRyyNDj8Xw/"
+      }
+     ]
+    }
+   ],
+   "internalGames": [],
+   "note": ""
+  },
+  {
+   "id": 88,
+   "name": "박찬흠",
+   "back": 61,
+   "pos": "F",
+   "role": "정회원",
+   "badge": null,
+   "photo": "assets/members/88.webp",
+   "totals": {
+    "games": 0,
+    "goals": 0,
+    "assists": 0,
+    "points": 0,
+    "mvp": 0,
+    "goalie": 0,
+    "seasons": 0
+   },
+   "seasons": [],
+   "games": [],
+   "internalGames": [],
+   "note": ""
+  },
+  {
+   "id": 30,
+   "name": "김민서",
+   "back": 73,
+   "pos": "F",
+   "role": "정회원",
+   "badge": null,
+   "photo": "assets/members/30.webp",
+   "totals": {
+    "games": 0,
+    "goals": 0,
+    "assists": 0,
+    "points": 0,
+    "mvp": 0,
+    "goalie": 0,
+    "seasons": 0
+   },
+   "seasons": [],
+   "games": [],
+   "internalGames": [],
+   "note": ""
+  },
+  {
+   "id": 61,
+   "name": "강준혁",
+   "back": 76,
+   "pos": "F",
+   "role": "코치",
+   "badge": null,
+   "photo": null,
+   "totals": {
+    "games": 0,
+    "goals": 0,
+    "assists": 0,
+    "points": 0,
+    "mvp": 0,
+    "goalie": 0,
+    "seasons": 0
+   },
+   "seasons": [],
+   "games": [],
+   "internalGames": [],
+   "note": ""
+  },
+  {
+   "id": 89,
+   "name": "최현우",
+   "back": 77,
+   "pos": "F",
+   "role": "정회원",
+   "badge": null,
+   "photo": "assets/members/89.webp",
+   "totals": {
+    "games": 0,
+    "goals": 0,
+    "assists": 0,
+    "points": 0,
+    "mvp": 0,
+    "goalie": 0,
+    "seasons": 0
+   },
+   "seasons": [],
+   "games": [],
+   "internalGames": [],
+   "note": ""
+  },
+  {
+   "id": 86,
+   "name": "문인기",
+   "back": 81,
+   "pos": "F",
+   "role": "정회원",
+   "badge": null,
+   "photo": "assets/members/86.webp",
+   "totals": {
+    "games": 0,
+    "goals": 0,
+    "assists": 0,
+    "points": 0,
+    "mvp": 0,
+    "goalie": 0,
+    "seasons": 0
+   },
+   "seasons": [],
+   "games": [],
+   "internalGames": [],
+   "note": ""
+  },
+  {
+   "id": 12,
+   "name": "강동훈",
+   "back": 84,
+   "pos": "F",
+   "role": "부주장",
+   "badge": "A",
+   "photo": "assets/members/12.webp",
+   "totals": {
+    "games": 3,
+    "goals": 5,
+    "assists": 0,
+    "points": 5,
+    "mvp": 1,
+    "goalie": 0,
+    "seasons": 1
+   },
+   "seasons": [
+    {
+     "season": 2026,
+     "games": 3,
+     "goals": 5,
+     "assists": 0,
+     "points": 5,
+     "mvp": 1,
+     "goalie": 0
+    }
+   ],
+   "games": [
+    {
+     "id": "2026-11-02-changwon",
+     "date": "2026-11-02",
+     "season": 2026,
+     "kind": "friendly",
+     "label": "친선 경기",
+     "opp": "창원 퍽커스",
+     "homeAway": "홈",
+     "venue": "북구문화빙상센터",
+     "gf": 4,
+     "ga": 3,
+     "res": "승",
+     "scoreText": "4 : 3",
+     "scoreNote": "정규 시간 3 : 3 무승부 후 슛아웃 승",
+     "goals": 1,
+     "assists": 0,
+     "mvp": false,
+     "goalie": false,
+     "notes": [
+      "어시 임현재 (경기 기록 scoringLog·인스타 캡션 「임현재의 어시스트를 받은 강동훈의 역전골」)"
+     ],
+     "gameMvp": "",
+     "gameGoalie": "황재정",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=pGno__DSS9Q",
+       "kind": "highlight"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=GQm-eeHGzO4",
+       "kind": "full"
+      },
+      {
+       "type": "instagram",
+       "label": "결과",
+       "url": "https://www.instagram.com/p/DfQwGzhzKm8/"
+      },
+      {
+       "type": "instagram",
+       "label": "현장 릴스",
+       "url": "https://www.instagram.com/p/DfWKBSMsVro/"
+      },
+      {
+       "type": "instagram",
+       "label": "경기 사진",
+       "url": "https://www.instagram.com/p/DfZE2BTj9F_/"
+      },
+      {
+       "type": "instagram",
+       "label": "예고",
+       "url": "https://www.instagram.com/p/DfOdPlHTgpq/"
+      }
+     ]
+    },
+    {
+     "id": "2026-07-20-changwon",
+     "date": "2026-07-20",
+     "season": 2026,
+     "kind": "friendly",
+     "label": "친선 경기",
+     "opp": "창원 퍽커스",
+     "homeAway": "홈",
+     "venue": "북구문화빙상센터",
+     "gf": 5,
+     "ga": 4,
+     "res": "승",
+     "scoreText": "5 : 4",
+     "scoreNote": "정규 시간 4 : 4 무승부 후 슛아웃 승",
+     "goals": 2,
+     "assists": 0,
+     "mvp": false,
+     "goalie": false,
+     "notes": [],
+     "gameMvp": "장우혁",
+     "gameGoalie": "",
+     "links": [
+      {
+       "type": "instagram",
+       "label": "결과",
+       "url": "https://www.instagram.com/p/DbIgM2SvYQN/"
+      },
+      {
+       "type": "instagram",
+       "label": "예고",
+       "url": "https://www.instagram.com/p/DbABBezPNyv/"
+      }
+     ]
+    },
+    {
+     "id": "2026-04-19-changwon",
+     "date": "2026-04-19",
+     "season": 2026,
+     "kind": "friendly",
+     "label": "친선 경기",
+     "opp": "창원 퍽커스",
+     "homeAway": "홈",
+     "venue": "동래아이스링크",
+     "gf": 4,
+     "ga": 4,
+     "res": "무",
+     "scoreText": "",
+     "scoreNote": "",
+     "goals": 2,
+     "assists": 0,
+     "mvp": true,
+     "goalie": false,
+     "notes": [],
+     "gameMvp": "강동훈",
+     "gameGoalie": "김종빈",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=w29o9LF2XSY",
+       "kind": "full"
+      },
+      {
+       "type": "instagram",
+       "label": "결과",
+       "url": "https://www.instagram.com/p/DX1Eys7Di20/"
+      },
+      {
+       "type": "instagram",
+       "label": "예고",
+       "url": "https://www.instagram.com/p/DXRyyNDj8Xw/"
+      }
+     ]
+    }
+   ],
+   "internalGames": [],
+   "note": ""
+  },
+  {
+   "id": 45,
+   "name": "김종빈",
+   "back": 85,
+   "pos": "G",
+   "role": "골리",
+   "badge": null,
+   "photo": "assets/members/45.webp",
+   "totals": {
+    "games": 5,
+    "goals": 0,
+    "assists": 0,
+    "points": 0,
+    "mvp": 2,
+    "goalie": 4,
+    "seasons": 2
+   },
+   "seasons": [
+    {
+     "season": 2026,
+     "games": 4,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "mvp": 2,
+     "goalie": 3
+    },
+    {
+     "season": 2025,
+     "games": 1,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "mvp": 0,
+     "goalie": 1
+    }
+   ],
+   "games": [
+    {
+     "id": "2026-11-30-changwon-away",
+     "date": "2026-11-30",
+     "season": 2026,
+     "kind": "friendly",
+     "label": "친선 경기",
+     "opp": "창원 퍽커스",
+     "homeAway": "원정",
+     "venue": "창원 의창스포츠센터",
+     "gf": null,
+     "ga": null,
+     "res": "승",
+     "scoreText": "승리 (점수 미기재)",
+     "scoreNote": "결과 게시물에 최종 스코어가 적혀 있지 않음",
+     "goals": 0,
+     "assists": 0,
+     "mvp": false,
+     "goalie": true,
+     "notes": [],
+     "gameMvp": "이하림",
+     "gameGoalie": "김종빈",
+     "links": [
+      {
+       "type": "instagram",
+       "label": "결과",
+       "url": "https://www.instagram.com/p/DgbuopFTSXm/"
+      },
+      {
+       "type": "instagram",
+       "label": "경기 사진",
+       "url": "https://www.instagram.com/p/DgeduuvE61N/"
+      },
+      {
+       "type": "instagram",
+       "label": "예고",
+       "url": "https://www.instagram.com/p/DgW2s7ZTEwq/"
+      }
+     ]
+    },
+    {
+     "id": "2026-08-10-changwon",
+     "date": "2026-08-10",
+     "season": 2026,
+     "kind": "friendly",
+     "label": "친선 경기",
+     "opp": "창원 퍽커스",
+     "homeAway": "홈",
+     "venue": "북구문화빙상센터",
+     "gf": 10,
+     "ga": 2,
+     "res": "승",
+     "scoreText": "",
+     "scoreNote": "",
+     "goals": 0,
+     "assists": 0,
+     "mvp": true,
+     "goalie": false,
+     "notes": [],
+     "gameMvp": "김종빈",
+     "gameGoalie": "",
+     "links": [
+      {
+       "type": "instagram",
+       "label": "결과",
+       "url": "https://www.instagram.com/p/Db5EBbLPxma/"
+      },
+      {
+       "type": "instagram",
+       "label": "예고",
+       "url": "https://www.instagram.com/p/Db2I8kivCOE/"
+      }
+     ]
+    },
+    {
+     "id": "2026-07-24-breakers",
+     "date": "2026-07-24",
+     "season": 2026,
+     "kind": "friendly",
+     "label": "친선 경기",
+     "opp": "부산 브레이커스",
+     "homeAway": "홈",
+     "venue": "동래아이스링크",
+     "gf": 11,
+     "ga": 4,
+     "res": "승",
+     "scoreText": "",
+     "scoreNote": "",
+     "goals": 0,
+     "assists": 0,
+     "mvp": true,
+     "goalie": true,
+     "notes": [],
+     "gameMvp": "김종빈",
+     "gameGoalie": "김종빈",
+     "links": [
+      {
+       "type": "instagram",
+       "label": "결과",
+       "url": "https://www.instagram.com/p/DbMzoeQPfPH/"
+      },
+      {
+       "type": "instagram",
+       "label": "승리 후 릴스",
+       "url": "https://www.instagram.com/p/DbxRqyeP_uj/"
+      }
+     ]
+    },
+    {
+     "id": "2026-04-19-changwon",
+     "date": "2026-04-19",
+     "season": 2026,
+     "kind": "friendly",
+     "label": "친선 경기",
+     "opp": "창원 퍽커스",
+     "homeAway": "홈",
+     "venue": "동래아이스링크",
+     "gf": 4,
+     "ga": 4,
+     "res": "무",
+     "scoreText": "",
+     "scoreNote": "",
+     "goals": 0,
+     "assists": 0,
+     "mvp": false,
+     "goalie": true,
+     "notes": [],
+     "gameMvp": "강동훈",
+     "gameGoalie": "김종빈",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=w29o9LF2XSY",
+       "kind": "full"
+      },
+      {
+       "type": "instagram",
+       "label": "결과",
+       "url": "https://www.instagram.com/p/DX1Eys7Di20/"
+      },
+      {
+       "type": "instagram",
+       "label": "예고",
+       "url": "https://www.instagram.com/p/DXRyyNDj8Xw/"
+      }
+     ]
+    },
+    {
+     "id": "2025-11-02-bluewings",
+     "date": "2025-11-02",
+     "season": 2025,
+     "kind": "friendly",
+     "label": "친선 경기",
+     "opp": "부산 블루윙즈",
+     "homeAway": "홈",
+     "venue": "북구문화빙상센터",
+     "gf": 5,
+     "ga": 12,
+     "res": "패",
+     "scoreText": "",
+     "scoreNote": "",
+     "goals": 0,
+     "assists": 0,
+     "mvp": false,
+     "goalie": true,
+     "notes": [],
+     "gameMvp": "",
+     "gameGoalie": "김종빈",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=yD3GUxZRkXk",
+       "kind": "highlight"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=hbnIlhUA_R8",
+       "kind": "full"
+      },
+      {
+       "type": "instagram",
+       "label": "결과",
+       "url": "https://www.instagram.com/p/DQlTxezD4kl/"
+      },
+      {
+       "type": "instagram",
+       "label": "경기 릴스",
+       "url": "https://www.instagram.com/p/DQlT9yaj3Ez/"
+      },
+      {
+       "type": "instagram",
+       "label": "경기 사진",
+       "url": "https://www.instagram.com/p/DQvbBIHj9N1/"
+      },
+      {
+       "type": "instagram",
+       "label": "예고",
+       "url": "https://www.instagram.com/p/DQhZgMQkr3N/"
+      }
+     ]
+    }
+   ],
+   "internalGames": [],
+   "note": ""
+  },
+  {
+   "id": 82,
+   "name": "손희영",
+   "back": 86,
+   "pos": "F",
+   "role": "정회원",
+   "badge": null,
+   "photo": "assets/members/82.webp",
+   "totals": {
+    "games": 0,
+    "goals": 0,
+    "assists": 0,
+    "points": 0,
+    "mvp": 0,
+    "goalie": 0,
+    "seasons": 0
+   },
+   "seasons": [],
+   "games": [],
+   "internalGames": [],
+   "note": ""
+  },
+  {
+   "id": 85,
+   "name": "박진우",
+   "back": 90,
+   "pos": "F",
+   "role": "정회원",
+   "badge": null,
+   "photo": "assets/members/85.webp",
+   "totals": {
+    "games": 0,
+    "goals": 0,
+    "assists": 0,
+    "points": 0,
+    "mvp": 0,
+    "goalie": 0,
+    "seasons": 0
+   },
+   "seasons": [],
+   "games": [],
+   "internalGames": [],
+   "note": ""
+  },
+  {
+   "id": 36,
+   "name": "김형기",
+   "back": 92,
+   "pos": "F",
+   "role": "정회원",
+   "badge": null,
+   "photo": "assets/members/36.webp",
+   "totals": {
+    "games": 1,
+    "goals": 1,
+    "assists": 0,
+    "points": 1,
+    "mvp": 0,
+    "goalie": 0,
+    "seasons": 1
+   },
+   "seasons": [
+    {
+     "season": 2026,
+     "games": 1,
+     "goals": 1,
+     "assists": 0,
+     "points": 1,
+     "mvp": 0,
+     "goalie": 0
+    }
+   ],
+   "games": [
+    {
+     "id": "2026-07-20-changwon",
+     "date": "2026-07-20",
+     "season": 2026,
+     "kind": "friendly",
+     "label": "친선 경기",
+     "opp": "창원 퍽커스",
+     "homeAway": "홈",
+     "venue": "북구문화빙상센터",
+     "gf": 5,
+     "ga": 4,
+     "res": "승",
+     "scoreText": "5 : 4",
+     "scoreNote": "정규 시간 4 : 4 무승부 후 슛아웃 승",
+     "goals": 1,
+     "assists": 0,
+     "mvp": false,
+     "goalie": false,
+     "notes": [],
+     "gameMvp": "장우혁",
+     "gameGoalie": "",
+     "links": [
+      {
+       "type": "instagram",
+       "label": "결과",
+       "url": "https://www.instagram.com/p/DbIgM2SvYQN/"
+      },
+      {
+       "type": "instagram",
+       "label": "예고",
+       "url": "https://www.instagram.com/p/DbABBezPNyv/"
+      }
+     ]
+    }
+   ],
+   "internalGames": [],
+   "note": ""
+  },
+  {
+   "id": 73,
+   "name": "황재정",
+   "back": 93,
+   "pos": "G",
+   "role": "골리",
+   "badge": null,
+   "photo": "assets/members/73.webp",
+   "totals": {
+    "games": 2,
+    "goals": 0,
+    "assists": 0,
+    "points": 0,
+    "mvp": 0,
+    "goalie": 2,
+    "seasons": 1
+   },
+   "seasons": [
+    {
+     "season": 2026,
+     "games": 2,
+     "goals": 0,
+     "assists": 0,
+     "points": 0,
+     "mvp": 0,
+     "goalie": 2
+    }
+   ],
+   "games": [
+    {
+     "id": "2026-11-02-changwon",
+     "date": "2026-11-02",
+     "season": 2026,
+     "kind": "friendly",
+     "label": "친선 경기",
+     "opp": "창원 퍽커스",
+     "homeAway": "홈",
+     "venue": "북구문화빙상센터",
+     "gf": 4,
+     "ga": 3,
+     "res": "승",
+     "scoreText": "4 : 3",
+     "scoreNote": "정규 시간 3 : 3 무승부 후 슛아웃 승",
+     "goals": 0,
+     "assists": 0,
+     "mvp": false,
+     "goalie": true,
+     "notes": [],
+     "gameMvp": "",
+     "gameGoalie": "황재정",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=pGno__DSS9Q",
+       "kind": "highlight"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=GQm-eeHGzO4",
+       "kind": "full"
+      },
+      {
+       "type": "instagram",
+       "label": "결과",
+       "url": "https://www.instagram.com/p/DfQwGzhzKm8/"
+      },
+      {
+       "type": "instagram",
+       "label": "현장 릴스",
+       "url": "https://www.instagram.com/p/DfWKBSMsVro/"
+      },
+      {
+       "type": "instagram",
+       "label": "경기 사진",
+       "url": "https://www.instagram.com/p/DfZE2BTj9F_/"
+      },
+      {
+       "type": "instagram",
+       "label": "예고",
+       "url": "https://www.instagram.com/p/DfOdPlHTgpq/"
+      }
+     ]
+    },
+    {
+     "id": "2026-08-31-changwon-away",
+     "date": "2026-08-31",
+     "season": 2026,
+     "kind": "friendly",
+     "label": "친선 경기",
+     "opp": "창원 퍽커스",
+     "homeAway": "원정",
+     "venue": "창원 의창빙상장",
+     "gf": 8,
+     "ga": 11,
+     "res": "패",
+     "scoreText": "",
+     "scoreNote": "",
+     "goals": 0,
+     "assists": 0,
+     "mvp": false,
+     "goalie": true,
+     "notes": [],
+     "gameMvp": "",
+     "gameGoalie": "황재정",
+     "links": [
+      {
+       "type": "instagram",
+       "label": "결과",
+       "url": "https://www.instagram.com/p/Dcw0aAmTtIR/"
+      },
+      {
+       "type": "instagram",
+       "label": "예고",
+       "url": "https://www.instagram.com/p/Dcs9KvzP0Ji/"
+      },
+      {
+       "type": "instagram",
+       "label": "원정 예고 릴스",
+       "url": "https://www.instagram.com/p/DcfJ7CYPlmj/"
+      }
+     ]
+    }
+   ],
+   "internalGames": [],
+   "note": ""
+  },
+  {
+   "id": 24,
+   "name": "이태훈",
+   "back": 94,
+   "pos": "F",
+   "role": "정회원",
+   "badge": null,
+   "photo": "assets/members/24.webp",
+   "totals": {
+    "games": 0,
+    "goals": 0,
+    "assists": 0,
+    "points": 0,
+    "mvp": 0,
+    "goalie": 0,
+    "seasons": 0
+   },
+   "seasons": [],
+   "games": [],
+   "internalGames": [],
+   "note": ""
+  },
+  {
+   "id": 9,
+   "name": "이세민",
+   "back": 97,
+   "pos": "D",
+   "role": "코치",
+   "badge": null,
+   "photo": "assets/members/9.webp",
+   "totals": {
+    "games": 2,
+    "goals": 2,
+    "assists": 0,
+    "points": 2,
+    "mvp": 0,
+    "goalie": 0,
+    "seasons": 1
+   },
+   "seasons": [
+    {
+     "season": 2026,
+     "games": 2,
+     "goals": 2,
+     "assists": 0,
+     "points": 2,
+     "mvp": 0,
+     "goalie": 0
+    }
+   ],
+   "games": [
+    {
+     "id": "2026-11-02-changwon",
+     "date": "2026-11-02",
+     "season": 2026,
+     "kind": "friendly",
+     "label": "친선 경기",
+     "opp": "창원 퍽커스",
+     "homeAway": "홈",
+     "venue": "북구문화빙상센터",
+     "gf": 4,
+     "ga": 3,
+     "res": "승",
+     "scoreText": "4 : 3",
+     "scoreNote": "정규 시간 3 : 3 무승부 후 슛아웃 승",
+     "goals": 1,
+     "assists": 0,
+     "mvp": false,
+     "goalie": false,
+     "notes": [],
+     "gameMvp": "",
+     "gameGoalie": "황재정",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=pGno__DSS9Q",
+       "kind": "highlight"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=GQm-eeHGzO4",
+       "kind": "full"
+      },
+      {
+       "type": "instagram",
+       "label": "결과",
+       "url": "https://www.instagram.com/p/DfQwGzhzKm8/"
+      },
+      {
+       "type": "instagram",
+       "label": "현장 릴스",
+       "url": "https://www.instagram.com/p/DfWKBSMsVro/"
+      },
+      {
+       "type": "instagram",
+       "label": "경기 사진",
+       "url": "https://www.instagram.com/p/DfZE2BTj9F_/"
+      },
+      {
+       "type": "instagram",
+       "label": "예고",
+       "url": "https://www.instagram.com/p/DfOdPlHTgpq/"
+      }
+     ]
+    },
+    {
+     "id": "2026-04-19-changwon",
+     "date": "2026-04-19",
+     "season": 2026,
+     "kind": "friendly",
+     "label": "친선 경기",
+     "opp": "창원 퍽커스",
+     "homeAway": "홈",
+     "venue": "동래아이스링크",
+     "gf": 4,
+     "ga": 4,
+     "res": "무",
+     "scoreText": "",
+     "scoreNote": "",
+     "goals": 1,
+     "assists": 0,
+     "mvp": false,
+     "goalie": false,
+     "notes": [],
+     "gameMvp": "강동훈",
+     "gameGoalie": "김종빈",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=w29o9LF2XSY",
+       "kind": "full"
+      },
+      {
+       "type": "instagram",
+       "label": "결과",
+       "url": "https://www.instagram.com/p/DX1Eys7Di20/"
+      },
+      {
+       "type": "instagram",
+       "label": "예고",
+       "url": "https://www.instagram.com/p/DXRyyNDj8Xw/"
+      }
+     ]
+    }
+   ],
+   "internalGames": [],
+   "note": ""
+  },
+  {
+   "id": 1,
+   "name": "김종현",
+   "back": 98,
+   "pos": "D",
+   "role": "코치",
+   "badge": null,
+   "photo": null,
+   "totals": {
+    "games": 1,
+    "goals": 2,
+    "assists": 0,
+    "points": 2,
+    "mvp": 0,
+    "goalie": 0,
+    "seasons": 1
+   },
+   "seasons": [
+    {
+     "season": 2026,
+     "games": 1,
+     "goals": 2,
+     "assists": 0,
+     "points": 2,
+     "mvp": 0,
+     "goalie": 0
+    }
+   ],
+   "games": [
+    {
+     "id": "2026-02-07-busan-u15",
+     "date": "2026-02-07",
+     "season": 2026,
+     "kind": "friendly",
+     "label": "친선 경기",
+     "opp": "부산 U15 (중등대표팀)",
+     "homeAway": "홈",
+     "venue": "북구문화빙상센터",
+     "gf": 8,
+     "ga": 4,
+     "res": "승",
+     "scoreText": "",
+     "scoreNote": "",
+     "goals": 2,
+     "assists": 0,
+     "mvp": false,
+     "goalie": false,
+     "notes": [],
+     "gameMvp": "이창재",
+     "gameGoalie": "",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=hriJBHELhEc",
+       "kind": "highlight"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=jhEyACRhMd8",
+       "kind": "full"
+      },
+      {
+       "type": "instagram",
+       "label": "결과",
+       "url": "https://www.instagram.com/p/DUd7C9gE6Or/"
+      },
+      {
+       "type": "instagram",
+       "label": "예고",
+       "url": "https://www.instagram.com/p/DUXmIZwjzuv/"
+      },
+      {
+       "type": "instagram",
+       "label": "예고 릴스",
+       "url": "https://www.instagram.com/p/DUTKAuNjzJ-/"
+      }
+     ]
+    }
+   ],
+   "internalGames": [],
+   "note": ""
+  },
+  {
+   "id": 98,
+   "name": "김서율",
+   "back": 0,
+   "pos": "D",
+   "role": "정회원",
+   "badge": null,
+   "photo": null,
+   "totals": {
+    "games": 0,
+    "goals": 0,
+    "assists": 0,
+    "points": 0,
+    "mvp": 0,
+    "goalie": 0,
+    "seasons": 0
+   },
+   "seasons": [],
+   "games": [],
+   "internalGames": [],
+   "note": ""
+  },
+  {
+   "id": 64,
+   "name": "김정원",
+   "back": 0,
+   "pos": "F",
+   "role": "정회원",
+   "badge": null,
+   "photo": null,
+   "totals": {
+    "games": 2,
+    "goals": 3,
+    "assists": 0,
+    "points": 3,
+    "mvp": 0,
+    "goalie": 0,
+    "seasons": 1
+   },
+   "seasons": [
+    {
+     "season": 2026,
+     "games": 2,
+     "goals": 3,
+     "assists": 0,
+     "points": 3,
+     "mvp": 0,
+     "goalie": 0
+    }
+   ],
+   "games": [
+    {
+     "id": "2026-11-02-changwon",
+     "date": "2026-11-02",
+     "season": 2026,
+     "kind": "friendly",
+     "label": "친선 경기",
+     "opp": "창원 퍽커스",
+     "homeAway": "홈",
+     "venue": "북구문화빙상센터",
+     "gf": 4,
+     "ga": 3,
+     "res": "승",
+     "scoreText": "4 : 3",
+     "scoreNote": "정규 시간 3 : 3 무승부 후 슛아웃 승",
+     "goals": 1,
+     "assists": 0,
+     "mvp": false,
+     "goalie": false,
+     "notes": [],
+     "gameMvp": "",
+     "gameGoalie": "황재정",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=pGno__DSS9Q",
+       "kind": "highlight"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=GQm-eeHGzO4",
+       "kind": "full"
+      },
+      {
+       "type": "instagram",
+       "label": "결과",
+       "url": "https://www.instagram.com/p/DfQwGzhzKm8/"
+      },
+      {
+       "type": "instagram",
+       "label": "현장 릴스",
+       "url": "https://www.instagram.com/p/DfWKBSMsVro/"
+      },
+      {
+       "type": "instagram",
+       "label": "경기 사진",
+       "url": "https://www.instagram.com/p/DfZE2BTj9F_/"
+      },
+      {
+       "type": "instagram",
+       "label": "예고",
+       "url": "https://www.instagram.com/p/DfOdPlHTgpq/"
+      }
+     ]
+    },
+    {
+     "id": "2026-02-07-busan-u15",
+     "date": "2026-02-07",
+     "season": 2026,
+     "kind": "friendly",
+     "label": "친선 경기",
+     "opp": "부산 U15 (중등대표팀)",
+     "homeAway": "홈",
+     "venue": "북구문화빙상센터",
+     "gf": 8,
+     "ga": 4,
+     "res": "승",
+     "scoreText": "",
+     "scoreNote": "",
+     "goals": 2,
+     "assists": 0,
+     "mvp": false,
+     "goalie": false,
+     "notes": [],
+     "gameMvp": "이창재",
+     "gameGoalie": "",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=hriJBHELhEc",
+       "kind": "highlight"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=jhEyACRhMd8",
+       "kind": "full"
+      },
+      {
+       "type": "instagram",
+       "label": "결과",
+       "url": "https://www.instagram.com/p/DUd7C9gE6Or/"
+      },
+      {
+       "type": "instagram",
+       "label": "예고",
+       "url": "https://www.instagram.com/p/DUXmIZwjzuv/"
+      },
+      {
+       "type": "instagram",
+       "label": "예고 릴스",
+       "url": "https://www.instagram.com/p/DUTKAuNjzJ-/"
+      }
+     ]
+    }
+   ],
+   "internalGames": [],
+   "note": ""
+  },
+  {
+   "id": 100,
+   "name": "김태형",
+   "back": 0,
+   "pos": "F",
+   "role": "정회원",
+   "badge": null,
+   "photo": "assets/members/100.webp",
+   "totals": {
+    "games": 0,
+    "goals": 0,
+    "assists": 0,
+    "points": 0,
+    "mvp": 0,
+    "goalie": 0,
+    "seasons": 0
+   },
+   "seasons": [],
+   "games": [],
+   "internalGames": [],
+   "note": ""
+  },
+  {
+   "id": 99,
+   "name": "김환영",
+   "back": 0,
+   "pos": "F",
+   "role": "정회원",
+   "badge": null,
+   "photo": null,
+   "totals": {
+    "games": 0,
+    "goals": 0,
+    "assists": 0,
+    "points": 0,
+    "mvp": 0,
+    "goalie": 0,
+    "seasons": 0
+   },
+   "seasons": [],
+   "games": [],
+   "internalGames": [],
+   "note": ""
+  },
+  {
+   "id": 57,
+   "name": "손준혁",
+   "back": 0,
+   "pos": "D",
+   "role": "정회원",
+   "badge": null,
+   "photo": null,
+   "totals": {
+    "games": 0,
+    "goals": 0,
+    "assists": 0,
+    "points": 0,
+    "mvp": 0,
+    "goalie": 0,
+    "seasons": 0
+   },
+   "seasons": [],
+   "games": [],
+   "internalGames": [],
+   "note": ""
+  },
+  {
+   "id": 94,
+   "name": "이승민",
+   "back": 0,
+   "pos": "F",
+   "role": "정회원",
+   "badge": null,
+   "photo": null,
+   "totals": {
+    "games": 0,
+    "goals": 0,
+    "assists": 0,
+    "points": 0,
+    "mvp": 0,
+    "goalie": 0,
+    "seasons": 0
+   },
+   "seasons": [],
+   "games": [],
+   "internalGames": [],
+   "note": ""
+  },
+  {
+   "id": 74,
+   "name": "이창형",
+   "back": 0,
+   "pos": "F",
+   "role": "정회원",
+   "badge": null,
+   "photo": null,
+   "totals": {
+    "games": 0,
+    "goals": 0,
+    "assists": 0,
+    "points": 0,
+    "mvp": 0,
+    "goalie": 0,
+    "seasons": 0
+   },
+   "seasons": [],
+   "games": [],
+   "internalGames": [],
+   "note": ""
+  },
+  {
+   "id": 96,
+   "name": "이하림",
+   "back": 0,
+   "pos": "F",
+   "role": "정회원",
+   "badge": null,
+   "photo": "assets/members/96.webp",
+   "totals": {
+    "games": 1,
+    "goals": 4,
+    "assists": 0,
+    "points": 4,
+    "mvp": 1,
+    "goalie": 0,
+    "seasons": 1
+   },
+   "seasons": [
+    {
+     "season": 2026,
+     "games": 1,
+     "goals": 4,
+     "assists": 0,
+     "points": 4,
+     "mvp": 1,
+     "goalie": 0
+    }
+   ],
+   "games": [
+    {
+     "id": "2026-11-30-changwon-away",
+     "date": "2026-11-30",
+     "season": 2026,
+     "kind": "friendly",
+     "label": "친선 경기",
+     "opp": "창원 퍽커스",
+     "homeAway": "원정",
+     "venue": "창원 의창스포츠센터",
+     "gf": null,
+     "ga": null,
+     "res": "승",
+     "scoreText": "승리 (점수 미기재)",
+     "scoreNote": "결과 게시물에 최종 스코어가 적혀 있지 않음",
+     "goals": 4,
+     "assists": 0,
+     "mvp": true,
+     "goalie": false,
+     "notes": [],
+     "gameMvp": "이하림",
+     "gameGoalie": "김종빈",
+     "links": [
+      {
+       "type": "instagram",
+       "label": "결과",
+       "url": "https://www.instagram.com/p/DgbuopFTSXm/"
+      },
+      {
+       "type": "instagram",
+       "label": "경기 사진",
+       "url": "https://www.instagram.com/p/DgeduuvE61N/"
+      },
+      {
+       "type": "instagram",
+       "label": "예고",
+       "url": "https://www.instagram.com/p/DgW2s7ZTEwq/"
+      }
+     ]
+    }
+   ],
+   "internalGames": [],
+   "note": ""
+  },
+  {
+   "id": 67,
+   "name": "장우혁",
+   "back": 0,
+   "pos": "F",
+   "role": "정회원",
+   "badge": null,
+   "photo": "assets/members/67.webp",
+   "totals": {
+    "games": 1,
+    "goals": 1,
+    "assists": 0,
+    "points": 1,
+    "mvp": 1,
+    "goalie": 0,
+    "seasons": 1
+   },
+   "seasons": [
+    {
+     "season": 2026,
+     "games": 1,
+     "goals": 1,
+     "assists": 0,
+     "points": 1,
+     "mvp": 1,
+     "goalie": 0
+    }
+   ],
+   "games": [
+    {
+     "id": "2026-07-20-changwon",
+     "date": "2026-07-20",
+     "season": 2026,
+     "kind": "friendly",
+     "label": "친선 경기",
+     "opp": "창원 퍽커스",
+     "homeAway": "홈",
+     "venue": "북구문화빙상센터",
+     "gf": 5,
+     "ga": 4,
+     "res": "승",
+     "scoreText": "5 : 4",
+     "scoreNote": "정규 시간 4 : 4 무승부 후 슛아웃 승",
+     "goals": 1,
+     "assists": 0,
+     "mvp": true,
+     "goalie": false,
+     "notes": [],
+     "gameMvp": "장우혁",
+     "gameGoalie": "",
+     "links": [
+      {
+       "type": "instagram",
+       "label": "결과",
+       "url": "https://www.instagram.com/p/DbIgM2SvYQN/"
+      },
+      {
+       "type": "instagram",
+       "label": "예고",
+       "url": "https://www.instagram.com/p/DbABBezPNyv/"
+      }
+     ]
+    }
+   ],
+   "internalGames": [],
+   "note": ""
+  },
+  {
+   "id": 63,
+   "name": "정혜인",
+   "back": 0,
+   "pos": "F",
+   "role": "정회원",
+   "badge": null,
+   "photo": null,
+   "totals": {
+    "games": 0,
+    "goals": 0,
+    "assists": 0,
+    "points": 0,
+    "mvp": 0,
+    "goalie": 0,
+    "seasons": 0
+   },
+   "seasons": [],
+   "games": [],
+   "internalGames": [],
+   "note": ""
+  },
+  {
+   "id": 71,
+   "name": "허지수",
+   "back": 0,
+   "pos": "D",
+   "role": "정회원",
+   "badge": null,
+   "photo": null,
+   "totals": {
+    "games": 0,
+    "goals": 0,
+    "assists": 0,
+    "points": 0,
+    "mvp": 0,
+    "goalie": 0,
+    "seasons": 0
+   },
+   "seasons": [],
+   "games": [],
+   "internalGames": [],
+   "note": ""
+  },
+  {
+   "id": 11,
+   "name": "허광현",
+   "back": 88,
+   "pos": "",
+   "role": "주장",
+   "badge": "C",
+   "photo": null,
+   "totals": {
+    "games": 0,
+    "goals": 0,
+    "assists": 0,
+    "points": 0,
+    "mvp": 0,
+    "goalie": 0,
+    "seasons": 0
+   },
+   "seasons": [],
+   "games": [],
+   "internalGames": [],
+   "note": ""
+  }
+ ],
+ "unmatchedRecords": [
+  {
+   "name": "이창재",
+   "goals": 2,
+   "assists": 0,
+   "mvp": 1,
+   "goalie": 0
+  },
+  {
+   "name": "정호윤",
+   "goals": 2,
+   "assists": 0,
+   "mvp": 0,
+   "goalie": 0
+  },
+  {
+   "name": "승철 (18번)",
+   "goals": 1,
+   "assists": 0,
+   "mvp": 0,
+   "goalie": 0
+  },
+  {
+   "name": "심지율",
+   "goals": 0,
+   "assists": 0,
+   "mvp": 1,
+   "goalie": 0
+  },
+  {
+   "name": "장문정",
+   "goals": 0,
+   "assists": 0,
+   "mvp": 1,
+   "goalie": 0
+  }
+ ]
+}

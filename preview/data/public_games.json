@@ -1,0 +1,2825 @@
+{
+ "updatedAt": "2026-12-21",
+ "virtual": false,
+ "note": "2025~2026 퍽커스 실제 경기 기록입니다. 대외 경기 24경기(2025년 13경기·2026년 11경기)와 흑백전 등 자체 경기 28건을 분리해 표시하며, 자체 경기는 상대 전적·팀 기록·리더보드에 합산하지 않습니다.",
+ "dataNote": "출처: 퍽커스 인스타그램(@puckers_icehockey) 경기 게시물·유튜브(@Puckers_Icehockey) 경기 영상·2026년 상세 경기 기록. 득점·어시스트·MVP는 공개 게시물과 경기 기록에 이름이 확인된 경기만 반영했습니다. 2026-11-30 창원 원정은 결과 게시물에 스코어가 없어 '승리 (점수 미기재)'로 두었습니다. 2026-07-23 브레이커스 U15·졸업생전은 예고 게시물만 확인되어 결과를 찾지 못해 대외 전적에 넣지 않았습니다.",
+ "h2hNotes": {
+  "부산 블루윙즈": "2025-11-01 예고 게시물의 상대 전적 요약: 2024년 3전 1무 2패 / 2025년 3전 3승 0패(이후 11월 2일 경기로 2025년 4번째 맞대결). 2024년 개별 스코어는 게시물에 없음.",
+  "창원 퍽커스 & 리카온즈 연합팀": "2025-03-14 경기 1건. 창원 퍽커스 단독 전적과는 별도로 집계합니다.",
+  "부산 U15 (중등대표팀)": "2026-01-10 경기는 전용 결과 게시물이 없어 2026-02-05 예고 게시물의 '지난 맞대결 6 : 1 승리' 문구를 근거로 반영했습니다.",
+  "대구 몬스터즈": "2026-02-13 구미 원정 경기는 제미나이 기록에 '대구 피닉스'로 적혀 있으나, 공식 인스타그램 결과 게시물(DUupIW5D1Kg)의 '대구 몬스터즈' 표기를 따랐습니다.",
+  "울산 해적": "2025-09-12 경기. 결과 게시물 캡션의 '8월 12일' 표기는 예고 게시물·유튜브 제목의 9월 12일로 바로잡았습니다."
+ },
+ "games": [
+  {
+   "id": "2026-11-30-changwon-away",
+   "date": "2026-11-30",
+   "season": 2026,
+   "type": "friendly",
+   "opp": "창원 퍽커스",
+   "oppGroup": "창원 퍽커스",
+   "venue": "창원 의창스포츠센터",
+   "homeAway": "원정",
+   "format": "",
+   "gf": null,
+   "ga": null,
+   "res": "승",
+   "resDetail": "승 (점수 미기재)",
+   "scoreText": "승리 (점수 미기재)",
+   "scoreNote": "결과 게시물에 최종 스코어가 적혀 있지 않음",
+   "mvp": "이하림",
+   "goalie": "김종빈",
+   "scorers": [
+    {
+     "name": "이하림",
+     "goals": 4,
+     "assists": 0
+    }
+   ],
+   "scoringLog": [],
+   "review": "2026-11-30(월) 창원 의창스포츠센터에서 열린 2026년 창원 퍽커스와의 6번째 맞대결. 양 팀 합의로 1·2·3조 실력 맞춤형으로 진행됐고, 3조에서 무려 6골이 터졌다. 메인 골리 김종빈이 골문을 지켰고, 3조에서 4골을 폭발시킨 이하림이 경기 MVP로 선정됐다. 다친 사람 없이 안전하게 경기를 마쳤다.",
+   "note": "MVP 이하림 4골(3조) · 골리 김종빈 · 3조에서 6골(득점자 전원은 게시물에 없음). 점수는 원문에 적혀 있지 않아 '점수 미기재'로 둠.",
+   "youtube": [],
+   "instagram": [
+    {
+     "label": "결과",
+     "url": "https://www.instagram.com/p/DgbuopFTSXm/",
+     "posted": "2026-12-02",
+     "desc": "사진 1장"
+    },
+    {
+     "label": "경기 사진",
+     "url": "https://www.instagram.com/p/DgeduuvE61N/",
+     "posted": "2026-12-03",
+     "desc": "사진 14장"
+    },
+    {
+     "label": "예고",
+     "url": "https://www.instagram.com/p/DgW2s7ZTEwq/",
+     "posted": "2026-11-30",
+     "desc": "사진 1장"
+    }
+   ],
+   "instagramUrl": "https://www.instagram.com/p/DgbuopFTSXm/",
+   "youtubeUrl": "",
+   "photoUrl": "assets/games/2026-11-30-changwon-away.webp",
+   "photoNote": "Google Drive 경기 사진 대표컷 · IMG_3860.JPG",
+   "drivePhotos": [
+    {
+     "folder": "11월 30일 월요일 #VS 창원퍽커스",
+     "url": "https://drive.google.com/drive/folders/1xU5_cz8sTk4mUGBtIntiq-RmPXuA5nNW"
+    }
+   ],
+   "drivePhotoCount": 171
+  },
+  {
+   "id": "2026-11-02-changwon",
+   "date": "2026-11-02",
+   "season": 2026,
+   "type": "friendly",
+   "opp": "창원 퍽커스",
+   "oppGroup": "창원 퍽커스",
+   "venue": "북구문화빙상센터",
+   "homeAway": "홈",
+   "format": "",
+   "gf": 4,
+   "ga": 3,
+   "res": "승",
+   "resDetail": "슛아웃 승",
+   "scoreText": "4 : 3",
+   "scoreNote": "정규 시간 3 : 3 무승부 후 슛아웃 승",
+   "mvp": "",
+   "goalie": "황재정",
+   "scorers": [
+    {
+     "name": "김종수",
+     "goals": 1,
+     "assists": 0
+    },
+    {
+     "name": "강동훈",
+     "goals": 1,
+     "assists": 0
+    },
+    {
+     "name": "김정원",
+     "goals": 1,
+     "assists": 0
+    },
+    {
+     "name": "이세민",
+     "goals": 1,
+     "assists": 0
+    }
+   ],
+   "scoringLog": [
+    "1P: 상대 선제골 → 김종수 동점골 → 강동훈 역전골 (어시 임현재)",
+    "2P: 창원 득점 (2 : 2)",
+    "3P: 창원 역전골 → 김정원 종료 2분 전 동점골 (3 : 3)",
+    "슛아웃: 이세민 득점 · 골리 황재정 세이브 → 4 : 3 승"
+   ],
+   "review": "11월 2일(월) 밤 10시 북구실내빙상장에서 열린 2026년 창원 퍽커스와의 다섯 번째 친선 경기. 1피리어드 창원에 선제골을 내줬지만 곧바로 김종수의 동점골, 임현재의 어시스트를 받은 강동훈의 역전골로 앞서갔다. 2피리어드 2대2, 3피리어드 종료 5분 전 역전골을 허용했으나 종료 2분 전 김정원이 극적인 동점골을 넣어 3대 3. 슛아웃에서 이세민이 깔끔하게 득점하고, 골리 황재정이 창원의 슛을 모두 막아내며 8월 원정 데뷔전 패배의 아쉬움을 첫 승으로 씻었다. 골리 2명·플레이어 15명, 총 17명이 참석했다.",
+   "note": "인스타그램 이미지 그래픽에는 'PUCKERS 4 (OT) 3 WIN', 캡션에는 '3대 3 무승부 끝에 슛아웃 승'으로 표기되어 4:3(SO)로 정리.",
+   "youtube": [
+    {
+     "label": "하이라이트",
+     "kind": "highlight",
+     "videoId": "pGno__DSS9Q",
+     "url": "https://www.youtube.com/watch?v=pGno__DSS9Q",
+     "thumbnail": "https://i.ytimg.com/vi/pGno__DSS9Q/hqdefault.jpg",
+     "duration": "5:05",
+     "uploaded": "2026-11-06",
+     "title": "2026.11.02 l 부산 퍽커스 VS 창원 퍽커스 l 하이라이트"
+    },
+    {
+     "label": "풀영상",
+     "kind": "full",
+     "videoId": "GQm-eeHGzO4",
+     "url": "https://www.youtube.com/watch?v=GQm-eeHGzO4",
+     "thumbnail": "https://i.ytimg.com/vi/GQm-eeHGzO4/hqdefault.jpg",
+     "duration": "58:17",
+     "uploaded": "2026-11-08",
+     "title": "2026.11.02 l 부산 퍽커스 VS 창원 퍽커스 l 풀영상"
+    }
+   ],
+   "instagram": [
+    {
+     "label": "결과",
+     "url": "https://www.instagram.com/p/DfQwGzhzKm8/",
+     "posted": "2026-11-03",
+     "desc": "사진 1장"
+    },
+    {
+     "label": "현장 릴스",
+     "url": "https://www.instagram.com/p/DfWKBSMsVro/",
+     "posted": "2026-11-05",
+     "desc": "릴스"
+    },
+    {
+     "label": "경기 사진",
+     "url": "https://www.instagram.com/p/DfZE2BTj9F_/",
+     "posted": "2026-11-06",
+     "desc": "사진 13장"
+    },
+    {
+     "label": "예고",
+     "url": "https://www.instagram.com/p/DfOdPlHTgpq/",
+     "posted": "2026-11-02",
+     "desc": "사진 1장"
+    }
+   ],
+   "instagramUrl": "https://www.instagram.com/p/DfQwGzhzKm8/",
+   "youtubeUrl": "https://www.youtube.com/watch?v=pGno__DSS9Q",
+   "photoUrl": ""
+  },
+  {
+   "id": "2026-08-31-changwon-away",
+   "date": "2026-08-31",
+   "season": 2026,
+   "type": "friendly",
+   "opp": "창원 퍽커스",
+   "oppGroup": "창원 퍽커스",
+   "venue": "창원 의창빙상장",
+   "homeAway": "원정",
+   "format": "",
+   "gf": 8,
+   "ga": 11,
+   "res": "패",
+   "resDetail": "",
+   "scoreText": "",
+   "scoreNote": "",
+   "mvp": "",
+   "goalie": "황재정",
+   "scorers": [],
+   "scoringLog": [],
+   "review": "8월 31일 창원 퍽커스 홈으로 떠난 원정 경기에서 8대 11로 패배. 데뷔전을 치른 신입이 많고 경력자도 부족한 가운데 팀원 모두가 하나가 되어 끝까지 싸웠다. 골리를 시작한 지 한 달 된 황재정이 감격스러운 첫 데뷔전을 치렀고, 몇몇 필드 플레이어도 생애 첫 데뷔전을 마쳤다.",
+   "note": "8월 10일 경기 게시물에서 예고한 '31일 창원 원정' 경기.",
+   "youtube": [],
+   "instagram": [
+    {
+     "label": "결과",
+     "url": "https://www.instagram.com/p/Dcw0aAmTtIR/",
+     "posted": "2026-09-01",
+     "desc": "사진 1장"
+    },
+    {
+     "label": "예고",
+     "url": "https://www.instagram.com/p/Dcs9KvzP0Ji/",
+     "posted": "2026-08-31",
+     "desc": "사진 1장"
+    },
+    {
+     "label": "원정 예고 릴스",
+     "url": "https://www.instagram.com/p/DcfJ7CYPlmj/",
+     "posted": "2026-08-26",
+     "desc": "릴스"
+    }
+   ],
+   "instagramUrl": "https://www.instagram.com/p/Dcw0aAmTtIR/",
+   "youtubeUrl": "",
+   "photoUrl": "assets/games/2026-08-31-changwon-away.webp",
+   "photoNote": "Google Drive 경기 사진 대표컷 · IMG_2365.JPG",
+   "drivePhotos": [
+    {
+     "folder": "8월 31일 월요일 # VS 창원퍽커스",
+     "url": "https://drive.google.com/drive/folders/1DXf1Xi0j5d34n7MUXttq1B20y4rrbBmA"
+    }
+   ],
+   "drivePhotoCount": 3
+  },
+  {
+   "id": "2026-08-10-changwon",
+   "date": "2026-08-10",
+   "season": 2026,
+   "type": "friendly",
+   "opp": "창원 퍽커스",
+   "oppGroup": "창원 퍽커스",
+   "venue": "북구문화빙상센터",
+   "homeAway": "홈",
+   "format": "",
+   "gf": 10,
+   "ga": 2,
+   "res": "승",
+   "resDetail": "",
+   "scoreText": "",
+   "scoreNote": "",
+   "mvp": "김종빈",
+   "goalie": "",
+   "scorers": [],
+   "scoringLog": [],
+   "review": "8월 10일(월) 북구실내빙상장에서 열린 창원 퍽커스와의 친선 경기에서 10대 2 대승. 경기 내내 압도적인 흐름을 가져갔고, 공격과 수비 모두 저번 경기보다 안정적이었다. 혼자 하는 플레이가 아니라 팀원끼리 함께 더 좋은 플레이를 만들어가려는 모습이 빛났다. 다음 경기로 8월 31일 창원 원정이 예고됐다.",
+   "note": "",
+   "youtube": [],
+   "instagram": [
+    {
+     "label": "결과",
+     "url": "https://www.instagram.com/p/Db5EBbLPxma/",
+     "posted": "2026-08-11",
+     "desc": "사진 1장"
+    },
+    {
+     "label": "예고",
+     "url": "https://www.instagram.com/p/Db2I8kivCOE/",
+     "posted": "2026-08-10",
+     "desc": "사진 1장"
+    }
+   ],
+   "instagramUrl": "https://www.instagram.com/p/Db5EBbLPxma/",
+   "youtubeUrl": "",
+   "photoUrl": "assets/games/2026-08-10-changwon.webp",
+   "photoNote": "Google Drive 경기 사진 대표컷 · IMG_1815.JPG",
+   "drivePhotos": [
+    {
+     "folder": "8월 10일 월요일 #VS 창원퍽커스",
+     "url": "https://drive.google.com/drive/folders/1KTG-TbrtKuXGxxYYrBFyIlHvs7Iw-Pmb"
+    }
+   ],
+   "drivePhotoCount": 6
+  },
+  {
+   "id": "2026-07-24-breakers",
+   "date": "2026-07-24",
+   "season": 2026,
+   "type": "friendly",
+   "opp": "부산 브레이커스",
+   "oppGroup": "부산 브레이커스",
+   "venue": "동래아이스링크",
+   "homeAway": "홈",
+   "format": "4on4 교류전",
+   "gf": 11,
+   "ga": 4,
+   "res": "승",
+   "resDetail": "",
+   "scoreText": "",
+   "scoreNote": "",
+   "mvp": "김종빈",
+   "goalie": "김종빈",
+   "scorers": [],
+   "scoringLog": [],
+   "review": "7월 24일(금) 밤 동래아이스링크에서 브레이커스와 펼친 4on4 교류전에서 11대 4로 승리. 구력 1년 차 멤버부터 선수 출신 멤버까지 12명이 똘똘 뭉쳐 최고의 팀워크를 보여줬다. 골리 입문 1년 차인 김종빈이 엄청난 투지로 상대의 수많은 슈팅을 온몸으로 막아내며 세이브 퍼레이드를 펼쳤다.",
+   "note": "",
+   "youtube": [],
+   "instagram": [
+    {
+     "label": "결과",
+     "url": "https://www.instagram.com/p/DbMzoeQPfPH/",
+     "posted": "2026-07-25",
+     "desc": "사진 1장"
+    },
+    {
+     "label": "승리 후 릴스",
+     "url": "https://www.instagram.com/p/DbxRqyeP_uj/",
+     "posted": "2026-08-08",
+     "desc": "릴스"
+    }
+   ],
+   "instagramUrl": "https://www.instagram.com/p/DbMzoeQPfPH/",
+   "youtubeUrl": "",
+   "photoUrl": ""
+  },
+  {
+   "id": "2026-07-20-changwon",
+   "date": "2026-07-20",
+   "season": 2026,
+   "type": "friendly",
+   "opp": "창원 퍽커스",
+   "oppGroup": "창원 퍽커스",
+   "venue": "북구문화빙상센터",
+   "homeAway": "홈",
+   "format": "",
+   "gf": 5,
+   "ga": 4,
+   "res": "승",
+   "resDetail": "슛아웃 승 (OT Win)",
+   "scoreText": "5 : 4",
+   "scoreNote": "정규 시간 4 : 4 무승부 후 슛아웃 승",
+   "mvp": "장우혁",
+   "goalie": "",
+   "scorers": [
+    {
+     "name": "김형기",
+     "goals": 1,
+     "assists": 0
+    },
+    {
+     "name": "박정빈",
+     "goals": 1,
+     "assists": 0
+    },
+    {
+     "name": "강동훈",
+     "goals": 2,
+     "assists": 0
+    },
+    {
+     "name": "장우혁",
+     "goals": 1,
+     "assists": 0
+    }
+   ],
+   "scoringLog": [
+    "1P: 창원 2골 (0 : 2)",
+    "2P: 김형기 · 박정빈 (2 : 2)",
+    "3P: 강동훈 · 상대 · 장우혁 · 상대 (4 : 4)",
+    "OT(슛아웃): 강동훈 → 5 : 4 승"
+   ],
+   "review": "7월 20일(월) 밤 북구실내빙상장에서 열린 창원 퍽커스와의 친선 경기. 정규 시간 4대 4 무승부 후 슛아웃 승리. 1피리어드 창원에 2골을 먼저 내줬지만 2피리어드 김형기·박정빈의 골로 균형을 맞췄다. 3피리어드 강동훈·장우혁의 골로 4대 3으로 앞서던 중 종료 1분 전 극적인 동점골을 허용해 슛아웃으로 이어졌다. 슛아웃 1번 주자 강동훈이 침착하게 골을 성공시켰고, 골리가 창원의 슛을 모두 막아냈다.",
+   "note": "골리 이름은 게시물 캡션에 없음. 제미나이 기록의 '5 : 4 (OT Win)'과 게시물의 '정규 4:4 후 슛아웃 승'을 함께 반영.",
+   "youtube": [],
+   "instagram": [
+    {
+     "label": "결과",
+     "url": "https://www.instagram.com/p/DbIgM2SvYQN/",
+     "posted": "2026-07-23",
+     "desc": "사진 1장"
+    },
+    {
+     "label": "예고",
+     "url": "https://www.instagram.com/p/DbABBezPNyv/",
+     "posted": "2026-07-20",
+     "desc": "사진 1장"
+    }
+   ],
+   "instagramUrl": "https://www.instagram.com/p/DbIgM2SvYQN/",
+   "youtubeUrl": "",
+   "photoUrl": ""
+  },
+  {
+   "id": "2026-04-19-changwon",
+   "date": "2026-04-19",
+   "season": 2026,
+   "type": "friendly",
+   "opp": "창원 퍽커스",
+   "oppGroup": "창원 퍽커스",
+   "venue": "동래아이스링크",
+   "homeAway": "홈",
+   "format": "3on3",
+   "gf": 4,
+   "ga": 4,
+   "res": "무",
+   "resDetail": "",
+   "scoreText": "",
+   "scoreNote": "",
+   "mvp": "강동훈",
+   "goalie": "김종빈",
+   "scorers": [
+    {
+     "name": "강동훈",
+     "goals": 2,
+     "assists": 0
+    },
+    {
+     "name": "김태윤",
+     "goals": 1,
+     "assists": 0
+    },
+    {
+     "name": "이세민",
+     "goals": 1,
+     "assists": 0
+    }
+   ],
+   "scoringLog": [
+    "1P: 상대 · 상대 · 강동훈 (1 : 2)",
+    "2P: 상대 · 강동훈 · 상대 (2 : 4)",
+    "3P: 김태윤 · 이세민 (4 : 4)"
+   ],
+   "review": "4월 19일 동래아이스링크에서 진행한 창원 퍽커스와의 3on3 친선 경기. 결과는 4대 4 무승부. 골리 김종빈이 엄청난 선방을 보여줬다.",
+   "note": "결과 게시물(DX1Eys7Di20)은 5월 2일에 게시되었고, 게시물 본문에 경기일이 4월 19일로 적혀 있음.",
+   "youtube": [
+    {
+     "label": "풀영상",
+     "kind": "full",
+     "videoId": "w29o9LF2XSY",
+     "url": "https://www.youtube.com/watch?v=w29o9LF2XSY",
+     "thumbnail": "https://i.ytimg.com/vi/w29o9LF2XSY/hqdefault.jpg",
+     "duration": "1:24:51",
+     "uploaded": "2026-04-26",
+     "title": "2026. 4. 19 부산 퍽커스 vs 창원 퍽커스 풀영상"
+    }
+   ],
+   "instagram": [
+    {
+     "label": "결과",
+     "url": "https://www.instagram.com/p/DX1Eys7Di20/",
+     "posted": "2026-05-02",
+     "desc": "사진 1장"
+    },
+    {
+     "label": "예고",
+     "url": "https://www.instagram.com/p/DXRyyNDj8Xw/",
+     "posted": "2026-04-18",
+     "desc": "사진 1장"
+    }
+   ],
+   "instagramUrl": "https://www.instagram.com/p/DX1Eys7Di20/",
+   "youtubeUrl": "https://www.youtube.com/watch?v=w29o9LF2XSY",
+   "photoUrl": "assets/games/2026-04-19-changwon.webp",
+   "photoNote": "Google Drive 경기 사진 대표컷 · IMG_2819.HEIC",
+   "drivePhotos": [
+    {
+     "folder": "4월 19일 일요일 #vs창원",
+     "url": "https://drive.google.com/drive/folders/131HT4MjYUNzN_Lhffpy9csBYiyk4mX0Q"
+    }
+   ],
+   "drivePhotoCount": 18
+  },
+  {
+   "id": "2026-02-13-monsters",
+   "date": "2026-02-13",
+   "season": 2026,
+   "type": "friendly",
+   "opp": "대구 몬스터즈",
+   "oppGroup": "대구 몬스터즈",
+   "venue": "구미",
+   "homeAway": "원정",
+   "format": "",
+   "gf": 5,
+   "ga": 0,
+   "res": "승",
+   "resDetail": "",
+   "scoreText": "",
+   "scoreNote": "",
+   "mvp": "심지율",
+   "goalie": "",
+   "scorers": [],
+   "scoringLog": [],
+   "review": "설 연휴 구미 원정 1경기. 대구 몬스터즈를 상대로 5대 0 승리를 거뒀다. 퍽커스와 구미 이글스, 대구 팀이 구미에 모여 3개 팀이 함께 경기한 원정이었다.",
+   "note": "제미나이 경기 데이터에는 상대가 '대구 피닉스'로 적혀 있으나, 공식 인스타그램 결과 게시물(DUupIW5D1Kg)에는 '대구 몬스터즈'로 표기되어 공식 게시물 기준으로 정리.",
+   "youtube": [],
+   "instagram": [
+    {
+     "label": "결과 (2경기)",
+     "url": "https://www.instagram.com/p/DUupIW5D1Kg/",
+     "posted": "2026-02-14",
+     "desc": "사진 2장"
+    },
+    {
+     "label": "원정 예고",
+     "url": "https://www.instagram.com/p/DUrjYmsDzOF/",
+     "posted": "2026-02-13",
+     "desc": "사진 2장"
+    },
+    {
+     "label": "원정 예고 릴스",
+     "url": "https://www.instagram.com/p/DUTKAuNjzJ-/",
+     "posted": "2026-02-03",
+     "desc": "릴스"
+    }
+   ],
+   "instagramUrl": "https://www.instagram.com/p/DUupIW5D1Kg/",
+   "youtubeUrl": "",
+   "photoUrl": ""
+  },
+  {
+   "id": "2026-02-13-gumi",
+   "date": "2026-02-13",
+   "season": 2026,
+   "type": "friendly",
+   "opp": "구미 이글스",
+   "oppGroup": "구미 이글스",
+   "venue": "구미",
+   "homeAway": "원정",
+   "format": "",
+   "gf": 3,
+   "ga": 4,
+   "res": "패",
+   "resDetail": "",
+   "scoreText": "",
+   "scoreNote": "",
+   "mvp": "장문정",
+   "goalie": "",
+   "scorers": [],
+   "scoringLog": [],
+   "review": "같은 날 구미 원정 2경기. 구미 이글스와의 경기에서 3대 4로 아쉽게 패배했다. 초대해 준 구미 이글스에 감사를 전했고, 샌드위치와 음료를 준비해 준 팀에 고마움을 남겼다.",
+   "note": "제미나이 기록의 MVP는 장문정(구미 이글스전).",
+   "youtube": [],
+   "instagram": [
+    {
+     "label": "결과 (2경기)",
+     "url": "https://www.instagram.com/p/DUupIW5D1Kg/",
+     "posted": "2026-02-14",
+     "desc": "사진 2장"
+    },
+    {
+     "label": "원정 예고",
+     "url": "https://www.instagram.com/p/DUrjYmsDzOF/",
+     "posted": "2026-02-13",
+     "desc": "사진 2장"
+    }
+   ],
+   "instagramUrl": "https://www.instagram.com/p/DUupIW5D1Kg/",
+   "youtubeUrl": "",
+   "photoUrl": ""
+  },
+  {
+   "id": "2026-02-07-busan-u15",
+   "date": "2026-02-07",
+   "season": 2026,
+   "type": "friendly",
+   "opp": "부산 U15 (중등대표팀)",
+   "oppGroup": "부산 U15 (중등대표팀)",
+   "venue": "북구문화빙상센터",
+   "homeAway": "홈",
+   "format": "단일 경기",
+   "gf": 8,
+   "ga": 4,
+   "res": "승",
+   "resDetail": "",
+   "scoreText": "",
+   "scoreNote": "",
+   "mvp": "이창재",
+   "goalie": "",
+   "scorers": [
+    {
+     "name": "이창재",
+     "goals": 2,
+     "assists": 0
+    },
+    {
+     "name": "정호윤",
+     "goals": 2,
+     "assists": 0
+    },
+    {
+     "name": "김종현",
+     "goals": 2,
+     "assists": 0
+    },
+    {
+     "name": "김정원",
+     "goals": 2,
+     "assists": 0
+    }
+   ],
+   "scoringLog": [
+    "1P: 상대 · 이창재 · 상대 · 정호윤 · 김종현",
+    "2P: 이창재 · 김종현 · 정호윤",
+    "3P: 김정원 · 상대 · 김정원"
+   ],
+   "review": "2월 7일(토) 밤 10시 30분 북구실내빙상장에서 열린 부산 U15(부산 중등대표팀)와의 경기. 피리어드 없이 단일 경기 방식으로 진행돼 8대 4로 승리했다. 부산시대표팀은 지난 경기보다 스피드·압박·공격 전개가 좋아졌고, 퍽커스도 긴장감 있게 집중해야 했던 값진 경험이었다.",
+   "note": "제미나이 경기 데이터에는 상대가 '브레이커스'로 적혀 있으나, 인스타그램 결과 게시물(DUd7C9gE6Or)·유튜브 영상 제목(hriJBHELhEc)·종현님 브리핑 원문이 모두 '부산 중등대표팀(부산 U15)'을 가리켜 '부산 U15 (중등대표팀)'으로 통일함.",
+   "youtube": [
+    {
+     "label": "하이라이트",
+     "kind": "highlight",
+     "videoId": "hriJBHELhEc",
+     "url": "https://www.youtube.com/watch?v=hriJBHELhEc",
+     "thumbnail": "https://i.ytimg.com/vi/hriJBHELhEc/hqdefault.jpg",
+     "duration": "6:16",
+     "uploaded": "2026-02-11",
+     "title": "하이라이트 l 퍽커스 vs 부산 U15 l 26.02.07"
+    },
+    {
+     "label": "풀영상",
+     "kind": "full",
+     "videoId": "jhEyACRhMd8",
+     "url": "https://www.youtube.com/watch?v=jhEyACRhMd8",
+     "thumbnail": "https://i.ytimg.com/vi/jhEyACRhMd8/hqdefault.jpg",
+     "duration": "38:01",
+     "uploaded": "2026-02-11",
+     "title": "풀영상 l 퍽커스 vs 부산 U15 l 26.02.07"
+    }
+   ],
+   "instagram": [
+    {
+     "label": "결과",
+     "url": "https://www.instagram.com/p/DUd7C9gE6Or/",
+     "posted": "2026-02-07",
+     "desc": "사진 1장"
+    },
+    {
+     "label": "예고",
+     "url": "https://www.instagram.com/p/DUXmIZwjzuv/",
+     "posted": "2026-02-05",
+     "desc": "사진 1장"
+    },
+    {
+     "label": "예고 릴스",
+     "url": "https://www.instagram.com/p/DUTKAuNjzJ-/",
+     "posted": "2026-02-03",
+     "desc": "릴스"
+    }
+   ],
+   "instagramUrl": "https://www.instagram.com/p/DUd7C9gE6Or/",
+   "youtubeUrl": "https://www.youtube.com/watch?v=hriJBHELhEc",
+   "photoUrl": ""
+  },
+  {
+   "id": "2026-01-10-busan-u15",
+   "date": "2026-01-10",
+   "season": 2026,
+   "type": "friendly",
+   "opp": "부산 U15 (중등대표팀)",
+   "oppGroup": "부산 U15 (중등대표팀)",
+   "venue": "",
+   "homeAway": "",
+   "format": "",
+   "gf": 6,
+   "ga": 1,
+   "res": "승",
+   "resDetail": "",
+   "scoreText": "",
+   "scoreNote": "",
+   "mvp": "",
+   "goalie": "",
+   "scorers": [],
+   "scoringLog": [],
+   "review": "1월 10일 부산 U15(부산 중등대표팀)와의 2026년 첫 경기에서 6대 1로 승리했다. 2026-02-05 예고 게시물 캡션에 '지난 맞대결에서는 퍽커스가 6 : 1 승리를 거두며'라고 언급되어 있다.",
+   "note": "전용 결과 게시물은 없고, 스코어는 2026-02-05 예고 게시물의 '지난 맞대결 6 : 1 승리' 문구 기준. 유튜브에 풀영상·하이라이트 있음.",
+   "youtube": [
+    {
+     "label": "하이라이트",
+     "kind": "highlight",
+     "videoId": "u2WA1JdHbaA",
+     "url": "https://www.youtube.com/watch?v=u2WA1JdHbaA",
+     "thumbnail": "https://i.ytimg.com/vi/u2WA1JdHbaA/hqdefault.jpg",
+     "duration": "3:25",
+     "uploaded": "2026-01-17",
+     "title": "하이라이트 l 퍽커스 vs 부산 U15 l 26.01.10"
+    },
+    {
+     "label": "풀영상",
+     "kind": "full",
+     "videoId": "mfc5SZ3coV0",
+     "url": "https://www.youtube.com/watch?v=mfc5SZ3coV0",
+     "thumbnail": "https://i.ytimg.com/vi/mfc5SZ3coV0/hqdefault.jpg",
+     "duration": "43:23",
+     "uploaded": "2026-01-17",
+     "title": "풀영상 l 퍽커스 vs 부산 U15 l 26.01.10"
+    }
+   ],
+   "instagram": [
+    {
+     "label": "관련 언급 (2/5 예고)",
+     "url": "https://www.instagram.com/p/DUXmIZwjzuv/",
+     "posted": "2026-02-05",
+     "desc": "지난 맞대결 6 : 1 승리 언급"
+    }
+   ],
+   "instagramUrl": "https://www.instagram.com/p/DUXmIZwjzuv/",
+   "youtubeUrl": "https://www.youtube.com/watch?v=u2WA1JdHbaA",
+   "photoUrl": ""
+  },
+  {
+   "id": "2025-11-24-changwon-away",
+   "date": "2025-11-24",
+   "season": 2025,
+   "type": "friendly",
+   "opp": "창원 퍽커스",
+   "oppGroup": "창원 퍽커스",
+   "venue": "창원 의창 아이스링크",
+   "homeAway": "원정",
+   "format": "",
+   "gf": 12,
+   "ga": 1,
+   "res": "승",
+   "resDetail": "",
+   "scoreText": "",
+   "scoreNote": "",
+   "mvp": "",
+   "goalie": "",
+   "scorers": [],
+   "scoringLog": [],
+   "review": "11월 24일(월) 밤 9시 창원 의창 아이스링크 원정 경기. 3피리어드 방식으로 진행돼 12대 1로 승리했다. 피리어드별로 1P 4:0 · 2P 5:1 · 3P 3:0. 플레이어 15명과 골리 2명이 함께했고 라인 구성과 마무리가 좋았다.",
+   "note": "",
+   "youtube": [
+    {
+     "label": "풀영상",
+     "kind": "full",
+     "videoId": "ph2Fh1hIvj8",
+     "url": "https://www.youtube.com/watch?v=ph2Fh1hIvj8",
+     "thumbnail": "https://i.ytimg.com/vi/ph2Fh1hIvj8/hqdefault.jpg",
+     "duration": "1:11:43",
+     "uploaded": "2025-11-25",
+     "title": "풀영상 | 부산 퍽커스 vs 창원 퍽커스 | 11.24"
+    }
+   ],
+   "instagram": [
+    {
+     "label": "결과",
+     "url": "https://www.instagram.com/p/DRckkSJj2iB/",
+     "posted": "2025-11-24",
+     "desc": "사진 1장"
+    },
+    {
+     "label": "예고",
+     "url": "https://www.instagram.com/p/DRbm1VTj5sG/",
+     "posted": "2025-11-24",
+     "desc": "사진 1장"
+    }
+   ],
+   "instagramUrl": "https://www.instagram.com/p/DRckkSJj2iB/",
+   "youtubeUrl": "https://www.youtube.com/watch?v=ph2Fh1hIvj8",
+   "photoUrl": ""
+  },
+  {
+   "id": "2025-11-02-bluewings",
+   "date": "2025-11-02",
+   "season": 2025,
+   "type": "friendly",
+   "opp": "부산 블루윙즈",
+   "oppGroup": "부산 블루윙즈",
+   "venue": "북구문화빙상센터",
+   "homeAway": "홈",
+   "format": "",
+   "gf": 5,
+   "ga": 12,
+   "res": "패",
+   "resDetail": "",
+   "scoreText": "",
+   "scoreNote": "",
+   "mvp": "",
+   "goalie": "김종빈",
+   "scorers": [],
+   "scoringLog": [],
+   "review": "11월 2일(일) 부산 블루윙즈와의 2025년 네 번째 맞대결에서 5대 12로 패배했다. 주전 골리 부상 공백으로 아이스하키를 시작한 지 두 달밖에 되지 않은 초보 골리 김종빈이 퍽커스 입단 후 첫 경기를 치렀다. 첫 경기임에도 놀라운 집중력과 여러 차례 선방으로 팀을 위기에서 구해냈다.",
+   "note": "예고 게시물(2025-11-01)의 상대 전적 요약: 2024년 3전 1무 2패 / 2025년 3전 3승 0패 → 이 경기가 2025년 네 번째 맞대결.",
+   "youtube": [
+    {
+     "label": "하이라이트",
+     "kind": "highlight",
+     "videoId": "yD3GUxZRkXk",
+     "url": "https://www.youtube.com/watch?v=yD3GUxZRkXk",
+     "thumbnail": "https://i.ytimg.com/vi/yD3GUxZRkXk/hqdefault.jpg",
+     "duration": "7:09",
+     "uploaded": "2025-11-13",
+     "title": "하이라이트 l 퍽커스 vs 블루윙즈 l 11.02"
+    },
+    {
+     "label": "풀영상",
+     "kind": "full",
+     "videoId": "hbnIlhUA_R8",
+     "url": "https://www.youtube.com/watch?v=hbnIlhUA_R8",
+     "thumbnail": "https://i.ytimg.com/vi/hbnIlhUA_R8/hqdefault.jpg",
+     "duration": "1:13:54",
+     "uploaded": "2025-11-13",
+     "title": "풀영상 l 퍽커스 vs 블루윙즈 l 11.02"
+    }
+   ],
+   "instagram": [
+    {
+     "label": "결과",
+     "url": "https://www.instagram.com/p/DQlTxezD4kl/",
+     "posted": "2025-11-03",
+     "desc": "사진 1장"
+    },
+    {
+     "label": "경기 릴스",
+     "url": "https://www.instagram.com/p/DQlT9yaj3Ez/",
+     "posted": "2025-11-03",
+     "desc": "릴스"
+    },
+    {
+     "label": "경기 사진",
+     "url": "https://www.instagram.com/p/DQvbBIHj9N1/",
+     "posted": "2025-11-07",
+     "desc": "사진 8장"
+    },
+    {
+     "label": "예고",
+     "url": "https://www.instagram.com/p/DQhZgMQkr3N/",
+     "posted": "2025-11-01",
+     "desc": "사진 1장"
+    }
+   ],
+   "instagramUrl": "https://www.instagram.com/p/DQlTxezD4kl/",
+   "youtubeUrl": "https://www.youtube.com/watch?v=yD3GUxZRkXk",
+   "photoUrl": "assets/games/2025-11-02-bluewings.webp",
+   "photoNote": "Google Drive 경기 사진 대표컷 · DSC00544.jpg",
+   "drivePhotos": [
+    {
+     "folder": "2일 경기 사진",
+     "url": "https://drive.google.com/drive/folders/125wnXiqbBCQbQHSgENmkS_SXruva46K4"
+    }
+   ],
+   "drivePhotoCount": 200
+  },
+  {
+   "id": "2025-09-15-changwon",
+   "date": "2025-09-15",
+   "season": 2025,
+   "type": "friendly",
+   "opp": "창원 퍽커스",
+   "oppGroup": "창원 퍽커스",
+   "venue": "북구문화빙상센터",
+   "homeAway": "홈",
+   "format": "",
+   "gf": 6,
+   "ga": 6,
+   "res": "무",
+   "resDetail": "",
+   "scoreText": "",
+   "scoreNote": "",
+   "mvp": "",
+   "goalie": "",
+   "scorers": [],
+   "scoringLog": [],
+   "review": "9월 15일(월) 밤 10시 북구빙상장에서 열린 창원 퍽커스와의 친선 경기. 부산 퍽커스 B팀(아이스하키를 시작한 지 1년 이하인 분들이 다수)이 출전해 6대 6 무승부를 거뒀다. 경기 종료 3분 전까지 6대 5로 앞섰지만 마지막에 리바운드 골을 허용하며 동점이 됐다.",
+   "note": "B팀(순수 아마추어) 출전 경기.",
+   "youtube": [],
+   "instagram": [
+    {
+     "label": "결과",
+     "url": "https://www.instagram.com/p/DOpbonnD7bB/",
+     "posted": "2025-09-16",
+     "desc": "사진 1장"
+    },
+    {
+     "label": "예고",
+     "url": "https://www.instagram.com/p/DOkmLzSAPFS/",
+     "posted": "2025-09-14",
+     "desc": "사진 1장"
+    }
+   ],
+   "instagramUrl": "https://www.instagram.com/p/DOpbonnD7bB/",
+   "youtubeUrl": "",
+   "photoUrl": "assets/games/2025-09-15-changwon.webp",
+   "photoNote": "Google Drive 경기 사진 대표컷 · LSJ02051.jpg의 사본",
+   "drivePhotos": [
+    {
+     "folder": "9월 15일 vs 창원퍽커스 ",
+     "url": "https://drive.google.com/drive/folders/1TsjIQRX7pKyoWh6t6ywNNXw3gIcBhBWo"
+    }
+   ],
+   "drivePhotoCount": 93
+  },
+  {
+   "id": "2025-09-12-ulsan-away",
+   "date": "2025-09-12",
+   "season": 2025,
+   "type": "friendly",
+   "opp": "울산 해적",
+   "oppGroup": "울산 해적",
+   "venue": "울산",
+   "homeAway": "원정",
+   "format": "",
+   "gf": 7,
+   "ga": 9,
+   "res": "패",
+   "resDetail": "",
+   "scoreText": "",
+   "scoreNote": "",
+   "mvp": "",
+   "goalie": "",
+   "scorers": [],
+   "scoringLog": [],
+   "review": "9월 12일(금) 울산 해적 성인팀과의 원정 경기에서 7대 9로 패배했다. 초반에는 경기 흐름을 잘 가져가며 스코어에서도 앞서 나갔지만, 후반에 연속으로 4골을 허용하며 흐름을 내줬다.",
+   "note": "결과 게시물 캡션에는 '8월 12일'로 적혀 있으나, 예고 게시물('9월 12일 금요일')과 유튜브 제목('2025년 9월 12일(금요일) 울산 원정')에 따라 9월 12일로 표기.",
+   "youtube": [
+    {
+     "label": "경기 영상 (공격방향 촬영)",
+     "kind": "video",
+     "videoId": "0zNHTQOeRHM",
+     "url": "https://www.youtube.com/watch?v=0zNHTQOeRHM",
+     "thumbnail": "https://i.ytimg.com/vi/0zNHTQOeRHM/hqdefault.jpg",
+     "duration": "1:21:46",
+     "uploaded": "2025-09-14",
+     "title": "2025년 9월 12일(금요일) 울산 원정 공격방향 촬영"
+    }
+   ],
+   "instagram": [
+    {
+     "label": "결과",
+     "url": "https://www.instagram.com/p/DOh6EZ1gMZG/",
+     "posted": "2025-09-13",
+     "desc": "사진 1장"
+    },
+    {
+     "label": "예고",
+     "url": "https://www.instagram.com/p/DOc1ml3D8AF/",
+     "posted": "2025-09-11",
+     "desc": "사진 1장"
+    }
+   ],
+   "instagramUrl": "https://www.instagram.com/p/DOh6EZ1gMZG/",
+   "youtubeUrl": "https://www.youtube.com/watch?v=0zNHTQOeRHM",
+   "photoUrl": ""
+  },
+  {
+   "id": "2025-08-22-monsters",
+   "date": "2025-08-22",
+   "season": 2025,
+   "type": "friendly",
+   "opp": "대구 몬스터즈",
+   "oppGroup": "대구 몬스터즈",
+   "venue": "대구",
+   "homeAway": "원정",
+   "format": "A팀 (경력자·초·중등 선수 출신)",
+   "gf": 10,
+   "ga": 3,
+   "res": "승",
+   "resDetail": "",
+   "scoreText": "",
+   "scoreNote": "",
+   "mvp": "",
+   "goalie": "",
+   "scorers": [],
+   "scoringLog": [],
+   "review": "8월 22일(금) 대구 원정 A팀 경기(경력자 & 초·중등 선수 출신). 대구 몬스터즈와의 맞대결에서 10대 3으로 완승했다. 빠른 템포와 조직적인 플레이로 경기를 주도하며 다채로운 득점과 탄탄한 수비를 보여줬다. 같은 날 B팀은 대구 아이언이글스와 1대 1 무승부를 거뒀다.",
+   "note": "",
+   "youtube": [],
+   "instagram": [
+    {
+     "label": "결과 (A·B팀)",
+     "url": "https://www.instagram.com/p/DNuvQWsQMzJ/",
+     "posted": "2025-08-24",
+     "desc": "사진 2장"
+    },
+    {
+     "label": "A팀 경기 사진",
+     "url": "https://www.instagram.com/p/DOHpy1gE0ef/",
+     "posted": "2025-09-03",
+     "desc": "사진 13장"
+    },
+    {
+     "label": "예고",
+     "url": "https://www.instagram.com/p/DNm5oPWRuqL/",
+     "posted": "2025-08-21",
+     "desc": "사진 1장"
+    }
+   ],
+   "instagramUrl": "https://www.instagram.com/p/DNuvQWsQMzJ/",
+   "youtubeUrl": "",
+   "photoUrl": "assets/games/2025-08-22-monsters.webp",
+   "photoNote": "Google Drive 경기 사진 대표컷 · DSC04351.jpg",
+   "drivePhotos": [
+    {
+     "folder": "22일 금요일",
+     "url": "https://drive.google.com/drive/folders/1A19nYQLmjNteyg55QpD4u0Uq-b7mGNro"
+    }
+   ],
+   "drivePhotoCount": 169
+  },
+  {
+   "id": "2025-08-22-ironeagles",
+   "date": "2025-08-22",
+   "season": 2025,
+   "type": "friendly",
+   "opp": "대구 아이언이글스",
+   "oppGroup": "대구 아이언이글스",
+   "venue": "대구",
+   "homeAway": "원정",
+   "format": "B팀 (순수 아마추어)",
+   "gf": 1,
+   "ga": 1,
+   "res": "무",
+   "resDetail": "",
+   "scoreText": "",
+   "scoreNote": "",
+   "mvp": "",
+   "goalie": "",
+   "scorers": [
+    {
+     "name": "승철 (18번)",
+     "goals": 1,
+     "assists": 0
+    }
+   ],
+   "scoringLog": [
+    "B팀: 종료 5분 전 18번 승철의 슬랩샷 동점골 (1 : 1)"
+   ],
+   "review": "8월 22일(금) 대구 원정 B팀(순수 아마추어) 경기. 강팀 대구 아이언이글스가 먼저 선제골을 기록했지만, 경기 종료 5분 전 18번 승철의 극적인 슬랩샷 동점골로 1대 1 무승부를 만들었다.",
+   "note": "득점자 이름은 게시물 캡션에 '18번 승철님'으로 적혀 있음.",
+   "youtube": [],
+   "instagram": [
+    {
+     "label": "결과 (A·B팀)",
+     "url": "https://www.instagram.com/p/DNuvQWsQMzJ/",
+     "posted": "2025-08-24",
+     "desc": "사진 2장"
+    },
+    {
+     "label": "B팀 경기 사진",
+     "url": "https://www.instagram.com/p/DODHWduj7Sz/",
+     "posted": "2025-09-01",
+     "desc": "사진 10장"
+    },
+    {
+     "label": "예고",
+     "url": "https://www.instagram.com/p/DNm5oPWRuqL/",
+     "posted": "2025-08-21",
+     "desc": "사진 1장"
+    }
+   ],
+   "instagramUrl": "https://www.instagram.com/p/DNuvQWsQMzJ/",
+   "youtubeUrl": "",
+   "photoUrl": "assets/games/2025-08-22-ironeagles.webp",
+   "photoNote": "Google Drive 경기 사진 대표컷 · DSC00964.jpg",
+   "drivePhotos": [
+    {
+     "folder": "22일 금요일",
+     "url": "https://drive.google.com/drive/folders/1A19nYQLmjNteyg55QpD4u0Uq-b7mGNro"
+    }
+   ],
+   "drivePhotoCount": 145
+  },
+  {
+   "id": "2025-07-06-bluewings",
+   "date": "2025-07-06",
+   "season": 2025,
+   "type": "friendly",
+   "opp": "부산 블루윙즈",
+   "oppGroup": "부산 블루윙즈",
+   "venue": "",
+   "homeAway": "",
+   "format": "",
+   "gf": 16,
+   "ga": 6,
+   "res": "승",
+   "resDetail": "",
+   "scoreText": "",
+   "scoreNote": "",
+   "mvp": "",
+   "goalie": "",
+   "scorers": [],
+   "scoringLog": [],
+   "review": "7월 6일 부산 블루윙즈와의 경기에서 16대 6으로 승리했다.",
+   "note": "결과 게시물 캡션에는 '7월 16일'로 적혀 있으나, 예고 게시물의 '7월 6일'에 따라 7월 6일로 표기.",
+   "youtube": [],
+   "instagram": [
+    {
+     "label": "결과",
+     "url": "https://www.instagram.com/p/DLzkPOdyDzn/",
+     "posted": "2025-07-07",
+     "desc": "사진 1장"
+    },
+    {
+     "label": "예고",
+     "url": "https://www.instagram.com/p/DLzkBMESpin/",
+     "posted": "2025-07-07",
+     "desc": "사진 1장"
+    }
+   ],
+   "instagramUrl": "https://www.instagram.com/p/DLzkPOdyDzn/",
+   "youtubeUrl": "",
+   "photoUrl": ""
+  },
+  {
+   "id": "2025-06-16-changwon",
+   "date": "2025-06-16",
+   "season": 2025,
+   "type": "friendly",
+   "opp": "창원 퍽커스",
+   "oppGroup": "창원 퍽커스",
+   "venue": "",
+   "homeAway": "",
+   "format": "",
+   "gf": 6,
+   "ga": 6,
+   "res": "무",
+   "resDetail": "",
+   "scoreText": "",
+   "scoreNote": "",
+   "mvp": "",
+   "goalie": "",
+   "scorers": [],
+   "scoringLog": [],
+   "review": "6월 16일 창원 퍽커스와의 친선 경기에서 6대 6 무승부를 기록했다.",
+   "note": "",
+   "youtube": [],
+   "instagram": [
+    {
+     "label": "결과",
+     "url": "https://www.instagram.com/p/DLWYH-0xZyG/",
+     "posted": "2025-06-26",
+     "desc": "사진 1장"
+    },
+    {
+     "label": "예고",
+     "url": "https://www.instagram.com/p/DLWX8ZoRg9u/",
+     "posted": "2025-06-26",
+     "desc": "사진 1장"
+    },
+    {
+     "label": "경기 스냅",
+     "url": "https://www.instagram.com/p/DMjiT2iydhq/",
+     "posted": "2025-07-26",
+     "desc": "사진 7장"
+    }
+   ],
+   "instagramUrl": "https://www.instagram.com/p/DLWYH-0xZyG/",
+   "youtubeUrl": "",
+   "photoUrl": "assets/games/2025-06-16-changwon.webp",
+   "photoNote": "Google Drive 경기 사진 대표컷 · LSJ07803.jpg",
+   "drivePhotos": [
+    {
+     "folder": "6월16(월) vs 창원퍽커스",
+     "url": "https://drive.google.com/drive/folders/1L5dx8GmZd3klUwa9pC99O1Di-Sxk-rnN"
+    }
+   ],
+   "drivePhotoCount": 47
+  },
+  {
+   "id": "2025-05-17-breakers",
+   "date": "2025-05-17",
+   "season": 2025,
+   "type": "friendly",
+   "opp": "부산 브레이커스",
+   "oppGroup": "부산 브레이커스",
+   "venue": "",
+   "homeAway": "",
+   "format": "",
+   "gf": 4,
+   "ga": 5,
+   "res": "패",
+   "resDetail": "",
+   "scoreText": "",
+   "scoreNote": "",
+   "mvp": "",
+   "goalie": "",
+   "scorers": [],
+   "scoringLog": [],
+   "review": "5월 17일 부산 브레이커스와의 경기에서 4대 5로 패배했다.",
+   "note": "",
+   "youtube": [],
+   "instagram": [
+    {
+     "label": "결과",
+     "url": "https://www.instagram.com/p/DJ5qW1YSm0G/",
+     "posted": "2025-05-21",
+     "desc": "사진 1장"
+    },
+    {
+     "label": "예고",
+     "url": "https://www.instagram.com/p/DJvhNldSVtU/",
+     "posted": "2025-05-17",
+     "desc": "사진 1장"
+    }
+   ],
+   "instagramUrl": "https://www.instagram.com/p/DJ5qW1YSm0G/",
+   "youtubeUrl": "",
+   "photoUrl": ""
+  },
+  {
+   "id": "2025-05-04-bluewings",
+   "date": "2025-05-04",
+   "season": 2025,
+   "type": "friendly",
+   "opp": "부산 블루윙즈",
+   "oppGroup": "부산 블루윙즈",
+   "venue": "",
+   "homeAway": "",
+   "format": "",
+   "gf": 11,
+   "ga": 5,
+   "res": "승",
+   "resDetail": "",
+   "scoreText": "",
+   "scoreNote": "",
+   "mvp": "",
+   "goalie": "",
+   "scorers": [],
+   "scoringLog": [],
+   "review": "5월 4일 부산 블루윙즈와의 경기에서 11대 5로 승리했다.",
+   "note": "",
+   "youtube": [
+    {
+     "label": "하이라이트",
+     "kind": "highlight",
+     "videoId": "Fc5URvSALJg",
+     "url": "https://www.youtube.com/watch?v=Fc5URvSALJg",
+     "thumbnail": "https://i.ytimg.com/vi/Fc5URvSALJg/hqdefault.jpg",
+     "duration": "4:13",
+     "uploaded": "2025-05-12",
+     "title": "하이라이트 l 퍽커스 vs 블루윙즈 l 25.05.04"
+    },
+    {
+     "label": "풀영상",
+     "kind": "full",
+     "videoId": "6TASvYUB-0g",
+     "url": "https://www.youtube.com/watch?v=6TASvYUB-0g",
+     "thumbnail": "https://i.ytimg.com/vi/6TASvYUB-0g/hqdefault.jpg",
+     "duration": "55:39",
+     "uploaded": "2025-05-12",
+     "title": "풀영상 l 퍽커스 vs 블루윙즈 l 25.05.04"
+    }
+   ],
+   "instagram": [
+    {
+     "label": "결과",
+     "url": "https://www.instagram.com/p/DJQdSKaSmCH/",
+     "posted": "2025-05-05",
+     "desc": "사진 1장"
+    },
+    {
+     "label": "경기 사진",
+     "url": "https://www.instagram.com/p/DJpn-qTTWwi/",
+     "posted": "2025-05-14",
+     "desc": "사진 6장"
+    },
+    {
+     "label": "예고",
+     "url": "https://www.instagram.com/p/DJQdHeOyjaH/",
+     "posted": "2025-05-05",
+     "desc": "사진 1장"
+    }
+   ],
+   "instagramUrl": "https://www.instagram.com/p/DJQdSKaSmCH/",
+   "youtubeUrl": "https://www.youtube.com/watch?v=Fc5URvSALJg",
+   "photoUrl": ""
+  },
+  {
+   "id": "2025-04-05-breakers-jr",
+   "date": "2025-04-05",
+   "season": 2025,
+   "type": "friendly",
+   "opp": "부산 브레이커스 중등부",
+   "oppGroup": "부산 브레이커스",
+   "venue": "",
+   "homeAway": "",
+   "format": "",
+   "gf": 8,
+   "ga": 6,
+   "res": "승",
+   "resDetail": "",
+   "scoreText": "",
+   "scoreNote": "",
+   "mvp": "",
+   "goalie": "",
+   "scorers": [],
+   "scoringLog": [],
+   "review": "4월 5일 부산 브레이커스 중등부 팀과의 경기에서 8대 6으로 승리했다.",
+   "note": "",
+   "youtube": [
+    {
+     "label": "경기 영상 (퍽커스진영)",
+     "kind": "video",
+     "videoId": "SRodbR6D63c",
+     "url": "https://www.youtube.com/watch?v=SRodbR6D63c",
+     "thumbnail": "https://i.ytimg.com/vi/SRodbR6D63c/hqdefault.jpg",
+     "duration": "1:02:11",
+     "uploaded": "2025-04-05",
+     "title": "부산 퍽커스 아이스하키 클럽 - 2025. 04.05 (토요일) VS 브레이커스 경기영상 (퍽커스진영 촬영)"
+    },
+    {
+     "label": "경기 영상 (브레이커스진영)",
+     "kind": "video",
+     "videoId": "Zf20FT9VXnw",
+     "url": "https://www.youtube.com/watch?v=Zf20FT9VXnw",
+     "thumbnail": "https://i.ytimg.com/vi/Zf20FT9VXnw/hqdefault.jpg",
+     "duration": "1:03:27",
+     "uploaded": "2025-04-05",
+     "title": "부산 퍽커스 아이스하키 클럽 - 2025. 04.05 (토요일) VS 브레이커스 경기영상 (브레이커스 진영 촬영)"
+    }
+   ],
+   "instagram": [
+    {
+     "label": "결과",
+     "url": "https://www.instagram.com/p/DIEqOW-y_o-/",
+     "posted": "2025-04-05",
+     "desc": "사진 1장"
+    },
+    {
+     "label": "예고",
+     "url": "https://www.instagram.com/p/DIDKlpCSjzA/",
+     "posted": "2025-04-05",
+     "desc": "사진 1장"
+    }
+   ],
+   "instagramUrl": "https://www.instagram.com/p/DIEqOW-y_o-/",
+   "youtubeUrl": "https://www.youtube.com/watch?v=SRodbR6D63c",
+   "photoUrl": ""
+  },
+  {
+   "id": "2025-03-14-changwon-union",
+   "date": "2025-03-14",
+   "season": 2025,
+   "type": "friendly",
+   "opp": "창원 퍽커스 & 리카온즈 연합팀",
+   "oppGroup": "창원 퍽커스 & 리카온즈 연합팀",
+   "venue": "",
+   "homeAway": "",
+   "format": "",
+   "gf": 5,
+   "ga": 0,
+   "res": "승",
+   "resDetail": "",
+   "scoreText": "",
+   "scoreNote": "",
+   "mvp": "",
+   "goalie": "",
+   "scorers": [],
+   "scoringLog": [],
+   "review": "3월 14일 창원 퍽커스 & 창원 리카온즈 연합팀과의 경기에서 5대 0으로 승리했다.",
+   "note": "창원 퍽커스 단독 전적과는 별도 팀으로 집계.",
+   "youtube": [],
+   "instagram": [
+    {
+     "label": "결과",
+     "url": "https://www.instagram.com/p/DHMRlOtzBwy/",
+     "posted": "2025-03-14",
+     "desc": "사진 1장"
+    },
+    {
+     "label": "경기 릴스",
+     "url": "https://www.instagram.com/p/DHOmYXYyJxd/",
+     "posted": "2025-03-15",
+     "desc": "릴스"
+    },
+    {
+     "label": "경기 사진",
+     "url": "https://www.instagram.com/p/DHYyg-SS4m3/",
+     "posted": "2025-03-19",
+     "desc": "사진 6장"
+    },
+    {
+     "label": "준비 사진",
+     "url": "https://www.instagram.com/p/DHTneWdSd06/",
+     "posted": "2025-03-17",
+     "desc": "사진 6장"
+    },
+    {
+     "label": "예고",
+     "url": "https://www.instagram.com/p/DHKc1PEPjG3/",
+     "posted": "2025-03-14",
+     "desc": "사진 1장"
+    }
+   ],
+   "instagramUrl": "https://www.instagram.com/p/DHMRlOtzBwy/",
+   "youtubeUrl": "",
+   "photoUrl": "assets/games/2025-03-14-changwon-union.webp",
+   "photoNote": "Google Drive 경기 사진 대표컷 · 14.jpg",
+   "drivePhotos": [
+    {
+     "folder": "창원 원정경기",
+     "url": "https://drive.google.com/drive/folders/1KVpGxEFrM3AV0Lqjl-MIbpusWpnABuAf"
+    }
+   ],
+   "drivePhotoCount": 16
+  },
+  {
+   "id": "2025-01-19-bluewings",
+   "date": "2025-01-19",
+   "season": 2025,
+   "type": "friendly",
+   "opp": "부산 블루윙즈",
+   "oppGroup": "부산 블루윙즈",
+   "venue": "",
+   "homeAway": "",
+   "format": "",
+   "gf": 12,
+   "ga": 9,
+   "res": "승",
+   "resDetail": "2025년 첫 경기",
+   "scoreText": "",
+   "scoreNote": "",
+   "mvp": "",
+   "goalie": "",
+   "scorers": [],
+   "scoringLog": [],
+   "review": "1월 19일 부산 블루윙즈와의 2025년 첫 경기에서 12대 9로 승리했다.",
+   "note": "",
+   "youtube": [
+    {
+     "label": "하이라이트",
+     "kind": "highlight",
+     "videoId": "8EUd4_wwd6A",
+     "url": "https://www.youtube.com/watch?v=8EUd4_wwd6A",
+     "thumbnail": "https://i.ytimg.com/vi/8EUd4_wwd6A/hqdefault.jpg",
+     "duration": "5:58",
+     "uploaded": "2025-01-26",
+     "title": "하이라이트 l 퍽커스 vs 블루윙즈 l 2025. 01. 19"
+    },
+    {
+     "label": "풀영상",
+     "kind": "full",
+     "videoId": "-dIcOMRJZgU",
+     "url": "https://www.youtube.com/watch?v=-dIcOMRJZgU",
+     "thumbnail": "https://i.ytimg.com/vi/-dIcOMRJZgU/hqdefault.jpg",
+     "duration": "1:18:23",
+     "uploaded": "2025-01-26",
+     "title": "풀영상 l 퍽커스 vs 블루윙즈 l 2025. 01. 19"
+    }
+   ],
+   "instagram": [
+    {
+     "label": "결과",
+     "url": "https://www.instagram.com/p/DFJvjD6S8Oe/",
+     "posted": "2025-01-23",
+     "desc": "사진 1장"
+    },
+    {
+     "label": "경기 사진",
+     "url": "https://www.instagram.com/p/DFhdnqVykAd/",
+     "posted": "2025-02-01",
+     "desc": "사진 9장"
+    }
+   ],
+   "instagramUrl": "https://www.instagram.com/p/DFJvjD6S8Oe/",
+   "youtubeUrl": "https://www.youtube.com/watch?v=8EUd4_wwd6A",
+   "photoUrl": ""
+  }
+ ],
+ "internalGames": [
+  {
+   "id": "2026-12-11-event",
+   "date": "2026-12-11",
+   "type": "internal",
+   "kind": "이벤트 경기",
+   "title": "12월 특별 이벤트 경기 (선수 출신 + 초청 게스트)",
+   "venue": "북구문화빙상센터",
+   "scoreText": "",
+   "review": "선수 출신이라는 이유로 교류전·대회에서 출전 제한을 받았던 선수 출신 멤버들을 위해 기획한 특별 이벤트 경기. 퍽커스 선수 출신 멤버, 구력 있는 아마추어 멤버, 초청된 외부 선수 출신 게스트가 섞여 팀을 이루었고 전문 사진작가가 함께했다.",
+   "note": "결과·스코어는 게시물에 없음(공지·사진만).",
+   "youtube": [],
+   "instagram": [
+    {
+     "label": "경기 사진",
+     "url": "https://www.instagram.com/p/Dg8p2kfE8sZ/",
+     "posted": "2026-12-14",
+     "desc": "사진 20장"
+    },
+    {
+     "label": "공지",
+     "url": "https://www.instagram.com/p/DgtwPkUzX2D/",
+     "posted": "2026-12-09",
+     "desc": "사진 1장"
+    }
+   ],
+   "opp": "",
+   "instagramUrl": "https://www.instagram.com/p/Dg8p2kfE8sZ/",
+   "youtubeUrl": "",
+   "photoUrl": "assets/games/2026-12-11-event.webp",
+   "res": "",
+   "gf": null,
+   "ga": null,
+   "scorers": [],
+   "mvp": "",
+   "photoNote": "Google Drive 경기 사진 대표컷 · DSC_3050.jpg",
+   "drivePhotos": [
+    {
+     "folder": "12월 11일 금요일 #EVENT GAME",
+     "url": "https://drive.google.com/drive/folders/1sUAnxVRUZqobr_mqtCoGzoDcV-IXMEwa"
+    }
+   ],
+   "drivePhotoCount": 200
+  },
+  {
+   "id": "2026-12-07-bw",
+   "date": "2026-12-07",
+   "type": "internal",
+   "kind": "북구 흑백전",
+   "title": "북구 흑백전",
+   "venue": "북구문화빙상센터",
+   "scoreText": "",
+   "review": "12월 7일(월) 밤 10시 북구실내빙상장 자체 흑백전. 화이트 vs 블랙.",
+   "note": "영상 제목은 '블랙 vs 화이트 l 26.12.07'.",
+   "youtube": [
+    {
+     "label": "하이라이트",
+     "kind": "highlight",
+     "videoId": "9tq9KGe1hp4",
+     "url": "https://www.youtube.com/watch?v=9tq9KGe1hp4",
+     "thumbnail": "https://i.ytimg.com/vi/9tq9KGe1hp4/hqdefault.jpg",
+     "duration": "6:31",
+     "uploaded": "2026-12-13",
+     "title": "하이라이트 l 블랙 vs 화이트 l 26.12.07"
+    },
+    {
+     "label": "풀영상",
+     "kind": "full",
+     "videoId": "AMYD3SDCfn0",
+     "url": "https://www.youtube.com/watch?v=AMYD3SDCfn0",
+     "thumbnail": "https://i.ytimg.com/vi/AMYD3SDCfn0/hqdefault.jpg",
+     "duration": "58:31",
+     "uploaded": "2026-12-13",
+     "title": "풀영상 l 블랙 vs 화이트 l 26.12.07"
+    }
+   ],
+   "instagram": [
+    {
+     "label": "현장 릴스",
+     "url": "https://www.instagram.com/p/Dgtvi3NztM7/",
+     "posted": "2026-12-09",
+     "desc": "릴스"
+    },
+    {
+     "label": "경기 사진",
+     "url": "https://www.instagram.com/p/DgriodjgCCh/",
+     "posted": "2026-12-08",
+     "desc": "사진 20장"
+    }
+   ],
+   "opp": "",
+   "instagramUrl": "https://www.instagram.com/p/Dgtvi3NztM7/",
+   "youtubeUrl": "https://www.youtube.com/watch?v=9tq9KGe1hp4",
+   "photoUrl": "assets/games/2026-12-07-bw.webp",
+   "res": "",
+   "gf": null,
+   "ga": null,
+   "scorers": [],
+   "mvp": "",
+   "photoNote": "Google Drive 경기 사진 대표컷 · DSC_1935.jpg",
+   "drivePhotos": [
+    {
+     "folder": "12월 7일 월요일 #흑백전",
+     "url": "https://drive.google.com/drive/folders/1t11AmI5ub5_FwDu3qZOGWhLk04ebVZ_l"
+    }
+   ],
+   "drivePhotoCount": 135
+  },
+  {
+   "id": "2026-10-26-bw",
+   "date": "2026-10-26",
+   "type": "internal",
+   "kind": "북구 흑백전",
+   "title": "북구 흑백전",
+   "venue": "",
+   "scoreText": "",
+   "review": "10월 26일(월) 10월 정기 흑백전. 정식 팀원만 참여하는 자체 경기.",
+   "note": "",
+   "youtube": [],
+   "instagram": [
+    {
+     "label": "경기 사진",
+     "url": "https://www.instagram.com/p/DfJTYWVEzzl/",
+     "posted": "2026-10-31",
+     "desc": "사진 13장"
+    }
+   ],
+   "opp": "",
+   "instagramUrl": "https://www.instagram.com/p/DfJTYWVEzzl/",
+   "youtubeUrl": "",
+   "photoUrl": "assets/games/2026-10-26-bw.webp",
+   "res": "",
+   "gf": null,
+   "ga": null,
+   "scorers": [],
+   "mvp": "",
+   "photoNote": "Google Drive 경기 사진 대표컷 · DSC03228.jpg",
+   "drivePhotos": [
+    {
+     "folder": "10월 26일 월요일 ★청백전",
+     "url": "https://drive.google.com/drive/folders/1KKXNkaRhZNPZLQey1oU_VfKUrVxPrwBR"
+    }
+   ],
+   "drivePhotoCount": 246
+  },
+  {
+   "id": "2026-09-28-cb",
+   "date": "2026-09-28",
+   "type": "internal",
+   "kind": "청백전",
+   "title": "청백전",
+   "venue": "",
+   "scoreText": "",
+   "review": "9월 28일(월) 청백전.",
+   "note": "유튜브 제목은 '블랙 vs 화이트 l 26.09.28'.",
+   "youtube": [
+    {
+     "label": "하이라이트",
+     "kind": "highlight",
+     "videoId": "CM26x3C_Lqo",
+     "url": "https://www.youtube.com/watch?v=CM26x3C_Lqo",
+     "thumbnail": "https://i.ytimg.com/vi/CM26x3C_Lqo/hqdefault.jpg",
+     "duration": "5:50",
+     "uploaded": "2026-10-16",
+     "title": "하이라이트 l 블랙 vs 화이트 l 26.09.28"
+    },
+    {
+     "label": "풀영상",
+     "kind": "full",
+     "videoId": "MS9A8mXc6Kg",
+     "url": "https://www.youtube.com/watch?v=MS9A8mXc6Kg",
+     "thumbnail": "https://i.ytimg.com/vi/MS9A8mXc6Kg/hqdefault.jpg",
+     "duration": "1:01:21",
+     "uploaded": "2026-10-16",
+     "title": "풀영상 l 블랙 vs 화이트 l 26.09.28"
+    }
+   ],
+   "instagram": [
+    {
+     "label": "경기 사진",
+     "url": "https://www.instagram.com/p/DeSxoUuk2zd/",
+     "posted": "2026-10-10",
+     "desc": "사진 9장"
+    }
+   ],
+   "opp": "",
+   "instagramUrl": "https://www.instagram.com/p/DeSxoUuk2zd/",
+   "youtubeUrl": "https://www.youtube.com/watch?v=CM26x3C_Lqo",
+   "photoUrl": "assets/games/2026-09-28-cb.webp",
+   "res": "",
+   "gf": null,
+   "ga": null,
+   "scorers": [],
+   "mvp": "",
+   "photoNote": "Google Drive 경기 사진 대표컷 · DSC00662.ARW의 사본",
+   "drivePhotos": [
+    {
+     "folder": "9월 28일 월요일 #청백전",
+     "url": "https://drive.google.com/drive/folders/1wnSequCrRu1XtwA_H6_xpI3WYt-c6cFM"
+    }
+   ],
+   "drivePhotoCount": 1
+  },
+  {
+   "id": "2026-06-29-cb",
+   "date": "2026-06-29",
+   "type": "internal",
+   "kind": "북구 흑백전",
+   "title": "북구 흑백전",
+   "venue": "",
+   "scoreText": "",
+   "review": "6월 29일 흑백전.",
+   "note": "사진 게시물만 확인됨.",
+   "youtube": [],
+   "instagram": [
+    {
+     "label": "경기 사진",
+     "url": "https://www.instagram.com/p/Da97e4iDzDW/",
+     "posted": "2026-07-19",
+     "desc": "사진 7장"
+    }
+   ],
+   "opp": "",
+   "instagramUrl": "https://www.instagram.com/p/Da97e4iDzDW/",
+   "youtubeUrl": "",
+   "photoUrl": "",
+   "res": "",
+   "gf": null,
+   "ga": null,
+   "scorers": [],
+   "mvp": ""
+  },
+  {
+   "id": "2026-06-22-bw",
+   "date": "2026-06-22",
+   "type": "internal",
+   "kind": "북구 흑백전",
+   "title": "북구 흑백전",
+   "venue": "",
+   "scoreText": "",
+   "review": "6월 22일 흑백전.",
+   "note": "",
+   "youtube": [
+    {
+     "label": "하이라이트",
+     "kind": "highlight",
+     "videoId": "L2ToAP5iF8k",
+     "url": "https://www.youtube.com/watch?v=L2ToAP5iF8k",
+     "thumbnail": "https://i.ytimg.com/vi/L2ToAP5iF8k/hqdefault.jpg",
+     "duration": "5:18",
+     "uploaded": "2026-06-29",
+     "title": "하이라이트 l 블랙 vs 화이트 l 26.06.22"
+    },
+    {
+     "label": "풀영상",
+     "kind": "full",
+     "videoId": "WespBUXfDO4",
+     "url": "https://www.youtube.com/watch?v=WespBUXfDO4",
+     "thumbnail": "https://i.ytimg.com/vi/WespBUXfDO4/hqdefault.jpg",
+     "duration": "57:37",
+     "uploaded": "2026-06-29",
+     "title": "풀영상 l 블랙 vs 화이트 l 26.06.22"
+    }
+   ],
+   "instagram": [],
+   "opp": "",
+   "instagramUrl": "",
+   "youtubeUrl": "https://www.youtube.com/watch?v=L2ToAP5iF8k",
+   "photoUrl": "assets/games/2026-06-22-bw.webp",
+   "res": "",
+   "gf": null,
+   "ga": null,
+   "scorers": [],
+   "mvp": "",
+   "photoNote": "Google Drive 경기 사진 대표컷 · DSC01185_1_repaired.jpg",
+   "drivePhotos": [
+    {
+     "folder": "6월 22일 월요일 #청백전",
+     "url": "https://drive.google.com/drive/folders/1d01tiFpEIFdTs3fUSEs42cywCR-Y-7fc"
+    }
+   ],
+   "drivePhotoCount": 112
+  },
+  {
+   "id": "2026-06-03-cb",
+   "date": "2026-06-03",
+   "type": "internal",
+   "kind": "동래 흑백전",
+   "title": "동래 흑백전",
+   "venue": "",
+   "scoreText": "",
+   "review": "6월 3일 흑백전.",
+   "note": "",
+   "youtube": [
+    {
+     "label": "풀영상",
+     "kind": "full",
+     "videoId": "A2Noq9KEyA8",
+     "url": "https://www.youtube.com/watch?v=A2Noq9KEyA8",
+     "thumbnail": "https://i.ytimg.com/vi/A2Noq9KEyA8/hqdefault.jpg",
+     "duration": "1:20:50",
+     "uploaded": "2026-06-09",
+     "title": "2026. 6. 3 흑백전 풀영상"
+    }
+   ],
+   "instagram": [],
+   "opp": "",
+   "instagramUrl": "",
+   "youtubeUrl": "https://www.youtube.com/watch?v=A2Noq9KEyA8",
+   "photoUrl": "",
+   "res": "",
+   "gf": null,
+   "ga": null,
+   "scorers": [],
+   "mvp": ""
+  },
+  {
+   "id": "2026-05-25-bw",
+   "date": "2026-05-25",
+   "type": "internal",
+   "kind": "북구 흑백전",
+   "title": "북구 흑백전",
+   "venue": "",
+   "scoreText": "",
+   "review": "5월 25일 흑백전.",
+   "note": "",
+   "youtube": [
+    {
+     "label": "하이라이트",
+     "kind": "highlight",
+     "videoId": "oshEz59JVeQ",
+     "url": "https://www.youtube.com/watch?v=oshEz59JVeQ",
+     "thumbnail": "https://i.ytimg.com/vi/oshEz59JVeQ/hqdefault.jpg",
+     "duration": "5:04",
+     "uploaded": "2026-05-30",
+     "title": "하이라이트 l 블랙 vs 화이트 l 26.05.25"
+    },
+    {
+     "label": "풀영상",
+     "kind": "full",
+     "videoId": "8ypCwRpvahk",
+     "url": "https://www.youtube.com/watch?v=8ypCwRpvahk",
+     "thumbnail": "https://i.ytimg.com/vi/8ypCwRpvahk/hqdefault.jpg",
+     "duration": "1:02:18",
+     "uploaded": "2026-05-30",
+     "title": "풀영상 l 블랙 vs 화이트 l 26.05.25"
+    }
+   ],
+   "instagram": [],
+   "opp": "",
+   "instagramUrl": "",
+   "youtubeUrl": "https://www.youtube.com/watch?v=oshEz59JVeQ",
+   "photoUrl": "assets/games/2026-05-25-bw.webp",
+   "res": "",
+   "gf": null,
+   "ga": null,
+   "scorers": [],
+   "mvp": "",
+   "photoNote": "Google Drive 경기 사진 대표컷 · DSC01197.jpg",
+   "drivePhotos": [
+    {
+     "folder": "5월 25일 월요일 #청백전",
+     "url": "https://drive.google.com/drive/folders/1wEWKX3dSmat1ycqKmXGv-JfN2MMkF-5h"
+    }
+   ],
+   "drivePhotoCount": 186
+  },
+  {
+   "id": "2026-04-15-cb",
+   "date": "2026-04-15",
+   "type": "internal",
+   "kind": "동래 흑백전",
+   "title": "동래 흑백전",
+   "venue": "",
+   "scoreText": "",
+   "review": "4월 15일 흑백전.",
+   "note": "",
+   "youtube": [
+    {
+     "label": "풀영상",
+     "kind": "full",
+     "videoId": "X15NwNPflpI",
+     "url": "https://www.youtube.com/watch?v=X15NwNPflpI",
+     "thumbnail": "https://i.ytimg.com/vi/X15NwNPflpI/hqdefault.jpg",
+     "duration": "1:45:16",
+     "uploaded": "2026-04-18",
+     "title": "2026년 4월 15일 흑백전 풀영상"
+    }
+   ],
+   "instagram": [],
+   "opp": "",
+   "instagramUrl": "",
+   "youtubeUrl": "https://www.youtube.com/watch?v=X15NwNPflpI",
+   "photoUrl": "",
+   "res": "",
+   "gf": null,
+   "ga": null,
+   "scorers": [],
+   "mvp": ""
+  },
+  {
+   "id": "2026-03-30-event",
+   "date": "2026-03-30",
+   "type": "internal",
+   "kind": "이벤트 경기",
+   "title": "3월 이벤트 경기 (부산·경남 연합, 3개 조)",
+   "venue": "",
+   "scoreText": "",
+   "review": "부산·경남 지역 여러 팀의 취미 플레이어와 지도자까지 함께한 이벤트 경기. 총 30명 플레이어·2명 골리·2명 심판이 참가했고, 1조·2조·3조로 나눠 진행했다.",
+   "note": "유튜브 제목은 '블랙 vs 화이트 l 26.03.30'.",
+   "youtube": [
+    {
+     "label": "하이라이트",
+     "kind": "highlight",
+     "videoId": "rl0u0fVyduQ",
+     "url": "https://www.youtube.com/watch?v=rl0u0fVyduQ",
+     "thumbnail": "https://i.ytimg.com/vi/rl0u0fVyduQ/hqdefault.jpg",
+     "duration": "8:37",
+     "uploaded": "2026-04-03",
+     "title": "하이라이트 l 블랙 vs 화이트 l 26.03.30"
+    },
+    {
+     "label": "풀영상",
+     "kind": "full",
+     "videoId": "Om7cdYjJMlY",
+     "url": "https://www.youtube.com/watch?v=Om7cdYjJMlY",
+     "thumbnail": "https://i.ytimg.com/vi/Om7cdYjJMlY/hqdefault.jpg",
+     "duration": "1:10:39",
+     "uploaded": "2026-04-03",
+     "title": "풀영상 l 블랙 vs 화이트 l 26.03.30"
+    }
+   ],
+   "instagram": [
+    {
+     "label": "경기 사진",
+     "url": "https://www.instagram.com/p/DWvauCJgExc/",
+     "posted": "2026-04-05",
+     "desc": "사진 17장"
+    },
+    {
+     "label": "안내",
+     "url": "https://www.instagram.com/p/DWejOf-D2Lr/",
+     "posted": "2026-03-29",
+     "desc": "사진 1장"
+    }
+   ],
+   "opp": "",
+   "instagramUrl": "https://www.instagram.com/p/DWvauCJgExc/",
+   "youtubeUrl": "https://www.youtube.com/watch?v=rl0u0fVyduQ",
+   "photoUrl": "assets/games/2026-03-30-event.webp",
+   "res": "",
+   "gf": null,
+   "ga": null,
+   "scorers": [],
+   "mvp": "",
+   "photoNote": "Google Drive 경기 사진 대표컷 · DSC00152.jpg",
+   "drivePhotos": [
+    {
+     "folder": "3월 30일 (월요일) #이벤트 경기",
+     "url": "https://drive.google.com/drive/folders/12JErP-Gd4B2k6E96XjAiR8Drxqba--Hv"
+    }
+   ],
+   "drivePhotoCount": 200
+  },
+  {
+   "id": "2026-03-23-internal",
+   "date": "2026-03-23",
+   "type": "internal",
+   "kind": "자체경기",
+   "title": "3월 자체경기 (블랙 vs 화이트)",
+   "venue": "",
+   "scoreText": "",
+   "review": "3월 자체경기.",
+   "note": "유튜브 제목은 '블랙 vs 화이트 l 26.03.23'.",
+   "youtube": [
+    {
+     "label": "하이라이트",
+     "kind": "highlight",
+     "videoId": "4EqmwAEk6Eg",
+     "url": "https://www.youtube.com/watch?v=4EqmwAEk6Eg",
+     "thumbnail": "https://i.ytimg.com/vi/4EqmwAEk6Eg/hqdefault.jpg",
+     "duration": "6:15",
+     "uploaded": "2026-04-03",
+     "title": "하이라이트 l 블랙 vs 화이트 l 26.03.23"
+    },
+    {
+     "label": "풀영상",
+     "kind": "full",
+     "videoId": "opVz7BjV3H0",
+     "url": "https://www.youtube.com/watch?v=opVz7BjV3H0",
+     "thumbnail": "https://i.ytimg.com/vi/opVz7BjV3H0/hqdefault.jpg",
+     "duration": "1:00:57",
+     "uploaded": "2026-04-03",
+     "title": "풀영상 l 블랙 vs 화이트 l 26.03,23"
+    }
+   ],
+   "instagram": [
+    {
+     "label": "경기 사진",
+     "url": "https://www.instagram.com/p/DWXzwm3D7br/",
+     "posted": "2026-03-27",
+     "desc": "사진 12장"
+    }
+   ],
+   "opp": "",
+   "instagramUrl": "https://www.instagram.com/p/DWXzwm3D7br/",
+   "youtubeUrl": "https://www.youtube.com/watch?v=4EqmwAEk6Eg",
+   "photoUrl": "assets/games/2026-03-23-internal.webp",
+   "res": "",
+   "gf": null,
+   "ga": null,
+   "scorers": [],
+   "mvp": "",
+   "photoNote": "Google Drive 경기 사진 대표컷 · DSC02327.jpg",
+   "drivePhotos": [
+    {
+     "folder": "3월 23일 월요일",
+     "url": "https://drive.google.com/drive/folders/1gQcKDoF5DVYga1V903aEQvm_OjrWvgpU"
+    }
+   ],
+   "drivePhotoCount": 153
+  },
+  {
+   "id": "2026-03-11-cb",
+   "date": "2026-03-11",
+   "type": "internal",
+   "kind": "동래 흑백전",
+   "title": "동래 흑백전",
+   "venue": "",
+   "scoreText": "",
+   "review": "3월 11일(수) 흑백전.",
+   "note": "",
+   "youtube": [
+    {
+     "label": "풀영상",
+     "kind": "full",
+     "videoId": "FrN75M5tA3E",
+     "url": "https://www.youtube.com/watch?v=FrN75M5tA3E",
+     "thumbnail": "https://i.ytimg.com/vi/FrN75M5tA3E/hqdefault.jpg",
+     "duration": "1:48:51",
+     "uploaded": "2026-03-16",
+     "title": "2026년 3월 11일 수요일 흑백전 풀영상"
+    }
+   ],
+   "instagram": [],
+   "opp": "",
+   "instagramUrl": "",
+   "youtubeUrl": "https://www.youtube.com/watch?v=FrN75M5tA3E",
+   "photoUrl": "",
+   "res": "",
+   "gf": null,
+   "ga": null,
+   "scorers": [],
+   "mvp": ""
+  },
+  {
+   "id": "2026-02-11-cb",
+   "date": "2026-02-11",
+   "type": "internal",
+   "kind": "동래 흑백전",
+   "title": "동래 흑백전",
+   "venue": "동래아이스링크",
+   "scoreText": "",
+   "review": "2월 11일 동래 흑백전.",
+   "note": "",
+   "youtube": [
+    {
+     "label": "풀영상",
+     "kind": "full",
+     "videoId": "T69-3CMq9Nc",
+     "url": "https://www.youtube.com/watch?v=T69-3CMq9Nc",
+     "thumbnail": "https://i.ytimg.com/vi/T69-3CMq9Nc/hqdefault.jpg",
+     "duration": "1:52:12",
+     "uploaded": "2026-02-12",
+     "title": "2026. 2. 11 동래 흑백전 풀영상"
+    }
+   ],
+   "instagram": [],
+   "opp": "",
+   "instagramUrl": "",
+   "youtubeUrl": "https://www.youtube.com/watch?v=T69-3CMq9Nc",
+   "photoUrl": "",
+   "res": "",
+   "gf": null,
+   "ga": null,
+   "scorers": [],
+   "mvp": ""
+  },
+  {
+   "id": "2026-01-26-bw",
+   "date": "2026-01-26",
+   "type": "internal",
+   "kind": "북구 흑백전",
+   "title": "북구 흑백전",
+   "venue": "",
+   "scoreText": "",
+   "review": "1월 26일 흑백전.",
+   "note": "",
+   "youtube": [
+    {
+     "label": "하이라이트",
+     "kind": "highlight",
+     "videoId": "4_Onb_SLhaQ",
+     "url": "https://www.youtube.com/watch?v=4_Onb_SLhaQ",
+     "thumbnail": "https://i.ytimg.com/vi/4_Onb_SLhaQ/hqdefault.jpg",
+     "duration": "4:03",
+     "uploaded": "2026-02-05",
+     "title": "하이라이트 l 블랙 vs 화이트 l 26.01.26"
+    },
+    {
+     "label": "풀영상",
+     "kind": "full",
+     "videoId": "55cYsQiiyBc",
+     "url": "https://www.youtube.com/watch?v=55cYsQiiyBc",
+     "thumbnail": "https://i.ytimg.com/vi/55cYsQiiyBc/hqdefault.jpg",
+     "duration": "1:04:17",
+     "uploaded": "2026-02-05",
+     "title": "풀영상 l 블랙 vs 화이트 l 26.01.26"
+    }
+   ],
+   "instagram": [],
+   "opp": "",
+   "instagramUrl": "",
+   "youtubeUrl": "https://www.youtube.com/watch?v=4_Onb_SLhaQ",
+   "photoUrl": "assets/games/2026-01-26-bw.webp",
+   "res": "",
+   "gf": null,
+   "ga": null,
+   "scorers": [],
+   "mvp": "",
+   "photoNote": "Google Drive 경기 사진 대표컷 · DSC00713.jpg",
+   "drivePhotos": [
+    {
+     "folder": "26일 (월요일) #청백전",
+     "url": "https://drive.google.com/drive/folders/1gv1gYg-wcuX2-W3CZMQnGL-aFJsdyfqP"
+    }
+   ],
+   "drivePhotoCount": 147
+  },
+  {
+   "id": "2026-01-21-cb",
+   "date": "2026-01-21",
+   "type": "internal",
+   "kind": "동래 흑백전",
+   "title": "동래 흑백전 (3on3 + 정기총회)",
+   "venue": "동래아이스링크",
+   "scoreText": "",
+   "review": "1월 21일 동래빙상장 3on3 흑백전과 정기총회. 34명의 회원이 참여해 4개 조로 실력에 맞게 나눠 진행했다.",
+   "note": "",
+   "youtube": [
+    {
+     "label": "풀영상",
+     "kind": "full",
+     "videoId": "JhnnEKwY8Rs",
+     "url": "https://www.youtube.com/watch?v=JhnnEKwY8Rs",
+     "thumbnail": "https://i.ytimg.com/vi/JhnnEKwY8Rs/hqdefault.jpg",
+     "duration": "1:42:17",
+     "uploaded": "2026-01-25",
+     "title": "2026년 1월 21일 흑백전 풀영상"
+    }
+   ],
+   "instagram": [
+    {
+     "label": "현장 릴스",
+     "url": "https://www.instagram.com/p/DT0JsBWD99_/",
+     "posted": "2026-01-22",
+     "desc": "릴스"
+    },
+    {
+     "label": "흑백전 릴스",
+     "url": "https://www.instagram.com/p/DT4OdzLD6wV/",
+     "posted": "2026-01-24",
+     "desc": "릴스"
+    }
+   ],
+   "opp": "",
+   "instagramUrl": "https://www.instagram.com/p/DT0JsBWD99_/",
+   "youtubeUrl": "https://www.youtube.com/watch?v=JhnnEKwY8Rs",
+   "photoUrl": "assets/games/2026-01-21-cb.webp",
+   "res": "",
+   "gf": null,
+   "ga": null,
+   "scorers": [],
+   "mvp": "",
+   "photoNote": "Google Drive 경기 사진 대표컷 · 6M3A9495.jpg의 사본",
+   "drivePhotos": [
+    {
+     "folder": "21일 수요일 *청백전",
+     "url": "https://drive.google.com/drive/folders/1JF2vWOnk6hOjVHJrTzRRzn7tcLxOt53j"
+    },
+    {
+     "folder": "21일 수요일 *청백전",
+     "url": "https://drive.google.com/drive/folders/1cil7JmedhhSKfRIQgY1-qhowHWVpAhI8"
+    }
+   ],
+   "drivePhotoCount": 199
+  },
+  {
+   "id": "2025-12-22-bw",
+   "date": "2025-12-22",
+   "type": "internal",
+   "kind": "북구 흑백전",
+   "title": "북구 흑백전",
+   "venue": "",
+   "scoreText": "",
+   "review": "12월 22일 흑백전.",
+   "note": "",
+   "youtube": [
+    {
+     "label": "하이라이트",
+     "kind": "highlight",
+     "videoId": "aILEjG3-_OA",
+     "url": "https://www.youtube.com/watch?v=aILEjG3-_OA",
+     "thumbnail": "https://i.ytimg.com/vi/aILEjG3-_OA/hqdefault.jpg",
+     "duration": "5:41",
+     "uploaded": "2026-01-03",
+     "title": "하이라이트 l 블랙 vs 화이트 l 25.12.22"
+    },
+    {
+     "label": "풀영상",
+     "kind": "full",
+     "videoId": "cOkInKXyPGM",
+     "url": "https://www.youtube.com/watch?v=cOkInKXyPGM",
+     "thumbnail": "https://i.ytimg.com/vi/cOkInKXyPGM/hqdefault.jpg",
+     "duration": "1:00:45",
+     "uploaded": "2026-01-03",
+     "title": "풀영상 l 블랙 vs 화이트 l 25.12.22"
+    },
+    {
+     "label": "슛아웃",
+     "kind": "shootout",
+     "videoId": "foooxGWt2rg",
+     "url": "https://www.youtube.com/watch?v=foooxGWt2rg",
+     "thumbnail": "https://i.ytimg.com/vi/foooxGWt2rg/hqdefault.jpg",
+     "duration": "5:40",
+     "uploaded": "2025-12-26",
+     "title": "슛아웃 l 블랙 vs 화이트 l 25.12.22"
+    }
+   ],
+   "instagram": [],
+   "opp": "",
+   "instagramUrl": "",
+   "youtubeUrl": "https://www.youtube.com/watch?v=aILEjG3-_OA",
+   "photoUrl": "",
+   "res": "",
+   "gf": null,
+   "ga": null,
+   "scorers": [],
+   "mvp": ""
+  },
+  {
+   "id": "2025-12-03-cb",
+   "date": "2025-12-03",
+   "type": "internal",
+   "kind": "동래 흑백전",
+   "title": "동래 흑백전",
+   "venue": "",
+   "scoreText": "",
+   "review": "12월 3일 흑백전.",
+   "note": "",
+   "youtube": [
+    {
+     "label": "풀영상",
+     "kind": "full",
+     "videoId": "qwoajrdHtys",
+     "url": "https://www.youtube.com/watch?v=qwoajrdHtys",
+     "thumbnail": "https://i.ytimg.com/vi/qwoajrdHtys/hqdefault.jpg",
+     "duration": "2:08:04",
+     "uploaded": "2025-12-07",
+     "title": "2025년 12월 3일 흑백전 풀영상"
+    }
+   ],
+   "instagram": [],
+   "opp": "",
+   "instagramUrl": "",
+   "youtubeUrl": "https://www.youtube.com/watch?v=qwoajrdHtys",
+   "photoUrl": "",
+   "res": "",
+   "gf": null,
+   "ga": null,
+   "scorers": [],
+   "mvp": ""
+  },
+  {
+   "id": "2025-11-12-cb",
+   "date": "2025-11-12",
+   "type": "internal",
+   "kind": "동래 흑백전",
+   "title": "동래 흑백전",
+   "venue": "",
+   "scoreText": "",
+   "review": "11월 12일 흑백전.",
+   "note": "",
+   "youtube": [
+    {
+     "label": "풀영상",
+     "kind": "full",
+     "videoId": "kNjRgy0aK74",
+     "url": "https://www.youtube.com/watch?v=kNjRgy0aK74",
+     "thumbnail": "https://i.ytimg.com/vi/kNjRgy0aK74/hqdefault.jpg",
+     "duration": "1:30:19",
+     "uploaded": "2025-11-17",
+     "title": "2025년 11월 12일 흑백전 풀영상"
+    }
+   ],
+   "instagram": [],
+   "opp": "",
+   "instagramUrl": "",
+   "youtubeUrl": "https://www.youtube.com/watch?v=kNjRgy0aK74",
+   "photoUrl": "",
+   "res": "",
+   "gf": null,
+   "ga": null,
+   "scorers": [],
+   "mvp": ""
+  },
+  {
+   "id": "2025-10-28-bw",
+   "date": "2025-10-28",
+   "type": "internal",
+   "kind": "흑백전",
+   "title": "흑백전",
+   "venue": "",
+   "scoreText": "",
+   "review": "10월 28일 흑백전.",
+   "note": "",
+   "youtube": [
+    {
+     "label": "하이라이트",
+     "kind": "highlight",
+     "videoId": "Lj480QfkI5o",
+     "url": "https://www.youtube.com/watch?v=Lj480QfkI5o",
+     "thumbnail": "https://i.ytimg.com/vi/Lj480QfkI5o/hqdefault.jpg",
+     "duration": "5:43",
+     "uploaded": "2025-11-13",
+     "title": "하이라이트 l 블랙 vs 화이트 l 25.10.28"
+    },
+    {
+     "label": "풀영상",
+     "kind": "full",
+     "videoId": "RjkIGxUN-0k",
+     "url": "https://www.youtube.com/watch?v=RjkIGxUN-0k",
+     "thumbnail": "https://i.ytimg.com/vi/RjkIGxUN-0k/hqdefault.jpg",
+     "duration": "1:02:24",
+     "uploaded": "2025-11-13",
+     "title": "풀영상 l 블랙 vs 화이트ㅣ 25.10.28"
+    }
+   ],
+   "instagram": [],
+   "opp": "",
+   "instagramUrl": "",
+   "youtubeUrl": "https://www.youtube.com/watch?v=Lj480QfkI5o",
+   "photoUrl": "",
+   "res": "",
+   "gf": null,
+   "ga": null,
+   "scorers": [],
+   "mvp": ""
+  },
+  {
+   "id": "2025-09-29-cb",
+   "date": "2025-09-29",
+   "type": "internal",
+   "kind": "북구 흑백전",
+   "title": "북구 흑백전",
+   "venue": "",
+   "scoreText": "",
+   "review": "9월 29일 9월 흑백전. 정규 링크 5대5 1회, 미니 링크 3대3 1회로 한 달에 두 번 운영하는 자체 경기다.",
+   "note": "골 릴스: No.21 신준이 · No.2 장문정 · No.55 이창재 · No.71 심지율.",
+   "youtube": [
+    {
+     "label": "하이라이트",
+     "kind": "highlight",
+     "videoId": "7IIaesIivh0",
+     "url": "https://www.youtube.com/watch?v=7IIaesIivh0",
+     "thumbnail": "https://i.ytimg.com/vi/7IIaesIivh0/hqdefault.jpg",
+     "duration": "11:27",
+     "uploaded": "2025-10-07",
+     "title": "하이라이트 l 블랙 vs 화이트 l 25.09.29"
+    },
+    {
+     "label": "풀영상",
+     "kind": "full",
+     "videoId": "NsYzDOi9Ta0",
+     "url": "https://www.youtube.com/watch?v=NsYzDOi9Ta0",
+     "thumbnail": "https://i.ytimg.com/vi/NsYzDOi9Ta0/hqdefault.jpg",
+     "duration": "1:05:19",
+     "uploaded": "2025-10-07",
+     "title": "FULL l 블랙 vs 화이트 l 25.09.29"
+    }
+   ],
+   "instagram": [
+    {
+     "label": "흑백전 릴스",
+     "url": "https://www.instagram.com/p/DPV4uaHj1LQ/",
+     "posted": "2025-10-03",
+     "desc": "릴스"
+    },
+    {
+     "label": "골 릴스 No.21 신준이",
+     "url": "https://www.instagram.com/p/DPwQxaQj1ws/",
+     "posted": "2025-10-13",
+     "desc": "릴스"
+    },
+    {
+     "label": "골 릴스 No.2 장문정",
+     "url": "https://www.instagram.com/p/DPwQM65D4qK/",
+     "posted": "2025-10-13",
+     "desc": "릴스"
+    },
+    {
+     "label": "골 릴스 No.55 이창재",
+     "url": "https://www.instagram.com/p/DPu1EDkD44c/",
+     "posted": "2025-10-13",
+     "desc": "릴스"
+    },
+    {
+     "label": "골 릴스 No.71 심지율",
+     "url": "https://www.instagram.com/p/DPu04YoDwEY/",
+     "posted": "2025-10-13",
+     "desc": "릴스"
+    }
+   ],
+   "opp": "",
+   "instagramUrl": "https://www.instagram.com/p/DPV4uaHj1LQ/",
+   "youtubeUrl": "https://www.youtube.com/watch?v=7IIaesIivh0",
+   "photoUrl": "assets/games/2025-09-29-cb.webp",
+   "res": "",
+   "gf": null,
+   "ga": null,
+   "scorers": [],
+   "mvp": "",
+   "photoNote": "Google Drive 경기 사진 대표컷 · DSC01778.jpg",
+   "drivePhotos": [
+    {
+     "folder": "9월 29일 ",
+     "url": "https://drive.google.com/drive/folders/1KC3rbzBTxRHDml07LoG5yO1mttJNm8Eg"
+    }
+   ],
+   "drivePhotoCount": 183
+  },
+  {
+   "id": "2025-08-25-cb",
+   "date": "2025-08-25",
+   "type": "internal",
+   "kind": "북구 흑백전",
+   "title": "북구 흑백전",
+   "venue": "",
+   "scoreText": "",
+   "review": "8월 25일 8월 흑백전.",
+   "note": "",
+   "youtube": [
+    {
+     "label": "하이라이트",
+     "kind": "highlight",
+     "videoId": "RB9RMcDkbEc",
+     "url": "https://www.youtube.com/watch?v=RB9RMcDkbEc",
+     "thumbnail": "https://i.ytimg.com/vi/RB9RMcDkbEc/hqdefault.jpg",
+     "duration": "8:13",
+     "uploaded": "2025-08-31",
+     "title": "하이라이트 l 블랙 vs 화이트 l 25.08.25"
+    },
+    {
+     "label": "풀영상",
+     "kind": "full",
+     "videoId": "RFK5HUEWKQU",
+     "url": "https://www.youtube.com/watch?v=RFK5HUEWKQU",
+     "thumbnail": "https://i.ytimg.com/vi/RFK5HUEWKQU/hqdefault.jpg",
+     "duration": "1:00:01",
+     "uploaded": "2025-08-31",
+     "title": "풀영상 l 블랙 vs 화이트 l 25.08.25"
+    }
+   ],
+   "instagram": [
+    {
+     "label": "경기 사진",
+     "url": "https://www.instagram.com/p/DOQNiEDgCHc/",
+     "posted": "2025-09-06",
+     "desc": "사진 10장"
+    }
+   ],
+   "opp": "",
+   "instagramUrl": "https://www.instagram.com/p/DOQNiEDgCHc/",
+   "youtubeUrl": "https://www.youtube.com/watch?v=RB9RMcDkbEc",
+   "photoUrl": "assets/games/2025-08-25-cb.webp",
+   "res": "",
+   "gf": null,
+   "ga": null,
+   "scorers": [],
+   "mvp": "",
+   "photoNote": "Google Drive 경기 사진 대표컷 · DSC06020.jpg",
+   "drivePhotos": [
+    {
+     "folder": "25일 월요일 청백전",
+     "url": "https://drive.google.com/drive/folders/1WKz1jKd7Yi6Ckghut2bnScsuMnZr6dmP"
+    }
+   ],
+   "drivePhotoCount": 200
+  },
+  {
+   "id": "2025-08-14-cb",
+   "date": "2025-08-14",
+   "type": "internal",
+   "kind": "흑백전",
+   "title": "흑백전",
+   "venue": "",
+   "scoreText": "",
+   "review": "8월 14일 흑백전.",
+   "note": "",
+   "youtube": [
+    {
+     "label": "풀영상",
+     "kind": "full",
+     "videoId": "uC7gbBWRCCs",
+     "url": "https://www.youtube.com/watch?v=uC7gbBWRCCs",
+     "thumbnail": "https://i.ytimg.com/vi/uC7gbBWRCCs/hqdefault.jpg",
+     "duration": "1:38:14",
+     "uploaded": "2025-08-19",
+     "title": "2025년 8월 14일 흑백전 풀영상"
+    }
+   ],
+   "instagram": [],
+   "opp": "",
+   "instagramUrl": "",
+   "youtubeUrl": "https://www.youtube.com/watch?v=uC7gbBWRCCs",
+   "photoUrl": "",
+   "res": "",
+   "gf": null,
+   "ga": null,
+   "scorers": [],
+   "mvp": ""
+  },
+  {
+   "id": "2025-07-28-cb",
+   "date": "2025-07-28",
+   "type": "internal",
+   "kind": "북구 흑백전",
+   "title": "북구 흑백전",
+   "venue": "",
+   "scoreText": "",
+   "review": "7월 28일 흑백전.",
+   "note": "",
+   "youtube": [
+    {
+     "label": "풀영상 (1:37:02)",
+     "kind": "full",
+     "videoId": "ltKwyUkOTkQ",
+     "url": "https://www.youtube.com/watch?v=ltKwyUkOTkQ",
+     "thumbnail": "https://i.ytimg.com/vi/ltKwyUkOTkQ/hqdefault.jpg",
+     "duration": "1:37:02",
+     "uploaded": "2025-08-10",
+     "title": "2025년 7월 28일 흑백전 풀영상"
+    },
+    {
+     "label": "풀영상 (1:05:57)",
+     "kind": "full",
+     "videoId": "5qDzYTOzi9A",
+     "url": "https://www.youtube.com/watch?v=5qDzYTOzi9A",
+     "thumbnail": "https://i.ytimg.com/vi/5qDzYTOzi9A/hqdefault.jpg",
+     "duration": "1:05:57",
+     "uploaded": "2025-08-08",
+     "title": "2025년 7월 28일 흑백전 풀영상"
+    }
+   ],
+   "instagram": [],
+   "opp": "",
+   "instagramUrl": "",
+   "youtubeUrl": "https://www.youtube.com/watch?v=ltKwyUkOTkQ",
+   "photoUrl": "assets/games/2025-07-28-cb.webp",
+   "res": "",
+   "gf": null,
+   "ga": null,
+   "scorers": [],
+   "mvp": "",
+   "photoNote": "Google Drive 경기 사진 대표컷 · 3.jpg",
+   "drivePhotos": [
+    {
+     "folder": "7월28일 (월요일) #David 마지막",
+     "url": "https://drive.google.com/drive/folders/1jXuRtWmtP77DsRylmGZBG8rHKgHMJXyX"
+    }
+   ],
+   "drivePhotoCount": 14
+  },
+  {
+   "id": "2025-05-14-cb",
+   "date": "2025-05-14",
+   "type": "internal",
+   "kind": "동래 흑백전",
+   "title": "동래 흑백전",
+   "venue": "",
+   "scoreText": "",
+   "review": "5월 14일 흑백전.",
+   "note": "",
+   "youtube": [
+    {
+     "label": "풀영상",
+     "kind": "full",
+     "videoId": "9F4pNy4YyZI",
+     "url": "https://www.youtube.com/watch?v=9F4pNy4YyZI",
+     "thumbnail": "https://i.ytimg.com/vi/9F4pNy4YyZI/hqdefault.jpg",
+     "duration": "1:28:15",
+     "uploaded": "2025-05-15",
+     "title": "2025년 5월 14일 흑백전 풀영상"
+    }
+   ],
+   "instagram": [],
+   "opp": "",
+   "instagramUrl": "",
+   "youtubeUrl": "https://www.youtube.com/watch?v=9F4pNy4YyZI",
+   "photoUrl": "",
+   "res": "",
+   "gf": null,
+   "ga": null,
+   "scorers": [],
+   "mvp": ""
+  },
+  {
+   "id": "2025-04-28-bw",
+   "date": "2025-04-28",
+   "type": "internal",
+   "kind": "북구 흑백전",
+   "title": "북구 흑백전",
+   "venue": "",
+   "scoreText": "",
+   "review": "4월 28일 흑백전.",
+   "note": "",
+   "youtube": [
+    {
+     "label": "하이라이트",
+     "kind": "highlight",
+     "videoId": "KTy6H1pi9h4",
+     "url": "https://www.youtube.com/watch?v=KTy6H1pi9h4",
+     "thumbnail": "https://i.ytimg.com/vi/KTy6H1pi9h4/hqdefault.jpg",
+     "duration": "5:01",
+     "uploaded": "2025-06-08",
+     "title": "하이라이트 l 블랙 vs 화이트 l 25.04.28"
+    },
+    {
+     "label": "풀영상",
+     "kind": "full",
+     "videoId": "O-C_dJ9RgTg",
+     "url": "https://www.youtube.com/watch?v=O-C_dJ9RgTg",
+     "thumbnail": "https://i.ytimg.com/vi/O-C_dJ9RgTg/hqdefault.jpg",
+     "duration": "1:10:12",
+     "uploaded": "2025-06-08",
+     "title": "풀영상 l 블랙 vs 화이트 l 25.04.28"
+    }
+   ],
+   "instagram": [],
+   "opp": "",
+   "instagramUrl": "",
+   "youtubeUrl": "https://www.youtube.com/watch?v=KTy6H1pi9h4",
+   "photoUrl": "assets/games/2025-04-28-bw.webp",
+   "res": "",
+   "gf": null,
+   "ga": null,
+   "scorers": [],
+   "mvp": "",
+   "photoNote": "Google Drive 경기 사진 대표컷 · DSC01838.jpg",
+   "drivePhotos": [
+    {
+     "folder": "4월 28일 퍽커스 청백전",
+     "url": "https://drive.google.com/drive/folders/1E8aRi8E0SnyDZKVV74lhx6iVxBjF4MDE"
+    }
+   ],
+   "drivePhotoCount": 83
+  },
+  {
+   "id": "2025-04-16-cb",
+   "date": "2025-04-16",
+   "type": "internal",
+   "kind": "동래 흑백전",
+   "title": "동래 흑백전",
+   "venue": "동래아이스링크",
+   "scoreText": "",
+   "review": "4월 16일(수) 부산 퍽커스 동래 흑백전.",
+   "note": "",
+   "youtube": [
+    {
+     "label": "풀영상",
+     "kind": "full",
+     "videoId": "cBU0X6go1Nc",
+     "url": "https://www.youtube.com/watch?v=cBU0X6go1Nc",
+     "thumbnail": "https://i.ytimg.com/vi/cBU0X6go1Nc/hqdefault.jpg",
+     "duration": "1:33:10",
+     "uploaded": "2025-04-16",
+     "title": "4/16 수요일 부산 퍽커스 동래흑백전"
+    }
+   ],
+   "instagram": [],
+   "opp": "",
+   "instagramUrl": "",
+   "youtubeUrl": "https://www.youtube.com/watch?v=cBU0X6go1Nc",
+   "photoUrl": "",
+   "res": "",
+   "gf": null,
+   "ga": null,
+   "scorers": [],
+   "mvp": ""
+  },
+  {
+   "id": "2025-03-31-cb",
+   "date": "2025-03-31",
+   "type": "internal",
+   "kind": "북구 흑백전",
+   "title": "북구 흑백전 (5on5 · 화이트 14 : 12 블랙)",
+   "venue": "",
+   "scoreText": "14 : 12 (화이트팀 승)",
+   "review": "3월 퍽커스 5on5 흑백전. 14대 12로 화이트팀이 승리했다. 플레이어 26명·골리 4명이 참가해 3개 조로 나눠 진행했다.",
+   "note": "흑백전 스코어가 게시물 캡션에 적힌 경기.",
+   "youtube": [
+    {
+     "label": "하이라이트",
+     "kind": "highlight",
+     "videoId": "gKiVD4IrAAM",
+     "url": "https://www.youtube.com/watch?v=gKiVD4IrAAM",
+     "thumbnail": "https://i.ytimg.com/vi/gKiVD4IrAAM/hqdefault.jpg",
+     "duration": "7:40",
+     "uploaded": "2025-04-04",
+     "title": "하이라이트 l 화이트 vs 블랙 l 25.03.31"
+    },
+    {
+     "label": "풀영상",
+     "kind": "full",
+     "videoId": "0IJ_9A2_VEk",
+     "url": "https://www.youtube.com/watch?v=0IJ_9A2_VEk",
+     "thumbnail": "https://i.ytimg.com/vi/0IJ_9A2_VEk/hqdefault.jpg",
+     "duration": "1:04:59",
+     "uploaded": "2025-04-04",
+     "title": "풀영상 l 화이트 vs 블랙 l 25.03.31"
+    }
+   ],
+   "instagram": [
+    {
+     "label": "결과",
+     "url": "https://www.instagram.com/p/DH4zQDqyBJy/",
+     "posted": "2025-04-01",
+     "desc": "사진 1장"
+    },
+    {
+     "label": "골 릴스 (1조)",
+     "url": "https://www.instagram.com/p/DIBqW4SydJO/",
+     "posted": "2025-04-04",
+     "desc": "릴스"
+    },
+    {
+     "label": "골 릴스 (2·3조)",
+     "url": "https://www.instagram.com/p/DIGIIwERu21/",
+     "posted": "2025-04-06",
+     "desc": "릴스"
+    },
+    {
+     "label": "플레잉 사진",
+     "url": "https://www.instagram.com/p/DIAecGOypeW/",
+     "posted": "2025-04-04",
+     "desc": "사진 9장"
+    },
+    {
+     "label": "단체 사진",
+     "url": "https://www.instagram.com/p/DH86dfLSoXU/",
+     "posted": "2025-04-02",
+     "desc": "사진 5장"
+    },
+    {
+     "label": "골리 사진",
+     "url": "https://www.instagram.com/p/DH6MKvJSKB1/",
+     "posted": "2025-04-01",
+     "desc": "사진 10장"
+    },
+    {
+     "label": "예고",
+     "url": "https://www.instagram.com/p/DH3A-PyyyKl/",
+     "posted": "2025-03-31",
+     "desc": "사진 1장"
+    }
+   ],
+   "opp": "",
+   "instagramUrl": "https://www.instagram.com/p/DH4zQDqyBJy/",
+   "youtubeUrl": "https://www.youtube.com/watch?v=gKiVD4IrAAM",
+   "photoUrl": "assets/games/2025-03-31-cb.webp",
+   "res": "",
+   "gf": null,
+   "ga": null,
+   "scorers": [],
+   "mvp": "",
+   "photoNote": "Google Drive 경기 사진 대표컷 · 아이스하키1-247.jpg",
+   "drivePhotos": [
+    {
+     "folder": "31일 청백전",
+     "url": "https://drive.google.com/drive/folders/1XIA7v3zWIZElBgchLqR2MOSnoWkyucpn"
+    }
+   ],
+   "drivePhotoCount": 96
+  },
+  {
+   "id": "2025-01-20-cb",
+   "date": "2025-01-20",
+   "type": "internal",
+   "kind": "북구 흑백전",
+   "title": "북구 흑백전 (OB vs YB)",
+   "venue": "",
+   "scoreText": "",
+   "review": "2025년 1월 퍽커스 흑백전 (OB vs YB).",
+   "note": "",
+   "youtube": [
+    {
+     "label": "하이라이트",
+     "kind": "highlight",
+     "videoId": "djlLVCQf6P0",
+     "url": "https://www.youtube.com/watch?v=djlLVCQf6P0",
+     "thumbnail": "https://i.ytimg.com/vi/djlLVCQf6P0/hqdefault.jpg",
+     "duration": "2:25",
+     "uploaded": "2025-01-26",
+     "title": "하이라이트 l OB vs YB l 2025년 퍽커스 1월 흑백전 l 2025. 01. 20"
+    },
+    {
+     "label": "풀영상",
+     "kind": "full",
+     "videoId": "Ko8efpt9QJ0",
+     "url": "https://www.youtube.com/watch?v=Ko8efpt9QJ0",
+     "thumbnail": "https://i.ytimg.com/vi/Ko8efpt9QJ0/hqdefault.jpg",
+     "duration": "58:50",
+     "uploaded": "2025-01-26",
+     "title": "풀영상 l OB vs YB l 2025년 퍽커스 1월 흑백전 l 2025. 01. 20"
+    }
+   ],
+   "instagram": [
+    {
+     "label": "경기 사진",
+     "url": "https://www.instagram.com/p/DFjmbYtS1Tc/",
+     "posted": "2025-02-02",
+     "desc": "사진 7장"
+    },
+    {
+     "label": "경기 사진",
+     "url": "https://www.instagram.com/p/DFmLIrEy2jh/",
+     "posted": "2025-02-03",
+     "desc": "사진 9장"
+    }
+   ],
+   "opp": "",
+   "instagramUrl": "https://www.instagram.com/p/DFjmbYtS1Tc/",
+   "youtubeUrl": "https://www.youtube.com/watch?v=djlLVCQf6P0",
+   "photoUrl": "",
+   "res": "",
+   "gf": null,
+   "ga": null,
+   "scorers": [],
+   "mvp": ""
+  }
+ ],
+ "pending": [
+  {
+   "date": "2026-07-23",
+   "opp": "부산 브레이커스 U15·졸업생",
+   "label": "예고만 확인 · 결과 미확인",
+   "review": "브레이커스 U15(동계체전 부산시 대표)와 졸업생(고등학생) 선수가 함께 참여한 친선 경기 예고. 결과 게시물은 찾지 못해 대외 전적에 넣지 않았습니다.",
+   "note": "예고 게시물(DbJlWwWTVnU)만 확인됨.",
+   "instagram": [
+    {
+     "label": "예고",
+     "url": "https://www.instagram.com/p/DbJlWwWTVnU/",
+     "posted": "2026-07-23",
+     "desc": "사진 1장"
+    }
+   ],
+   "youtube": []
+  }
+ ],
+ "keysGuide": "games(대외 경기)·internalGames(흑백전 등 자체 경기)의 youtube[].url · instagram[].url · review · scorers를 채우면 공개 홈페이지 GAME 탭에 바로 표시됩니다.",
+ "photoNote": "각 경기 대표 사진은 Google Drive 「부산 퍽커스 사진」의 해당 날짜 경기 폴더에서 고른 1장(WebP 리사이즈)이며, 경기 상세에서 드라이브 폴더 원본으로 이동할 수 있습니다."
+}
