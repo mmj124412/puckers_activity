@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-23",
+ "updatedAt": "2026-12-24",
  "note": "2025~2026 대외 경기 24경기의 공개 게시물·경기 기록에 이름이 확인된 기록만 선수별로 모았습니다. 출전 명단이 남아 있지 않은 경기는 집계에 포함되지 않으므로, 경기 수는 「기록이 확인된 경기」 수입니다. 청백전·흑백전 등 자체 경기는 통산 기록에 합산하지 않고 확인된 경우에만 따로 표시합니다.",
  "privacyNote": "이 파일에는 회원 개인의 회비·이용 내역 정보가 전혀 들어 있지 않습니다(공개용). 해당 정보는 회원 로그인 페이지(member.html)에서만 확인할 수 있습니다.",
  "captains": [
@@ -27,7 +27,7 @@
    "back": 84,
    "role": "부주장",
    "badge": "A",
-   "photo": null,
+   "photo": "assets/members/12.webp",
    "pos": "F"
   }
  ],
@@ -601,7 +601,7 @@
    "pos": "F",
    "role": "정회원",
    "badge": null,
-   "photo": null,
+   "photo": "assets/members/75.webp",
    "totals": {
     "games": 0,
     "goals": 0,
@@ -895,7 +895,7 @@
    "pos": "F",
    "role": "부주장",
    "badge": "A",
-   "photo": null,
+   "photo": "assets/members/12.webp",
    "totals": {
     "games": 3,
     "goals": 5,
@@ -1305,7 +1305,7 @@
    "pos": "F",
    "role": "정회원",
    "badge": null,
-   "photo": null,
+   "photo": "assets/members/82.webp",
    "totals": {
     "games": 0,
     "goals": 0,
@@ -1416,7 +1416,7 @@
    "pos": "G",
    "role": "골리",
    "badge": null,
-   "photo": null,
+   "photo": "assets/members/73.webp",
    "totals": {
     "games": 2,
     "goals": 0,
@@ -1566,7 +1566,7 @@
    "pos": "D",
    "role": "코치",
    "badge": null,
-   "photo": null,
+   "photo": "assets/members/9.webp",
    "totals": {
     "games": 2,
     "goals": 2,
@@ -1941,7 +1941,7 @@
    "pos": "F",
    "role": "정회원",
    "badge": null,
-   "photo": null,
+   "photo": "assets/members/100.webp",
    "totals": {
     "games": 0,
     "goals": 0,
@@ -2123,7 +2123,7 @@
    "pos": "F",
    "role": "정회원",
    "badge": null,
-   "photo": null,
+   "photo": "assets/members/67.webp",
    "totals": {
     "games": 1,
     "goals": 1,

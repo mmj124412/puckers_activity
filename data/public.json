@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-23",
+ "updatedAt": "2026-12-24",
  "club": {
   "name": "부산 퍽커스 아이스하키",
   "short": "PUCKERS",
@@ -14,7 +14,7 @@
   "published": true,
   "month": "2026-12",
   "basis": "활동 회원 전체 기준",
-  "updatedAt": "2026-12-23",
+  "updatedAt": "2026-12-24",
   "note": "퍽커스 활동 회원 명단입니다.",
   "players": [
    {
@@ -149,7 +149,7 @@
     "id": 75,
     "name": "손예림",
     "back": 37,
-    "photo": null,
+    "photo": "assets/members/75.webp",
     "role": "정회원",
     "pos": "F"
    },
@@ -221,7 +221,7 @@
     "id": 12,
     "name": "강동훈",
     "back": 84,
-    "photo": null,
+    "photo": "assets/members/12.webp",
     "role": "부주장",
     "pos": "F"
    },
@@ -237,7 +237,7 @@
     "id": 82,
     "name": "손희영",
     "back": 86,
-    "photo": null,
+    "photo": "assets/members/82.webp",
     "role": "정회원",
     "pos": "F"
    },
@@ -261,7 +261,7 @@
     "id": 73,
     "name": "황재정",
     "back": 93,
-    "photo": null,
+    "photo": "assets/members/73.webp",
     "role": "골리",
     "pos": "G"
    },
@@ -277,7 +277,7 @@
     "id": 9,
     "name": "이세민",
     "back": 97,
-    "photo": null,
+    "photo": "assets/members/9.webp",
     "role": "코치",
     "pos": "D"
    },
@@ -309,7 +309,7 @@
     "id": 100,
     "name": "김태형",
     "back": 0,
-    "photo": null,
+    "photo": "assets/members/100.webp",
     "role": "정회원",
     "pos": "F"
    },
@@ -357,7 +357,7 @@
     "id": 67,
     "name": "장우혁",
     "back": 0,
-    "photo": null,
+    "photo": "assets/members/67.webp",
     "role": "정회원",
     "pos": "F"
    },
