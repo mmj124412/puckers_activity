@@ -2614,6 +2614,28 @@ button.nu-btn { border: 0; font-family: inherit; cursor: pointer; min-height: 40
 .wl.L { background: #C62828; }
 
 /* 일정 한눈에 · 달력 */
+.kw-sub { font-size: 13px; font-weight: 700; color: var(--quiet); letter-spacing: 0; }
+.kw-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; margin-bottom: 10px; }
+.kw-row { display: flex; gap: 12px; align-items: flex-start; width: 100%; margin: 0; padding: 12px; background: #fff; border: 1px solid var(--line); border-left: 4px solid #041E42; border-radius: 0; font: inherit; text-align: left; color: #26334A; }
+button.kw-row { cursor: pointer; }
+button.kw-row:hover { border-color: #041E42; }
+.kw-row.game { border-left-color: #C0392B; }
+.kw-row.game .kw-body strong { color: #A82017; }
+.kw-row.off { background: #F3F5F8; border-left-color: #9AA5B5; }
+.kw-row.off .kw-body strong { color: #4B5768; }
+.kw-date { flex: 0 0 52px; text-align: center; color: #041E42; }
+.kw-date b { display: block; font-family: var(--cond2); font-size: 24px; font-weight: 800; line-height: 1.1; }
+.kw-date small { font-size: 13px; font-weight: 800; }
+.kw-body { min-width: 0; flex: 1 1 auto; }
+.kw-body strong { display: block; font-size: 15px; font-weight: 900; color: #0B2A55; }
+.kw-body > span { display: block; font-size: 13px; font-weight: 700; line-height: 1.5; }
+.kw-body em { font-style: normal; }
+.kw-day { float: right; padding: 1px 7px; font-size: 12px; font-weight: 900; background: #041E42; color: var(--gold); }
+.kw-chg { display: inline-block; margin-top: 4px; padding: 2px 7px; font-size: 12px; font-weight: 900; border: 1px solid #C0392B; color: #A82017; }
+.kw-body .k13-tag { display: inline-block; padding: 2px 8px; }
+.kw-news { margin-bottom: 22px; padding: 12px 14px; background: #FFF6E0; border-left: 4px solid var(--gold); font-size: 13.5px; color: #26334A; }
+.kw-news strong { display: block; margin-bottom: 4px; font-weight: 900; color: #0B2A55; }
+.kw-news ul { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 3px 18px; }
 .k13-glance { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 16px; }
 .k13-week { display: flex; gap: 10px; background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--gold); padding: 12px; }
 .k13-dow { min-width: 34px; padding: 0 7px; height: 34px; flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; background: #041E42; color: var(--gold); font-size: 16px; font-weight: 900; }
@@ -2767,6 +2789,11 @@ button.nu-btn { border: 0; font-family: inherit; cursor: pointer; min-height: 40
   .ng-team b { font-size: 14px; }
   .ng-vs { gap: 6px; }
   .fc-unit { flex: 1 1 0; width: auto; }
+  .kw-list { gap: 6px; }
+  .kw-row { padding: 9px 12px; }
+  .kw-body > span { display: inline-block; }
+  .kw-body > span:not(:last-of-type)::after { content: '·'; margin: 0 5px; }
+  .kw-body > em:not(.kw-day) { display: table; margin-top: 4px; }
   .ng-recent { grid-template-columns: 1fr; }
   #sch-calendar { margin-left: -16px; margin-right: -16px; border-left: 0; border-right: 0; }
   #sch-calendar .cal-cell { min-height: 92px; padding: 3px 2px; }
@@ -3107,6 +3134,7 @@ button.nu-btn { border: 0; font-family: inherit; cursor: pointer; min-height: 40
   </div>
   <div class="section-container" style="padding-top:14px">
     <div class="anchor" id="training-schedule">
+      <div id="sch-week" data-no-i18n></div>
       <h2 class="game-stats-title" style="margin-top:0">일정 한눈에 보기</h2>
       <div class="k13-glance" id="sch-glance" data-no-i18n></div>
       <div class="cal-wrap" id="sch-calendar" data-no-i18n></div>
@@ -4985,6 +5013,49 @@ button.nu-btn { border: 0; font-family: inherit; cursor: pointer; min-height: 40
         '<span class="k13-place">' + esc(place(w.place)) + '</span><p>' + esc(pick(w.note)) + '</p></div></div>';
     }).join('');
   }
+  /* ---------- 이번 주 훈련 · 쉬는 날과 변경 ----------
+     따로 적을 것이 없다. 요일별 정규 시간(WEEK)과 달력 자료를 비교해서 다른 날만 표시한다. */
+  function addDays(iso, n) { return new Date(Date.parse(iso + 'T00:00:00Z') + n * 86400000).toISOString().slice(0, 10); }
+  function changeOf(iso) {
+    var w = weekOf(iso), e = S.by[iso];
+    if (iso.slice(0, 7) > S.to) return null;
+    if (!e) return w ? { off: true, text: T('예정된 훈련 없음', 'No training planned', 'Тренировки нет') } : null;
+    if (e.type === 'off' || e.type === 'holiday' || e.type === 'social') return w ? { off: true, text: name(e) } : null;
+    if (e.type === 'game' || e.type === 'event') return null;
+    if (!w) return { text: T('추가 훈련', 'Extra session', 'Доп. тренировка') };
+    if (e.time !== w.time && e.place !== w.place) return { text: T('시간·장소 변경', 'New time and place', 'Другое время и место') };
+    if (e.time !== w.time) return { text: T('시간 변경', 'New time', 'Другое время') };
+    if (e.place !== w.place) return { text: T('장소 변경', 'New place', 'Другое место') };
+    return null;
+  }
+  function renderWeek() {
+    var box = $('sch-week');
+    if (!box) return;
+    var t = today(), rows = [], news = [], i, iso, e, c;
+    for (i = 0; i < 7; i++) {
+      iso = addDays(t, i); e = S.by[iso]; c = changeOf(iso);
+      var on = e && (isMatch(e) || e.type === 'train' || e.type === 'basic');
+      if (on ? isOver(e) : !(c && c.off)) continue;
+      var day = i === 0 ? T('오늘', 'Today', 'Сегодня') : (i === 1 ? T('내일', 'Tomorrow', 'Завтра') : '');
+      var slot = on && slotOn(iso);
+      var h = '<span class="kw-date"><b>' + (+iso.slice(5, 7)) + '.' + (+iso.slice(8, 10)) + '</b><small>' + esc(pick(DOWS[dowOf(iso)])) + '</small></span><span class="kw-body">' +
+        (day ? '<em class="kw-day">' + esc(day) + '</em>' : '');
+      if (on) {
+        h += '<strong>' + esc(name(e)) + '</strong>' + (e.split ? '<span>OFF 16:45–17:45</span><span>ON 18:00–19:00</span>' : '<span>' + esc(e.time) + '</span>') +
+          '<span>' + esc(place(e.place)) + '</span>' + (c ? '<em class="kw-chg">' + esc(c.text) + '</em>' : '') +
+          (slot ? '<em class="k13-tag ' + slotKind(iso) + '">' + esc(kindText(slotKind(iso))) + '</em>' : '');
+        rows.push('<button type="button" class="kw-row' + (isMatch(e) ? ' game' : '') + '" data-date="' + iso + '">' + h + '</span></button>');
+      } else rows.push('<div class="kw-row off">' + h + '<strong>' + esc(c.text) + '</strong></span></div>');
+    }
+    for (iso = t; iso.slice(0, 7) <= S.to; iso = addDays(iso, 1)) {
+      c = changeOf(iso);
+      if (c && !(S.by[iso] && isOver(S.by[iso]) && !c.off)) news.push('<li><b>' + esc(dateLabel(iso)) + '</b> ' + esc(c.text) + '</li>');
+    }
+    box.innerHTML = '<h2 class="game-stats-title" style="margin-top:0">' + esc(T('이번 주 훈련', 'This week', 'Эта неделя')) +
+      ' <small class="kw-sub">' + esc(T('오늘부터 7일', 'Next 7 days', 'Ближайшие 7 дней')) + '</small></h2>' +
+      (rows.length ? '<div class="kw-list">' + rows.join('') + '</div>' : '<p class="k13-empty">' + esc(T('앞으로 7일 안에 정해진 일정이 없습니다.', 'Nothing scheduled in the next 7 days.', 'В ближайшие 7 дней ничего не запланировано.')) + '</p>') +
+      (news.length ? '<div class="kw-news"><strong>' + esc(T('쉬는 날·변경 안내', 'Days off and changes', 'Выходные и изменения')) + '</strong><ul>' + news.slice(0, 6).join('') + '</ul></div>' : '');
+  }
   /* 칸이 좁아서 영어와 러시아어는 줄인 이름을 쓴다 */
   function cellName(e) {
     if (e.type === 'train') return T(name(e), 'Training', 'Трен.');
@@ -5178,7 +5249,7 @@ button.nu-btn { border: 0; font-family: inherit; cursor: pointer; min-height: 40
 
   function renderAll() {
     if (!loaded) return;
-    renderBanner(); renderGlance(); renderCalendar(); renderNext();
+    renderBanner(); renderWeek(); renderGlance(); renderCalendar(); renderNext();
     if ($('cal-day-modal') && !$('cal-day-modal').hidden && S.dayOpen) renderDay(S.dayOpen);
     var els = document.querySelectorAll('[data-cd]');
     for (var i = 0; i < els.length; i++) drawCount(els[i]);
@@ -8501,7 +8572,7 @@ button.nu-btn { border: 0; font-family: inherit; cursor: pointer; min-height: 40
     }
 
     /* ---- 달력 팝업 ---- */
-    var ccell = t.closest('#sch-calendar .cal-cell[data-date]');
+    var ccell = t.closest('#sch-calendar .cal-cell[data-date], .kw-row[data-date]');
     if (ccell) { openCalDay(ccell.getAttribute('data-date')); }
     if (t.closest('#calm-close') || t.closest('[data-cal-close]')) { e.preventDefault(); closeCalDay(); return; }
     if (t === $('cal-day-modal')) { closeCalDay(); return; }
