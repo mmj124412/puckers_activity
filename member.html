@@ -849,8 +849,8 @@ button.cd:active { transform: scale(.96); }
     return String(t || '').replace(/기본기\s*off\s*\/?\s*on[\s-]*ice/ig, '기본기 수업').replace(/\s+/g, ' ').trim();
   }
   function allPublicGames() { return PGAMES ? (PGAMES.games || []).concat(PGAMES.internalGames || []) : []; }
-  function schedEventsOn(iso) { return ((SCHEDULE && SCHEDULE.events) || []).filter(function (e) { return e.date === iso; }); }
-  function schedDaysOn(iso) { return ((SCHEDULE && SCHEDULE.days) || []).filter(function (d) { return d.date === iso; }); }
+  function schedEventsOn(iso) { return ((SCHEDULE && SCHEDULE.allEvents) || []).filter(function (e) { return e.date === iso; }); }
+  function schedDaysOn(iso) { return ((SCHEDULE && SCHEDULE.allDays) || []).filter(function (d) { return d.date === iso; }); }
   function gamesOn(iso) { return allPublicGames().filter(function (g) { return g.date === iso; }); }
   function gameLabel(g) { return g.title || g.opp || g.kind || '경기'; }
   function memberAttDates(m, ym) {
@@ -1148,7 +1148,7 @@ button.cd:active { transform: scale(.96); }
     var sessSet = {}, attSet = {}, gameSet = {};
     (D.sessionDates[ym] || []).forEach(function (d) { sessSet[d] = 1; });
     datesOf(m, ym).forEach(function (d) { attSet[d] = 1; });
-    ((SCHEDULE && SCHEDULE.events) || []).forEach(function (e) { if (e.date && e.date.slice(0, 7) === ym) gameSet[e.date] = 1; });
+    ((SCHEDULE && SCHEDULE.allEvents) || []).forEach(function (e) { if (e.date && e.date.slice(0, 7) === ym) gameSet[e.date] = 1; });
     var h = '<div class="cal">';
     WD_MON.forEach(function (w, i) {
       h += '<div class="cal-w' + (i === 6 ? ' sun' : i === 5 ? ' sat' : '') + '">' + w + '</div>';
@@ -1219,8 +1219,8 @@ button.cd:active { transform: scale(.96); }
       '<div class="sched-summary-line"><span>총 ' + days.length + '일 훈련</span>' + (events.length ? '<span class="red">경기 ' + events.length + '일</span>' : '') + '</div>' +
       cal +
       '<div class="wdrows">' + wdRows + '</div>' +
-      (notes ? '<div class="sub-hd">12월 특이사항</div>' + notes : '') +
-      (evHtml ? '<div class="sub-hd">12월 이벤트</div>' + evHtml : '') +
+      (notes ? '<div class="sub-hd">' + mo + '월 특이사항</div>' + notes : '') +
+      (evHtml ? '<div class="sub-hd">' + mo + '월 경기·이벤트</div>' + evHtml : '') +
       '<div class="day-detail-slot" data-calslot="sched"></div>' +
     '</section>';
   }
@@ -2013,7 +2013,7 @@ button.cd:active { transform: scale(.96); }
     var detail;
     if (di.future) {
       var sd = null;
-      if (SCHEDULE && SCHEDULE.days) SCHEDULE.days.forEach(function (x) { if (x.date === STATE.calDate) sd = x; });
+      sd = schedDaysOn(STATE.calDate)[0] || schedEventsOn(STATE.calDate)[0] || null;
       detail = '<section class="card">' +
         '<div class="day-hd"><div class="day-title">' + shortDate(di.iso) + ' (' + dow(di.iso) + ')</div><span class="tag gold">예정</span></div>' +
         '<div class="note" style="margin:0">아직 열리지 않은 훈련일이에요.' + (sd ? (' <b>' + esc(sd.time) + ' · ' + esc(sd.place) + '</b>') : '') + '</div>' +
@@ -2544,15 +2544,39 @@ button.cd:active { transform: scale(.96); }
       return r.json();
     });
   }
+  /* 공개 달력과 같은 자료(schedule_months.json)로 이번 달 일정을 만든다.
+     schedule.json은 경기 메모와 특이사항을 더하거나, 새 자료를 못 읽었을 때 쓴다. */
+  function buildSchedule(old, months) {
+    old = old || { days: [], events: [] };
+    if (!months || !months.days) { old.allDays = old.days; old.allEvents = old.events || []; return old; }
+    var ym = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 7);
+    if (ym < months.from) ym = months.from;
+    if (ym > months.to) ym = months.to;
+    var days = [], events = [];
+    months.days.forEach(function (e) {
+      if (e.type === 'train' || e.type === 'basic') {
+        days.push({ date: e.date, weekday: dow(e.date), title: e.name, time: e.time, place: e.place });
+      } else if (e.type === 'inhouse' || e.type === 'event' || e.type === 'game') {
+        var known = (old.events || []).filter(function (x) { return x.date === e.date; })[0];
+        events.push(known || { date: e.date, gameId: e.gameId, kind: e.type === 'event' ? '이벤트 경기' : e.name,
+          title: e.name + (e.fmt ? ' (' + e.fmt + ')' : ''), opp: e.opp || '', time: e.time, place: e.place });
+      }
+    });
+    function inMonth(x) { return x.date && x.date.slice(0, 7) === ym; }
+    return { month: ym, title: '퍽커스 ' + (+ym.slice(5, 7)) + '월 일정', weekdays: old.weekdays,
+      days: days.filter(inMonth), events: events.filter(inMonth), specialNotes: (old.specialNotes || []).filter(inMonth),
+      allDays: days, allEvents: events };
+  }
   Promise.all([
     loadJson('data/puckers_data.json'),
     loadJson('data/admin_data.json'),
     loadJson('data/schedule.json'),
     loadJson('data/goals.json'),
     loadJson('data/member_auth.json'),
-    loadJson('data/public_games.json')
+    loadJson('data/public_games.json'),
+    loadJson('data/schedule_months.json').catch(function () { return null; })
   ]).then(function (res) {
-    D = res[0]; ADMIN = res[1]; SCHEDULE = res[2]; GOALS = res[3]; AUTH = res[4]; PGAMES = res[5];
+    D = res[0]; ADMIN = res[1]; SCHEDULE = buildSchedule(res[2], res[6]); GOALS = res[3]; AUTH = res[4]; PGAMES = res[5];
     BY_ID = {};
     D.members.forEach(function (m) { BY_ID[m.id] = m; });
     SORTED = D.members.slice().sort(function (a, b) { return a.name.localeCompare(b.name, 'ko'); });
