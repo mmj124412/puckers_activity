@@ -2582,10 +2582,19 @@ body[data-view="shop"] .cart-fab { display: inline-flex; }
 .ng-team img { object-fit: contain; }
 .ng-ini { display: inline-flex; align-items: center; justify-content: center; font-family: var(--cond2); font-size: 25px; font-weight: 800; color: #041E42; }
 .ng-team b { font-size: 16px; font-weight: 900; line-height: 1.2; color: #fff; }
-.ng-count { display: flex; gap: 6px; }
-.ng-count span { min-width: 56px; padding: 6px 6px 5px; background: #0B2A55; text-align: center; }
-.ng-count span b { display: block; font-family: var(--cond2); font-size: 28px; font-weight: 800; line-height: 1; color: #fff; font-variant-numeric: tabular-nums; }
-.ng-count small { font-size: 12px; font-weight: 700; color: #C9D2DF; }
+.ng-count { display: flex; gap: 8px; margin: 4px 0; }
+.fc-unit { width: 68px; text-align: center; }
+.ng-count small { display: block; margin-top: 5px; font-size: 12px; font-weight: 700; color: #C9D2DF; }
+.fc { --fh: 60px; position: relative; height: var(--fh); perspective: 260px; }
+.fc-top, .fc-bot { position: absolute; left: 0; right: 0; height: 50%; overflow: hidden; background: #fff; color: #041E42; backface-visibility: hidden; }
+.fc-top { top: 0; border-radius: 6px 6px 0 0; box-shadow: inset 0 -1px 0 #C6CEDA; transform-origin: bottom; }
+.fc-bot { bottom: 0; border-radius: 0 0 6px 6px; background: #F3F5F8; transform-origin: top; }
+.fc b { display: block; height: var(--fh); line-height: var(--fh); font-family: var(--cond2); font-size: 40px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.fc-bot b { margin-top: calc(var(--fh) / -2); }
+.fc-out { z-index: 2; animation: fc-out .28s ease-in forwards; }
+.fc-in { z-index: 2; transform: rotateX(90deg); animation: fc-in .28s .28s ease-out forwards; }
+@keyframes fc-out { to { transform: rotateX(-90deg); } }
+@keyframes fc-in { to { transform: rotateX(0deg); } }
 .ng-live { font-size: 18px; color: var(--gold); }
 .nu-one { gap: 4px; justify-content: center; }
 .nu-one-date { font-size: 15px; font-weight: 800; color: #fff; }
@@ -2756,7 +2765,7 @@ button.nu-btn { border: 0; font-family: inherit; cursor: pointer; min-height: 40
   .ng-team { flex-direction: column; text-align: center; flex: 1 1 0; gap: 5px; }
   .ng-team b { font-size: 14px; }
   .ng-vs { gap: 6px; }
-  .ng-count span { flex: 1 1 0; min-width: 0; }
+  .fc-unit { flex: 1 1 0; width: auto; }
   .ng-recent { grid-template-columns: 1fr; }
   #sch-calendar { margin-left: -16px; margin-right: -16px; border-left: 0; border-right: 0; }
   #sch-calendar .cal-cell { min-height: 92px; padding: 3px 2px; }
@@ -4874,21 +4883,55 @@ button.nu-btn { border: 0; font-family: inherit; cursor: pointer; min-height: 40
       '<i>VS</i>' +
       '<span class="ng-team"><span class="ng-ini" aria-hidden="true">' + esc(oppInitial(e.opp)) + '</span><b>' + esc(oppEn(e.opp)) + '</b></span></div>';
   }
-  function countHtml(e) {
-    return '<div class="ng-count" role="timer" data-cd="' + span(e)[0] + '" data-cd-end="' + span(e)[1] + '"></div>';
+  /* 카운트다운: 흰 판이 넘기는 달력처럼 넘어간다. 숫자가 바뀐 판만 움직인다. */
+  function cdParts(el) {
+    var s = Math.max(0, Math.floor((+el.getAttribute('data-cd') - Date.now()) / 1000));
+    return [String(Math.floor(s / 86400)), pad(Math.floor(s / 3600) % 24), pad(Math.floor(s / 60) % 60), pad(s % 60)];
   }
-  function cdText(el) {
-    var left = +el.getAttribute('data-cd') - Date.now();
-    if (left <= 0) return '<b class="ng-live">' + esc(T('지금 경기 중', 'Game on now', 'Матч идёт')) + '</b>';
-    var s = Math.floor(left / 1000);
-    var parts = [[Math.floor(s / 86400), T('일', 'days', 'дн')], [Math.floor(s / 3600) % 24, T('시간', 'hrs', 'ч')], [Math.floor(s / 60) % 60, T('분', 'min', 'мин')], [s % 60, T('초', 'sec', 'сек')]];
-    return parts.map(function (p, i) { return '<span><b>' + (i ? pad(p[0]) : p[0]) + '</b><small>' + esc(p[1]) + '</small></span>'; }).join('');
+  function countHtml(e) {
+    var units = [T('일', 'days', 'дн'), T('시간', 'hrs', 'ч'), T('분', 'min', 'мин'), T('초', 'sec', 'сек')];
+    return '<div class="ng-count" role="timer" data-cd="' + span(e)[0] + '" data-cd-end="' + span(e)[1] + '">' + units.map(function (u) {
+      return '<div class="fc-unit"><div class="fc"><span class="fc-top"><b></b></span><span class="fc-bot" aria-hidden="true"><b></b></span></div><small>' + esc(u) + '</small></div>';
+    }).join('') + '</div>';
+  }
+  function flap(cls, text) {
+    var f = document.createElement('span');
+    f.className = cls;
+    f.setAttribute('aria-hidden', 'true');
+    f.innerHTML = '<b>' + text + '</b>';
+    return f;
+  }
+  function setCard(card, text) {
+    var old = card.getAttribute('data-v');
+    if (old === text) return;
+    card.setAttribute('data-v', text);
+    var top = card.querySelector('.fc-top b'), bot = card.querySelector('.fc-bot b');
+    Array.prototype.forEach.call(card.querySelectorAll('.fc-flap'), function (f) { f.remove(); });
+    top.textContent = text;
+    bot.textContent = old === null ? text : old;
+    if (old === null) return;
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { bot.textContent = text; return; }
+    var down = flap('fc-bot fc-flap fc-in', text);
+    down.addEventListener('animationend', function () {
+      bot.textContent = text;
+      Array.prototype.forEach.call(card.querySelectorAll('.fc-flap'), function (f) { f.remove(); });
+    });
+    card.appendChild(flap('fc-top fc-flap fc-out', old));
+    card.appendChild(down);
+  }
+  function drawCount(el) {
+    if (+el.getAttribute('data-cd') <= Date.now()) {
+      if (!el.querySelector('.ng-live')) el.innerHTML = '<b class="ng-live">' + esc(T('지금 경기 중', 'Game on now', 'Матч идёт')) + '</b>';
+      return;
+    }
+    var v = cdParts(el), cards = el.querySelectorAll('.fc');
+    for (var i = 0; i < cards.length; i++) setCard(cards[i], v[i]);
   }
   function tick() {
     var els = document.querySelectorAll('[data-cd]'), over = false;
     for (var i = 0; i < els.length; i++) {
       if (+els[i].getAttribute('data-cd-end') <= Date.now()) over = true;
-      els[i].innerHTML = cdText(els[i]);
+      drawCount(els[i]);
     }
     if (over || S.day !== today()) { S.day = today(); renderAll(); }
   }
@@ -5137,7 +5180,7 @@ button.nu-btn { border: 0; font-family: inherit; cursor: pointer; min-height: 40
     renderBanner(); renderGlance(); renderCalendar(); renderNext();
     if ($('cal-day-modal') && !$('cal-day-modal').hidden && S.dayOpen) renderDay(S.dayOpen);
     var els = document.querySelectorAll('[data-cd]');
-    for (var i = 0; i < els.length; i++) els[i].innerHTML = cdText(els[i]);
+    for (var i = 0; i < els.length; i++) drawCount(els[i]);
   }
 
   /* ---------- 자료 읽기 ---------- */
