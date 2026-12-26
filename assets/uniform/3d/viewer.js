@@ -4,7 +4,7 @@
   var VS = '#version 300 es\nin vec3 p;in vec3 n;in vec2 uv;in vec2 ao;uniform mat4 mvp;uniform mat3 rot;uniform vec3 off;out vec3 vn;out vec2 vu;out vec2 va;out vec3 vp;void main(){vn=rot*n;vu=uv;va=ao;vp=rot*(p+off);gl_Position=mvp*vec4(p+off,1.);}';
   var FS = '#version 300 es\nprecision highp float;in vec3 vn;in vec2 vu;in vec2 va;in vec3 vp;uniform sampler2D tex;uniform vec2 cloth;uniform vec3 inside;uniform float eye;uniform float dark;out vec4 o;' +
     'vec3 L(vec3 c){return pow(c,vec3(2.2));}' +
-    'void main(){vec3 v=normalize(vec3(0.,0.,eye)-vp),n=normalize(vn);bool f=gl_FrontFacing||dot(n,v)>-.16;if(!f)n=-n;' +
+    'void main(){vec3 v=normalize(vec3(0.,0.,eye)-vp),n=normalize(vn);float dv=dot(n,v);bool f=gl_FrontFacing||dv>-.02-min(1.6*fwidth(dv),.2);if(!f)n=-n;' +
     /* 천의 짜임: 가까이 볼 때만 보이게 */
     'vec2 w=vu*cloth;vec2 fw=fwidth(w);float k=1.-smoothstep(.25,.7,max(fw.x,fw.y));float kn=0.;if(k>0.){vec2 g=vec2(w.x+.5*mod(floor(w.y),2.),w.y);vec2 q=fract(g)-.5;kn=k*(1.-smoothstep(.10,.34,length(q)));}' +
     '' +
@@ -22,7 +22,7 @@
     'r=r/(1.+max(max(r.r,max(r.g,r.b))-.86,0.)*.9);' +
     'o=vec4(pow(clamp(r,0.,1.),vec3(1./2.2)),1.);}';
   var here = (document.currentScript && document.currentScript.src || '').replace(/[^\/]*$/, '');
-  var VER = '?v=1';
+  var VER = '?v=2';
   function ok() {
     try { return !!(window.DecompressionStream && window.WebGL2RenderingContext && document.createElement('canvas').getContext('webgl2')); } catch (e) { return false; }
   }
@@ -61,7 +61,7 @@
   }
   var SHAPE = {
     jersey: { cloth: [520, 636], fit: [106, 90], off: [[0, 0, 0]] },
-    stocking: { cloth: [250, 300], fit: [62, 84], off: [[-15, 0, 0], [15, 0, 0]] }
+    stocking: { cloth: [250, 300], fit: [70, 98], off: [[-15, 0, 0], [15, 0, 0]] }
   };
   var ease = function (t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
   function mount(host, opt) {
