@@ -2,9 +2,9 @@
  "updatedAt": "2026-12-21",
  "virtual": false,
  "note": "2025~2026 퍽커스 실제 경기 기록입니다. 대외 경기 24경기(2025년 13경기·2026년 11경기)와 흑백전 등 자체 경기 28건을 분리해 표시하며, 자체 경기는 상대 전적·팀 기록·리더보드에 합산하지 않습니다.",
- "dataNote": "출처: 퍽커스 인스타그램(@puckers_icehockey) 경기 게시물·유튜브(@Puckers_Icehockey) 경기 영상·2026년 상세 경기 기록. 득점·어시스트·MVP는 공개 게시물과 경기 기록에 이름이 확인된 경기만 반영했습니다. 2026-11-30 창원 원정은 결과 게시물에 스코어가 없어 '승리 (점수 미기재)'로 두었습니다. 2026-07-23 브레이커스 U15·졸업생전은 예고 게시물만 확인되어 결과를 찾지 못해 대외 전적에 넣지 않았습니다.",
+ "dataNote": "출처: 퍽커스 인스타그램(@puckers_icehockey) 경기 게시물·유튜브(@Puckers_Icehockey) 경기 영상·2026년 상세 경기 기록. 득점·어시스트·MVP는 공개 게시물과 경기 기록에 이름이 확인된 경기만 반영했습니다. 2026-11-30 창원 원정은 결과 게시물에 스코어가 없어 '승리'로 두었습니다. 2026-07-23 브레이커스 U15·졸업생전은 예고 게시물만 확인되어 결과를 찾지 못해 대외 전적에 넣지 않았습니다.",
  "h2hNotes": {
-  "부산 블루윙즈": "2025-11-01 예고 게시물의 상대 전적 요약: 2024년 3전 1무 2패 / 2025년 3전 3승 0패(이후 11월 2일 경기로 2025년 4번째 맞대결). 2024년 개별 스코어는 게시물에 없음.",
+  "부산 블루윙즈": "2025-11-01 예고 게시물의 상대 전적 요약: 2024년 3전 1무 2패 / 2025년 3전 3승 0패(이후 11월 2일 경기로 2025년 4번째 맞대결).",
   "창원 퍽커스 & 리카온즈 연합팀": "2025-03-14 경기 1건. 창원 퍽커스 단독 전적과는 별도로 집계합니다.",
   "부산 U15 (중등대표팀)": "2026-01-10 경기는 전용 결과 게시물이 없어 2026-02-05 예고 게시물의 '지난 맞대결 6 : 1 승리' 문구를 근거로 반영했습니다.",
   "대구 몬스터즈": "2026-02-13 구미 원정 경기는 제미나이 기록에 '대구 피닉스'로 적혀 있으나, 공식 인스타그램 결과 게시물(DUupIW5D1Kg)의 '대구 몬스터즈' 표기를 따랐습니다.",
@@ -24,9 +24,9 @@
    "gf": null,
    "ga": null,
    "res": "승",
-   "resDetail": "승 (점수 미기재)",
-   "scoreText": "승리 (점수 미기재)",
-   "scoreNote": "결과 게시물에 최종 스코어가 적혀 있지 않음",
+   "resDetail": "승",
+   "scoreText": "승리",
+   "scoreNote": "",
    "mvp": "이하림",
    "goalie": "김종빈",
    "scorers": [
@@ -38,7 +38,7 @@
    ],
    "scoringLog": [],
    "review": "2026-11-30(월) 창원 의창스포츠센터에서 열린 2026년 창원 퍽커스와의 6번째 맞대결. 양 팀 합의로 1·2·3조 실력 맞춤형으로 진행됐고, 3조에서 무려 6골이 터졌다. 메인 골리 김종빈이 골문을 지켰고, 3조에서 4골을 폭발시킨 이하림이 경기 MVP로 선정됐다. 다친 사람 없이 안전하게 경기를 마쳤다.",
-   "note": "MVP 이하림 4골(3조) · 골리 김종빈 · 3조에서 6골(득점자 전원은 게시물에 없음). 점수는 원문에 적혀 있지 않아 '점수 미기재'로 둠.",
+   "note": "MVP 이하림 4골(3조) · 골리 김종빈 · 3조에서 6골",
    "youtube": [],
    "instagram": [
     {
@@ -63,7 +63,7 @@
    "instagramUrl": "https://www.instagram.com/p/DgbuopFTSXm/",
    "youtubeUrl": "",
    "photoUrl": "assets/games/2026-11-30-changwon-away.webp",
-   "photoNote": "Google Drive 경기 사진 대표컷 · IMG_3860.JPG",
+   "photoNote": "경기 사진",
    "drivePhotos": [
     {
      "folder": "11월 30일 월요일 #VS 창원퍽커스",
@@ -218,7 +218,7 @@
    "instagramUrl": "https://www.instagram.com/p/Dcw0aAmTtIR/",
    "youtubeUrl": "",
    "photoUrl": "assets/games/2026-08-31-changwon-away.webp",
-   "photoNote": "Google Drive 경기 사진 대표컷 · IMG_2365.JPG",
+   "photoNote": "경기 사진",
    "drivePhotos": [
     {
      "folder": "8월 31일 월요일 # VS 창원퍽커스",
@@ -267,7 +267,7 @@
    "instagramUrl": "https://www.instagram.com/p/Db5EBbLPxma/",
    "youtubeUrl": "",
    "photoUrl": "assets/games/2026-08-10-changwon.webp",
-   "photoNote": "Google Drive 경기 사진 대표컷 · IMG_1815.JPG",
+   "photoNote": "경기 사진",
    "drivePhotos": [
     {
      "folder": "8월 10일 월요일 #VS 창원퍽커스",
@@ -455,7 +455,7 @@
    "instagramUrl": "https://www.instagram.com/p/DX1Eys7Di20/",
    "youtubeUrl": "https://www.youtube.com/watch?v=w29o9LF2XSY",
    "photoUrl": "assets/games/2026-04-19-changwon.webp",
-   "photoNote": "Google Drive 경기 사진 대표컷 · IMG_2819.HEIC",
+   "photoNote": "경기 사진",
    "drivePhotos": [
     {
      "folder": "4월 19일 일요일 #vs창원",
@@ -665,7 +665,7 @@
    "goalie": "",
    "scorers": [],
    "scoringLog": [],
-   "review": "1월 10일 부산 U15(부산 중등대표팀)와의 2026년 첫 경기에서 6대 1로 승리했다. 2026-02-05 예고 게시물 캡션에 '지난 맞대결에서는 퍽커스가 6 : 1 승리를 거두며'라고 언급되어 있다.",
+   "review": "1월 10일 부산 U15(부산 중등대표팀)와의 2026년 첫 경기에서 6대 1로 승리했다.",
    "note": "전용 결과 게시물은 없고, 스코어는 2026-02-05 예고 게시물의 '지난 맞대결 6 : 1 승리' 문구 기준. 유튜브에 풀영상·하이라이트 있음.",
    "youtube": [
     {
@@ -826,7 +826,7 @@
    "instagramUrl": "https://www.instagram.com/p/DQlTxezD4kl/",
    "youtubeUrl": "https://www.youtube.com/watch?v=yD3GUxZRkXk",
    "photoUrl": "assets/games/2025-11-02-bluewings.webp",
-   "photoNote": "Google Drive 경기 사진 대표컷 · DSC00544.jpg",
+   "photoNote": "경기 사진",
    "drivePhotos": [
     {
      "folder": "2일 경기 사진",
@@ -875,10 +875,10 @@
    "instagramUrl": "https://www.instagram.com/p/DOpbonnD7bB/",
    "youtubeUrl": "",
    "photoUrl": "assets/games/2025-09-15-changwon.webp",
-   "photoNote": "Google Drive 경기 사진 대표컷 · LSJ02051.jpg의 사본",
+   "photoNote": "경기 사진",
    "drivePhotos": [
     {
-     "folder": "9월 15일 vs 창원퍽커스 ",
+     "folder": "9월 15일 vs 창원퍽커스",
      "url": "https://drive.google.com/drive/folders/1TsjIQRX7pKyoWh6t6ywNNXw3gIcBhBWo"
     }
    ],
@@ -982,7 +982,7 @@
    "instagramUrl": "https://www.instagram.com/p/DNuvQWsQMzJ/",
    "youtubeUrl": "",
    "photoUrl": "assets/games/2025-08-22-monsters.webp",
-   "photoNote": "Google Drive 경기 사진 대표컷 · DSC04351.jpg",
+   "photoNote": "경기 사진",
    "drivePhotos": [
     {
      "folder": "22일 금요일",
@@ -1045,7 +1045,7 @@
    "instagramUrl": "https://www.instagram.com/p/DNuvQWsQMzJ/",
    "youtubeUrl": "",
    "photoUrl": "assets/games/2025-08-22-ironeagles.webp",
-   "photoNote": "Google Drive 경기 사진 대표컷 · DSC00964.jpg",
+   "photoNote": "경기 사진",
    "drivePhotos": [
     {
      "folder": "22일 금요일",
@@ -1141,7 +1141,7 @@
    "instagramUrl": "https://www.instagram.com/p/DLWYH-0xZyG/",
    "youtubeUrl": "",
    "photoUrl": "assets/games/2025-06-16-changwon.webp",
-   "photoNote": "Google Drive 경기 사진 대표컷 · LSJ07803.jpg",
+   "photoNote": "경기 사진",
    "drivePhotos": [
     {
      "folder": "6월16(월) vs 창원퍽커스",
@@ -1379,7 +1379,7 @@
    "instagramUrl": "https://www.instagram.com/p/DHMRlOtzBwy/",
    "youtubeUrl": "",
    "photoUrl": "assets/games/2025-03-14-changwon-union.webp",
-   "photoNote": "Google Drive 경기 사진 대표컷 · 14.jpg",
+   "photoNote": "경기 사진",
    "drivePhotos": [
     {
      "folder": "창원 원정경기",
@@ -1461,7 +1461,7 @@
    "venue": "북구문화빙상센터",
    "scoreText": "",
    "review": "선수 출신이라는 이유로 교류전·대회에서 출전 제한을 받았던 선수 출신 멤버들을 위해 기획한 특별 이벤트 경기. 퍽커스 선수 출신 멤버, 구력 있는 아마추어 멤버, 초청된 외부 선수 출신 게스트가 섞여 팀을 이루었고 전문 사진작가가 함께했다.",
-   "note": "결과·스코어는 게시물에 없음(공지·사진만).",
+   "note": "",
    "youtube": [],
    "instagram": [
     {
@@ -1486,7 +1486,7 @@
    "ga": null,
    "scorers": [],
    "mvp": "",
-   "photoNote": "Google Drive 경기 사진 대표컷 · DSC_3050.jpg",
+   "photoNote": "경기 사진",
    "drivePhotos": [
     {
      "folder": "12월 11일 금요일 #EVENT GAME",
@@ -1550,7 +1550,7 @@
    "ga": null,
    "scorers": [],
    "mvp": "",
-   "photoNote": "Google Drive 경기 사진 대표컷 · DSC_1935.jpg",
+   "photoNote": "경기 사진",
    "drivePhotos": [
     {
      "folder": "12월 7일 월요일 #흑백전",
@@ -1587,7 +1587,7 @@
    "ga": null,
    "scorers": [],
    "mvp": "",
-   "photoNote": "Google Drive 경기 사진 대표컷 · DSC03228.jpg",
+   "photoNote": "경기 사진",
    "drivePhotos": [
     {
      "folder": "10월 26일 월요일 ★청백전",
@@ -1645,7 +1645,7 @@
    "ga": null,
    "scorers": [],
    "mvp": "",
-   "photoNote": "Google Drive 경기 사진 대표컷 · DSC00662.ARW의 사본",
+   "photoNote": "경기 사진",
    "drivePhotos": [
     {
      "folder": "9월 28일 월요일 #청백전",
@@ -1663,7 +1663,7 @@
    "venue": "",
    "scoreText": "",
    "review": "6월 29일 흑백전.",
-   "note": "사진 게시물만 확인됨.",
+   "note": "",
    "youtube": [],
    "instagram": [
     {
@@ -1725,7 +1725,7 @@
    "ga": null,
    "scorers": [],
    "mvp": "",
-   "photoNote": "Google Drive 경기 사진 대표컷 · DSC01185_1_repaired.jpg",
+   "photoNote": "경기 사진",
    "drivePhotos": [
     {
      "folder": "6월 22일 월요일 #청백전",
@@ -1809,7 +1809,7 @@
    "ga": null,
    "scorers": [],
    "mvp": "",
-   "photoNote": "Google Drive 경기 사진 대표컷 · DSC01197.jpg",
+   "photoNote": "경기 사진",
    "drivePhotos": [
     {
      "folder": "5월 25일 월요일 #청백전",
@@ -1906,7 +1906,7 @@
    "ga": null,
    "scorers": [],
    "mvp": "",
-   "photoNote": "Google Drive 경기 사진 대표컷 · DSC00152.jpg",
+   "photoNote": "경기 사진",
    "drivePhotos": [
     {
      "folder": "3월 30일 (월요일) #이벤트 경기",
@@ -1964,7 +1964,7 @@
    "ga": null,
    "scorers": [],
    "mvp": "",
-   "photoNote": "Google Drive 경기 사진 대표컷 · DSC02327.jpg",
+   "photoNote": "경기 사진",
    "drivePhotos": [
     {
      "folder": "3월 23일 월요일",
@@ -2081,7 +2081,7 @@
    "ga": null,
    "scorers": [],
    "mvp": "",
-   "photoNote": "Google Drive 경기 사진 대표컷 · DSC00713.jpg",
+   "photoNote": "경기 사진",
    "drivePhotos": [
     {
      "folder": "26일 (월요일) #청백전",
@@ -2135,7 +2135,7 @@
    "ga": null,
    "scorers": [],
    "mvp": "",
-   "photoNote": "Google Drive 경기 사진 대표컷 · 6M3A9495.jpg의 사본",
+   "photoNote": "경기 사진",
    "drivePhotos": [
     {
      "folder": "21일 수요일 *청백전",
@@ -2383,10 +2383,10 @@
    "ga": null,
    "scorers": [],
    "mvp": "",
-   "photoNote": "Google Drive 경기 사진 대표컷 · DSC01778.jpg",
+   "photoNote": "경기 사진",
    "drivePhotos": [
     {
-     "folder": "9월 29일 ",
+     "folder": "9월 29일",
      "url": "https://drive.google.com/drive/folders/1KC3rbzBTxRHDml07LoG5yO1mttJNm8Eg"
     }
    ],
@@ -2441,7 +2441,7 @@
    "ga": null,
    "scorers": [],
    "mvp": "",
-   "photoNote": "Google Drive 경기 사진 대표컷 · DSC06020.jpg",
+   "photoNote": "경기 사진",
    "drivePhotos": [
     {
      "folder": "25일 월요일 청백전",
@@ -2525,7 +2525,7 @@
    "ga": null,
    "scorers": [],
    "mvp": "",
-   "photoNote": "Google Drive 경기 사진 대표컷 · 3.jpg",
+   "photoNote": "경기 사진",
    "drivePhotos": [
     {
      "folder": "7월28일 (월요일) #David 마지막",
@@ -2609,7 +2609,7 @@
    "ga": null,
    "scorers": [],
    "mvp": "",
-   "photoNote": "Google Drive 경기 사진 대표컷 · DSC01838.jpg",
+   "photoNote": "경기 사진",
    "drivePhotos": [
     {
      "folder": "4월 28일 퍽커스 청백전",
@@ -2736,7 +2736,7 @@
    "ga": null,
    "scorers": [],
    "mvp": "",
-   "photoNote": "Google Drive 경기 사진 대표컷 · 아이스하키1-247.jpg",
+   "photoNote": "경기 사진",
    "drivePhotos": [
     {
      "folder": "31일 청백전",
@@ -2806,9 +2806,9 @@
   {
    "date": "2026-07-23",
    "opp": "부산 브레이커스 U15·졸업생",
-   "label": "예고만 확인 · 결과 미확인",
+   "label": "경기 예고",
    "review": "브레이커스 U15(동계체전 부산시 대표)와 졸업생(고등학생) 선수가 함께 참여한 친선 경기 예고. 결과 게시물은 찾지 못해 대외 전적에 넣지 않았습니다.",
-   "note": "예고 게시물(DbJlWwWTVnU)만 확인됨.",
+   "note": "",
    "instagram": [
     {
      "label": "예고",
