@@ -35,19 +35,19 @@
    "date": "2026-12-11",
    "category": "이벤트경기",
    "subcategory": "이벤트 경기",
-   "title": "12월 특별 이벤트 경기 — 선수 출신과 초청 게스트가 함께한 빙판",
-   "summary": "12월 11일(금) 북구문화빙상센터에서 선수 출신 멤버와 초청 게스트가 함께한 특별 이벤트 경기가 열렸다. 결과·스코어는 게시물에 없고, 현장 사진 200장이 드라이브에 공개됐다.",
+   "title": "12월 특별 이벤트 경기 · 선수 출신과 초청 게스트",
+   "summary": "12월 11일(금) 북구문화빙상센터에서 선수 출신 멤버와 초청 게스트가 함께한 특별 이벤트 경기가 열렸다. 현장 사진 200장이 드라이브에 공개됐다.",
    "body": [
     "12월 11일(금) 북구문화빙상센터에서 퍽커스 특별 이벤트 경기가 열렸다. 선수 출신이라는 이유로 교류전·대회에서 출전 제한을 받았던 선수 출신 멤버들을 위해 기획한 경기다(12월 팀 일정에도 같은 날 “이벤트 경기 · 북구 아이스링크 22:00~24:00”으로 표기됐다).",
     "퍽커스 선수 출신 멤버, 구력 있는 아마추어 멤버, 초청된 외부 선수 출신 게스트가 섞여 팀을 이루었고 전문 사진작가가 함께했다.",
-    "결과·스코어는 인스타그램 공지·사진 게시물에 적혀 있지 않다. 현장 사진 20장은 인스타그램에(12월 14일), 200장은 구글 드라이브에 공개되어 있다."
+    "현장 사진 20장은 인스타그램에(12월 14일), 200장은 구글 드라이브에 공개되어 있다."
    ],
    "image": "assets/games/2026-12-11-event.webp",
    "gallery": [
     {
      "kind": "repo-asset",
      "src": "assets/games/2026-12-11-event.webp",
-     "alt": "Google Drive 경기 사진 대표컷 · DSC_3050.jpg"
+     "alt": "경기 사진"
     },
     {
      "kind": "repo-asset",
@@ -115,7 +115,7 @@
     "repo": {
      "publicGames": "data/public_games.json#2026-12-11-event",
      "photo": "assets/games/2026-12-11-event.webp",
-     "photoNote": "Google Drive 경기 사진 대표컷 · DSC_3050.jpg"
+     "photoNote": "경기 사진"
     }
    },
    "sourceUrl": "https://www.instagram.com/p/Dg8p2kfE8sZ/",
@@ -145,7 +145,7 @@
      }
     ],
     "drivePhotoCount": 200,
-    "photoNote": "Google Drive 경기 사진 대표컷 · DSC_3050.jpg",
+    "photoNote": "경기 사진",
     "needsConsentCheck": false
    },
    "facts": {
@@ -165,11 +165,11 @@
    "date": "2026-12-07",
    "category": "이벤트경기",
    "subcategory": "흑백전",
-   "title": "12월 흑백전 — 화이트와 블랙, 북구에서 한 판",
+   "title": "12월 흑백전 · 화이트 vs 블랙",
    "summary": "12월 7일(월) 밤 10시 북구문화빙상센터에서 자체 흑백전이 열렸다. 하이라이트(6:31)와 풀영상(58:31)이 유튜브에, 사진 20장이 인스타그램에, 135장이 드라이브에 공개됐다.",
    "body": [
     "12월 7일(월) 밤 10시 북구실내빙상장에서 퍽커스 자체 흑백전이 열렸다. 화이트 vs 블랙 경기다.",
-    "유튜브에는 12월 13일 하이라이트(6분 31초)와 풀영상(58분 31초)이 올라왔다. 스코어는 공개 게시물에 적혀 있지 않다.",
+    "유튜브에는 12월 13일 하이라이트(6분 31초)와 풀영상(58분 31초)이 올라왔다.",
     "인스타그램에는 현장 릴스(12월 9일)와 경기 사진 20장(12월 8일)이, 구글 드라이브에는 경기 사진 135장이 있다."
    ],
    "image": "assets/games/2026-12-07-bw.webp",
@@ -177,7 +177,7 @@
     {
      "kind": "repo-asset",
      "src": "assets/games/2026-12-07-bw.webp",
-     "alt": "Google Drive 경기 사진 대표컷 · DSC_1935.jpg"
+     "alt": "경기 사진"
     },
     {
      "kind": "repo-asset",
@@ -299,7 +299,7 @@
     "repo": {
      "publicGames": "data/public_games.json#2026-12-07-bw",
      "photo": "assets/games/2026-12-07-bw.webp",
-     "photoNote": "Google Drive 경기 사진 대표컷 · DSC_1935.jpg"
+     "photoNote": "경기 사진"
     }
    },
    "sourceUrl": "https://www.instagram.com/p/Dgtvi3NztM7/",
@@ -329,7 +329,7 @@
      }
     ],
     "drivePhotoCount": 135,
-    "photoNote": "Google Drive 경기 사진 대표컷 · DSC_1935.jpg",
+    "photoNote": "경기 사진",
     "needsConsentCheck": false
    },
    "facts": {
@@ -349,19 +349,19 @@
    "date": "2026-11-30",
    "category": "친선경기",
    "subcategory": "원정",
-   "title": "창원 원정 6번째 맞대결 — 이하림 3조 4골·김종빈 골리, 팀 승리",
-   "summary": "11월 30일(월) 창원 의창스포츠센터에서 열린 창원 퍽커스와의 6번째 맞대결에서 퍽커스가 승리했다. 3조에서 4골을 넣은 이하림이 MVP, 골리는 김종빈. 최종 스코어는 게시물에 적혀 있지 않다.",
+   "title": "창원 퍽커스전 승리 · MVP 이하림 4골",
+   "summary": "11월 30일(월) 창원 의창스포츠센터에서 열린 창원 퍽커스와의 6번째 맞대결에서 퍽커스가 승리했다. 3조에서 4골을 넣은 이하림이 MVP, 골리는 김종빈.",
    "body": [
     "11월 30일(월) 창원 의창스포츠센터에서 열린 2026년 창원 퍽커스와의 6번째 맞대결에서 퍽커스가 승리를 거뒀다.",
     "경기는 양 팀 합의로 1·2·3조 실력 맞춤형으로 진행됐고, 3조에서 무려 6골이 터졌다. 3조에서 4골을 넣은 이하림이 경기 MVP로 선정됐고, 주전 골리 김종빈이 골문을 지켰다.",
-    "다친 사람 없이 안전하게 경기를 마쳤다. 결과 게시물에 최종 스코어는 적혀 있지 않아 “승리(점수 미기재)”로 표기한다. 경기 사진 171장은 구글 드라이브에, 14장은 인스타그램에 공개됐다."
+    "다친 사람 없이 안전하게 경기를 마쳤다. 경기 사진 171장은 구글 드라이브에, 14장은 인스타그램에 공개됐다."
    ],
    "image": "assets/games/2026-11-30-changwon-away.webp",
    "gallery": [
     {
      "kind": "repo-asset",
      "src": "assets/games/2026-11-30-changwon-away.webp",
-     "alt": "Google Drive 경기 사진 대표컷 · IMG_3860.JPG"
+     "alt": "경기 사진"
     },
     {
      "kind": "repo-asset",
@@ -430,7 +430,7 @@
     "repo": {
      "publicGames": "data/public_games.json#2026-11-30-changwon-away",
      "photo": "assets/games/2026-11-30-changwon-away.webp",
-     "photoNote": "Google Drive 경기 사진 대표컷 · IMG_3860.JPG"
+     "photoNote": "경기 사진"
     }
    },
    "sourceUrl": "https://www.instagram.com/p/DgbuopFTSXm/",
@@ -444,9 +444,9 @@
     "format": null,
     "date": "2026-11-30",
     "res": "승",
-    "resDetail": "승 (점수 미기재)",
-    "scoreText": "승리 (점수 미기재)",
-    "scoreNote": "결과 게시물에 최종 스코어가 적혀 있지 않음",
+    "resDetail": "승",
+    "scoreText": "승리",
+    "scoreNote": "",
     "gf": null,
     "ga": null,
     "mvp": "이하림",
@@ -466,7 +466,7 @@
      }
     ],
     "drivePhotoCount": 171,
-    "photoNote": "Google Drive 경기 사진 대표컷 · IMG_3860.JPG",
+    "photoNote": "경기 사진",
     "needsConsentCheck": false
    },
    "facts": {
@@ -476,7 +476,6 @@
     "notes": [
      "MVP 이하림 4골(3조) · 골리 김종빈",
      "3조에서 6골",
-     "최종 스코어 미기재",
      "드라이브 171장 · 인스타그램 14장 + 결과 1장"
     ]
    }
@@ -543,7 +542,7 @@
    "date": "2026-11-02",
    "category": "친선경기",
    "subcategory": "홈",
-   "title": "창원 퍽커스와 5번째 맞대결 — 3-3 후 슛아웃 승, 황재정 생애 첫 승",
+   "title": "창원 퍽커스전 4 : 3 슛아웃 승리 · 황재정 생애 첫 승",
    "summary": "11월 2일(월) 북구문화빙상센터에서 열린 창원 퍽커스와의 5번째 맞대결에서 퍽커스가 정규 시간 3-3 무승부 후 슛아웃 끝에 4-3으로 이겼다. 이세민이 슛아웃 득점, 골리 황재정이 슛을 모두 막으며 생애 첫 승을 거뒀다.",
    "body": [
     "11월 2일(월) 밤 10시 북구실내빙상장에서 2026년 창원 퍽커스와의 다섯 번째 친선 경기가 열렸다. 정규 시간 3대 3 무승부 끝에 슛아웃에서 4대 3으로 퍽커스가 이겼다.",
@@ -749,7 +748,7 @@
    "date": "2026-10-26",
    "category": "이벤트경기",
    "subcategory": "흑백전",
-   "title": "10월 정기 흑백전 — 정식 팀원들만의 자체 경기",
+   "title": "10월 정기 흑백전",
    "summary": "10월 26일(월) 10월 정기 흑백전이 열렸다. 정식 팀원만 참여한 자체 경기로, 경기 사진 13장이 인스타그램에 246장이 드라이브에 공개됐다.",
    "body": [
     "10월 26일(월) 10월 정기 흑백전이 열렸다. 정식 팀원만 참여하는 자체 경기다.",
@@ -760,7 +759,7 @@
     {
      "kind": "repo-asset",
      "src": "assets/games/2026-10-26-bw.webp",
-     "alt": "Google Drive 경기 사진 대표컷 · DSC03228.jpg"
+     "alt": "경기 사진"
     },
     {
      "kind": "drive-folder",
@@ -797,7 +796,7 @@
     "repo": {
      "publicGames": "data/public_games.json#2026-10-26-bw",
      "photo": "assets/games/2026-10-26-bw.webp",
-     "photoNote": "Google Drive 경기 사진 대표컷 · DSC03228.jpg"
+     "photoNote": "경기 사진"
     }
    },
    "sourceUrl": "https://www.instagram.com/p/DfJTYWVEzzl/",
@@ -827,7 +826,7 @@
      }
     ],
     "drivePhotoCount": 246,
-    "photoNote": "Google Drive 경기 사진 대표컷 · DSC03228.jpg",
+    "photoNote": "경기 사진",
     "needsConsentCheck": false
    },
    "facts": {
@@ -836,7 +835,6 @@
     "teamSupport": null,
     "notes": [
      "정식 팀원만 참여",
-     "스코어 미기재",
      "인스타그램 13장 · 드라이브 246장",
      "유튜브 영상 없음"
     ]
@@ -847,7 +845,7 @@
    "date": "2026-09-28",
    "category": "이벤트경기",
    "subcategory": "청백전",
-   "title": "9월 청백전 — 5on5로 북구에서",
+   "title": "9월 청백전 · 5대5",
    "summary": "9월 28일(월) 북구에서 5on5 청백전이 열렸다. 하이라이트(5:50)와 풀영상(1:01:21)이 유튜브에, 경기 사진 9장이 인스타그램에 공개됐다.",
    "body": [
     "9월 28일(월) 북구실내빙상장에서 5 on 5 청백전이 열렸다. 9월 일정표에는 22:00~24:00으로 잡혀 있었다.",
@@ -858,7 +856,7 @@
     {
      "kind": "repo-asset",
      "src": "assets/games/2026-09-28-cb.webp",
-     "alt": "Google Drive 경기 사진 대표컷 · DSC00662.ARW의 사본"
+     "alt": "경기 사진"
     },
     {
      "kind": "drive-folder",
@@ -955,7 +953,7 @@
     "repo": {
      "publicGames": "data/public_games.json#2026-09-28-cb",
      "photo": "assets/games/2026-09-28-cb.webp",
-     "photoNote": "Google Drive 경기 사진 대표컷 · DSC00662.ARW의 사본"
+     "photoNote": "경기 사진"
     }
    },
    "sourceUrl": "https://www.instagram.com/p/DeSxoUuk2zd/",
@@ -985,7 +983,7 @@
      }
     ],
     "drivePhotoCount": 1,
-    "photoNote": "Google Drive 경기 사진 대표컷 · DSC00662.ARW의 사본",
+    "photoNote": "경기 사진",
     "needsConsentCheck": false
    },
    "facts": {
@@ -995,8 +993,7 @@
     "teamSupport": null,
     "notes": [
      "유튜브 하이라이트 5:50 / 풀영상 1:01:21",
-     "인스타그램 사진 9장",
-     "스코어 미기재"
+     "인스타그램 사진 9장"
     ]
    }
   },
@@ -1006,11 +1003,10 @@
    "category": "회식",
    "subcategory": "정기 회식",
    "title": "9월 정기 회식 — 빙판 대신 한 상에 모인 날 (9/9)",
-   "summary": "9월 9일(수)은 정규 훈련 대신 팀 회식이 잡힌 날이었다. 인스타그램 “9월 일정 안내”(9월 3일 게시)에 “9/9 (수) | 회식 ★* 총무님 공지 예정”으로 공지됐고, 팀 일정표에도 같은 날짜에 “회식”으로 적혀 있다. 장소·참석 인원은 공개 자료에서 확인되지 않는다.",
+   "summary": "9월 9일(수)은 정규 훈련 대신 팀 회식이 잡힌 날이었다. 인스타그램 “9월 일정 안내”(9월 3일 게시)에 “9/9 (수) | 회식 ★* 총무님 공지 예정”으로 공지됐고, 팀 일정표에도 같은 날짜에 “회식”으로 적혀 있다.",
    "body": [
     "2026년 9월 9일(수)은 정규 훈련 대신 팀 회식이 잡힌 날이었다. 퍽커스 인스타그램이 9월 3일 올린 “9월 일정 안내” 게시물에는 “9/9 (수) | 회식 ★* 총무님 공지 예정”이라고 적혀 있다.",
-    "같은 달 일정에는 9월 13일·16일 3 on 3 청백전, 9월 28일 5 on 5 청백전이 함께 안내됐다.",
-    "회식 장소, 참석 인원, 팀 지원 여부는 공개된 게시물과 자료에서 확인되지 않는다. 확인되지 않은 내용은 기사에 적지 않았다."
+    "같은 달 일정에는 9월 13일·16일 3 on 3 청백전, 9월 28일 5 on 5 청백전이 함께 안내됐다."
    ],
    "image": null,
    "gallery": [
@@ -1045,8 +1041,7 @@
     "attendance": null,
     "teamSupport": null,
     "notes": [
-     "인스타그램 9월 일정 안내(2026-09-03)에 “9/9 (수) 회식 ★* 총무님 공지 예정”",
-     "장소·인원·팀 지원 여부 미확인"
+     "인스타그램 9월 일정 안내(2026-09-03)에 “9/9 (수) 회식 ★* 총무님 공지 예정”"
     ],
     "announcedBy": "인스타그램 @puckers_icehockey"
    }
@@ -1056,7 +1051,7 @@
    "date": "2026-08-31",
    "category": "친선경기",
    "subcategory": "원정",
-   "title": "창원 원정 — 신입들의 데뷔전, 8-11로 패",
+   "title": "창원 퍽커스전 8 : 11 패배 · 신입들의 데뷔전",
    "summary": "8월 31일(월) 창원으로 떠난 원정 경기에서 퍽커스가 8대 11로 패했다. 골리를 시작한 지 한 달 된 황재정이 첫 데뷔전을 치렀고, 몇몇 필드 플레이어도 생애 첫 경기를 마쳤다.",
    "body": [
     "8월 31일 창원 퍽커스 홈으로 떠난 원정 경기에서 퍽커스가 8대 11로 패했다.",
@@ -1068,7 +1063,7 @@
     {
      "kind": "repo-asset",
      "src": "assets/games/2026-08-31-changwon-away.webp",
-     "alt": "Google Drive 경기 사진 대표컷 · IMG_2365.JPG"
+     "alt": "경기 사진"
     },
     {
      "kind": "drive-folder",
@@ -1131,7 +1126,7 @@
     "repo": {
      "publicGames": "data/public_games.json#2026-08-31-changwon-away",
      "photo": "assets/games/2026-08-31-changwon-away.webp",
-     "photoNote": "Google Drive 경기 사진 대표컷 · IMG_2365.JPG"
+     "photoNote": "경기 사진"
     }
    },
    "sourceUrl": "https://www.instagram.com/p/Dcw0aAmTtIR/",
@@ -1161,7 +1156,7 @@
      }
     ],
     "drivePhotoCount": 3,
-    "photoNote": "Google Drive 경기 사진 대표컷 · IMG_2365.JPG",
+    "photoNote": "경기 사진",
     "needsConsentCheck": false
    },
    "facts": {
@@ -1180,7 +1175,7 @@
    "date": "2026-08-10",
    "category": "친선경기",
    "subcategory": "홈",
-   "title": "창원 퍽커스전 10-2 대승 — 김종빈 MVP",
+   "title": "창원 퍽커스전 10 : 2 승리 · MVP 김종빈",
    "summary": "8월 10일(월) 북구문화빙상센터에서 열린 창원 퍽커스와의 친선 경기에서 퍽커스가 10대 2로 이겼다. 김종빈이 경기 MVP로 기록됐다.",
    "body": [
     "8월 10일(월) 북구실내빙상장에서 열린 창원 퍽커스와의 친선 경기에서 퍽커스가 10대 2로 크게 이겼다.",
@@ -1192,7 +1187,7 @@
     {
      "kind": "repo-asset",
      "src": "assets/games/2026-08-10-changwon.webp",
-     "alt": "Google Drive 경기 사진 대표컷 · IMG_1815.JPG"
+     "alt": "경기 사진"
     },
     {
      "kind": "drive-folder",
@@ -1242,7 +1237,7 @@
     "repo": {
      "publicGames": "data/public_games.json#2026-08-10-changwon",
      "photo": "assets/games/2026-08-10-changwon.webp",
-     "photoNote": "Google Drive 경기 사진 대표컷 · IMG_1815.JPG"
+     "photoNote": "경기 사진"
     }
    },
    "sourceUrl": "https://www.instagram.com/p/Db5EBbLPxma/",
@@ -1272,7 +1267,7 @@
      }
     ],
     "drivePhotoCount": 6,
-    "photoNote": "Google Drive 경기 사진 대표컷 · IMG_1815.JPG",
+    "photoNote": "경기 사진",
     "needsConsentCheck": false
    },
    "facts": {
@@ -1290,12 +1285,12 @@
    "date": "2026-07-24",
    "category": "친선경기",
    "subcategory": "교류전 (4on4)",
-   "title": "부산 브레이커스와 4on4 교류전 — 11-4 승리, 김종빈 세이브 퍼레이드",
+   "title": "부산 브레이커스전 11 : 4 승리 · MVP 김종빈",
    "summary": "7월 24일(금) 밤 동래아이스링크에서 부산 브레이커스와 4on4 교류전을 치러 11대 4로 승리했다. 구력 1년 차부터 선수 출신까지 12명이 뛰었고, 골리 김종빈이 MVP를 받았다.",
    "body": [
     "7월 24일(금) 밤 동래아이스링크에서 부산 브레이커스와 4on4 교류전을 치러 11대 4로 승리했다.",
     "구력 1년 차 멤버부터 선수 출신 멤버까지 12명이 똘똘 뭉쳐 팀워크를 보여줬다. 골리 입문 1년 차인 김종빈이 상대의 많은 슈팅을 막아내며 세이브 퍼레이드를 펼쳐 MVP에 선정됐다.",
-    "인스타그램에는 결과 게시물(7월 25일)과 승리 후 릴스(8월 8일)가 있다. 유튜브 영상은 공개 목록에서 확인되지 않는다."
+    "인스타그램에는 결과 게시물(7월 25일)과 승리 후 릴스(8월 8일)가 있다."
    ],
    "image": null,
    "gallery": [
@@ -1382,12 +1377,11 @@
    "id": "2026-07-23-breakers-u15-pending",
    "date": "2026-07-23",
    "category": "공지성소식",
-   "subcategory": "결과 미확인",
-   "title": "부산 브레이커스 U15·졸업생전 — 예고만 확인, 결과 미확인",
-   "summary": "7월 23일 브레이커스 U15(동계체전 부산시 대표)와 졸업생 선수가 함께하는 친선 경기 예고 게시물만 확인됐다. 결과 게시물은 찾지 못해 대외 전적에 넣지 않았다.",
+   "subcategory": "예고",
+   "title": "부산 브레이커스 U15·졸업생과 친선 경기 예고",
+   "summary": "7월 23일 브레이커스 U15(동계체전 부산시 대표)와 졸업생 선수가 함께하는 친선 경기를 예고했다.",
    "body": [
-    "2026년 7월 23일 부산 브레이커스 U15(동계체전 부산시 대표)와 졸업생(고등학생) 선수가 함께 참여하는 친선 경기 예고 게시물이 올라왔다.",
-    "결과 게시물은 확인되지 않아 대외 전적에 넣지 않았다. 상대가 중·고등부 선수인 만큼 얼굴 사진은 대표 이미지로 쓰지 않는다."
+    "2026년 7월 23일 부산 브레이커스 U15(동계체전 부산시 대표)와 졸업생(고등학생) 선수가 함께 참여하는 친선 경기 예고 게시물이 올라왔다."
    ],
    "image": null,
    "gallery": [
@@ -1429,9 +1423,7 @@
     "venue": null,
     "attendance": null,
     "teamSupport": null,
-    "notes": [
-     "예고 게시물(DbJlWwWTVnU)만 확인됨."
-    ]
+    "notes": []
    }
   },
   {
@@ -1439,12 +1431,12 @@
    "date": "2026-07-20",
    "category": "친선경기",
    "subcategory": "홈",
-   "title": "창원 퍽커스전 5-4 슛아웃 승 — 강동훈 2골·장우혁 MVP",
+   "title": "창원 퍽커스전 5 : 4 슛아웃 승리 · MVP 장우혁",
    "summary": "7월 20일(월) 밤 북구문화빙상센터에서 열린 창원 퍽커스와의 친선 경기에서 정규 시간 4대 4 무승부 후 슛아웃 끝에 5대 4로 이겼다. 강동훈이 2골과 슛아웃 결승골을 넣었고 장우혁이 MVP를 받았다.",
    "body": [
     "7월 20일(월) 밤 북구실내빙상장에서 열린 창원 퍽커스와의 친선 경기에서 퍽커스가 정규 시간 4대 4 무승부 후 슛아웃 승리를 거뒀다.",
     "1피리어드 창원에 2골을 먼저 내줬지만 2피리어드 김형기·박정빈의 골로 균형을 맞췄다. 3피리어드 강동훈·장우혁의 골로 4대 3으로 앞서던 중 종료 1분 전 동점골을 허용해 슛아웃으로 이어졌고, 슛아웃 1번 주자 강동훈이 침착하게 골을 성공시켰다.",
-    "골리 이름은 게시물 캡션에 적혀 있지 않다. 인스타그램에는 예고(7월 20일)와 결과 게시물(7월 23일)이 있다."
+    "인스타그램에는 예고(7월 20일)와 결과 게시물(7월 23일)이 있다."
    ],
    "image": null,
    "gallery": [
@@ -1547,8 +1539,7 @@
     "notes": [
      "정규 시간 4:4 후 슛아웃 승",
      "득점: 김형기·박정빈·장우혁 각 1골, 강동훈 2골",
-     "MVP 장우혁",
-     "골리 이름 미기재"
+     "MVP 장우혁"
     ]
    }
   },
@@ -1557,8 +1548,8 @@
    "date": "2026-06-29",
    "category": "이벤트경기",
    "subcategory": "흑백전",
-   "title": "6월 29일 북구 흑백전 — 사진 게시물만 확인",
-   "summary": "6월 29일 북구 흑백전이 있었다. 인스타그램에 경기 사진 7장이 게시됐고, 유튜브 영상은 확인 목록에 없다.",
+   "title": "6월 29일 북구 흑백전",
+   "summary": "6월 29일 북구 흑백전이 있었다. 인스타그램에 경기 사진 7장이 공개됐다.",
    "body": [
     "6월 29일 북구 흑백전이 열렸다.",
     "인스타그램에 7월 19일 경기 사진 7장이 게시됐다. 스코어와 유튜브 영상은 확인된 자료에 없다."
@@ -1622,10 +1613,7 @@
     "venue": null,
     "attendance": null,
     "teamSupport": null,
-    "notes": [
-     "사진 게시물만 확인",
-     "스코어 미기재"
-    ]
+    "notes": []
    }
   },
   {
@@ -1637,15 +1625,14 @@
    "summary": "6월 22일 북구 흑백전의 하이라이트(5:18)와 풀영상(57:37)이 유튜브에 올라왔다. 경기 사진 112장은 구글 드라이브에 있다.",
    "body": [
     "6월 22일 북구 흑백전이 열렸다.",
-    "유튜브에는 6월 29일 하이라이트(5분 18초)와 풀영상(57분 37초)이 올라왔고, 구글 드라이브에는 경기 사진 112장이 있다.",
-    "스코어는 공개 게시물에 적혀 있지 않다."
+    "유튜브에는 6월 29일 하이라이트(5분 18초)와 풀영상(57분 37초)이 올라왔고, 구글 드라이브에는 경기 사진 112장이 있다."
    ],
    "image": "assets/games/2026-06-22-bw.webp",
    "gallery": [
     {
      "kind": "repo-asset",
      "src": "assets/games/2026-06-22-bw.webp",
-     "alt": "Google Drive 경기 사진 대표컷 · DSC01185_1_repaired.jpg"
+     "alt": "경기 사진"
     },
     {
      "kind": "drive-folder",
@@ -1728,7 +1715,7 @@
     "repo": {
      "publicGames": "data/public_games.json#2026-06-22-bw",
      "photo": "assets/games/2026-06-22-bw.webp",
-     "photoNote": "Google Drive 경기 사진 대표컷 · DSC01185_1_repaired.jpg"
+     "photoNote": "경기 사진"
     }
    },
    "sourceUrl": "https://www.youtube.com/watch?v=L2ToAP5iF8k",
@@ -1758,7 +1745,7 @@
      }
     ],
     "drivePhotoCount": 112,
-    "photoNote": "Google Drive 경기 사진 대표컷 · DSC01185_1_repaired.jpg",
+    "photoNote": "경기 사진",
     "needsConsentCheck": false
    },
    "facts": {
@@ -1778,10 +1765,10 @@
    "category": "이벤트경기",
    "subcategory": "청백전",
    "title": "6월 3일 동래 청백전 — 풀영상 공개",
-   "summary": "6월 3일 청백전 풀영상(1:20:50)이 유튜브에 올라왔다. 인스타그램 게시물과 스코어는 확인되지 않는다.",
+   "summary": "6월 3일 청백전 풀영상(1:20:50)이 유튜브에 올라왔다.",
    "body": [
     "6월 3일 동래 흑백전이 열렸다.",
-    "유튜브에는 6월 9일 “2026. 6. 3 청백전 풀영상”(1시간 20분 50초)이 올라왔다. 스코어는 확인되지 않았다."
+    "유튜브에는 6월 9일 “2026. 6. 3 청백전 풀영상”(1시간 20분 50초)이 올라왔다."
    ],
    "image": null,
    "gallery": [
@@ -1880,7 +1867,7 @@
     {
      "kind": "repo-asset",
      "src": "assets/games/2026-05-25-bw.webp",
-     "alt": "Google Drive 경기 사진 대표컷 · DSC01197.jpg"
+     "alt": "경기 사진"
     },
     {
      "kind": "drive-folder",
@@ -1963,7 +1950,7 @@
     "repo": {
      "publicGames": "data/public_games.json#2026-05-25-bw",
      "photo": "assets/games/2026-05-25-bw.webp",
-     "photoNote": "Google Drive 경기 사진 대표컷 · DSC01197.jpg"
+     "photoNote": "경기 사진"
     }
    },
    "sourceUrl": "https://www.youtube.com/watch?v=oshEz59JVeQ",
@@ -1993,7 +1980,7 @@
      }
     ],
     "drivePhotoCount": 186,
-    "photoNote": "Google Drive 경기 사진 대표컷 · DSC01197.jpg",
+    "photoNote": "경기 사진",
     "needsConsentCheck": false
    },
    "facts": {
@@ -2011,7 +1998,7 @@
    "date": "2026-04-19",
    "category": "친선경기",
    "subcategory": "홈 · 3on3",
-   "title": "창원 퍽커스와 3on3 친선전 — 4-4 무승부, 강동훈 멀티골",
+   "title": "창원 퍽커스전 4 : 4 무승부 · MVP 강동훈 2골",
    "summary": "4월 19일 동래아이스링크에서 창원 퍽커스와 3on3 친선 경기를 치러 4대 4 무승부를 기록했다. 강동훈이 2골을 넣어 MVP, 골리 김종빈이 선방을 보여줬다.",
    "body": [
     "4월 19일 동래아이스링크에서 창원 퍽커스와 3on3 친선 경기를 치렀다. 결과는 4대 4 무승부다.",
@@ -2023,7 +2010,7 @@
     {
      "kind": "repo-asset",
      "src": "assets/games/2026-04-19-changwon.webp",
-     "alt": "Google Drive 경기 사진 대표컷 · IMG_2819.HEIC"
+     "alt": "경기 사진"
     },
     {
      "kind": "drive-folder",
@@ -2104,7 +2091,7 @@
     "repo": {
      "publicGames": "data/public_games.json#2026-04-19-changwon",
      "photo": "assets/games/2026-04-19-changwon.webp",
-     "photoNote": "Google Drive 경기 사진 대표컷 · IMG_2819.HEIC"
+     "photoNote": "경기 사진"
     }
    },
    "sourceUrl": "https://www.instagram.com/p/DX1Eys7Di20/",
@@ -2154,7 +2141,7 @@
      }
     ],
     "drivePhotoCount": 18,
-    "photoNote": "Google Drive 경기 사진 대표컷 · IMG_2819.HEIC",
+    "photoNote": "경기 사진",
     "needsConsentCheck": false
    },
    "facts": {
@@ -2180,7 +2167,7 @@
    "summary": "4월 15일 동래 흑백전 풀영상(1:45:16)이 유튜브에 올라왔다.",
    "body": [
     "4월 15일 동래 흑백전이 열렸다.",
-    "유튜브에는 4월 18일 “2026년 4월 15일 흑백전 풀영상”(1시간 45분 16초)이 올라왔다. 스코어와 인스타그램 게시물은 확인되지 않는다."
+    "유튜브에는 4월 18일 “2026년 4월 15일 흑백전 풀영상”(1시간 45분 16초)이 올라왔다."
    ],
    "image": null,
    "gallery": [
@@ -2280,7 +2267,7 @@
     {
      "kind": "repo-asset",
      "src": "assets/games/2026-03-30-event.webp",
-     "alt": "Google Drive 경기 사진 대표컷 · DSC00152.jpg"
+     "alt": "경기 사진"
     },
     {
      "kind": "drive-folder",
@@ -2390,7 +2377,7 @@
     "repo": {
      "publicGames": "data/public_games.json#2026-03-30-event",
      "photo": "assets/games/2026-03-30-event.webp",
-     "photoNote": "Google Drive 경기 사진 대표컷 · DSC00152.jpg"
+     "photoNote": "경기 사진"
     }
    },
    "sourceUrl": "https://www.instagram.com/p/DWvauCJgExc/",
@@ -2420,7 +2407,7 @@
      }
     ],
     "drivePhotoCount": 200,
-    "photoNote": "Google Drive 경기 사진 대표컷 · DSC00152.jpg",
+    "photoNote": "경기 사진",
     "needsConsentCheck": false
    },
    "facts": {
@@ -2451,7 +2438,7 @@
     {
      "kind": "repo-asset",
      "src": "assets/games/2026-03-23-internal.webp",
-     "alt": "Google Drive 경기 사진 대표컷 · DSC02327.jpg"
+     "alt": "경기 사진"
     },
     {
      "kind": "drive-folder",
@@ -2548,7 +2535,7 @@
     "repo": {
      "publicGames": "data/public_games.json#2026-03-23-internal",
      "photo": "assets/games/2026-03-23-internal.webp",
-     "photoNote": "Google Drive 경기 사진 대표컷 · DSC02327.jpg"
+     "photoNote": "경기 사진"
     }
    },
    "sourceUrl": "https://www.instagram.com/p/DWXzwm3D7br/",
@@ -2578,7 +2565,7 @@
      }
     ],
     "drivePhotoCount": 153,
-    "photoNote": "Google Drive 경기 사진 대표컷 · DSC02327.jpg",
+    "photoNote": "경기 사진",
     "needsConsentCheck": false
    },
    "facts": {
@@ -2726,7 +2713,7 @@
    "summary": "3월 11일 수요일 흑백전 풀영상(1:48:51)이 유튜브에 올라왔다.",
    "body": [
     "3월 11일(수) 동래 흑백전이 열렸다.",
-    "유튜브에는 3월 16일 “2026년 3월 11일 수요일 흑백전 풀영상”(1시간 48분 51초)이 올라왔다. 스코어와 사진 게시물은 확인되지 않는다."
+    "유튜브에는 3월 16일 “2026년 3월 11일 수요일 흑백전 풀영상”(1시간 48분 51초)이 올라왔다."
    ],
    "image": null,
    "gallery": [
@@ -2814,7 +2801,7 @@
    "date": "2026-02-13",
    "category": "친선경기",
    "subcategory": "원정",
-   "title": "구미 원정 1경기 — 대구 몬스터즈 5-0 완승, 심지율 MVP",
+   "title": "대구 몬스터즈전 5 : 0 승리 · MVP 심지율",
    "summary": "설 연휴 구미 원정에서 대구 몬스터즈를 상대로 5대 0 승리를 거뒀다. 같은 날 구미 이글스와 3대 4로 패하며 원정 2경기를 치렀다.",
    "body": [
     "설 연휴 구미 원정 1경기에서 대구 몬스터즈를 상대로 5대 0 승리를 거뒀다. 심지율이 MVP에 선정됐다.",
@@ -2916,7 +2903,7 @@
    "date": "2026-02-13",
    "category": "친선경기",
    "subcategory": "원정",
-   "title": "구미 원정 2경기 — 구미 이글스에 3-4 석패",
+   "title": "구미 이글스전 3 : 4 패배 · MVP 장문정",
    "summary": "같은 날 구미 원정 2경기에서 구미 이글스에 3대 4로 패했다. 초대해 준 구미 이글스에 감사를 전했고, 장문정이 MVP로 기록됐다.",
    "body": [
     "같은 날 구미 원정 2경기에서 구미 이글스와 맞붙어 3대 4로 아쉽게 패했다.",
@@ -3009,7 +2996,7 @@
    "summary": "2월 11일 동래 흑백전 풀영상(1:52:12)이 유튜브에 올라왔다.",
    "body": [
     "2월 11일 동래아이스링크에서 흑백전이 열렸다.",
-    "유튜브에는 2월 12일 “2026. 2. 11 동래 흑백전 풀영상”(1시간 52분 12초)이 올라왔고, 스코어와 사진 게시물은 확인되지 않는다."
+    "유튜브에는 2월 12일 “2026. 2. 11 동래 흑백전 풀영상”(1시간 52분 12초)이 올라왔고,"
    ],
    "image": null,
    "gallery": [
@@ -3097,7 +3084,7 @@
    "date": "2026-02-07",
    "category": "친선경기",
    "subcategory": "홈",
-   "title": "부산 U15(중등대표팀)과의 경기 — 8-4 승리, 이창재 MVP",
+   "title": "부산 U15전 8 : 4 승리 · MVP 이창재",
    "summary": "2월 7일(토) 북구문화빙상센터에서 부산 U15(부산 중등대표팀)와 경기를 치러 8대 4로 이겼다. 이창재·정호윤·김종현·김정원이 각 2골씩 넣었다.",
    "body": [
     "2월 7일(토) 밤 10시 30분 북구실내빙상장에서 부산 U15(부산 중등대표팀)와 경기를 치렀다. 피리어드 없이 단일 경기 방식으로 진행돼 8대 4로 이겼다.",
@@ -3297,7 +3284,7 @@
     {
      "kind": "repo-asset",
      "src": "assets/games/2026-01-26-bw.webp",
-     "alt": "Google Drive 경기 사진 대표컷 · DSC00713.jpg"
+     "alt": "경기 사진"
     },
     {
      "kind": "drive-folder",
@@ -3380,7 +3367,7 @@
     "repo": {
      "publicGames": "data/public_games.json#2026-01-26-bw",
      "photo": "assets/games/2026-01-26-bw.webp",
-     "photoNote": "Google Drive 경기 사진 대표컷 · DSC00713.jpg"
+     "photoNote": "경기 사진"
     }
    },
    "sourceUrl": "https://www.youtube.com/watch?v=4_Onb_SLhaQ",
@@ -3410,7 +3397,7 @@
      }
     ],
     "drivePhotoCount": 147,
-    "photoNote": "Google Drive 경기 사진 대표컷 · DSC00713.jpg",
+    "photoNote": "경기 사진",
     "needsConsentCheck": false
    },
    "facts": {
@@ -3439,7 +3426,7 @@
     {
      "kind": "repo-asset",
      "src": "assets/games/2026-01-21-cb.webp",
-     "alt": "Google Drive 경기 사진 대표컷 · 6M3A9495.jpg의 사본"
+     "alt": "경기 사진"
     },
     {
      "kind": "drive-folder",
@@ -3529,7 +3516,7 @@
     "repo": {
      "publicGames": "data/public_games.json#2026-01-21-cb",
      "photo": "assets/games/2026-01-21-cb.webp",
-     "photoNote": "Google Drive 경기 사진 대표컷 · 6M3A9495.jpg의 사본"
+     "photoNote": "경기 사진"
     }
    },
    "sourceUrl": "https://www.instagram.com/p/DT0JsBWD99_/",
@@ -3563,7 +3550,7 @@
      }
     ],
     "drivePhotoCount": 199,
-    "photoNote": "Google Drive 경기 사진 대표컷 · 6M3A9495.jpg의 사본",
+    "photoNote": "경기 사진",
     "needsConsentCheck": false
    },
    "facts": {
@@ -3583,8 +3570,8 @@
    "date": "2026-01-10",
    "category": "친선경기",
    "subcategory": "홈",
-   "title": "2026년 첫 경기 — 부산 U15에 6-1 승리",
-   "summary": "1월 10일 부산 U15(부산 중등대표팀)와의 2026년 첫 경기에서 6대 1로 이겼다. 전용 결과 게시물은 없고 스코어는 2월 5일 예고 게시물 캡션에 언급됐다.",
+   "title": "부산 U15전 6 : 1 승리 · 2026년 첫 경기",
+   "summary": "1월 10일 부산 U15(부산 중등대표팀)와의 2026년 첫 경기에서 6대 1로 이겼다.",
    "body": [
     "1월 10일 부산 U15(부산 중등대표팀)와의 2026년 첫 경기에서 6대 1로 이겼다.",
     "전용 결과 게시물은 없고, 스코어는 2026년 2월 5일 예고 게시물 캡션의 “지난 맞대결에서는 퍽커스가 6 : 1 승리를 거두며” 문구를 근거로 한다. 유튜브에는 하이라이트(3:25)와 풀영상(43:23)이 있다."
@@ -3957,7 +3944,7 @@
    "date": "2025-11-24",
    "category": "친선경기",
    "subcategory": "원정",
-   "title": "창원 원정 — 12-1 대승, 플레이어 15명·골리 2명",
+   "title": "창원 퍽커스전 12 : 1 승리 · 원정",
    "summary": "11월 24일(월) 밤 9시 창원 의창 아이스링크 원정 경기에서 12대 1로 이겼다. 피리어드별로 1P 4:0 · 2P 5:1 · 3P 3:0. 플레이어 15명과 골리 2명이 함께했고 라인 구성과 마무리가 좋았다.",
    "body": [
     "11월 24일(월) 밤 9시 창원 의창 아이스링크 원정 경기. 3피리어드 방식으로 진행돼 12대 1로 승리했다. 피리어드별로 1P 4:0 · 2P 5:1 · 3P 3:0. 플레이어 15명과 골리 2명이 함께했고 라인 구성과 마무리가 좋았다."
@@ -4163,7 +4150,7 @@
    "date": "2025-11-02",
    "category": "친선경기",
    "subcategory": "홈",
-   "title": "블루윙즈전 5-12 패 — 초보 골리 김종빈 첫 경기",
+   "title": "부산 블루윙즈전 5 : 12 패배 · 골리 김종빈 첫 경기",
    "summary": "11월 2일(일) 부산 블루윙즈와의 2025년 네 번째 맞대결에서 5대 12로 패했다. 주전 골리 부상 공백으로 아이스하키를 시작한 지 두 달밖에 되지 않은 초보 골리 김종빈이 퍽커스 입단 후 첫 경기를 치렀고, 놀라운 집중력과 여러 차례 선방으로 팀을 위기에서 구해냈다.",
    "body": [
     "11월 2일(일) 부산 블루윙즈와의 2025년 네 번째 맞대결에서 5대 12로 패배했다. 주전 골리 부상 공백으로 아이스하키를 시작한 지 두 달밖에 되지 않은 초보 골리 김종빈이 퍽커스 입단 후 첫 경기를 치렀다. 첫 경기임에도 놀라운 집중력과 여러 차례 선방으로 팀을 위기에서 구해냈다."
@@ -4173,7 +4160,7 @@
     {
      "kind": "repo-asset",
      "src": "assets/games/2025-11-02-bluewings.webp",
-     "alt": "Google Drive 경기 사진 대표컷 · DSC00544.jpg"
+     "alt": "경기 사진"
     },
     {
      "kind": "drive-folder",
@@ -4309,7 +4296,7 @@
     "repo": {
      "publicGames": "data/public_games.json#2025-11-02-bluewings",
      "photo": "assets/games/2025-11-02-bluewings.webp",
-     "photoNote": "Google Drive 경기 사진 대표컷 · DSC00544.jpg"
+     "photoNote": "경기 사진"
     }
    },
    "sourceUrl": "https://www.instagram.com/p/DQlTxezD4kl/",
@@ -4339,7 +4326,7 @@
      }
     ],
     "drivePhotoCount": 200,
-    "photoNote": "Google Drive 경기 사진 대표컷 · DSC00544.jpg",
+    "photoNote": "경기 사진",
     "needsConsentCheck": false
    },
    "facts": {
@@ -4483,12 +4470,12 @@
     {
      "kind": "repo-asset",
      "src": "assets/games/2025-09-29-cb.webp",
-     "alt": "Google Drive 경기 사진 대표컷 · DSC01778.jpg"
+     "alt": "경기 사진"
     },
     {
      "kind": "drive-folder",
      "url": "https://drive.google.com/drive/folders/1KC3rbzBTxRHDml07LoG5yO1mttJNm8Eg",
-     "caption": "9월 29일 "
+     "caption": "9월 29일"
     },
     {
      "kind": "instagram",
@@ -4624,7 +4611,7 @@
     ],
     "drive": [
      {
-      "folder": "9월 29일 ",
+      "folder": "9월 29일",
       "url": "https://drive.google.com/drive/folders/1KC3rbzBTxRHDml07LoG5yO1mttJNm8Eg"
      }
     ],
@@ -4632,7 +4619,7 @@
     "repo": {
      "publicGames": "data/public_games.json#2025-09-29-cb",
      "photo": "assets/games/2025-09-29-cb.webp",
-     "photoNote": "Google Drive 경기 사진 대표컷 · DSC01778.jpg"
+     "photoNote": "경기 사진"
     }
    },
    "sourceUrl": "https://www.instagram.com/p/DPV4uaHj1LQ/",
@@ -4657,12 +4644,12 @@
     "scoringLog": [],
     "drive": [
      {
-      "folder": "9월 29일 ",
+      "folder": "9월 29일",
       "url": "https://drive.google.com/drive/folders/1KC3rbzBTxRHDml07LoG5yO1mttJNm8Eg"
      }
     ],
     "drivePhotoCount": 183,
-    "photoNote": "Google Drive 경기 사진 대표컷 · DSC01778.jpg",
+    "photoNote": "경기 사진",
     "needsConsentCheck": false
    },
    "facts": {
@@ -4677,7 +4664,7 @@
    "date": "2025-09-15",
    "category": "친선경기",
    "subcategory": "홈",
-   "title": "창원 퍽커스전 B팀 6-6 무승부 — 종료 3분 전 동점 허용",
+   "title": "창원 퍽커스전 6 : 6 무승부 · B팀",
    "summary": "9월 15일(월) 밤 10시 북구빙상장에서 열린 창원 퍽커스와의 친선 경기에서 부산 퍽커스 B팀(아이스하키를 시작한 지 1년 이하인 분들이 다수)이 6대 6 무승부를 거뒀다. 경기 종료 3분 전까지 6대 5로 앞섰지만 마지막에 리바운드 골을 허용하며 동점이 됐다.",
    "body": [
     "9월 15일(월) 밤 10시 북구빙상장에서 열린 창원 퍽커스와의 친선 경기. 부산 퍽커스 B팀(아이스하키를 시작한 지 1년 이하인 분들이 다수)이 출전해 6대 6 무승부를 거뒀다. 경기 종료 3분 전까지 6대 5로 앞섰지만 마지막에 리바운드 골을 허용하며 동점이 됐다."
@@ -4687,12 +4674,12 @@
     {
      "kind": "repo-asset",
      "src": "assets/games/2025-09-15-changwon.webp",
-     "alt": "Google Drive 경기 사진 대표컷 · LSJ02051.jpg의 사본"
+     "alt": "경기 사진"
     },
     {
      "kind": "drive-folder",
      "url": "https://drive.google.com/drive/folders/1TsjIQRX7pKyoWh6t6ywNNXw3gIcBhBWo",
-     "caption": "9월 15일 vs 창원퍽커스 "
+     "caption": "9월 15일 vs 창원퍽커스"
     },
     {
      "kind": "instagram",
@@ -4729,7 +4716,7 @@
     "youtube": [],
     "drive": [
      {
-      "folder": "9월 15일 vs 창원퍽커스 ",
+      "folder": "9월 15일 vs 창원퍽커스",
       "url": "https://drive.google.com/drive/folders/1TsjIQRX7pKyoWh6t6ywNNXw3gIcBhBWo"
      }
     ],
@@ -4737,7 +4724,7 @@
     "repo": {
      "publicGames": "data/public_games.json#2025-09-15-changwon",
      "photo": "assets/games/2025-09-15-changwon.webp",
-     "photoNote": "Google Drive 경기 사진 대표컷 · LSJ02051.jpg의 사본"
+     "photoNote": "경기 사진"
     }
    },
    "sourceUrl": "https://www.instagram.com/p/DOpbonnD7bB/",
@@ -4762,12 +4749,12 @@
     "scoringLog": [],
     "drive": [
      {
-      "folder": "9월 15일 vs 창원퍽커스 ",
+      "folder": "9월 15일 vs 창원퍽커스",
       "url": "https://drive.google.com/drive/folders/1TsjIQRX7pKyoWh6t6ywNNXw3gIcBhBWo"
      }
     ],
     "drivePhotoCount": 93,
-    "photoNote": "Google Drive 경기 사진 대표컷 · LSJ02051.jpg의 사본",
+    "photoNote": "경기 사진",
     "needsConsentCheck": false
    },
    "facts": {
@@ -4782,7 +4769,7 @@
    "date": "2025-09-12",
    "category": "친선경기",
    "subcategory": "원정",
-   "title": "울산 해적 원정 — 7-9 패, 후반 4골 연속 허용",
+   "title": "울산 해적전 7 : 9 패배 · 원정",
    "summary": "9월 12일(금) 울산 해적 성인팀과의 원정 경기에서 7대 9로 패했다. 초반에는 경기 흐름을 잘 가져가며 스코어에서도 앞서 나갔지만, 후반에 연속으로 4골을 허용하며 흐름을 내줬다.",
    "body": [
     "9월 12일(금) 울산 해적 성인팀과의 원정 경기에서 7대 9로 패배했다. 초반에는 경기 흐름을 잘 가져가며 스코어에서도 앞서 나갔지만, 후반에 연속으로 4골을 허용하며 흐름을 내줬다."
@@ -4909,7 +4896,7 @@
     {
      "kind": "repo-asset",
      "src": "assets/games/2025-08-25-cb.webp",
-     "alt": "Google Drive 경기 사진 대표컷 · DSC06020.jpg"
+     "alt": "경기 사진"
     },
     {
      "kind": "drive-folder",
@@ -5006,7 +4993,7 @@
     "repo": {
      "publicGames": "data/public_games.json#2025-08-25-cb",
      "photo": "assets/games/2025-08-25-cb.webp",
-     "photoNote": "Google Drive 경기 사진 대표컷 · DSC06020.jpg"
+     "photoNote": "경기 사진"
     }
    },
    "sourceUrl": "https://www.instagram.com/p/DOQNiEDgCHc/",
@@ -5036,7 +5023,7 @@
      }
     ],
     "drivePhotoCount": 200,
-    "photoNote": "Google Drive 경기 사진 대표컷 · DSC06020.jpg",
+    "photoNote": "경기 사진",
     "needsConsentCheck": false
    },
    "facts": {
@@ -5051,7 +5038,7 @@
    "date": "2025-08-22",
    "category": "친선경기",
    "subcategory": "A팀 (경력자·초·중등 선수 출신)",
-   "title": "대구 원정 A팀 — 대구 몬스터즈 10-3 완승",
+   "title": "대구 몬스터즈전 10 : 3 승리 · A팀 원정",
    "summary": "8월 22일(금) 대구 원정 A팀(경력자 & 초·중등 선수 출신) 경기에서 대구 몬스터즈를 10대 3으로 꺾었다. 빠른 템포와 조직적인 플레이로 경기를 주도하며 다채로운 득점과 탄탄한 수비를 보여줬다.",
    "body": [
     "8월 22일(금) 대구 원정 A팀 경기(경력자 & 초·중등 선수 출신). 대구 몬스터즈와의 맞대결에서 10대 3으로 완승했다. 빠른 템포와 조직적인 플레이로 경기를 주도하며 다채로운 득점과 탄탄한 수비를 보여줬다. 같은 날 B팀은 대구 아이언이글스와 1대 1 무승부를 거뒀다."
@@ -5061,7 +5048,7 @@
     {
      "kind": "repo-asset",
      "src": "assets/games/2025-08-22-monsters.webp",
-     "alt": "Google Drive 경기 사진 대표컷 · DSC04351.jpg"
+     "alt": "경기 사진"
     },
     {
      "kind": "drive-folder",
@@ -5124,7 +5111,7 @@
     "repo": {
      "publicGames": "data/public_games.json#2025-08-22-monsters",
      "photo": "assets/games/2025-08-22-monsters.webp",
-     "photoNote": "Google Drive 경기 사진 대표컷 · DSC04351.jpg"
+     "photoNote": "경기 사진"
     }
    },
    "sourceUrl": "https://www.instagram.com/p/DNuvQWsQMzJ/",
@@ -5154,7 +5141,7 @@
      }
     ],
     "drivePhotoCount": 169,
-    "photoNote": "Google Drive 경기 사진 대표컷 · DSC04351.jpg",
+    "photoNote": "경기 사진",
     "needsConsentCheck": false
    },
    "facts": {
@@ -5169,7 +5156,7 @@
    "date": "2025-08-22",
    "category": "친선경기",
    "subcategory": "B팀 (순수 아마추어)",
-   "title": "대구 원정 B팀 — 18번 승철 동점골로 아이언이글스와 1-1",
+   "title": "대구 아이언이글스전 1 : 1 무승부 · B팀 원정",
    "summary": "8월 22일(금) 대구 원정 B팀(순수 아마추어) 경기에서 강팀 대구 아이언이글스가 먼저 선제골을 기록했지만, 경기 종료 5분 전 18번 승철의 슬랩샷 동점골로 1대 1 무승부를 만들었다.",
    "body": [
     "8월 22일(금) 대구 원정 B팀(순수 아마추어) 경기. 강팀 대구 아이언이글스가 먼저 선제골을 기록했지만, 경기 종료 5분 전 18번 승철의 극적인 슬랩샷 동점골로 1대 1 무승부를 만들었다.",
@@ -5180,7 +5167,7 @@
     {
      "kind": "repo-asset",
      "src": "assets/games/2025-08-22-ironeagles.webp",
-     "alt": "Google Drive 경기 사진 대표컷 · DSC00964.jpg"
+     "alt": "경기 사진"
     },
     {
      "kind": "drive-folder",
@@ -5243,7 +5230,7 @@
     "repo": {
      "publicGames": "data/public_games.json#2025-08-22-ironeagles",
      "photo": "assets/games/2025-08-22-ironeagles.webp",
-     "photoNote": "Google Drive 경기 사진 대표컷 · DSC00964.jpg"
+     "photoNote": "경기 사진"
     }
    },
    "sourceUrl": "https://www.instagram.com/p/DNuvQWsQMzJ/",
@@ -5281,7 +5268,7 @@
      }
     ],
     "drivePhotoCount": 145,
-    "photoNote": "Google Drive 경기 사진 대표컷 · DSC00964.jpg",
+    "photoNote": "경기 사진",
     "needsConsentCheck": false
    },
    "facts": {
@@ -5397,7 +5384,7 @@
     {
      "kind": "repo-asset",
      "src": "assets/games/2025-07-28-cb.webp",
-     "alt": "Google Drive 경기 사진 대표컷 · 3.jpg"
+     "alt": "경기 사진"
     },
     {
      "kind": "drive-folder",
@@ -5480,7 +5467,7 @@
     "repo": {
      "publicGames": "data/public_games.json#2025-07-28-cb",
      "photo": "assets/games/2025-07-28-cb.webp",
-     "photoNote": "Google Drive 경기 사진 대표컷 · 3.jpg"
+     "photoNote": "경기 사진"
     }
    },
    "sourceUrl": "https://www.youtube.com/watch?v=ltKwyUkOTkQ",
@@ -5510,7 +5497,7 @@
      }
     ],
     "drivePhotoCount": 14,
-    "photoNote": "Google Drive 경기 사진 대표컷 · 3.jpg",
+    "photoNote": "경기 사진",
     "needsConsentCheck": false
    },
    "facts": {
@@ -5525,7 +5512,7 @@
    "date": "2025-07-06",
    "category": "친선경기",
    "subcategory": null,
-   "title": "vs 부산 블루윙즈 — 16 : 6 승리",
+   "title": "부산 블루윙즈전 16 : 6 승리",
    "summary": "7월 6일 부산 블루윙즈와의 경기에서 16대 6으로 승리했다.",
    "body": [
     "7월 6일 부산 블루윙즈와의 경기에서 16대 6으로 승리했다.",
@@ -5611,7 +5598,7 @@
    "date": "2025-06-16",
    "category": "친선경기",
    "subcategory": null,
-   "title": "창원 퍽커스와 6-6 무승부",
+   "title": "창원 퍽커스전 6 : 6 무승부",
    "summary": "6월 16일 창원 퍽커스와의 친선 경기에서 6대 6 무승부를 기록했다. 경기 사진 47장이 구글 드라이브에, 결과 게시물과 예고·경기 스냅이 인스타그램에 있다.",
    "body": [
     "6월 16일 창원 퍽커스와의 친선 경기에서 6대 6 무승부를 기록했다.",
@@ -5622,7 +5609,7 @@
     {
      "kind": "repo-asset",
      "src": "assets/games/2025-06-16-changwon.webp",
-     "alt": "Google Drive 경기 사진 대표컷 · LSJ07803.jpg"
+     "alt": "경기 사진"
     },
     {
      "kind": "drive-folder",
@@ -5685,7 +5672,7 @@
     "repo": {
      "publicGames": "data/public_games.json#2025-06-16-changwon",
      "photo": "assets/games/2025-06-16-changwon.webp",
-     "photoNote": "Google Drive 경기 사진 대표컷 · LSJ07803.jpg"
+     "photoNote": "경기 사진"
     }
    },
    "sourceUrl": "https://www.instagram.com/p/DLWYH-0xZyG/",
@@ -5715,7 +5702,7 @@
      }
     ],
     "drivePhotoCount": 47,
-    "photoNote": "Google Drive 경기 사진 대표컷 · LSJ07803.jpg",
+    "photoNote": "경기 사진",
     "needsConsentCheck": false
    },
    "facts": {
@@ -5730,7 +5717,7 @@
    "date": "2025-05-17",
    "category": "친선경기",
    "subcategory": null,
-   "title": "vs 부산 브레이커스 — 4 : 5 패배",
+   "title": "부산 브레이커스전 4 : 5 패배",
    "summary": "5월 17일 부산 브레이커스와의 경기에서 4대 5로 패배했다.",
    "body": [
     "5월 17일 부산 브레이커스와의 경기에서 4대 5로 패배했다.",
@@ -5906,7 +5893,7 @@
    "date": "2025-05-04",
    "category": "친선경기",
    "subcategory": null,
-   "title": "vs 부산 블루윙즈 — 11 : 5 승리",
+   "title": "부산 블루윙즈전 11 : 5 승리",
    "summary": "5월 4일 부산 블루윙즈와의 경기에서 11대 5로 승리했다.",
    "body": [
     "5월 4일 부산 블루윙즈와의 경기에서 11대 5로 승리했다.",
@@ -6076,7 +6063,7 @@
     {
      "kind": "repo-asset",
      "src": "assets/games/2025-04-28-bw.webp",
-     "alt": "Google Drive 경기 사진 대표컷 · DSC01838.jpg"
+     "alt": "경기 사진"
     },
     {
      "kind": "drive-folder",
@@ -6159,7 +6146,7 @@
     "repo": {
      "publicGames": "data/public_games.json#2025-04-28-bw",
      "photo": "assets/games/2025-04-28-bw.webp",
-     "photoNote": "Google Drive 경기 사진 대표컷 · DSC01838.jpg"
+     "photoNote": "경기 사진"
     }
    },
    "sourceUrl": "https://www.youtube.com/watch?v=KTy6H1pi9h4",
@@ -6189,7 +6176,7 @@
      }
     ],
     "drivePhotoCount": 83,
-    "photoNote": "Google Drive 경기 사진 대표컷 · DSC01838.jpg",
+    "photoNote": "경기 사진",
     "needsConsentCheck": false
    },
    "facts": {
@@ -6294,7 +6281,7 @@
    "date": "2025-04-05",
    "category": "친선경기",
    "subcategory": null,
-   "title": "vs 부산 브레이커스 중등부 — 8 : 6 승리",
+   "title": "부산 브레이커스 중등부전 8 : 6 승리",
    "summary": "4월 5일 부산 브레이커스 중등부 팀과의 경기에서 8대 6으로 승리했다.",
    "body": [
     "4월 5일 부산 브레이커스 중등부 팀과의 경기에서 8대 6으로 승리했다.",
@@ -6450,7 +6437,7 @@
     {
      "kind": "repo-asset",
      "src": "assets/games/2025-03-31-cb.webp",
-     "alt": "Google Drive 경기 사진 대표컷 · 아이스하키1-247.jpg"
+     "alt": "경기 사진"
     },
     {
      "kind": "drive-folder",
@@ -6625,7 +6612,7 @@
     "repo": {
      "publicGames": "data/public_games.json#2025-03-31-cb",
      "photo": "assets/games/2025-03-31-cb.webp",
-     "photoNote": "Google Drive 경기 사진 대표컷 · 아이스하키1-247.jpg"
+     "photoNote": "경기 사진"
     }
    },
    "sourceUrl": "https://www.instagram.com/p/DH4zQDqyBJy/",
@@ -6655,7 +6642,7 @@
      }
     ],
     "drivePhotoCount": 96,
-    "photoNote": "Google Drive 경기 사진 대표컷 · 아이스하키1-247.jpg",
+    "photoNote": "경기 사진",
     "needsConsentCheck": false
    },
    "facts": {
@@ -6670,7 +6657,7 @@
    "date": "2025-03-14",
    "category": "친선경기",
    "subcategory": null,
-   "title": "vs 창원 퍽커스 & 리카온즈 연합팀 — 5 : 0 승리",
+   "title": "창원 연합팀전 5 : 0 승리",
    "summary": "3월 14일 창원 퍽커스 & 창원 리카온즈 연합팀과의 경기에서 5대 0으로 승리했다.",
    "body": [
     "3월 14일 창원 퍽커스 & 창원 리카온즈 연합팀과의 경기에서 5대 0으로 승리했다.",
@@ -6681,7 +6668,7 @@
     {
      "kind": "repo-asset",
      "src": "assets/games/2025-03-14-changwon-union.webp",
-     "alt": "Google Drive 경기 사진 대표컷 · 14.jpg"
+     "alt": "경기 사진"
     },
     {
      "kind": "drive-folder",
@@ -6770,7 +6757,7 @@
     "repo": {
      "publicGames": "data/public_games.json#2025-03-14-changwon-union",
      "photo": "assets/games/2025-03-14-changwon-union.webp",
-     "photoNote": "Google Drive 경기 사진 대표컷 · 14.jpg"
+     "photoNote": "경기 사진"
     }
    },
    "sourceUrl": "https://www.instagram.com/p/DHMRlOtzBwy/",
@@ -6800,7 +6787,7 @@
      }
     ],
     "drivePhotoCount": 16,
-    "photoNote": "Google Drive 경기 사진 대표컷 · 14.jpg",
+    "photoNote": "경기 사진",
     "needsConsentCheck": false
    },
    "facts": {
@@ -6961,7 +6948,7 @@
    "date": "2025-01-19",
    "category": "친선경기",
    "subcategory": null,
-   "title": "vs 부산 블루윙즈 — 12 : 9 승리",
+   "title": "부산 블루윙즈전 12 : 9 승리",
    "summary": "1월 19일 부산 블루윙즈와의 2025년 첫 경기에서 12대 9로 승리했다.",
    "body": [
     "1월 19일 부산 블루윙즈와의 2025년 첫 경기에서 12대 9로 승리했다.",
@@ -7111,8 +7098,7 @@
    "summary": "2023년 11월 8일(수) 청백전에서 블랙팀이 화이트팀을 7대 4로 이겼고, 경기 후 다 같이 회식을 했다. 공식 블로그에 경기와 회식 사진이 함께 올라와 있다.",
    "body": [
     "2023년 11월 8일(수) 퍽커스 청백전이 열렸다. 1시간 동안의 경기에서 블랙팀이 화이트팀을 7대 4로 이겼다.",
-    "경기 종료 후 서로 악수를 나눈 뒤 다 같이 회식을 했다. 공식 블로그 글에는 경기 사진과 회식 사진(고기·식당 테이블)이 함께 실려 있다.",
-    "회식 장소·참석 인원·팀 지원 여부는 글에 적혀 있지 않다."
+    "경기 종료 후 서로 악수를 나눈 뒤 다 같이 회식을 했다. 공식 블로그 글에는 경기 사진과 회식 사진(고기·식당 테이블)이 함께 실려 있다."
    ],
    "image": "assets/news/2023-11-08-dinner.webp",
    "gallery": [
@@ -7145,8 +7131,7 @@
     "teamSupport": null,
     "score": "블랙 7 : 4 화이트 (블랙 승)",
     "notes": [
-     "2023-11-08 청백전 후 회식",
-     "장소·인원·지원 여부 미기재"
+     "2023-11-08 청백전 후 회식"
     ]
    }
   },
@@ -7159,7 +7144,7 @@
    "summary": "2023년 7월 12일(수) 청백전이 열리고 경기 후 회식이 예정되어 있다는 공지가 블로그에 올라왔다.",
    "body": [
     "2023년 7월 10일 올라온 공지에 따르면 7월 12일(수) 퍽커스 청백전이 열리고, 청백전 이후에는 회식을 할 예정이었다.",
-    "글에는 청백전 라인업 이미지가 함께 실려 있다. 회식 장소·인원은 적혀 있지 않다."
+    "글에는 청백전 라인업 이미지가 함께 실려 있다."
    ],
    "image": null,
    "gallery": [
@@ -7190,10 +7175,7 @@
     "venue": null,
     "attendance": null,
     "teamSupport": null,
-    "notes": [
-     "공지 글만 확인",
-     "회식 장소·인원 미기재"
-    ]
+    "notes": []
    }
   }
  ]
