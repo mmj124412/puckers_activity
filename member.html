@@ -1381,7 +1381,7 @@ button.cd:active { transform: scale(.96); }
       '<div class="day-detail-slot" data-calslot="month" style="margin:-6px 0 12px"></div>' +
       monthMediaHTML(m, STATE.month) +
       yearSummaryHTML(m, STATE.year) +
-      incentiveBriefHTML(m);
+      (isAdmin() ? incentiveBriefHTML(m) : '');  /* 회원 로그인에서는 인센티브 기록을 보이지 않는다 (2026-12-26) */
   }
 
   /* ---------- games (개인별 예시 데이터 + 실제 팀 경기 기록) ---------- */

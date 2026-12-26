@@ -2813,24 +2813,27 @@ button.kw-row:hover { border-color: #041E42; }
 .home-top { background: #041E42; padding: 0; }
 .home-top .pk-wrap { max-width: none; padding: 0; }
 .home-top .hero-slider[hidden] { display: none; }
-.home-top .hero-text { position: static; transform: none; width: 100%; max-width: none; margin: 0; padding: 26px 20px 24px; background: #041E42; border: 0; box-shadow: none; text-align: center; }
-.home-top .hero-title.ko { margin: 8px 0 8px; color: #fff; font-size: 38px; text-shadow: none; }
+.home-top .hero-text { position: static; transform: none; width: 100%; max-width: none; margin: 0; padding: 40px 20px 38px; background: #041E42; border: 0; box-shadow: none; text-align: center; }
+.home-top .hero-title.ko { margin: 10px 0 12px; color: #fff; font-size: 46px; text-shadow: none; }
 .home-top .hero-title.ko .dot { color: var(--gold); }
-.home-top .hero-sub { max-width: 860px; margin: 0 auto 14px; color: #E3EAF4; font-size: 15px; }
+.home-top .hero-sub { max-width: 900px; margin: 0 auto 18px; color: #E3EAF4; font-size: 16.5px; }
 .home-top .hero-cta .btn-outline { border-color: #fff; color: #fff; }
 .quick-links, .home-top .quick-links { padding: 10px 0; background: var(--gold); }
 .quick-links .ql-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .quick-links .ql-list { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 6px; max-width: 1248px; margin: 0 auto; }
 .quick-links .ql-list li { display: block; border: 0; border-radius: 0; background: #fff; }
-.quick-links .ql-list a.ql-tab, .quick-links .ql-list a.ql-tab:hover { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 70px; padding: 0 2px; text-align: center; }
+.quick-links .ql-list a.ql-tab, .quick-links .ql-list a.ql-tab:hover { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 92px; padding: 0 2px; text-align: center; }
 .quick-links .ql-list a::after { display: none; }
 .quick-links .ql-list a.ql-tab:hover { background: #FFF1CC; }
-.quick-links .ql-list .tab-ic { height: 28px; margin: 0; font-size: 24px; line-height: 28px; }
-.quick-links .ql-list .tab-ic img { width: auto; height: 28px; display: block; }
+.quick-links .ql-list .tab-ic { width: auto; height: 38px; margin: 0; font-size: 32px; line-height: 38px; }
+.quick-links .ql-list .tab-ic img { width: auto; height: 38px; display: block; }
 .quick-links .ql-list a.ql-tab b { flex: none; margin: 0; font-size: 13.5px; font-style: normal; letter-spacing: 0; line-height: 1.2; color: #041E42; }
+.quick-links .ql-list a.ql-tab small { font-size: 13px; font-weight: 700; line-height: 1.2; color: #34405A; }
+html[lang="en"] .quick-links .ql-list a.ql-tab small { display: none; }  /* 영어 화면은 같은 말이 두 번 나오지 않게 */
 .quick-links .ql-list a.ql-kakao { background: #FEE500; }
 .quick-links .ql-list a.ql-login { background: #041E42; }
 .quick-links .ql-list a.ql-login b { color: var(--gold); }
+.quick-links .ql-list a.ql-login small { color: #fff; }
 .quick-links .ql-list a.ql-login:hover { background: #0B2A55; }
 .next-up { margin-top: 0; }
 .next-up-in { grid-template-columns: 1fr 1.9fr; }
@@ -2846,17 +2849,18 @@ button.kw-row:hover { border-color: #041E42; }
   .quick-links, .home-top .quick-links { padding: 5px; }
 }
 @media (max-width: 720px) {
-  .home-top .hero-text { padding: 10px 12px 11px; }
+  .home-top .hero-text { padding: 18px 12px 17px; }
   .home-top .hero-eyebrow { display: none; }
-  .home-top .hero-title.ko { margin: 0 0 4px; font-size: 22px; line-height: 1.2; }
+  .home-top .hero-title.ko { margin: 0 0 7px; font-size: 25px; line-height: 1.22; }
   .home-top .hero-title.ko .dot { color: var(--gold); }
-  .home-top .hero-sub { margin-bottom: 8px; font-size: 12.5px; line-height: 1.45; color: #E3EAF4; }
+  .home-top .hero-sub { margin-bottom: 11px; font-size: 13px; line-height: 1.5; color: #E3EAF4; }
   .home-top .hero-cta { grid-template-columns: 1fr 1fr 1fr; gap: 5px; }
   .home-top .hero-cta a { grid-column: auto; min-height: 40px; padding: 4px 3px; font-size: 12.5px; }
-  .quick-links .ql-list a.ql-tab, .quick-links .ql-list a.ql-tab:hover { min-height: 50px; gap: 1px; }
-  .quick-links .ql-list .tab-ic { height: 23px; font-size: 19px; line-height: 23px; }
-  .quick-links .ql-list .tab-ic img { height: 23px; }
+  .quick-links .ql-list a.ql-tab, .quick-links .ql-list a.ql-tab:hover { min-height: 62px; gap: 0; }
+  .quick-links .ql-list .tab-ic { height: 27px; font-size: 22px; line-height: 27px; }
+  .quick-links .ql-list .tab-ic img { height: 26px; }
   .quick-links .ql-list a.ql-tab b { font-size: 12px; letter-spacing: -.03em; }
+  .quick-links .ql-list a.ql-tab small { font-size: 12px; line-height: 1.15; }
   .next-up { border-top-width: 0; }
   .next-up-in { grid-template-columns: 1fr; padding: 0 12px; }
   .next-up .nu-cell { padding: 8px 0; }
@@ -3030,17 +3034,17 @@ button.kw-row:hover { border-color: #041E42; }
         <aside class="quick-links" aria-label="QUICK 빠른 이동">
           <h2 class="ql-title">QUICK <small>빠른 이동</small></h2>
           <ul class="ql-list" id="ql-list">
-            <li><a class="ql-tab" href="#home"><span class="tab-ic" aria-hidden="true"><img src="assets/marks/puckers-mark-now-160.webp" alt=""></span><b>HOME</b></a></li>
-            <li><a class="ql-tab" href="#roster"><span class="tab-ic" aria-hidden="true"><img src="assets/uniform/360/game-black-front.webp" alt=""></span><b>ROSTER</b></a></li>
-            <li><a class="ql-tab" href="#schedule"><span class="tab-ic" aria-hidden="true">📅</span><b>SCHEDULE</b></a></li>
-            <li><a class="ql-tab" href="#games"><span class="tab-ic" aria-hidden="true">🏆</span><b>GAME</b></a></li>
-            <li><a class="ql-tab" href="#shop"><span class="tab-ic" aria-hidden="true">🛒</span><b>SHOP</b></a></li>
-            <li><a class="ql-tab" href="#gear"><span class="tab-ic" aria-hidden="true">🎒</span><b>RENTAL</b></a></li>
-            <li><a class="ql-tab" href="#start"><span class="tab-ic" aria-hidden="true">🤝</span><b>JOIN</b></a></li>
-            <li><a class="ql-tab" href="#hockey-rules"><span class="tab-ic" aria-hidden="true">📖</span><b>RULES</b></a></li>
-            <li><a class="ql-tab" href="#notices"><span class="tab-ic" aria-hidden="true">📰</span><b>BOARD</b></a></li>
-            <li><a class="ql-tab ql-kakao" href="https://pf.kakao.com/_hxcnxin/chat" target="_blank" rel="noopener"><span class="tab-ic" aria-hidden="true">💬</span><b>카톡 문의</b></a></li>
-            <li class="ql-login-li"><a class="ql-tab ql-login" href="member.html"><span class="tab-ic" aria-hidden="true">🔐</span><b>로그인</b></a></li>
+            <li><a class="ql-tab" href="#home"><span class="tab-ic" aria-hidden="true"><img src="assets/marks/puckers-mark-now-160.webp" alt=""></span><b>HOME</b><small>홈</small></a></li>
+            <li><a class="ql-tab" href="#roster"><span class="tab-ic" aria-hidden="true"><img src="assets/uniform/360/game-black-front.webp" alt=""></span><b>ROSTER</b><small>선수단</small></a></li>
+            <li><a class="ql-tab" href="#schedule"><span class="tab-ic" aria-hidden="true">📅</span><b>SCHEDULE</b><small>일정</small></a></li>
+            <li><a class="ql-tab" href="#games"><span class="tab-ic" aria-hidden="true">🏆</span><b>GAME</b><small>경기</small></a></li>
+            <li><a class="ql-tab" href="#shop"><span class="tab-ic" aria-hidden="true">🛒</span><b>SHOP</b><small>상점</small></a></li>
+            <li><a class="ql-tab" href="#gear"><span class="tab-ic" aria-hidden="true">🎒</span><b>RENTAL</b><small>장비</small></a></li>
+            <li><a class="ql-tab" href="#start"><span class="tab-ic" aria-hidden="true">🤝</span><b>JOIN</b><small>입단</small></a></li>
+            <li><a class="ql-tab" href="#hockey-rules"><span class="tab-ic" aria-hidden="true">📖</span><b>RULES</b><small>규칙</small></a></li>
+            <li><a class="ql-tab" href="#notices"><span class="tab-ic" aria-hidden="true">📰</span><b>BOARD</b><small>게시판</small></a></li>
+            <li><a class="ql-tab ql-kakao" href="https://pf.kakao.com/_hxcnxin/chat" target="_blank" rel="noopener"><span class="tab-ic" aria-hidden="true">💬</span><b>KAKAO</b><small>카톡 문의</small></a></li>
+            <li class="ql-login-li"><a class="ql-tab ql-login" href="member.html"><span class="tab-ic" aria-hidden="true">🔐</span><b>LOGIN</b><small>로그인</small></a></li>
           </ul>
         </aside>
       </div>
