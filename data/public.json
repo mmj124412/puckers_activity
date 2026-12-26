@@ -853,7 +853,8 @@
     "title": "[부산 이색 운동] 다이어트하며 스트레스까지 날리기! 동래'부산 아이스하키 퍽커스' (풀장비 대여)",
     "excerpt": "벌써 오셔서 몸 푸시는 분들이 계셨는데 내가 정말 아이스하키를 하는구나라는 도파민이",
     "url": "https://blog.naver.com/yeall95/224506926486",
-    "featured": true
+    "featured": true,
+    "image": "assets/rinks/bukgu-gear-setup.webp"
    },
    {
     "id": 10,
@@ -864,7 +865,8 @@
     "title": "부산 아이스 하키 배우고 왔어요. 고강도 인터벌 운동인데 재밌네?",
     "excerpt": "고강도 인터벌 운동인데 재밌네?",
     "url": "https://blog.naver.com/seegodhot/224288942222",
-    "featured": false
+    "featured": false,
+    "image": "assets/hero/hero-8.webp"
    },
    {
     "id": 5,
@@ -875,7 +877,8 @@
     "title": "부산 동래아이스링크장 퍽스키 아이스하키 체험 안전한 실내 스포츠 장비대여 보관 가능 후기",
     "excerpt": "예전부터 아이스하키를 한번 배워보고 싶어서 알아만 보다가 부산에도 있다는 걸 알고 바로 다녀왔다",
     "url": "https://blog.naver.com/algp1001004/224255775381",
-    "featured": true
+    "featured": true,
+    "image": "assets/rinks/bukgu-rink.webp"
    },
    {
     "id": 3,
@@ -886,7 +889,8 @@
     "title": "부산 실내데이트 놀거리 추천, 동래 퍽커스 아이스하키 원데이 내돈내산 재방문 후기",
     "excerpt": "무거운 장비를 들고 다닐 필요가 없습니다ㅎㅎ 그리고 하키는 엄청 운동이 됩니다! ... 끝나고 나면 땀이 확 나고, 자연스럽게 다이어트 효과까지",
     "url": "https://blog.naver.com/hopegnb/224238687037",
-    "featured": true
+    "featured": true,
+    "image": "assets/rinks/dongrae-2f-snack.webp"
    },
    {
     "id": 6,
@@ -897,7 +901,8 @@
     "title": "[운동] 부산에서 아이스하키 한다고?! 성인아이스하키 이색체험 '퍽커스 원데이 클래스'후기",
     "excerpt": "1시간30분 정도 기본기 배우고 바로 미니 경기까지 하는데 시간 순삭",
     "url": "https://blog.naver.com/m_onlight/224225346567",
-    "featured": true
+    "featured": true,
+    "image": "assets/rinks/bukgu-own-gear.webp"
    },
    {
     "id": 2,
@@ -908,7 +913,8 @@
     "title": "[동래]부산에서 아이스하키를? 퍽커스 아이스하키 원데이클래스 체험 후기",
     "excerpt": "아이스하키는 어렵고 위험한 운동이라고만 생각했는데, 기초부터 차근차근 배우니 생각보다 재미있고 매력적인 스포츠라는 걸 알게 됐습니다.",
     "url": "https://blog.naver.com/lovedbi/224217017395",
-    "featured": true
+    "featured": true,
+    "image": "assets/hero/hero-7.webp"
    },
    {
     "id": 7,
@@ -919,7 +925,8 @@
     "title": "부산 성인 취미 추천/ 성인 원데이 클래스 아이스하키 [퍽커스 아이스하키 ]",
     "excerpt": "동래 아이스링크장 건물이 바로 보였다 ... 장비가 없어도 퍽커스 아이스하키 원데이 클래스에 참여할 수 있고, 장비가 필요한 경우에는 장비 포함 옵션을 선택하면 된다",
     "url": "https://blog.naver.com/asolrasido/224203082570",
-    "featured": true
+    "featured": true,
+    "image": "assets/rinks/dongrae-sign.webp"
    },
    {
     "id": 4,
@@ -930,7 +937,8 @@
     "title": "퇴근 후 즐기는 아이스하키 '퍽커스' 🏒 구준표놀이",
     "excerpt": "퍽커스는 동래에 있는 아이스링크를 사용해요! 퇴근하고 저녁 먹고 쓱~ 이동하기 딱 좋은 위치라 접근성이 굿굿이에요. 무거운 장비? 돈 걱정? 몸만 가볍게 오세요!",
     "url": "https://blog.naver.com/kiryo_/224187443011",
-    "featured": false
+    "featured": false,
+    "image": "assets/rinks/dongrae-entrance.webp"
    },
    {
     "id": 8,
@@ -941,7 +949,8 @@
     "title": "부산이색데이트 원데이클래스 일일체험 동래 아이스하키",
     "excerpt": "다들 친절하시고 새로운 경험이 재밌었습니다!",
     "url": "https://blog.naver.com/richrich94/224153148001",
-    "featured": false
+    "featured": false,
+    "image": "assets/rinks/dongrae-stairs.webp"
    },
    {
     "id": 11,
@@ -952,7 +961,8 @@
     "title": "아이스 하키 원데이 체험 하러 갔다 왔어요 커플 데이트",
     "excerpt": "한번쯤은 이런 색다른 취미를 경험 해보는것도 나쁘지않은것같다!! 커플 데이트 이색 체험으로 괜찮을듯",
     "url": "https://blog.naver.com/hajiwook/224146468792",
-    "featured": false
+    "featured": false,
+    "image": "assets/rinks/dongrae-2f-lounge.webp"
    },
    {
     "id": 9,
@@ -963,7 +973,8 @@
     "title": "부산 아이스하키 Puckers Icehockey 일일 체험 후기쓰",
     "excerpt": "아무도 없는 아이스링크장 여기에는 아이스하키로 뜨겁게 달궈주실 회원분들이 미리 와서 준비하고 계시네요!!",
     "url": "https://blog.naver.com/fefelife/223729035174",
-    "featured": false
+    "featured": false,
+    "image": "assets/rinks/dongrae-rink.webp"
    }
   ],
   "media": [
