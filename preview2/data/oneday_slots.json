@@ -1,0 +1,102 @@
+{
+  "updatedAt": "2026-12-24",
+  "checkedAt": "2026-12-25T01:35+09:00",
+  "source": "원데이클래스 신청서(공개 구글 폼) 날짜 선택 항목",
+  "sourceUrl": "https://docs.google.com/forms/d/e/1FAIpQLSc-lM4wLgmUQFJ8mlzdsbyD6O77GgShFb_1Q9HvRH3px7huxV/viewform",
+  "note": "신청 폼에 표시된 날짜별 잔여 자리를 그대로 옮긴 스냅샷입니다. 실시간으로 바뀌므로 신청 전 폼에서 최신 잔여 인원을 확인하세요.",
+  "formNotice": "2월 일정은 1월 1일에 오픈됩니다.",
+  "slots": [
+    {
+      "date": "2026-12-26",
+      "label": "12/26(토)",
+      "remaining": 4
+    },
+    {
+      "date": "2026-12-27",
+      "label": "12/27(일)",
+      "remaining": 4
+    },
+    {
+      "date": "2026-12-30",
+      "label": "12/30(수)",
+      "remaining": 4
+    },
+    {
+      "date": "2027-01-03",
+      "label": "1/3(일)",
+      "remaining": 4
+    },
+    {
+      "date": "2027-01-04",
+      "label": "1/4(월)",
+      "remaining": 4
+    },
+    {
+      "date": "2027-01-06",
+      "label": "1/6(수)",
+      "remaining": 4
+    },
+    {
+      "date": "2027-01-09",
+      "label": "1/9(토)",
+      "remaining": 4
+    },
+    {
+      "date": "2027-01-10",
+      "label": "1/10(일)",
+      "remaining": 4
+    },
+    {
+      "date": "2027-01-11",
+      "label": "1/11(월)",
+      "remaining": 4
+    },
+    {
+      "date": "2027-01-16",
+      "label": "1/16(토)",
+      "remaining": 4
+    },
+    {
+      "date": "2027-01-17",
+      "label": "1/17(일)",
+      "remaining": 4
+    },
+    {
+      "date": "2027-01-18",
+      "label": "1/18(월)",
+      "remaining": 4
+    },
+    {
+      "date": "2027-01-20",
+      "label": "1/20(수)",
+      "remaining": 4
+    },
+    {
+      "date": "2027-01-23",
+      "label": "1/23(토)",
+      "remaining": 4
+    },
+    {
+      "date": "2027-01-24",
+      "label": "1/24(일)",
+      "remaining": 4
+    },
+    {
+      "date": "2027-01-27",
+      "label": "1/27(수)",
+      "remaining": 4
+    },
+    {
+      "date": "2027-01-30",
+      "label": "1/30(토)",
+      "remaining": 4
+    },
+    {
+      "date": "2027-01-31",
+      "label": "1/31(일)",
+      "remaining": 4
+    }
+  ],
+  "feedUrl": "",
+  "feedNote": "신청 폼과 자동 연동할 때 Apps Script 웹앱 주소를 feedUrl에 넣으면, 화면이 아래 slots 대신 그 주소의 날짜와 남은 자리를 읽습니다."
+}

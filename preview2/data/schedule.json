@@ -1,0 +1,205 @@
+{
+  "title": "퍽커스 12월 일정",
+  "month": "2026-12",
+  "updatedAt": "2026-12-21",
+  "weekdays": "월·수·토·일",
+  "note": "관리용 훈련 날짜 시트 A열의 12월 훈련일 기준. 시간·장소는 기존 운영 정보로 채운 임시값이며, 나중에 이 파일(또는 링크)만 교체하면 일정이 바뀝니다.",
+  "sourceUrl": null,
+  "days": [
+    {
+      "date": "2026-12-02",
+      "weekday": "수",
+      "title": "퍽커스 훈련",
+      "time": "21:00–23:00",
+      "place": "동래아이스링크",
+      "note": "",
+      "type": "training"
+    },
+    {
+      "date": "2026-12-05",
+      "weekday": "토",
+      "title": "기본기 off/on-ice · 팀 훈련",
+      "time": "16:45–19:00",
+      "place": "동래아이스링크",
+      "note": "",
+      "type": "training"
+    },
+    {
+      "date": "2026-12-06",
+      "weekday": "일",
+      "title": "퍽커스 훈련",
+      "time": "21:00–23:00",
+      "place": "동래아이스링크",
+      "note": "",
+      "type": "training"
+    },
+    {
+      "date": "2026-12-07",
+      "weekday": "월",
+      "title": "퍽커스 훈련",
+      "time": "22:00–24:00",
+      "place": "북구문화빙상센터",
+      "note": "",
+      "type": "training"
+    },
+    {
+      "date": "2026-12-09",
+      "weekday": "수",
+      "title": "퍽커스 훈련",
+      "time": "21:00–23:00",
+      "place": "동래아이스링크",
+      "note": "",
+      "type": "training"
+    },
+    {
+      "date": "2026-12-12",
+      "weekday": "토",
+      "title": "기본기 off/on-ice · 팀 훈련",
+      "time": "16:45–19:00",
+      "place": "동래아이스링크",
+      "note": "",
+      "type": "training"
+    },
+    {
+      "date": "2026-12-13",
+      "weekday": "일",
+      "title": "퍽커스 훈련",
+      "time": "21:00–23:00",
+      "place": "동래아이스링크",
+      "note": "",
+      "type": "training"
+    },
+    {
+      "date": "2026-12-14",
+      "weekday": "월",
+      "title": "퍽커스 훈련",
+      "time": "22:00–24:00",
+      "place": "북구문화빙상센터",
+      "note": "",
+      "type": "training"
+    },
+    {
+      "date": "2026-12-16",
+      "weekday": "수",
+      "title": "퍽커스 훈련",
+      "time": "21:00–23:00",
+      "place": "동래아이스링크",
+      "note": "",
+      "type": "training"
+    },
+    {
+      "date": "2026-12-19",
+      "weekday": "토",
+      "title": "기본기 off/on-ice · 팀 훈련",
+      "time": "16:45–19:00",
+      "place": "동래아이스링크",
+      "note": "",
+      "type": "training"
+    },
+    {
+      "date": "2026-12-20",
+      "weekday": "일",
+      "title": "퍽커스 훈련",
+      "time": "21:00–23:00",
+      "place": "동래아이스링크",
+      "note": "",
+      "type": "training"
+    },
+    {
+      "date": "2026-12-21",
+      "weekday": "월",
+      "title": "퍽커스 훈련",
+      "time": "22:00–24:00",
+      "place": "북구문화빙상센터",
+      "note": "",
+      "type": "training"
+    },
+    {
+      "date": "2026-12-23",
+      "weekday": "수",
+      "title": "퍽커스 훈련",
+      "time": "21:00–23:00",
+      "place": "동래아이스링크",
+      "note": "",
+      "type": "training"
+    },
+    {
+      "date": "2026-12-26",
+      "weekday": "토",
+      "title": "기본기 off/on-ice · 팀 훈련",
+      "time": "16:45–19:00",
+      "place": "동래아이스링크",
+      "note": "",
+      "type": "training"
+    },
+    {
+      "date": "2026-12-27",
+      "weekday": "일",
+      "title": "퍽커스 훈련",
+      "time": "21:00–23:00",
+      "place": "동래아이스링크",
+      "note": "",
+      "type": "training"
+    },
+    {
+      "date": "2026-12-28",
+      "weekday": "월",
+      "title": "퍽커스 훈련",
+      "time": "22:00–24:00",
+      "place": "북구문화빙상센터",
+      "note": "",
+      "type": "training"
+    },
+    {
+      "date": "2026-12-30",
+      "weekday": "수",
+      "title": "퍽커스 훈련",
+      "time": "21:00–23:00",
+      "place": "동래아이스링크",
+      "note": "",
+      "type": "training"
+    }
+  ],
+  "typeNote": "days[].type — 'training'(정규 훈련·기본기 수업) | 'game'(경기 일정). events[]에 경기·이벤트를 따로 둡니다. 공개 달력은 이 필드로 표시합니다.",
+  "specialNotes": [
+    {
+      "date": "2026-12-07",
+      "text": "정규 훈련 시간에 5 on 5 북구 흑백전을 진행합니다."
+    },
+    {
+      "date": "2026-12-11",
+      "text": "12월 특별 이벤트 경기(선수 출신 + 초청 게스트)가 열립니다."
+    }
+  ],
+  "events": [
+    {
+      "id": "2026-12-07-bw",
+      "gameId": "2026-12-07-bw",
+      "date": "2026-12-07",
+      "type": "game",
+      "kind": "흑백전",
+      "title": "북구 흑백전",
+      "opp": "화이트 vs 블랙",
+      "time": "22:00–24:00",
+      "place": "북구문화빙상센터",
+      "score": "",
+      "result": "",
+      "note": "정규 훈련 시간에 진행하는 자체 흑백전"
+    },
+    {
+      "id": "2026-12-11-event",
+      "gameId": "2026-12-11-event",
+      "date": "2026-12-11",
+      "type": "game",
+      "kind": "이벤트 경기",
+      "title": "12월 특별 이벤트 경기 (선수 출신 + 초청 게스트)",
+      "opp": "선수 출신 + 초청 게스트",
+      "time": "22:00–24:00",
+      "place": "북구문화빙상센터",
+      "score": "",
+      "result": "",
+      "note": "결과·스코어는 게시물에 없음(공지·사진만)"
+    }
+  ],
+  "eventsNote": "12월 경기·이벤트. 나중에 경기 전용 시트가 생기면 이 배열(events)·specialNotes를 그대로 교체하면 됩니다."
+}

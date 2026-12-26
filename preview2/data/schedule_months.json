@@ -1,0 +1,1279 @@
+{
+ "updatedAt": "2026-12-26",
+ "from": "2026-06",
+ "to": "2027-02",
+ "tentative": [
+  "2027-02"
+ ],
+ "note": "공개 달력 자료. 구글 시트 「퍽커스 일정」 기준(2026년 6월은 홈페이지 훈련 날짜 자료 기준). type: train 정규 훈련 / basic 토요일 훈련 / inhouse 흑백전 / event 이벤트 경기 / game 친선 경기 / holiday·off·social. players·goalies는 출석 자료의 인원 수, trial은 원데이 체험 신청 수. 없는 값은 화면에 나오지 않음. tentative: 아직 확정 전이라 '예정'으로 표시할 달. 확정되면 이 목록에서 뺀다.",
+ "days": [
+  {
+   "date": "2026-06-01",
+   "type": "train",
+   "name": "정규 훈련",
+   "place": "북구문화빙상센터",
+   "time": "22:00–24:00",
+   "trial": 1
+  },
+  {
+   "date": "2026-06-03",
+   "type": "inhouse",
+   "name": "흑백전",
+   "fmt": "",
+   "place": "동래아이스링크",
+   "time": "21:00–23:00",
+   "gameId": "2026-06-03-cb"
+  },
+  {
+   "date": "2026-06-06",
+   "type": "basic",
+   "name": "토요일 훈련",
+   "place": "동래아이스링크",
+   "time": ""
+  },
+  {
+   "date": "2026-06-07",
+   "type": "train",
+   "name": "정규 훈련",
+   "place": "동래아이스링크",
+   "time": "21:00–23:00",
+   "trial": 4
+  },
+  {
+   "date": "2026-06-08",
+   "type": "train",
+   "name": "정규 훈련",
+   "place": "북구문화빙상센터",
+   "time": "22:00–24:00"
+  },
+  {
+   "date": "2026-06-10",
+   "type": "train",
+   "name": "정규 훈련",
+   "place": "동래아이스링크",
+   "time": "21:00–23:00",
+   "trial": 1
+  },
+  {
+   "date": "2026-06-13",
+   "type": "basic",
+   "name": "토요일 훈련",
+   "place": "동래아이스링크",
+   "time": ""
+  },
+  {
+   "date": "2026-06-14",
+   "type": "train",
+   "name": "정규 훈련",
+   "place": "동래아이스링크",
+   "time": "21:00–23:00"
+  },
+  {
+   "date": "2026-06-15",
+   "type": "train",
+   "name": "정규 훈련",
+   "place": "북구문화빙상센터",
+   "time": "22:00–24:00"
+  },
+  {
+   "date": "2026-06-17",
+   "type": "train",
+   "name": "정규 훈련",
+   "place": "동래아이스링크",
+   "time": "21:00–23:00"
+  },
+  {
+   "date": "2026-06-20",
+   "type": "basic",
+   "name": "토요일 훈련",
+   "place": "동래아이스링크",
+   "time": ""
+  },
+  {
+   "date": "2026-06-21",
+   "type": "train",
+   "name": "정규 훈련",
+   "place": "동래아이스링크",
+   "time": "21:00–23:00",
+   "trial": 3
+  },
+  {
+   "date": "2026-06-22",
+   "type": "inhouse",
+   "name": "흑백전",
+   "fmt": "",
+   "place": "북구문화빙상센터",
+   "time": "22:00–24:00",
+   "gameId": "2026-06-22-bw"
+  },
+  {
+   "date": "2026-06-24",
+   "type": "train",
+   "name": "정규 훈련",
+   "place": "동래아이스링크",
+   "time": "21:00–23:00"
+  },
+  {
+   "date": "2026-06-27",
+   "type": "basic",
+   "name": "토요일 훈련",
+   "place": "동래아이스링크",
+   "time": ""
+  },
+  {
+   "date": "2026-06-28",
+   "type": "train",
+   "name": "정규 훈련",
+   "place": "동래아이스링크",
+   "time": "21:00–23:00"
+  },
+  {
+   "date": "2026-06-29",
+   "type": "inhouse",
+   "name": "흑백전",
+   "fmt": "",
+   "place": "북구문화빙상센터",
+   "time": "22:00–24:00",
+   "gameId": "2026-06-29-cb"
+  },
+  {
+   "date": "2026-07-01",
+   "type": "train",
+   "name": "정규 훈련",
+   "place": "동래아이스링크",
+   "time": "21:00–23:00"
+  },
+  {
+   "date": "2026-07-05",
+   "type": "train",
+   "name": "정규 훈련",
+   "place": "동래아이스링크",
+   "time": "21:00–23:00"
+  },
+  {
+   "date": "2026-07-06",
+   "type": "train",
+   "name": "정규 훈련",
+   "place": "북구문화빙상센터",
+   "time": "22:00–24:00"
+  },
+  {
+   "date": "2026-07-08",
+   "type": "inhouse",
+   "name": "흑백전",
+   "fmt": "3 on 3",
+   "place": "동래아이스링크",
+   "time": "21:00–23:00"
+  },
+  {
+   "date": "2026-07-13",
+   "type": "train",
+   "name": "정규 훈련",
+   "place": "북구문화빙상센터",
+   "time": "22:00–24:00"
+  },
+  {
+   "date": "2026-07-15",
+   "type": "train",
+   "name": "정규 훈련",
+   "place": "동래아이스링크",
+   "time": "21:00–23:00"
+  },
+  {
+   "date": "2026-07-18",
+   "type": "basic",
+   "name": "초보자 훈련",
+   "place": "동래아이스링크",
+   "time": "18:00–19:00",
+   "trial": 2
+  },
+  {
+   "date": "2026-07-20",
+   "type": "game",
+   "name": "친선 경기",
+   "opp": "창원 퍽커스",
+   "place": "북구문화빙상센터",
+   "time": "22:00–24:00",
+   "gameId": "2026-07-20-changwon",
+   "review": {
+    "ko": "먼저 2골을 내줬지만 따라잡아 4 : 4로 마치고, 슛아웃에서 이겼습니다.",
+    "en": "Down by 2 early, we came back to 4 : 4 and won the shootout.",
+    "ru": "Уступая 2 гола, сравняли 4 : 4 и победили по буллитам."
+   }
+  },
+  {
+   "date": "2026-07-22",
+   "type": "train",
+   "name": "정규 훈련",
+   "place": "동래아이스링크",
+   "time": "21:00–23:00"
+  },
+  {
+   "date": "2026-07-24",
+   "type": "game",
+   "name": "친선 경기",
+   "opp": "부산 브레이커스",
+   "place": "동래아이스링크",
+   "time": "21:00–23:00",
+   "gameId": "2026-07-24-breakers",
+   "review": {
+    "ko": "4on4로 치른 교류전입니다. 1년 차 회원부터 선수 출신까지 12명이 뛰었습니다.",
+    "en": "A 4-on-4 friendly. 12 of us played, from first-year members to former athletes.",
+    "ru": "Товарищеский матч 4 на 4. Играли 12 человек: от новичков первого года до бывших спортсменов."
+   }
+  },
+  {
+   "date": "2026-07-25",
+   "type": "basic",
+   "name": "초보자 훈련",
+   "place": "동래아이스링크",
+   "time": "18:00–19:00"
+  },
+  {
+   "date": "2026-07-26",
+   "type": "train",
+   "name": "정규 훈련",
+   "place": "동래아이스링크",
+   "time": "21:00–23:00"
+  },
+  {
+   "date": "2026-07-27",
+   "type": "inhouse",
+   "name": "흑백전",
+   "fmt": "5 on 5",
+   "place": "북구문화빙상센터",
+   "time": "22:00–24:00"
+  },
+  {
+   "date": "2026-07-29",
+   "type": "train",
+   "name": "정규 훈련",
+   "place": "동래아이스링크",
+   "time": "21:00–23:00"
+  },
+  {
+   "date": "2026-08-01",
+   "type": "basic",
+   "name": "초보자 훈련",
+   "place": "동래아이스링크",
+   "time": "18:00–19:00"
+  },
+  {
+   "date": "2026-08-02",
+   "type": "train",
+   "name": "정규 훈련",
+   "place": "동래아이스링크",
+   "time": "21:00–23:00",
+   "trial": 4
+  },
+  {
+   "date": "2026-08-03",
+   "type": "train",
+   "name": "정규 훈련",
+   "place": "북구문화빙상센터",
+   "time": "22:00–24:00"
+  },
+  {
+   "date": "2026-08-05",
+   "type": "train",
+   "name": "정규 훈련",
+   "place": "동래아이스링크",
+   "time": "21:00–23:00"
+  },
+  {
+   "date": "2026-08-08",
+   "type": "basic",
+   "name": "초보자 훈련",
+   "place": "동래아이스링크",
+   "time": "18:00–19:00"
+  },
+  {
+   "date": "2026-08-09",
+   "type": "train",
+   "name": "정규 훈련",
+   "place": "동래아이스링크",
+   "time": "21:00–23:00",
+   "trial": 2
+  },
+  {
+   "date": "2026-08-10",
+   "type": "game",
+   "name": "친선 경기",
+   "opp": "창원 퍽커스",
+   "place": "북구문화빙상센터",
+   "time": "22:00–24:00",
+   "gameId": "2026-08-10-changwon",
+   "review": {
+    "ko": "경기 내내 흐름을 잡았고, 공격과 수비 모두 안정적이었습니다.",
+    "en": "We controlled the game throughout, steady in both attack and defense.",
+    "ru": "Контролировали игру весь матч, уверенно в атаке и обороне."
+   }
+  },
+  {
+   "date": "2026-08-12",
+   "type": "train",
+   "name": "정규 훈련",
+   "place": "동래아이스링크",
+   "time": "21:00–23:00",
+   "trial": 1
+  },
+  {
+   "date": "2026-08-15",
+   "type": "basic",
+   "name": "초보자 훈련",
+   "place": "동래아이스링크",
+   "time": "18:00–19:00"
+  },
+  {
+   "date": "2026-08-16",
+   "type": "train",
+   "name": "정규 훈련",
+   "place": "동래아이스링크",
+   "time": "21:00–23:00",
+   "trial": 3
+  },
+  {
+   "date": "2026-08-17",
+   "type": "train",
+   "name": "정규 훈련",
+   "place": "북구문화빙상센터",
+   "time": "22:00–24:00"
+  },
+  {
+   "date": "2026-08-19",
+   "type": "inhouse",
+   "name": "흑백전",
+   "fmt": "3 on 3",
+   "place": "동래아이스링크",
+   "time": "21:00–23:00"
+  },
+  {
+   "date": "2026-08-22",
+   "type": "basic",
+   "name": "초보자 훈련",
+   "place": "동래아이스링크",
+   "time": "18:00–19:00"
+  },
+  {
+   "date": "2026-08-23",
+   "type": "inhouse",
+   "name": "흑백전",
+   "fmt": "3 on 3",
+   "place": "동래아이스링크",
+   "time": "21:00–23:00"
+  },
+  {
+   "date": "2026-08-24",
+   "type": "train",
+   "name": "정규 훈련",
+   "place": "북구문화빙상센터",
+   "time": "22:00–24:00"
+  },
+  {
+   "date": "2026-08-26",
+   "type": "train",
+   "name": "정규 훈련",
+   "place": "동래아이스링크",
+   "time": "21:00–23:00",
+   "trial": 1
+  },
+  {
+   "date": "2026-08-31",
+   "type": "game",
+   "name": "친선 경기",
+   "opp": "창원 퍽커스",
+   "place": "창원 의창스포츠센터",
+   "time": "21:00–23:00",
+   "gameId": "2026-08-31-changwon-away",
+   "review": {
+    "ko": "데뷔전을 치른 신입이 많았던 원정 경기입니다. 끝까지 따라붙었지만 졌습니다.",
+    "en": "An away game with many first-time players. We fought to the end but lost.",
+    "ru": "Выездной матч со многими дебютантами. Боролись до конца, но проиграли."
+   }
+  },
+  {
+   "date": "2026-09-02",
+   "type": "train",
+   "name": "정규 훈련",
+   "place": "동래아이스링크",
+   "time": "21:00–23:00",
+   "trial": 2
+  },
+  {
+   "date": "2026-09-05",
+   "type": "basic",
+   "name": "기본기 훈련",
+   "place": "동래아이스링크",
+   "time": "16:45–19:00",
+   "split": true
+  },
+  {
+   "date": "2026-09-06",
+   "type": "train",
+   "name": "정규 훈련",
+   "place": "동래아이스링크",
+   "time": "21:00–23:00"
+  },
+  {
+   "date": "2026-09-07",
+   "type": "train",
+   "name": "정규 훈련",
+   "place": "북구문화빙상센터",
+   "time": "22:00–24:00",
+   "trial": 1
+  },
+  {
+   "date": "2026-09-09",
+   "type": "social",
+   "name": "회식",
+   "place": "",
+   "time": ""
+  },
+  {
+   "date": "2026-09-12",
+   "type": "basic",
+   "name": "기본기 훈련",
+   "place": "동래아이스링크",
+   "time": "16:45–19:00",
+   "split": true
+  },
+  {
+   "date": "2026-09-13",
+   "type": "inhouse",
+   "name": "흑백전",
+   "fmt": "",
+   "place": "동래아이스링크",
+   "time": "21:00–23:00"
+  },
+  {
+   "date": "2026-09-14",
+   "type": "train",
+   "name": "정규 훈련",
+   "place": "북구문화빙상센터",
+   "time": "22:00–24:00"
+  },
+  {
+   "date": "2026-09-16",
+   "type": "inhouse",
+   "name": "흑백전",
+   "fmt": "3 on 3",
+   "place": "동래아이스링크",
+   "time": "21:00–23:00"
+  },
+  {
+   "date": "2026-09-19",
+   "type": "basic",
+   "name": "기본기 훈련",
+   "place": "동래아이스링크",
+   "time": "16:45–19:00",
+   "split": true
+  },
+  {
+   "date": "2026-09-20",
+   "type": "train",
+   "name": "정규 훈련",
+   "place": "동래아이스링크",
+   "time": "21:00–23:00",
+   "trial": 5
+  },
+  {
+   "date": "2026-09-21",
+   "type": "train",
+   "name": "정규 훈련",
+   "place": "북구문화빙상센터",
+   "time": "22:00–24:00"
+  },
+  {
+   "date": "2026-09-23",
+   "type": "train",
+   "name": "정규 훈련",
+   "place": "동래아이스링크",
+   "time": "21:00–23:00",
+   "trial": 1
+  },
+  {
+   "date": "2026-09-24",
+   "type": "holiday",
+   "name": "추석",
+   "place": "",
+   "time": ""
+  },
+  {
+   "date": "2026-09-25",
+   "type": "holiday",
+   "name": "추석",
+   "place": "",
+   "time": ""
+  },
+  {
+   "date": "2026-09-26",
+   "type": "holiday",
+   "name": "추석",
+   "place": "",
+   "time": ""
+  },
+  {
+   "date": "2026-09-27",
+   "type": "train",
+   "name": "정규 훈련",
+   "place": "동래아이스링크",
+   "time": "21:00–23:00",
+   "trial": 1
+  },
+  {
+   "date": "2026-09-28",
+   "type": "inhouse",
+   "name": "흑백전",
+   "fmt": "5 on 5",
+   "place": "북구문화빙상센터",
+   "time": "22:00–24:00",
+   "gameId": "2026-09-28-cb"
+  },
+  {
+   "date": "2026-09-30",
+   "type": "train",
+   "name": "정규 훈련",
+   "place": "동래아이스링크",
+   "time": "21:00–23:00",
+   "trial": 1
+  },
+  {
+   "date": "2026-10-04",
+   "type": "train",
+   "name": "정규 훈련",
+   "place": "동래아이스링크",
+   "time": "21:00–23:00",
+   "players": 4,
+   "goalies": 0
+  },
+  {
+   "date": "2026-10-05",
+   "type": "train",
+   "name": "정규 훈련",
+   "place": "북구문화빙상센터",
+   "time": "22:00–24:00",
+   "players": 6,
+   "goalies": 0
+  },
+  {
+   "date": "2026-10-07",
+   "type": "train",
+   "name": "정규 훈련",
+   "place": "동래아이스링크",
+   "time": "21:00–23:00",
+   "players": 16,
+   "goalies": 2
+  },
+  {
+   "date": "2026-10-10",
+   "type": "basic",
+   "name": "기본기 훈련",
+   "place": "동래아이스링크",
+   "time": "16:45–19:00",
+   "split": true,
+   "players": 6,
+   "goalies": 1
+  },
+  {
+   "date": "2026-10-11",
+   "type": "train",
+   "name": "정규 훈련",
+   "place": "동래아이스링크",
+   "time": "21:00–23:00",
+   "players": 10,
+   "goalies": 3,
+   "trial": 1
+  },
+  {
+   "date": "2026-10-14",
+   "type": "inhouse",
+   "name": "흑백전",
+   "fmt": "",
+   "place": "동래아이스링크",
+   "time": "21:00–23:00",
+   "players": 17,
+   "goalies": 2
+  },
+  {
+   "date": "2026-10-17",
+   "type": "basic",
+   "name": "기본기 훈련",
+   "place": "동래아이스링크",
+   "time": "16:45–19:00",
+   "split": true,
+   "players": 1,
+   "goalies": 1
+  },
+  {
+   "date": "2026-10-18",
+   "type": "inhouse",
+   "name": "흑백전",
+   "fmt": "",
+   "place": "동래아이스링크",
+   "time": "21:00–23:00",
+   "players": 9,
+   "goalies": 1
+  },
+  {
+   "date": "2026-10-19",
+   "type": "train",
+   "name": "정규 훈련",
+   "place": "북구문화빙상센터",
+   "time": "22:00–24:00",
+   "players": 14,
+   "goalies": 1
+  },
+  {
+   "date": "2026-10-21",
+   "type": "train",
+   "name": "정규 훈련",
+   "place": "동래아이스링크",
+   "time": "21:00–23:00",
+   "players": 17,
+   "goalies": 1,
+   "trial": 1
+  },
+  {
+   "date": "2026-10-24",
+   "type": "basic",
+   "name": "기본기 훈련",
+   "place": "동래아이스링크",
+   "time": "16:45–19:00",
+   "split": true,
+   "players": 3,
+   "goalies": 1
+  },
+  {
+   "date": "2026-10-25",
+   "type": "train",
+   "name": "정규 훈련",
+   "place": "동래아이스링크",
+   "time": "21:00–23:00",
+   "players": 11,
+   "goalies": 2,
+   "trial": 1
+  },
+  {
+   "date": "2026-10-26",
+   "type": "inhouse",
+   "name": "흑백전",
+   "fmt": "5 on 5",
+   "place": "북구문화빙상센터",
+   "time": "22:00–24:00",
+   "players": 15,
+   "goalies": 2,
+   "gameId": "2026-10-26-bw"
+  },
+  {
+   "date": "2026-10-28",
+   "type": "train",
+   "name": "정규 훈련",
+   "place": "동래아이스링크",
+   "time": "21:00–23:00",
+   "players": 14,
+   "goalies": 1
+  },
+  {
+   "date": "2026-10-31",
+   "type": "basic",
+   "name": "기본기 훈련",
+   "place": "동래아이스링크",
+   "time": "16:45–19:00",
+   "split": true
+  },
+  {
+   "date": "2026-11-02",
+   "type": "game",
+   "name": "친선 경기",
+   "opp": "창원 퍽커스",
+   "place": "북구문화빙상센터",
+   "time": "22:00–24:00",
+   "players": 13,
+   "goalies": 2,
+   "gameId": "2026-11-02-changwon",
+   "review": {
+    "ko": "3피리어드 종료 2분 전 동점골로 3 : 3을 만들고, 슛아웃에서 이겼습니다.",
+    "en": "We tied it 3 : 3 with 2 minutes left and won the shootout.",
+    "ru": "Сравняли счёт 3 : 3 за 2 минуты до конца и победили по буллитам."
+   }
+  },
+  {
+   "date": "2026-11-04",
+   "type": "inhouse",
+   "name": "흑백전",
+   "fmt": "",
+   "place": "동래아이스링크",
+   "time": "21:00–23:00",
+   "players": 18,
+   "goalies": 2
+  },
+  {
+   "date": "2026-11-08",
+   "type": "train",
+   "name": "정규 훈련",
+   "place": "동래아이스링크",
+   "time": "21:00–23:00",
+   "players": 5,
+   "goalies": 1
+  },
+  {
+   "date": "2026-11-09",
+   "type": "train",
+   "name": "정규 훈련",
+   "place": "북구문화빙상센터",
+   "time": "22:00–24:00",
+   "players": 12,
+   "goalies": 1
+  },
+  {
+   "date": "2026-11-11",
+   "type": "train",
+   "name": "정규 훈련",
+   "place": "동래아이스링크",
+   "time": "21:00–23:00",
+   "players": 16,
+   "goalies": 1
+  },
+  {
+   "date": "2026-11-14",
+   "type": "basic",
+   "name": "기본기 훈련",
+   "place": "동래아이스링크",
+   "time": "16:45–19:00",
+   "split": true,
+   "players": 4,
+   "goalies": 0
+  },
+  {
+   "date": "2026-11-15",
+   "type": "inhouse",
+   "name": "흑백전",
+   "fmt": "",
+   "place": "동래아이스링크",
+   "time": "21:00–23:00",
+   "players": 15,
+   "goalies": 2
+  },
+  {
+   "date": "2026-11-16",
+   "type": "train",
+   "name": "정규 훈련",
+   "place": "북구문화빙상센터",
+   "time": "22:00–24:00",
+   "players": 19,
+   "goalies": 2
+  },
+  {
+   "date": "2026-11-18",
+   "type": "train",
+   "name": "정규 훈련",
+   "place": "동래아이스링크",
+   "time": "21:00–23:00",
+   "players": 15,
+   "goalies": 1
+  },
+  {
+   "date": "2026-11-21",
+   "type": "basic",
+   "name": "기본기 훈련",
+   "place": "동래아이스링크",
+   "time": "16:45–19:00",
+   "split": true,
+   "players": 2,
+   "goalies": 1
+  },
+  {
+   "date": "2026-11-22",
+   "type": "train",
+   "name": "정규 훈련",
+   "place": "동래아이스링크",
+   "time": "21:00–23:00",
+   "players": 11,
+   "goalies": 2
+  },
+  {
+   "date": "2026-11-23",
+   "type": "train",
+   "name": "정규 훈련",
+   "place": "북구문화빙상센터",
+   "time": "22:00–24:00",
+   "players": 17,
+   "goalies": 1
+  },
+  {
+   "date": "2026-11-25",
+   "type": "train",
+   "name": "정규 훈련",
+   "place": "동래아이스링크",
+   "time": "21:00–23:00",
+   "players": 19,
+   "goalies": 2,
+   "trial": 4
+  },
+  {
+   "date": "2026-11-28",
+   "type": "basic",
+   "name": "기본기 훈련",
+   "place": "동래아이스링크",
+   "time": "16:45–19:00",
+   "split": true,
+   "players": 2,
+   "goalies": 0
+  },
+  {
+   "date": "2026-11-29",
+   "type": "train",
+   "name": "정규 훈련",
+   "place": "동래아이스링크",
+   "time": "21:00–23:00",
+   "players": 12,
+   "goalies": 1,
+   "trial": 6
+  },
+  {
+   "date": "2026-11-30",
+   "type": "game",
+   "name": "친선 경기",
+   "opp": "창원 퍽커스",
+   "place": "창원 의창스포츠센터",
+   "time": "21:00–23:00",
+   "gameId": "2026-11-30-changwon-away",
+   "review": {
+    "ko": "실력에 맞춰 세 조로 나눠 뛰었고, 3조에서 6골이 나왔습니다. 다친 사람 없이 원정을 마쳤습니다.",
+    "en": "We played in three groups by level, and group 3 scored 6 goals. No one was hurt.",
+    "ru": "Играли тремя группами по уровню, третья забила 6 голов. Обошлось без травм."
+   }
+  },
+  {
+   "date": "2026-12-02",
+   "type": "train",
+   "name": "정규 훈련",
+   "place": "동래아이스링크",
+   "time": "21:00–23:00",
+   "players": 17,
+   "goalies": 2,
+   "trial": 1
+  },
+  {
+   "date": "2026-12-06",
+   "type": "train",
+   "name": "정규 훈련",
+   "place": "동래아이스링크",
+   "time": "21:00–23:00",
+   "players": 9,
+   "goalies": 2,
+   "trial": 4
+  },
+  {
+   "date": "2026-12-07",
+   "type": "inhouse",
+   "name": "흑백전",
+   "fmt": "5 on 5",
+   "place": "북구문화빙상센터",
+   "time": "22:00–24:00",
+   "players": 17,
+   "goalies": 1,
+   "gameId": "2026-12-07-bw"
+  },
+  {
+   "date": "2026-12-09",
+   "type": "train",
+   "name": "정규 훈련",
+   "place": "동래아이스링크",
+   "time": "21:00–23:00",
+   "players": 20,
+   "goalies": 2
+  },
+  {
+   "date": "2026-12-11",
+   "type": "event",
+   "name": "이벤트 경기",
+   "place": "북구문화빙상센터",
+   "time": "22:00–24:00",
+   "gameId": "2026-12-11-event",
+   "review": {
+    "ko": "선수 출신 회원과 경력자, 초청 게스트가 섞여 팀을 이룬 이벤트 경기입니다.",
+    "en": "An event game mixing former athletes, experienced members and invited guests.",
+    "ru": "Показательный матч: бывшие спортсмены, опытные участники и гости в смешанных командах."
+   }
+  },
+  {
+   "date": "2026-12-12",
+   "type": "basic",
+   "name": "기본기 훈련",
+   "place": "동래아이스링크",
+   "time": "16:45–19:00",
+   "split": true,
+   "players": 3,
+   "goalies": 1
+  },
+  {
+   "date": "2026-12-13",
+   "type": "train",
+   "name": "정규 훈련",
+   "place": "동래아이스링크",
+   "time": "21:00–23:00",
+   "players": 11,
+   "goalies": 1,
+   "trial": 3
+  },
+  {
+   "date": "2026-12-14",
+   "type": "train",
+   "name": "정규 훈련",
+   "place": "북구문화빙상센터",
+   "time": "22:00–24:00",
+   "players": 13,
+   "goalies": 1
+  },
+  {
+   "date": "2026-12-16",
+   "type": "inhouse",
+   "name": "흑백전",
+   "fmt": "3 on 3",
+   "place": "동래아이스링크",
+   "time": "21:00–23:00",
+   "players": 21,
+   "goalies": 2
+  },
+  {
+   "date": "2026-12-20",
+   "type": "inhouse",
+   "name": "흑백전",
+   "fmt": "3 on 3",
+   "place": "동래아이스링크",
+   "time": "21:00–23:00",
+   "players": 12,
+   "goalies": 2
+  },
+  {
+   "date": "2026-12-21",
+   "type": "train",
+   "name": "정규 훈련",
+   "place": "북구문화빙상센터",
+   "time": "22:00–24:00",
+   "trial": 1
+  },
+  {
+   "date": "2026-12-23",
+   "type": "train",
+   "name": "정규 훈련",
+   "place": "동래아이스링크",
+   "time": "21:00–23:00",
+   "trial": 2
+  },
+  {
+   "date": "2026-12-25",
+   "type": "holiday",
+   "name": "크리스마스",
+   "place": "",
+   "time": ""
+  },
+  {
+   "date": "2026-12-26",
+   "type": "basic",
+   "name": "기본기 훈련",
+   "place": "동래아이스링크",
+   "time": "16:45–19:00",
+   "split": true
+  },
+  {
+   "date": "2026-12-27",
+   "type": "inhouse",
+   "name": "흑백전",
+   "fmt": "3 on 3",
+   "place": "동래아이스링크",
+   "time": "21:00–23:00"
+  },
+  {
+   "date": "2026-12-28",
+   "type": "train",
+   "name": "정규 훈련",
+   "place": "북구문화빙상센터",
+   "time": "22:00–24:00"
+  },
+  {
+   "date": "2026-12-30",
+   "type": "inhouse",
+   "name": "흑백전",
+   "fmt": "3 on 3",
+   "place": "동래아이스링크",
+   "time": "21:00–23:00"
+  },
+  {
+   "date": "2027-01-01",
+   "type": "holiday",
+   "name": "신정",
+   "place": "",
+   "time": ""
+  },
+  {
+   "date": "2027-01-02",
+   "type": "basic",
+   "name": "기본기 훈련",
+   "place": "동래아이스링크",
+   "time": "16:45–19:00",
+   "split": true
+  },
+  {
+   "date": "2027-01-03",
+   "type": "train",
+   "name": "정규 훈련",
+   "place": "동래아이스링크",
+   "time": "21:00–23:00"
+  },
+  {
+   "date": "2027-01-04",
+   "type": "train",
+   "name": "정규 훈련",
+   "place": "북구문화빙상센터",
+   "time": "22:00–24:00"
+  },
+  {
+   "date": "2027-01-06",
+   "type": "train",
+   "name": "정규 훈련",
+   "place": "동래아이스링크",
+   "time": "21:00–23:00"
+  },
+  {
+   "date": "2027-01-08",
+   "type": "game",
+   "name": "친선 경기",
+   "opp": "부산 브레이커스",
+   "place": "동래아이스링크",
+   "time": "22:30–24:00"
+  },
+  {
+   "date": "2027-01-10",
+   "type": "train",
+   "name": "정규 훈련",
+   "place": "동래아이스링크",
+   "time": "21:00–23:00"
+  },
+  {
+   "date": "2027-01-11",
+   "type": "train",
+   "name": "정규 훈련",
+   "place": "북구문화빙상센터",
+   "time": "22:00–24:00"
+  },
+  {
+   "date": "2027-01-13",
+   "type": "inhouse",
+   "name": "흑백전",
+   "fmt": "3 on 3",
+   "place": "동래아이스링크",
+   "time": "21:00–23:00"
+  },
+  {
+   "date": "2027-01-16",
+   "type": "basic",
+   "name": "기본기 훈련",
+   "place": "동래아이스링크",
+   "time": "16:45–19:00",
+   "split": true
+  },
+  {
+   "date": "2027-01-17",
+   "type": "train",
+   "name": "정규 훈련",
+   "place": "동래아이스링크",
+   "time": "21:00–23:00"
+  },
+  {
+   "date": "2027-01-18",
+   "type": "train",
+   "name": "정규 훈련",
+   "place": "북구문화빙상센터",
+   "time": "22:00–24:00"
+  },
+  {
+   "date": "2027-01-20",
+   "type": "train",
+   "name": "정규 훈련",
+   "place": "동래아이스링크",
+   "time": "21:00–23:00"
+  },
+  {
+   "date": "2027-01-21",
+   "type": "game",
+   "name": "친선 경기",
+   "opp": "대구 피닉스",
+   "place": "대구 제2빙상장",
+   "time": "22:30–24:00"
+  },
+  {
+   "date": "2027-01-23",
+   "type": "basic",
+   "name": "기본기 훈련",
+   "place": "동래아이스링크",
+   "time": "16:45–19:00",
+   "split": true
+  },
+  {
+   "date": "2027-01-24",
+   "type": "inhouse",
+   "name": "흑백전",
+   "fmt": "3 on 3",
+   "place": "동래아이스링크",
+   "time": "21:00–23:00"
+  },
+  {
+   "date": "2027-01-25",
+   "type": "inhouse",
+   "name": "흑백전",
+   "fmt": "5 on 5",
+   "place": "북구문화빙상센터",
+   "time": "22:00–24:00"
+  },
+  {
+   "date": "2027-01-27",
+   "type": "train",
+   "name": "정규 훈련",
+   "place": "동래아이스링크",
+   "time": "21:00–23:00"
+  },
+  {
+   "date": "2027-01-30",
+   "type": "basic",
+   "name": "기본기 훈련",
+   "place": "동래아이스링크",
+   "time": "16:45–19:00",
+   "split": true
+  },
+  {
+   "date": "2027-01-31",
+   "type": "off",
+   "name": "쉬는 날",
+   "place": "",
+   "time": ""
+  },
+  {
+   "date": "2027-02-01",
+   "type": "game",
+   "name": "친선 경기",
+   "opp": "창원 퍽커스",
+   "place": "북구문화빙상센터",
+   "time": "22:00–24:00"
+  },
+  {
+   "date": "2027-02-03",
+   "type": "train",
+   "name": "정규 훈련",
+   "place": "동래아이스링크",
+   "time": "21:00–23:00"
+  },
+  {
+   "date": "2027-02-06",
+   "type": "holiday",
+   "name": "설날 연휴",
+   "place": "",
+   "time": ""
+  },
+  {
+   "date": "2027-02-07",
+   "type": "holiday",
+   "name": "설날",
+   "place": "",
+   "time": ""
+  },
+  {
+   "date": "2027-02-08",
+   "type": "holiday",
+   "name": "설날 연휴",
+   "place": "",
+   "time": ""
+  },
+  {
+   "date": "2027-02-09",
+   "type": "holiday",
+   "name": "대체공휴일",
+   "place": "",
+   "time": ""
+  },
+  {
+   "date": "2027-02-10",
+   "type": "inhouse",
+   "name": "흑백전",
+   "fmt": "3 on 3",
+   "place": "동래아이스링크",
+   "time": "21:00–23:00"
+  },
+  {
+   "date": "2027-02-13",
+   "type": "basic",
+   "name": "기본기 훈련",
+   "place": "동래아이스링크",
+   "time": "16:45–19:00",
+   "split": true
+  },
+  {
+   "date": "2027-02-14",
+   "type": "train",
+   "name": "정규 훈련",
+   "place": "동래아이스링크",
+   "time": "21:00–23:00"
+  },
+  {
+   "date": "2027-02-15",
+   "type": "train",
+   "name": "정규 훈련",
+   "place": "북구문화빙상센터",
+   "time": "22:00–24:00"
+  },
+  {
+   "date": "2027-02-17",
+   "type": "train",
+   "name": "정규 훈련",
+   "place": "동래아이스링크",
+   "time": "21:00–23:00"
+  },
+  {
+   "date": "2027-02-20",
+   "type": "basic",
+   "name": "기본기 훈련",
+   "place": "동래아이스링크",
+   "time": "16:45–19:00",
+   "split": true
+  },
+  {
+   "date": "2027-02-21",
+   "type": "train",
+   "name": "정규 훈련",
+   "place": "동래아이스링크",
+   "time": "21:00–23:00"
+  },
+  {
+   "date": "2027-02-22",
+   "type": "inhouse",
+   "name": "흑백전",
+   "fmt": "5 on 5",
+   "place": "북구문화빙상센터",
+   "time": "22:00–24:00"
+  },
+  {
+   "date": "2027-02-24",
+   "type": "train",
+   "name": "정규 훈련",
+   "place": "동래아이스링크",
+   "time": "21:00–23:00"
+  },
+  {
+   "date": "2027-02-27",
+   "type": "basic",
+   "name": "기본기 훈련",
+   "place": "동래아이스링크",
+   "time": "16:45–19:00",
+   "split": true
+  },
+  {
+   "date": "2027-02-28",
+   "type": "inhouse",
+   "name": "흑백전",
+   "fmt": "3 on 3",
+   "place": "동래아이스링크",
+   "time": "21:00–23:00"
+  }
+ ]
+}
