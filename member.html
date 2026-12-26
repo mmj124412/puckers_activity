@@ -698,7 +698,7 @@ body *:not(.hero-photo):not(.hero-photo img):not(.m-av):not(.m-av img):not(.idba
 
 <style id="member-day-theme">
 /* =====================================================================
-   2026-12-22 — 날짜 터치 상세 · 이 달 사진·영상 · 연회비 현황 · 12월 일정
+   2026-12-22 — 날짜 터치 상세 · 이 달 사진·영상 · 팀 활동비 현황 · 12월 일정
    ===================================================================== */
 button.cd { appearance: none; -webkit-appearance: none; border: 0; padding: 0; font-family: inherit; cursor: pointer; background: transparent; }
 button.cd:active { transform: scale(.96); }
@@ -954,14 +954,14 @@ button.cd:active { transform: scale(.96); }
     if (monthly) feeTxt.push('월납 ' + won(monthly) + '원');
     if (yearly) feeTxt.push('연납 ' + won(yearly) + '원');
     return '<section class="card annual-card" id="annual-fee">' +
-      '<div class="sec-hd"><div class="sec-title">연회비 현황</div><div class="sec-sub">팀 공통 · ' + esc(stampTxt || '시트 기준') + ' 기준</div></div>' +
+      '<div class="sec-hd"><div class="sec-title">팀 활동비 현황</div><div class="sec-sub">팀 공통 · ' + esc(stampTxt || '시트 기준') + ' 기준</div></div>' +
       '<div class="fin-big">' + won(f.balance) + '<small>원</small></div>' +
-      '<div class="ac-label">지금 사용할 수 있는 연회비 잔액 (팀 공통 통장)</div>' +
+      '<div class="ac-label">지금 사용할 수 있는 팀 활동비 잔액 (팀 공통 통장)</div>' +
       '<div class="kv" style="margin-top:8px"><div class="k">2026년 입금</div><div class="v">' + won(y26.in) + '원</div></div>' +
       '<div class="kv"><div class="k">2026년 지출</div><div class="v">' + won(y26.out) + '원</div></div>' +
-      (y27.in ? '<div class="kv"><div class="k">2027년 미리 낸 연회비</div><div class="v">' + won(y27.in) + '원</div></div>' : '') +
-      (feeTxt.length ? '<div class="kv"><div class="k">연회비 금액</div><div class="v">' + esc(feeTxt.join(' · ')) + '</div></div>' : '') +
-      '<div class="ac-stamp">출처: 구글 시트 정규화데이터(연회비 사용내역) 최신 잔액 행 · 시트 운영현황 요약 갱신 ' + esc(stampTxt) + '</div>' +
+      (y27.in ? '<div class="kv"><div class="k">2027년 미리 낸 팀 활동비</div><div class="v">' + won(y27.in) + '원</div></div>' : '') +
+      (feeTxt.length ? '<div class="kv"><div class="k">팀 활동비 금액</div><div class="v">' + esc(feeTxt.join(' · ')) + '</div></div>' : '') +
+      '<div class="ac-stamp">출처: 구글 시트 정규화데이터(팀 활동비 사용내역) 최신 잔액 행 · 시트 운영현황 요약 갱신 ' + esc(stampTxt) + '</div>' +
       '<div class="note" style="margin-top:8px">회식·이벤트·흑백전 사진·영상 촬영·유니폼 교체 등 팀 활동에 사용되는 팀 공통 금액이에요. 개인별 납부 여부는 운영진만 확인합니다.</div>' +
     '</section>';
   }
@@ -1910,9 +1910,9 @@ button.cd:active { transform: scale(.96); }
       return '<div class="kv"><div class="k">' + shortDate(e.date) + ' · ' + esc(e.desc) + '</div><div class="v">' + won(e.amount) + '원</div></div>';
     }).join('');
     return '<section class="card">' +
-        '<div class="sec-hd"><div class="sec-title">연회비 잔액</div><div class="sec-sub">' + esc(f.balanceDate) + ' 기준</div></div>' +
+        '<div class="sec-hd"><div class="sec-title">팀 활동비 잔액</div><div class="sec-sub">' + esc(f.balanceDate) + ' 기준</div></div>' +
         '<div class="fin-big">' + won(f.balance) + '<small>원</small></div>' +
-        '<div class="fin-sub">' + esc(f.balanceSource) + ' · 최신 행: ' + esc(f.balanceDesc) + '</div>' +
+        '<div class="fin-sub">' + esc(String(f.balanceSource || '').replace(/연회비/g, '팀 활동비')) + ' · 최신 행: ' + esc(String(f.balanceDesc || '').replace(/연회비/g, '팀 활동비')) + '</div>' +
         '<div class="kv" style="margin-top:8px"><div class="k">2026년 입금</div><div class="v">' + won((yt['2026년'] || {}).in) + '원</div></div>' +
         '<div class="kv"><div class="k">2026년 출금</div><div class="v">' + won((yt['2026년'] || {}).out) + '원</div></div>' +
       '</section>' +
@@ -1920,7 +1920,7 @@ button.cd:active { transform: scale(.96); }
         '<div class="sec-hd"><div class="sec-title">운영현황 요약</div><div class="sec-sub">' + esc(s.generated_at || '') + '</div></div>' +
         '<div class="kv"><div class="k">활동 팀원</div><div class="v">' + esc(lines.activity || '') + '</div></div>' +
         '<div class="kv"><div class="k">12월 월회비</div><div class="v">' + esc(lines.monthly || '') + '<br><small>미납: ' + esc(lines.monthlyUnpaid || '') + '</small></div></div>' +
-        '<div class="kv"><div class="k">연회비</div><div class="v">' + esc(lines.annual || '') + '<br><small>미납: ' + esc(lines.annualUnpaid || '') + '</small></div></div>' +
+        '<div class="kv"><div class="k">팀 활동비</div><div class="v">' + esc(lines.annual || '') + '<br><small>미납: ' + esc(lines.annualUnpaid || '') + '</small></div></div>' +
         '<div class="kv"><div class="k">대관 신청일</div><div class="v">' + esc(lines.rinkApply || '') + '</div></div>' +
         '<div class="kv"><div class="k">대관 장소 · 결제</div><div class="v">' + esc((s.rink || {}).place || '') + ' · ' + esc((s.rink || {}).card || '') + '</div></div>' +
       '</section>' +
