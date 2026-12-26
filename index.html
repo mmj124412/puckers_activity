@@ -8088,7 +8088,7 @@ html[lang="en"] .quick-links .ql-list a.ql-tab small { display: none; }  /* 영�
   /* 화면에 가까워질 때만 입체 파일을 받는다 */
   window.PK3D_LOAD = function (cb) {
     if (window.PK3D) { cb(); return; }
-    var sc = document.createElement('script'); sc.src = 'assets/uniform/3d/viewer.js?v=1'; sc.onload = cb; sc.onerror = function () { cb(new Error('viewer')); }; document.head.appendChild(sc);
+    var sc = document.createElement('script'); sc.src = 'assets/uniform/3d/viewer.js?v=2'; sc.onload = cb; sc.onerror = function () { cb(new Error('viewer')); }; document.head.appendChild(sc);
   };
   if (window.IntersectionObserver) {
     var io = new IntersectionObserver(function (en) {
