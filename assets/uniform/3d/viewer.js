@@ -22,7 +22,7 @@
     'r=r/(1.+max(max(r.r,max(r.g,r.b))-.86,0.)*.9);' +
     'o=vec4(pow(clamp(r,0.,1.),vec3(1./2.2)),1.);}';
   var here = (document.currentScript && document.currentScript.src || '').replace(/[^\/]*$/, '');
-  var VER = '?v=2';
+  var VER = '?v=3';
   function ok() {
     try { return !!(window.DecompressionStream && window.WebGL2RenderingContext && document.createElement('canvas').getContext('webgl2')); } catch (e) { return false; }
   }
@@ -70,7 +70,7 @@
     var cv = document.createElement('canvas'), gl = cv.getContext('webgl2', { antialias: true, alpha: true, premultipliedAlpha: true, preserveDrawingBuffer: !!opt.keep });
     if (!gl) return null;
     cv.className = 'pk3d-canvas'; cv.setAttribute('aria-hidden', 'true'); host.appendChild(cv);
-    var S = { yaw: 0, pitch: 0, zoom: 1, vy: 0, vp: 0, auto: false, anim: null, raf: 0, last: 0, type: '', color: '', mesh: null, tex: null }, G, meshes = {}, texs = {}, ptr = {}, pinch = 0, req = 0, dead = false;
+    var S = { yaw: 0, pitch: 0, zoom: 1, vy: 0, auto: false, anim: null, raf: 0, last: 0, type: '', color: '', mesh: null, tex: null }, G, meshes = {}, texs = {}, ptr = {}, pinch = 0, req = 0, dead = false;
     function init() {
       G = { p: gl.createProgram(), u: {} };
       [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS]].forEach(function (s) { var x = gl.createShader(s[0]); gl.shaderSource(x, s[1]); gl.compileShader(x); gl.attachShader(G.p, x); });
@@ -129,7 +129,6 @@
       sh.off.forEach(function (o) { gl.uniform3fv(G.u.off, o); gl.drawElements(gl.TRIANGLES, S.mesh.n, gl.UNSIGNED_SHORT, 0); });
       if (opt.onview) opt.onview(S.yaw * 180 / Math.PI, S.pitch * 180 / Math.PI);
     }
-    var LIM = Math.PI / 2;
     function tick(t) {
       S.raf = 0; var dt = Math.min(.05, (t - (S.last || t)) / 1000), more = false; S.last = t;
       if (S.anim) {
@@ -137,13 +136,13 @@
         if (q < 1) more = true; else S.anim = null;
       } else if (!Object.keys(ptr).length) {
         if (S.auto) { S.yaw -= .55 * dt; more = true; }
-        if (Math.abs(S.vy) + Math.abs(S.vp) > .02) { S.yaw += S.vy * dt; S.pitch = Math.max(-LIM, Math.min(LIM, S.pitch + S.vp * dt)); var fr = Math.exp(-4.2 * dt); S.vy *= fr; S.vp *= fr; more = true; }
+        if (Math.abs(S.vy) > .02) { S.yaw += S.vy * dt; S.vy *= Math.exp(-4.2 * dt); more = true; }
       }
       draw(); if (more) kick(); else S.last = 0;
     }
     function kick() { if (!S.raf && !dead) S.raf = requestAnimationFrame(tick); }
     function to(yaw, pitch, zoom, ms) {
-      var k = []; S.vy = S.vp = 0;
+      var k = []; S.vy = 0;
       if (yaw != null) { var d = (yaw * Math.PI / 180 - S.yaw) % (2 * Math.PI); if (d > Math.PI) d -= 2 * Math.PI; if (d < -Math.PI) d += 2 * Math.PI; k.push(['yaw', S.yaw, S.yaw + d]); }
       if (pitch != null) k.push(['pitch', S.pitch, pitch * Math.PI / 180]);
       if (zoom != null) k.push(['zoom', S.zoom, Math.max(1, Math.min(3.2, zoom))]);
@@ -151,10 +150,11 @@
       S.anim = { t: performance.now(), d: ms || 750, k: k }; kick();
     }
     function auto(v) { if (S.auto === !!v) return; S.auto = !!v; if (opt.onauto) opt.onauto(S.auto); kick(); }
-    host.style.touchAction = 'none';
+    /* 손으로는 좌우로만 돌린다. 위아래로 밀면 화면이 그대로 넘어간다 */
+    host.style.touchAction = 'pan-y';
     host.addEventListener('pointerdown', function (e) {
       if (e.target.closest && e.target.closest('button')) return;
-      auto(false); S.anim = null; S.vy = S.vp = 0; ptr[e.pointerId] = [e.clientX, e.clientY, e.timeStamp]; pinch = 0;
+      auto(false); S.anim = null; S.vy = 0; ptr[e.pointerId] = [e.clientX, e.clientY, e.timeStamp]; pinch = 0;
       try { host.setPointerCapture(e.pointerId); } catch (er) {} if (opt.ongrab) opt.ongrab(true);
     });
     host.addEventListener('pointermove', function (e) {
@@ -163,14 +163,14 @@
         ptr[e.pointerId] = [e.clientX, e.clientY, e.timeStamp]; var a = ptr[ids[0]], b = ptr[ids[1]], d = Math.hypot(a[0] - b[0], a[1] - b[1]);
         if (pinch) S.zoom = Math.max(1, Math.min(3.2, S.zoom * d / pinch)); pinch = d; kick(); return;
       }
-      var dx = e.clientX - p[0], dy = e.clientY - p[1], dt = Math.max(8, e.timeStamp - p[2]) / 1000, g = 3.6 / Math.max(260, Math.min(host.clientWidth, 620)) / Math.sqrt(S.zoom);
-      S.yaw += dx * g; S.pitch = Math.max(-LIM, Math.min(LIM, S.pitch + dy * g));
-      S.vy = .6 * S.vy + .4 * dx * g / dt; S.vp = .6 * S.vp + .4 * dy * g / dt; ptr[e.pointerId] = [e.clientX, e.clientY, e.timeStamp]; kick();
+      var dx = e.clientX - p[0], dt = Math.max(8, e.timeStamp - p[2]) / 1000, g = 3.6 / Math.max(260, Math.min(host.clientWidth, 620)) / Math.sqrt(S.zoom);
+      S.yaw += dx * g;
+      S.vy = .6 * S.vy + .4 * dx * g / dt; ptr[e.pointerId] = [e.clientX, e.clientY, e.timeStamp]; kick();
     });
     function up(e) {
       var p = ptr[e.pointerId]; if (!p) return; delete ptr[e.pointerId]; pinch = 0;
-      if (e.timeStamp - p[2] > 80 || Object.keys(ptr).length) S.vy = S.vp = 0;
-      S.vy = Math.max(-9, Math.min(9, S.vy)); S.vp = Math.max(-6, Math.min(6, S.vp));
+      if (e.timeStamp - p[2] > 80 || Object.keys(ptr).length) S.vy = 0;
+      S.vy = Math.max(-9, Math.min(9, S.vy));
       if (opt.ongrab) opt.ongrab(false); kick();
     }
     host.addEventListener('pointerup', up); host.addEventListener('pointercancel', up);
