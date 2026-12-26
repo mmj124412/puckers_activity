@@ -618,7 +618,7 @@ body {
 }
 
 /* 각지게: 원형 아바타·로고만 남기고 모든 모서리 제거 */
-body *:not(.hero-photo):not(.hero-photo img):not(.m-av):not(.m-av img):not(.idbar-photo):not(.idbar-photo img):not(.adm-mark):not(.modal-photo):not(.modal-photo img):not(.gate img):not(.pwt-av):not(.pwt-av img) { border-radius: 0 !important; }
+body *:not(.bar-logo img):not(.me-photo img):not(.hero-photo):not(.hero-photo img):not(.m-av):not(.m-av img):not(.idbar-photo):not(.idbar-photo img):not(.adm-mark):not(.modal-photo):not(.modal-photo img):not(.gate img):not(.pwt-av):not(.pwt-av img) { border-radius: 0 !important; }
 
 /* 상단 배지·탭 */
 .topline span { background: #041E42 !important; color: var(--gold) !important; border: 0 !important; padding: 5px 10px; font-weight: 700; }
@@ -764,18 +764,227 @@ button.cd:active { transform: scale(.96); }
 }
 </style>
 
+<style id="easy-theme">
+/* 2026-12-26 — 회원·운영진 화면 쉽게: 큰 숫자, 큰 버튼, 짧은 글.
+   글자는 세 단계: 제목 20~24 / 본문 16 / 작은 글 13~14. 대표 버튼만 금색. */
+body { font-size: 16px; background: #F4F6F9; }
+:root[data-theme="dark"] body { background: var(--ground); }
+.wrap { max-width: 560px; padding-top: 16px; }
+body.has-nav .wrap { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+body.has-modal { overflow: hidden; }
+button, summary, a { -webkit-tap-highlight-color: transparent; }
+button:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visible { outline: 3px solid var(--ring) !important; outline-offset: 2px; }
+.h1 { margin: 0 0 14px; font-size: 24px; font-weight: 800; line-height: 1.3; }
+.h1 small { font-size: 16px; color: var(--quiet); font-weight: 700; margin-left: 4px; }
+.h2 { margin: 0 0 12px; font-size: 20px; font-weight: 800; line-height: 1.3; }
+.plain-p { margin: 8px 0; font-size: 15px; line-height: 1.55; }
+.stamp { margin: 10px 0 0; font-size: 13px; line-height: 1.5; color: var(--quiet); }
+
+/* 위쪽 띠 */
+.bar { display: flex; align-items: center; justify-content: space-between; min-height: 56px; padding: env(safe-area-inset-top) 16px 0; background: #041E42; color: #fff; }
+.bar-logo { display: flex; align-items: center; gap: 10px; min-height: 48px; color: #fff; text-decoration: none; font-size: 17px; }
+.bar-logo img { width: 34px; height: 34px; border-radius: 50% !important; }
+.bar button { min-height: 48px; padding: 0 4px; border: 0; background: none; color: #fff; font: 700 15px/1 inherit; font-family: inherit; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+
+/* 아래 고정 메뉴 */
+.tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 0; margin: 0; padding: 0 0 env(safe-area-inset-bottom); background: var(--card); border: 0; border-top: 1px solid var(--gold-line); }
+.tabs:empty { display: none; }
+.tab { flex-direction: column; gap: 3px; min-height: 64px; padding: 6px 2px; border: 0; border-top: 4px solid transparent; background: none; color: var(--quiet); font-size: 13px; }
+.tab .ic { width: 24px; height: 24px; }
+.tab.on { background: none !important; color: var(--text) !important; border: 0; border-top: 4px solid var(--gold) !important; }
+
+/* 회원 이름 */
+.me { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; }
+.me-photo { width: 56px; height: 56px; flex: 0 0 auto; }
+.me-photo img, .idbar-photo img { width: 100%; height: 100%; object-fit: cover; border-radius: 50% !important; }
+.me h1 { margin: 0; font-size: 24px; font-weight: 800; line-height: 1.25; }
+.me p { margin: 2px 0 0; font-size: 14px; color: var(--quiet); }
+.idbar-name { font-size: 20px; } .idbar-s { font-size: 14px; }
+.backbar { display: inline-flex; align-items: center; gap: 4px; min-height: 48px; margin: -8px 0 6px -4px; padding: 0 10px 0 0; border: 0; background: none; color: var(--text); font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
+
+/* 남은 횟수 */
+.left-card { margin-bottom: 14px; padding: 18px; background: #041E42; color: #fff; }
+:root[data-theme="dark"] .left-card { border: 1px solid var(--gold-line); background: #041428; }
+.left-top { display: flex; justify-content: space-between; gap: 8px; font-size: 16px; font-weight: 700; }
+.left-top em { font-style: normal; color: var(--gold); }
+.left-big { margin: 4px 0 10px; font-size: 64px; font-weight: 800; line-height: 1.05; letter-spacing: -.03em; color: var(--gold); }
+.left-big small { margin-left: 4px; font-size: 24px; letter-spacing: 0; }
+.left-big.neg { color: #FF9C92; }
+.left-bar { display: flex; gap: 4px; margin-bottom: 12px; }
+.left-bar i { flex: 1; height: 12px; background: var(--gold); }
+.left-bar i.on { background: rgba(255, 255, 255, .24); }
+.left-txt { margin: 0; font-size: 17px; font-weight: 700; line-height: 1.5; }
+.left-sub { margin: 6px 0 0; font-size: 14px; line-height: 1.55; color: #C9D2DF; }
+
+/* 칸 */
+.card { padding: 18px 16px; margin-bottom: 14px; border-top: 1px solid var(--gold-line) !important; }
+.card.rows { padding: 0 16px; }
+.nx-main, .nx-row, .more-row { width: 100%; display: flex; align-items: center; gap: 12px; border: 0; background: none; color: var(--text); font-family: inherit; text-align: left; cursor: pointer; }
+.nx-main { min-height: 80px; padding: 12px; background: var(--gold-soft); }
+.nx-main.is-gm { background: var(--red-soft); }
+.nx-d { flex: 0 0 auto; min-width: 68px; padding: 12px 6px; background: #041E42; color: var(--gold); font-size: 18px; font-weight: 800; text-align: center; }
+.nx-b b { display: block; font-size: 18px; font-weight: 800; line-height: 1.35; }
+.nx-b small { display: block; margin-top: 2px; font-size: 14px; line-height: 1.45; color: var(--quiet); }
+.nx-row { min-height: 64px; padding: 8px 0; border-bottom: 1px solid var(--gold-line); font-size: 16px; }
+.nx-row:last-child { border-bottom: 0; }
+.nx-row > b { flex: 0 0 74px; font-weight: 800; }
+.nx-row > span { flex: 1; min-width: 0; font-weight: 700; }
+.nx-row small { display: block; font-size: 14px; font-weight: 500; color: var(--quiet); }
+.nx-row.is-gm > b { color: var(--red); }
+.nx-row .ic, .more-row > .ic:last-child, .memrow .chev { width: 20px; height: 20px; color: var(--faint); }
+
+.fee-row, .dd-mine { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 48px; margin: 0; font-size: 16px; font-weight: 700; color: var(--text); }
+.fee-row small { color: var(--quiet); font-weight: 600; font-size: 14px; }
+.chip { flex: 0 0 auto; padding: 7px 11px; font-size: 15px; font-weight: 800; line-height: 1.2; background: var(--fill); color: var(--quiet); white-space: nowrap; }
+.chip.green { background: var(--green-soft); color: var(--green); }
+.chip.red { background: var(--red-soft); color: var(--red); }
+.chip.gold { background: var(--gold-soft); color: var(--gold-ink); }
+.acct { display: flex; align-items: center; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--gold-line); }
+.acct > div { flex: 1; min-width: 0; font-size: 16px; }
+.acct small, .acct span { display: block; margin-top: 3px; font-size: 14px; line-height: 1.45; color: var(--quiet); }
+.acct span { color: var(--text); user-select: all; }
+.btn-line { min-height: 48px; min-width: 64px; padding: 0 14px; border: 2px solid var(--text); background: var(--card); color: var(--text); font-family: inherit; font-size: 16px; font-weight: 800; cursor: pointer; }
+
+/* 펼치기 */
+.fold { border-top: 1px solid var(--gold-line); }
+.fold summary { display: flex; align-items: center; gap: 8px; min-height: 52px; font-size: 16px; font-weight: 700; cursor: pointer; list-style: none; }
+.fold summary::-webkit-details-marker { display: none; }
+.fold summary b { margin-left: auto; font-size: 15px; font-weight: 800; }
+.fold summary::after { content: "▾"; margin-left: auto; color: var(--quiet); font-size: 26px; line-height: 1; }
+.fold summary b + *, .fold summary:has(b)::after { margin-left: 0; }
+.fold[open] summary::after { transform: rotate(180deg); }
+.fold-in { padding-bottom: 12px; }
+.ex-fold { margin-bottom: 14px; padding: 0 16px; background: var(--card); border: 1px solid var(--gold-line); }
+.ex-fold .fold, .wrap main > .fold { border-top: 0; }
+main > .fold { padding: 0 16px; margin-bottom: 14px; background: var(--card); border: 1px solid var(--gold-line) !important; }
+.card > .fold:first-child { border-top: 0; margin-top: -14px; }
+.card > .fold:last-child { margin-bottom: -14px; }
+
+/* 달력 */
+.cal-hd { display: grid; grid-template-columns: 52px 1fr 52px; align-items: center; margin-bottom: 8px; }
+.cal-hd h2 { margin: 0; font-size: 20px; font-weight: 800; text-align: center; }
+.cal-hd button { width: 52px; height: 48px; display: grid; place-items: center; border: 1px solid var(--gold-line); background: var(--card); color: var(--text); cursor: pointer; }
+.cal-hd button:disabled { opacity: .3; cursor: default; }
+.cal2 { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.cal-w { font-size: 14px; } .cal-w.sat { color: var(--quiet); }
+.c2 { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; height: 56px; padding: 0; border: 1px solid transparent; background: none; color: var(--text); font-family: inherit; line-height: 1.15; }
+button.c2 { cursor: pointer; }
+.c2 b { font-size: 16px; font-weight: 700; } .c2 span { font-size: 13px; font-weight: 800; }
+.c2.none b { color: var(--quiet); font-weight: 500; }
+.c2.att { background: var(--gold); color: #041E42; }
+.c2.next { background: var(--card); border-color: var(--quiet); }
+.c2.past, .c2.miss { background: var(--fill); color: var(--quiet); }
+.c2.is-gm:not(.att) { background: var(--red-soft); color: var(--red); border-color: var(--red); }
+.c2.today { box-shadow: 0 0 0 3px var(--ring); }
+
+/* 큰 버튼 */
+.bigs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+.big { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 64px; padding: 8px; border: 1px solid var(--gold-line); background: var(--card); color: var(--text); font-family: inherit; font-size: 17px; text-decoration: none; cursor: pointer; }
+.big b { font-weight: 800; } .big .ic { width: 24px; height: 24px; }
+.pk-main, .btn-gold, .pw-btn, #login-submit { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 56px !important; border: 0; background: var(--gold) !important; color: #041E42 !important; font-family: inherit; font-size: 18px !important; font-weight: 800; cursor: pointer; }
+.pk-main { margin-bottom: 14px; }
+.pk-main .ic { width: 24px; height: 24px; }
+
+/* 운영진 한눈에 */
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+.tile { min-height: 124px; padding: 14px; border: 1px solid var(--gold-line); background: var(--card); color: var(--text); font-family: inherit; text-align: left; cursor: pointer; }
+.tile span { display: block; font-size: 15px; font-weight: 700; line-height: 1.35; }
+.tile b { display: block; margin: 4px 0; font-size: 38px; font-weight: 800; line-height: 1.1; }
+.tile b i { margin-left: 2px; font-style: normal; font-size: 18px; }
+.tile small { font-size: 13px; color: var(--quiet); }
+.tile.warn { background: var(--red-soft); border-color: var(--red); } .tile.warn b { color: var(--red); }
+.more-row { min-height: 72px; border-bottom: 1px solid var(--gold-line); }
+.more-row:last-child { border-bottom: 0; }
+.more-row > .ic { width: 26px; height: 26px; }
+.more-row span { flex: 1; } .more-row b { display: block; font-size: 17px; font-weight: 800; } .more-row small { font-size: 14px; color: var(--quiet); }
+
+/* 회원 찾기 */
+.searchbox { display: flex; align-items: center; gap: 8px; min-height: 56px; padding: 0 14px; border: 2px solid #041E42; background: var(--card); }
+:root[data-theme="dark"] .searchbox { border-color: var(--gold); }
+.searchbox input { flex: 1; min-width: 0; min-height: 52px; border: 0; background: none; color: var(--text); font-family: inherit; font-size: 18px !important; outline: 0 !important; }
+.searchbox:focus-within { outline: 3px solid var(--gold); }
+.rolechips { gap: 8px; margin: 12px 0 14px; }
+.rchip, .achip, .year { min-height: 48px; padding: 0 15px; font-size: 15px; }
+.memrow { min-height: 76px; gap: 10px; }
+.m-av { width: 48px; height: 48px; }
+.m-name { font-size: 18px; } .m-line1 { font-size: 14px; }
+
+/* 기존 칸의 글자를 읽기 쉽게 */
+.sec-hd { flex-wrap: wrap; } .sec-title { font-size: 20px; } .sec-title::before { display: none; } .sec-sub { font-size: 14px; white-space: normal; }
+.stat-k, .stat-s, .tag, .m-role { font-size: 13px; } .mstat .stat-v { font-size: 26px; }
+.mgrid { grid-template-columns: repeat(3, 1fr); gap: 8px; } .mchip { min-height: 64px; } .mchip b { font-size: 17px; } .mchip span { font-size: 13px; } .mchip.none { opacity: 1; }
+.dchip, .g-links a, .dd-links a, .nchip { min-height: 48px; padding: 0 14px; display: inline-flex; align-items: center; font-size: 15px; }
+.dchip.link { min-height: 48px; }
+span.dchip, span.nchip { min-height: 40px; }
+.datechips, .nchips, .g-links, .dd-links { gap: 8px; }
+.sub-hd, .group-hd { font-size: 16px; margin-top: 18px; } .note { font-size: 14px; line-height: 1.6; }
+.tot-row .k, .kv, .kv .k, .day-counts, .act-s, .exp-r, .vend-s, .goal-list li, .plan-d { font-size: 15px; } .kv { padding: 11px 0; } .kv .k { flex: 0 1 auto; }
+.kv small { font-size: 13px; } .act-t, .exp-n, .vend-n, .gdate, .plan-t, .goal-title { font-size: 16px; } .act-date, .act-a, .exp-a { font-size: 15px; }
+.g-opp { font-size: 17px; } .g-sub, .gm-k, .gm-s { font-size: 14px; } .game { padding: 12px 0; align-items: flex-start; } .g-date { width: 52px; height: 52px; } .g-date b { font-size: 16px; }
+.fin-big { font-size: 36px; color: var(--text); margin-bottom: 8px; }
+.acal { gap: 4px; } .acal-cell { height: 58px; } .acal-cell .dn { font-size: 16px; } .acal-cell .cnt { font-size: 13px; } .acal-cell.future .dn, .acal-cell.future .cnt { color: var(--quiet); } .acal-cell.empty .dn { opacity: 1 !important; color: var(--quiet); font-weight: 500; }
+.day-title { font-size: 20px; } .legend { font-size: 14px; }
+.sched-note-mini { font-size: 14px; }
+.mm-title, .dd-t { font-size: 17px; } .mm-meta, .dd-m, .dd-note { font-size: 15px; } .dd-k, .mm-tag { font-size: 13px; }
+
+.g-links { margin: 12px 0 0 -62px; }
+.wrap main > .month-media { margin-bottom: 14px; padding: 0 16px; background: var(--card); border: 1px solid var(--gold-line); }
+.wrap main > .month-media .fold { border-top: 0; }
+
+/* 창 */
+.modal-ov { z-index: 60; }
+.modal { max-height: 88vh; overflow-y: auto; }
+.sheet .day-detail { margin: 0; padding: 0; border: 0; background: none; }
+.sheet h2 { margin: 0; font-size: 22px; font-weight: 800; }
+.dd-item { padding: 14px; } .dd-mine { margin-top: 10px; }
+.modal-close { width: 48px !important; height: 48px !important; }
+.modal-actions .btn-plain { min-height: 56px; font-size: 16px; }
+.toast { bottom: calc(84px + env(safe-area-inset-bottom)) !important; z-index: 80; font-size: 16px; }
+
+/* 로그인 */
+.login-gate h1 { font-size: 26px; } .gate-lead, .login-field, .pw-field { font-size: 16px !important; }
+.login-field input, .pw-field input { min-height: 56px !important; font-size: 17px !important; }
+.login-msg, .pw-msg { font-size: 15px; }
+.login-gate .fold { margin: 14px 0; border-bottom: 1px solid var(--gold-line); text-align: left; }
+.help { margin: 0; padding-left: 20px; font-size: 15px; line-height: 1.7; }
+
+@media (min-width: 900px) {
+  html[data-wide] .wrap { max-width: 760px; }
+  html[data-wide] .wrap:has(.cols) { max-width: 1080px; }
+  .bar { padding-left: max(16px, calc(50% - 524px)); padding-right: max(16px, calc(50% - 524px)); }
+  .tabs { position: sticky; top: 0; bottom: auto; margin-bottom: 20px; border: 1px solid var(--gold-line); }
+  .tab { flex-direction: row; gap: 8px; min-height: 56px; font-size: 16px; }
+  body.has-nav .wrap { padding-bottom: 48px; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+  .tiles { grid-template-columns: repeat(4, 1fr); }
+  .c2 { height: 62px; }
+}
+</style>
+
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
   <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><path d="M12 7.5v.5"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.6 4.6L19 7.6"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-4 3-6 6.500-6s6.500 2 6.500 6M16 5a3.500 3.500 0 010 6.500M18 14.500c2 .8 3.500 2.500 3.500 5.500"/></symbol>
+  <symbol id="i-won" viewBox="0 0 24 24"><path d="M3 6l4 12 5-12 5 12 4-12M2 11h20"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><path d="M5 6h14M5 12h14M5 18h14"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7 4h10v6a5 5 0 01-10 0zM7 6H4c0 3 1 5 3.500 5M17 6h3c0 3-1 5-3.500 5M12 15v5M8 20h8"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11h-9l-5 4v-4H4z"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 4l2.500 5.200 5.500.8-4 4 1 5.600-5-2.700-5 2.700 1-5.600-4-4 5.500-.8z"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M6 21V4h12l-3 4 3 4H6"/></symbol>
   <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
 </svg>
 
+<header class="bar"><a href="index.html" class="bar-logo"><img src="assets/puckers-badge.jpg" alt=""><b>퍽커스 회원</b></a><span id="subnav" hidden><button type="button" id="logout-btn">로그아웃</button></span></header>
 <div class="wrap">
-  <div class="topline"><span><svg class="ic" aria-hidden="true"><use href="#i-info"></use></svg>실제 시트 연동 · 팀 경기 기록은 실제 반영 (개인별 경기 기록은 예시)</span></div>
-  <div class="subnav" id="subnav" hidden><a href="index.html">← 공개 홈페이지</a><button type="button" id="logout-btn">로그아웃</button></div>
-  <nav class="tabs" id="tabs" role="tablist" aria-label="회원 활동 페이지 구역"></nav>
+  <nav class="tabs" id="tabs" aria-label="회원 페이지 메뉴"></nav>
   <main id="view"><div class="loading">불러오는 중…</div></main>
 </div>
 <div id="modal-root"></div>
@@ -804,7 +1013,7 @@ button.cd:active { transform: scale(.96); }
   var WD_MON = ['월', '화', '수', '목', '금', '토', '일'];
   var TRAIN_COACH_IDS = [1, 5, 9, 61]; // 김종현·이준신·이세민·강준혁 (가상 출석 대상)
   var COACH_IDS = [1, 9, 61];          // 직책 코치 (김종현·이세민·강준혁)
-  var D = null, ADMIN = null, SCHEDULE = null, GOALS = null, AUTH = null, PGAMES = null;
+  var D = null, ADMIN = null, SCHEDULE = null, GOALS = null, AUTH = null, PGAMES = null, PAY = null;
   var BY_ID = {}, SORTED = [];
   var view = document.getElementById('view');
   var tabsEl = document.getElementById('tabs');
@@ -818,7 +1027,7 @@ button.cd:active { transform: scale(.96); }
     coachSel: null, coachYear: 2026, coachMonth: '2026-12',
     adminTab: 'goals', calMonth: '2026-12', calDate: '2026-12-21',
     guestYear: 2026, guestMonth: '2026-12',
-    q: '', role: '전체', modalMemberId: null, dayDetail: null, daySlot: 'cal'
+    q: '', role: '전체', modalMemberId: null, dayDetail: null, homeMonth: null
   };
 
   /* 회원 비밀번호 원격 저장(Apps Script 웹앱) — '퍽커스 홈페이지 회원 비밀번호' */
@@ -844,6 +1053,17 @@ button.cd:active { transform: scale(.96); }
   function n1(v) { return (Math.round(v * 10) / 10).toFixed(1); }
   function n2(v) { return v.toFixed(2); }
   function won(n) { return String(Math.round(n || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  /* 자료는 meta.today 전날까지 집계된 사본이라, 화면의 "오늘"은 한국 시각으로 따로 본다. */
+  function nowIso() { return new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10); }
+  function lastCounted() {
+    var d = isoDate(D.meta.today); d.setDate(d.getDate() - 1);
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  }
+  function monthNo(ym) { return +ym.slice(5, 7); }
+  function fold(title, body, open) {
+    return '<details class="fold"' + (open ? ' open' : '') + '><summary>' + title + '</summary><div class="fold-in">' + body + '</div></details>';
+  }
+  function feeWord(s) { return String(s == null ? '' : s).replace(/연회비/g, '팀 활동비'); }
   function safeUrl(u) { u = String(u || '').trim(); return /^https?:\/\//i.test(u) ? u : ''; }
   function cleanSchedTitle(t) {
     return String(t || '').replace(/기본기\s*off\s*\/?\s*on[\s-]*ice/ig, '기본기 수업').replace(/\s+/g, ' ').trim();
@@ -875,10 +1095,13 @@ button.cd:active { transform: scale(.96); }
     return out.length ? '<div class="dd-links">' + out.join('') + '</div>' : '';
   }
   function attStatusOn(m, iso) {
-    if (memberAttDates(m, iso.slice(0, 7)).indexOf(iso) >= 0) return '출석';
-    if (iso > D.meta.today) return '예정';
-    if (schedDaysOn(iso).length || schedEventsOn(iso).length) return (m.attTracked === false ? '기록 없음' : '결석');
-    return '일정 없음';
+    if (datesOf(m, iso.slice(0, 7)).indexOf(iso) >= 0) return '출석';  /* 코치 가상 출석은 섞지 않는다 */
+    var has = schedDaysOn(iso).length || schedEventsOn(iso).length;
+    if (!has) return '일정 없음';
+    if (iso >= nowIso()) return '예정';
+    if (iso >= D.meta.today) return '아직 집계 전';
+    if (m.attTracked === false || !isAttMonth(iso.slice(0, 7))) return '기록 없음';
+    return (D.sessionDates[iso.slice(0, 7)] || []).indexOf(iso) >= 0 ? '결석' : '기록 없음';
   }
   function dayDetailHTML(m, iso) {
     if (!iso) return '';
@@ -894,12 +1117,12 @@ button.cd:active { transform: scale(.96); }
       if (g) { if (g.scoreText) scoreTxt = g.scoreText; else if (g.gf != null && g.ga != null) scoreTxt = g.gf + ' : ' + g.ga + (g.res ? ' ' + g.res : ''); }
       if (!scoreTxt && ev.score) scoreTxt = ev.score;
       items.push({ game: true, kind: ev.kind === '이벤트 경기' ? '이벤트 경기' : '경기', title: ev.title || ev.kind || '경기',
-        meta: (ev.opp ? 'vs ' + ev.opp + ' · ' : '') + (ev.time || '') + ' · ' + (ev.place || ev.venue || '') + ' · ' + (scoreTxt ? '결과 ' + scoreTxt : '점수·결과 미기재'),
+        meta: (ev.opp ? 'vs ' + ev.opp + ' · ' : '') + (ev.time || '') + ' · ' + (ev.place || ev.venue || '') + ' · ' + (scoreTxt ? '결과 ' + scoreTxt : (iso >= nowIso() ? '경기 예정' : '점수 기록 없음')),
         note: ev.note || '', links: g ? mediaLinksHtml(g) : '' });
     });
     gs.forEach(function (g) {
       if (seen[g.id]) return;
-      var scoreTxt = g.scoreText ? g.scoreText : (g.gf != null && g.ga != null ? (g.gf + ' : ' + g.ga + (g.res ? ' ' + g.res : '')) : '점수·결과 미기재');
+      var scoreTxt = g.scoreText ? g.scoreText : (g.gf != null && g.ga != null ? (g.gf + ' : ' + g.ga + (g.res ? ' ' + g.res : '')) : '기록 없음');
       items.push({ game: true, kind: g.kind === '이벤트 경기' ? '이벤트 경기' : (g.type === 'internal' ? (g.kind || '자체 경기') : '경기'),
         title: gameLabel(g), meta: (g.venue ? g.venue + ' · ' : '') + '결과 ' + scoreTxt, note: g.note || '', links: mediaLinksHtml(g) });
     });
@@ -908,9 +1131,10 @@ button.cd:active { transform: scale(.96); }
         items.push({ game: false, kind: '훈련', title: cleanSchedTitle(t.title || '훈련'), meta: (t.time || '') + ' · ' + (t.place || ''), note: '', links: '' });
       });
     }
-    var statusHtml = '<div class="dd-mine">내 출석: ' + esc(attStatusOn(m, iso)) + '</div>';
-    var hd = '<div class="day-detail-hd"><b>' + mo + '월 ' + dd + '일 (' + dow(iso) + ')</b><span>일정 ' + items.length + '개</span></div>';
-    if (!items.length) return '<section class="day-detail">' + hd + '<div class="dd-empty">등록된 일정·영상 없음</div>' + statusHtml + '</section>';
+    var st = attStatusOn(m, iso);
+    var statusHtml = '<div class="dd-mine"><span>' + (STATE.auth && m.id === STATE.auth.id ? '내' : esc(m.name) + ' 님') + ' 출석</span><strong class="chip ' + (st === '출석' ? 'green' : st === '결석' ? 'red' : 'plain') + '">' + esc(st) + '</strong></div>';
+    var hd = '<div class="day-detail-hd"><h2 id="sheet-t">' + mo + '월 ' + dd + '일 (' + dow(iso) + ')</h2></div>';
+    if (!items.length) return '<section class="day-detail">' + hd + '<div class="dd-empty">이날은 일정이 없어요</div>' + statusHtml + '</section>';
     var body = items.map(function (it) {
       return '<div class="dd-item' + (it.game ? ' is-game' : '') + '"><div><span class="dd-k">' + esc(it.kind) + '</span><span class="dd-t">' + esc(it.title) + '</span></div>' +
         '<div class="dd-m">' + esc(it.meta) + '</div>' + (it.note ? '<div class="dd-note">' + esc(it.note) + '</div>' : '') + (it.links || '') + '</div>';
@@ -938,32 +1162,19 @@ button.cd:active { transform: scale(.96); }
         '<span class="mm-title">' + esc(gameLabel(g)) + '</span>' + (r.attended ? '<span class="mm-tag">내가 나온 날</span>' : '') + '</div>' +
         '<div class="mm-meta">' + esc([g.venue, scoreTxt].filter(Boolean).join(' · ') || '경기 사진 · 영상') + '</div>' + mediaLinksHtml(g) + '</div>';
     }).join('');
-    return '<section class="card month-media"><div class="sec-hd"><div class="sec-title">' + fmtMonth(ym) + ' 사진 · 영상</div><div class="sec-sub">내가 나온 달 · ' + rows.length + '경기</div></div>' + html +
-      '<div class="note" style="margin-top:8px">구글 드라이브 사진 폴더와 경기 영상으로 바로 이동해요.</div></section>';
+    return '<div class="month-media">' + fold(monthNo(ym) + '월 사진 · 영상 <b>' + rows.length + '경기</b>', html) + '</div>';
   }
   function annualFinanceHTML() {
     if (!ADMIN || !ADMIN.finance) return '';
     var f = ADMIN.finance, yt = f.yearTotals || {};
     var y26 = yt['2026년'] || { in: 0, out: 0 }, y27 = yt['2027년'] || {};
-    var stamp = f.capturedAt || ADMIN.generatedAt || '';
-    var stampTxt = stamp ? String(stamp).replace('T', ' ').slice(0, 16) : '';
-    var plans = ADMIN.feePlans || [];
-    var monthly = (plans.filter(function (p) { return p.name === '연회비 월납'; })[0] || {}).amount;
-    var yearly = (plans.filter(function (p) { return p.name === '연회비 연납'; })[0] || {}).amount;
-    var feeTxt = [];
-    if (monthly) feeTxt.push('월납 ' + won(monthly) + '원');
-    if (yearly) feeTxt.push('연납 ' + won(yearly) + '원');
-    return '<section class="card annual-card" id="annual-fee">' +
-      '<div class="sec-hd"><div class="sec-title">팀 활동비 현황</div><div class="sec-sub">팀 공통 · ' + esc(stampTxt || '시트 기준') + ' 기준</div></div>' +
-      '<div class="fin-big">' + won(f.balance) + '<small>원</small></div>' +
-      '<div class="ac-label">지금 사용할 수 있는 팀 활동비 잔액 (팀 공통 통장)</div>' +
-      '<div class="kv" style="margin-top:8px"><div class="k">2026년 입금</div><div class="v">' + won(y26.in) + '원</div></div>' +
+    var stampTxt = String(f.capturedAt || ADMIN.generatedAt || '').replace('T', ' ').slice(0, 16);
+    return fold('팀 활동비 잔액 <b>' + won(f.balance) + '원</b>',
+      '<p class="plain-p">회식, 이벤트, 촬영, 유니폼 교체처럼 팀 모두를 위해 쓰는 돈이에요.</p>' +
+      '<div class="kv"><div class="k">2026년 입금</div><div class="v">' + won(y26.in) + '원</div></div>' +
       '<div class="kv"><div class="k">2026년 지출</div><div class="v">' + won(y26.out) + '원</div></div>' +
-      (y27.in ? '<div class="kv"><div class="k">2027년 미리 낸 팀 활동비</div><div class="v">' + won(y27.in) + '원</div></div>' : '') +
-      (feeTxt.length ? '<div class="kv"><div class="k">팀 활동비 금액</div><div class="v">' + esc(feeTxt.join(' · ')) + '</div></div>' : '') +
-      '<div class="ac-stamp">출처: 구글 시트 정규화데이터(팀 활동비 사용내역) 최신 잔액 행 · 시트 운영현황 요약 갱신 ' + esc(stampTxt) + '</div>' +
-      '<div class="note" style="margin-top:8px">회식·이벤트·흑백전 사진·영상 촬영·유니폼 교체 등 팀 활동에 사용되는 팀 공통 금액이에요. 개인별 납부 여부는 운영진만 확인합니다.</div>' +
-    '</section>';
+      (y27.in ? '<div class="kv"><div class="k">2027년 미리 낸 돈</div><div class="v">' + won(y27.in) + '원</div></div>' : '') +
+      '<p class="stamp">' + esc(stampTxt) + ' 시트 기준</p>');
   }
   function sha256Hex(text) {
     return crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)).then(function (buf) {
@@ -991,19 +1202,34 @@ button.cd:active { transform: scale(.96); }
     if (m.permission === 'treasurer' || m.permission === 'coach') return '<span class="tag gold m-role">관리자</span>';
     return '';
   }
-  function tabsFor() {
-    var t = [
-      { id: 'home', label: '홈' },
-      { id: 'monthly', label: '월별 기록' },
-      { id: 'games', label: '경기 기록' }
-    ];
-    if (canSeeCoachTab()) t.push({ id: 'coach', label: '코치 활동' });
-    if (isAdmin()) {
-      t.push({ id: 'roster', label: '회원 목록' });
-      t.push({ id: 'admin', label: '관리자' });
-    }
-    t.push({ id: 'pw', label: '🔑 비밀번호 변경' });
+  /* 화면 이름(주소의 # 뒤). 운영진 화면은 관리자 안쪽 칸(adminTab)과 짝을 이룬다. */
+  var ADMIN_VIEWS = { attend: 'calendar', fee: 'finance', guests: 'guests', goals: 'goals', passwords: 'passwords' };
+  function viewIds() {
+    var t = ['home', 'monthly', 'games', 'pw'];
+    if (canSeeCoachTab()) t.push('coach');
+    if (isAdmin()) t = t.concat(['ops', 'roster', 'more'], Object.keys(ADMIN_VIEWS));
     return t;
+  }
+  function tabsFor() {
+    if (isAdmin()) return [
+      { id: 'ops', label: '한눈에', ic: 'home' },
+      { id: 'roster', label: '회원', ic: 'users' },
+      { id: 'attend', label: '출석', ic: 'cal' },
+      { id: 'fee', label: '회비', ic: 'won' },
+      { id: 'more', label: '더보기', ic: 'more' }
+    ];
+    return [
+      { id: 'home', label: '홈', ic: 'home' },
+      { id: 'monthly', label: '내 기록', ic: 'cal' },
+      { id: 'games', label: '경기', ic: 'trophy' },
+      { id: 'pw', label: '비밀번호', ic: 'key' }
+    ];
+  }
+  function activeTab() {
+    if (!isAdmin()) return STATE.view;
+    if (['ops', 'roster', 'attend', 'fee'].indexOf(STATE.view) >= 0) return STATE.view;
+    if (['home', 'monthly', 'games'].indexOf(STATE.view) >= 0 && STATE.memberId !== STATE.auth.id) return 'roster';
+    return 'more';
   }
 
   /* ---------- member data helpers ---------- */
@@ -1030,29 +1256,21 @@ button.cd:active { transform: scale(.96); }
     return p - u;
   }
   function upcomingSessions() {
-    var cur = D.sessionDates[D.meta.currentMonth] || [];
-    return cur.filter(function (d) { return d >= D.meta.today; });
+    var now = nowIso();
+    return (D.sessionDates[D.meta.currentMonth] || []).filter(function (d) { return d >= now; });
   }
   function futureInfo(m) {
-    var up = upcomingSessions();
-    var cur = D.meta.currentMonth;
-    var ex = exemptOf(m, cur);
+    var up = upcomingSessions().length, cur = D.meta.currentMonth, mo = monthNo(cur) + '월';
     var rem = remainingOf(m, cur);
-    if (!up.length) return { can: 0, text: '이번 달 남은 일정이 없어요.', short: '남은 일정 없음' };
-    if (ex) {
-      return {
-        can: up.length,
-        text: '횟수권 면제 · 앞으로 ' + up.length + '회 더 나올 수 있어요.',
-        short: '횟수권 면제 · 앞으로 ' + up.length + '회 더 가능'
-      };
-    }
-    if (rem === null) return { can: 0, text: '', short: '남은 횟수 —' };
-    var can = Math.max(0, Math.min(rem, up.length));
+    if (exemptOf(m, cur)) return { text: up ? mo + ' 남은 훈련 ' + up + '번, 모두 올 수 있어요.' : mo + ' 훈련이 모두 끝났어요.', short: '면제' };
+    if (rem === null) return { text: mo + ' 횟수 기록이 아직 없어요.', short: '기록 없음' };
     var text;
-    if (rem <= 0) text = '앞으로 더 나올 수 있는 횟수가 없어요. (남은 횟수 ' + rem + '회)';
-    else if (rem >= up.length) text = '남은 일정 ' + up.length + '회 모두 참석 가능해요. (남은 횟수 ' + rem + '회)';
-    else text = '남은 일정 ' + up.length + '회 중 앞으로 ' + can + '회 더 나올 수 있어요. (남은 횟수 ' + rem + '회)';
-    return { can: can, text: text, short: '남은 ' + rem + '회 · 앞으로 ' + can + '회 더 가능' };
+    if (rem < 0) text = '산 횟수보다 ' + (-rem) + '번 더 나왔어요.';
+    else if (rem === 0) text = mo + ' 횟수를 다 썼어요.';
+    else if (!up) text = mo + ' 훈련이 모두 끝났어요.';
+    else if (rem >= up) text = mo + ' 남은 훈련 ' + up + '번, 모두 올 수 있어요.';
+    else text = mo + ' 남은 훈련 ' + up + '번 중 ' + rem + '번 올 수 있어요.';
+    return { text: text, short: rem < 0 ? (-rem) + '회 초과' : rem + '회 남음' };
   }
   function monthState(m, ym) {
     var e = m.months[ym];
@@ -1090,179 +1308,244 @@ button.cd:active { transform: scale(.96); }
 
   /* ---------- shared HTML partials ---------- */
   function avatarImg(m) { return m.photo ? m.photo : 'assets/puckers-badge.jpg'; }
+  function backTxt(m) { return (m.back !== null && m.back !== undefined) ? '#' + m.back : '번호 없음'; }
   function heroHTML(m) {
-    var backTxt = (m.back === null || m.back === undefined) ? '—' : m.back;
-    var meta = m.role + (m.back !== null && m.back !== undefined ? ' · 등번호 ' + m.back : ' · 등번호 없음');
-    return '<header class="hero">' +
-      '<div class="hero-row">' +
-        '<div class="hero-photo"><img src="' + esc(avatarImg(m)) + '" alt="' + esc(m.name) + ' 회원 사진"><span class="hero-no" aria-hidden="true">' + esc(backTxt) + '</span></div>' +
-        '<div class="hero-id">' +
-          '<div class="hero-team">부산 퍽커스 아이스하키</div>' +
-          '<h1 class="hero-name">' + esc(m.name) + '</h1>' +
-          '<div class="hero-meta">' + esc(meta) + '</div>' +
-        '</div>' +
-      '</div>' +
+    return '<header class="me">' +
+      '<div class="me-photo"><img src="' + esc(avatarImg(m)) + '" alt=""></div>' +
+      '<div class="me-id"><h1>' + esc(m.name) + '</h1><p>' + esc(m.role) + ' · ' + esc(backTxt(m)) + '</p></div>' +
     '</header>';
   }
+  /* 운영진이 회원 화면을 볼 때 돌아가는 길 */
+  function backBarHTML(m) {
+    if (!isAdmin()) return '';
+    var other = m.id !== STATE.auth.id;
+    if (STATE.view === 'home') return '<button type="button" class="backbar" data-go="' + (other ? 'roster' : 'more') + '">' + icon('back') + (other ? '회원 목록으로' : '더보기로') + '</button>';
+    return '<button type="button" class="backbar" data-go="home">' + icon('back') + esc(m.name) + ' 님 화면으로</button>';
+  }
   function idbarHTML(m) {
-    var isG = m.pos === 'G';
-    var selfBtn = (m.id !== STATE.auth.id) ? '<button type="button" class="mini-btn" data-member="' + STATE.auth.id + '">내 페이지</button>' : '';
-    return '<div class="idbar">' +
+    return backBarHTML(m) + '<div class="idbar">' +
       '<div class="idbar-photo"><img src="' + esc(avatarImg(m)) + '" alt=""></div>' +
-      '<div class="idbar-m">' +
-        '<div class="idbar-name">' + esc(m.name) + '</div>' +
-        '<div class="idbar-s">' + esc(m.role) + (m.back !== null && m.back !== undefined ? ' · 등번호 ' + m.back : ' · 등번호 없음') + '</div>' +
-      '</div>' +
-      '<span class="tag ' + (isG ? 'gold' : 'plain') + '">' + (isG ? '골리' : '플레이어') + '</span>' +
-      selfBtn +
+      '<div class="idbar-m"><div class="idbar-name">' + esc(m.name) + '</div>' +
+        '<div class="idbar-s">' + esc(m.role) + ' · ' + esc(backTxt(m)) + '</div></div>' +
     '</div>';
+  }
+  function feeState(m, ym) {
+    var e = m.months[ym];
+    if (!e) return { k: 'none', t: '기록 없음', c: 'plain' };
+    if (e.exempt) return { k: 'exempt', t: '면제', c: 'green' };
+    if (e.unpaid) return { k: 'unpaid', t: '아직 안 냈어요', c: 'red' };
+    if (e.purchased > 0) return { k: 'paid', t: '냈어요', c: 'green' };
+    return { k: 'zero', t: '구입 없음', c: 'plain' };
   }
   function summaryHTML(m) {
-    var ym = D.meta.currentMonth;
-    var e = m.months[ym] || null;
-    var ex = !!(e && e.exempt);
-    var p = purchasedOf(m, ym);
-    var u = usedOf(m, ym) || 0;
-    var rem = ex ? null : (p === null ? null : p - u);
-    var boughtVal = ex ? '면제' : (p === null ? '—' : p);
-    var boughtSub;
-    if (ex) boughtSub = '횟수권 면제';
-    else if (!e) boughtSub = '기록 없음';
-    else if (e.add) boughtSub = '횟수권 ' + e.hq + ' + 추가 ' + e.add;
-    else if (p > 0) boughtSub = '횟수권 ' + e.hq;
-    else boughtSub = e.unpaid ? '미납' : '구입 없음';
-    var remVal = rem === null ? '—' : rem;
-    var remCls = (rem !== null && rem < 0) ? 'neg' : 'gold';
-    var remUnit = rem === null ? '' : '<small>회</small>';
-    return '<div class="summary">' +
-      '<div class="stat"><div class="stat-k">구입 횟수</div><div class="stat-v">' + boughtVal + (ex ? '' : '<small>회</small>') + '</div><div class="stat-s">' + boughtSub + '</div></div>' +
-      '<div class="stat"><div class="stat-k">사용 횟수</div><div class="stat-v">' + u + '<small>회</small></div><div class="stat-s">12월 출석</div></div>' +
-      '<div class="stat"><div class="stat-k">남은 횟수</div><div class="stat-v ' + remCls + '">' + remVal + remUnit + '</div><div class="stat-s">' + (ex ? '면제' : (rem !== null && rem < 0 ? '구입 − 사용 (초과)' : '구입 − 사용')) + '</div></div>' +
-    '</div>';
-  }
-  function calendarHTML(m) {
-    var ym = D.meta.currentMonth;
-    var y = +ym.slice(0, 4), mo = +ym.slice(5, 7);
-    var first = (new Date(y, mo - 1, 1).getDay() + 6) % 7;
-    var daysInMonth = new Date(y, mo, 0).getDate();
-    var sessSet = {}, attSet = {}, gameSet = {};
-    (D.sessionDates[ym] || []).forEach(function (d) { sessSet[d] = 1; });
-    datesOf(m, ym).forEach(function (d) { attSet[d] = 1; });
-    ((SCHEDULE && SCHEDULE.allEvents) || []).forEach(function (e) { if (e.date && e.date.slice(0, 7) === ym) gameSet[e.date] = 1; });
-    var h = '<div class="cal">';
-    WD_MON.forEach(function (w, i) {
-      h += '<div class="cal-w' + (i === 6 ? ' sun' : i === 5 ? ' sat' : '') + '">' + w + '</div>';
-    });
-    for (var i = 0; i < first; i++) h += '<div class="cd plain" aria-hidden="true"></div>';
-    for (var d = 1; d <= daysInMonth; d++) {
-      var iso = ym + '-' + pad2(d);
-      var cls = 'cd', mark = '', lbl = '';
-      var isGame = !!gameSet[iso];
-      if (attSet[iso]) { cls += ' attended'; mark = icon('check', 'mark'); lbl = ' 출석'; }
-      else if (sessSet[iso] || isGame) {
-        if (iso >= D.meta.today) { cls += ' upcoming'; mark = '<i class="mark"></i>'; lbl = ' 예정'; }
-        else if (m.attTracked !== false) { cls += ' missed'; mark = '<i class="mark"></i>'; lbl = ' 결석'; }
-        else cls += ' plain';
-      } else cls += ' plain';
-      if (isGame) cls += ' game-day';
-      if (iso === D.meta.today) cls += ' today';
-      if (STATE.dayDetail === iso) cls += ' sel';
-      h += '<button type="button" class="' + cls + '" data-day="' + iso + '" aria-pressed="' + (STATE.dayDetail === iso ? 'true' : 'false') + '" aria-label="' + mo + '월 ' + d + '일' + lbl + (isGame ? ' · 경기' : '') + ' · 눌러서 자세히 보기"><span>' + d + '</span>' + mark + (isGame ? '<i class="mdot"></i>' : '') + '</button>';
+    var ym = D.meta.currentMonth, mo = monthNo(ym);
+    var ex = exemptOf(m, ym), p = purchasedOf(m, ym), u = usedOf(m, ym) || 0, rem = remainingOf(m, ym);
+    var big, k = '남은 횟수';
+    if (ex) { big = u + '<small>회</small>'; k = '나온 횟수'; }
+    else if (rem === null) big = '—';
+    else if (rem < 0) { big = (-rem) + '<small>회</small>'; k = '더 나온 횟수'; }
+    else big = rem + '<small>회</small>';
+    var bar = '';
+    if (!ex && p > 0) {
+      var cells = '';
+      for (var i = 0; i < p; i++) cells += '<i' + (i < u ? ' class="on"' : '') + '></i>';
+      bar = '<div class="left-bar" aria-hidden="true">' + cells + '</div>';
     }
-    h += '</div>';
-    return h;
+    return '<section class="left-card">' +
+      '<div class="left-top"><span>' + mo + '월 ' + k + '</span>' + (ex ? '<em>횟수권 면제</em>' : '') + '</div>' +
+      '<div class="left-big' + (rem !== null && rem < 0 && !ex ? ' neg' : '') + '">' + big + '</div>' + bar +
+      '<p class="left-txt">' + futureInfo(m).text + '</p>' +
+      (m.attTracked === false ? '<p class="left-sub">날짜별 출석을 따로 세지 않는 회원이에요.</p>'
+        : '<p class="left-sub">' + (ex || p === null ? '' : '산 횟수 ' + p + '회 · 나온 횟수 ' + u + '회<br>') + shortDate(lastCounted()) + '까지 센 숫자예요.</p>') +
+    '</section>';
   }
-  function scheduleHTML() {
-    if (!SCHEDULE || !SCHEDULE.days) return '';
-    var days = SCHEDULE.days;
-    var daySet = {};
-    days.forEach(function (d) { daySet[d.date] = 1; });
-    var events = (SCHEDULE.events || []).slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; });
-    var evDates = {};
-    events.forEach(function (e) { evDates[e.date] = 1; });
-    var ym = SCHEDULE.month || '2026-12';
-    var y = +ym.slice(0, 4), mo = +ym.slice(5, 7);
-    var first = (new Date(y, mo - 1, 1).getDay() + 6) % 7;
-    var daysInMonth = new Date(y, mo, 0).getDate();
-    var cal = '<div class="cal sched">';
-    WD_MON.forEach(function (w, i) {
-      cal += '<div class="cal-w' + (i === 6 ? ' sun' : i === 5 ? ' sat' : '') + '">' + w + '</div>';
-    });
-    for (var i = 0; i < first; i++) cal += '<div class="cd plain" aria-hidden="true"></div>';
-    for (var d = 1; d <= daysInMonth; d++) {
-      var iso = ym + '-' + pad2(d);
-      var isGame = !!evDates[iso];
-      var cls = 'cd ' + (isGame ? 'game-day' : (daySet[iso] ? 'sched-day' : 'plain'));
-      if (iso === D.meta.today) cls += ' today';
-      if (STATE.dayDetail === iso) cls += ' sel';
-      var aria = mo + '월 ' + d + '일 ' + (isGame ? '경기' : (daySet[iso] ? '훈련' : '일정 없음')) + ' · 눌러서 자세히 보기';
-      cal += '<button type="button" class="' + cls + '" data-day="' + iso + '" aria-label="' + esc(aria) + '"><span>' + d + '</span>' + (isGame ? '<i class="mdot"></i>' : '') + '</button>';
+  function homeMonths() {
+    var out = [], ym = D.meta.attendanceFrom, last = (SCHEDULE && SCHEDULE.to) || D.meta.currentMonth;
+    while (ym <= last && out.length < 36) {
+      out.push(ym);
+      var d = new Date(+ym.slice(0, 4), monthNo(ym), 1);
+      ym = d.getFullYear() + '-' + pad2(d.getMonth() + 1);
     }
-    cal += '</div>';
-    var wdOrder = ['월', '수', '토', '일'];
-    var firstByWd = {};
-    days.forEach(function (d) { if (!firstByWd[d.weekday]) firstByWd[d.weekday] = d; });
-    var wdRows = '';
-    wdOrder.forEach(function (w) {
-      var d = firstByWd[w];
-      if (!d) return;
-      wdRows += '<div class="wdrow"><span class="wd-badge">' + d.weekday + '</span><div class="wd-main"><b>' + esc(d.time) + '</b> · ' + esc(d.place) + ' · ' + esc(cleanSchedTitle(d.title || '훈련')) + '</div></div>';
-    });
-    var notes = (SCHEDULE.specialNotes || []).map(function (n) {
-      return '<div class="sched-note-mini">' + (n.date ? '<b>' + dateWithDow(n.date) + '</b> ' : '') + esc(n.text || '') + '</div>';
-    }).join('');
-    var evHtml = events.map(function (ev) {
-      return '<div class="sched-ev-mini"><b>' + dateWithDow(ev.date) + '</b>' + esc(ev.title || '') + (ev.opp ? ' · vs ' + esc(ev.opp) : '') + ' · ' + esc(ev.time || '') + ' · ' + esc(ev.place || ev.venue || '') + '</div>';
-    }).join('');
-    return '<section class="card" data-calslot="sched">' +
-      '<div class="sec-hd"><div class="sec-title">' + esc(SCHEDULE.title || '퍽커스 12월 일정') + '</div><div class="sec-sub">' + esc(SCHEDULE.weekdays || '월·수·토·일') + ' · 훈련 ' + days.length + '일' + (events.length ? ' · 경기 ' + events.length + '일' : '') + '</div></div>' +
-      '<div class="sched-summary-line"><span>총 ' + days.length + '일 훈련</span>' + (events.length ? '<span class="red">경기 ' + events.length + '일</span>' : '') + '</div>' +
-      cal +
-      '<div class="wdrows">' + wdRows + '</div>' +
-      (notes ? '<div class="sub-hd">' + mo + '월 특이사항</div>' + notes : '') +
-      (evHtml ? '<div class="sub-hd">' + mo + '월 경기·이벤트</div>' + evHtml : '') +
-      '<div class="day-detail-slot" data-calslot="sched"></div>' +
+    return out;
+  }
+  function curHomeMonth() {
+    var ms = homeMonths();
+    if (ms.indexOf(STATE.homeMonth) < 0) {
+      var now = nowIso().slice(0, 7);
+      STATE.homeMonth = ms.indexOf(now) >= 0 ? now : ms[ms.length - 1];
+    }
+    return STATE.homeMonth;
+  }
+  /* 출석 달력과 일정 달력을 하나로 합친 달력. 색만으로 구분하지 않고 칸마다 글자를 적는다. */
+  function calendarHTML(m, ym) {
+    var first = (new Date(+ym.slice(0, 4), monthNo(ym) - 1, 1).getDay() + 6) % 7;
+    var daysInMonth = new Date(+ym.slice(0, 4), monthNo(ym), 0).getDate();
+    var now = nowIso();
+    var h = '<div class="cal2">';
+    WD_MON.forEach(function (w, i) { h += '<div class="cal-w' + (i === 6 ? ' sun' : '') + '">' + w + '</div>'; });
+    for (var i = 0; i < first; i++) h += '<div class="c2 none" aria-hidden="true"></div>';
+    for (var d = 1; d <= daysInMonth; d++) {
+      var iso = ym + '-' + pad2(d), game = schedEventsOn(iso).length > 0, st = attStatusOn(m, iso);
+      var cls = 'c2', word = '';
+      if (st === '출석') { cls += ' att'; word = '출석'; }
+      else if (st === '결석') { cls += ' miss'; word = '결석'; }
+      else if (st !== '일정 없음') { cls += iso >= now ? ' next' : ' past'; word = game ? '경기' : '훈련'; }
+      else cls += ' none';
+      if (game) cls += ' is-gm';
+      if (iso === now) cls += ' today';
+      if (!word) h += '<div class="' + cls + '"><b>' + d + '</b></div>';
+      else h += '<button type="button" class="' + cls + '" data-day="' + iso + '" aria-label="' + monthNo(ym) + '월 ' + d + '일 ' + (game ? '경기 ' : '훈련 ') + st + (iso === now ? ' 오늘' : '') + '"><b>' + d + '</b><span>' + word + '</span></button>';
+    }
+    return h + '</div>';
+  }
+  function schedAll() {
+    if (!SCHEDULE) return [];
+    var list = (SCHEDULE.allDays || []).map(function (d) { return { date: d.date, time: d.time, place: d.place, title: cleanSchedTitle(d.title || '훈련'), game: false }; })
+      .concat((SCHEDULE.allEvents || []).map(function (e) {
+        return { date: e.date, time: e.time, place: e.place || e.venue, title: (e.opp ? 'vs ' + e.opp : (e.title || '경기')), game: true };
+      }));
+    return list.sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : (a.time || '') < (b.time || '') ? -1 : 1; });
+  }
+  function nextEvents(n) {
+    var now = nowIso(), hm = new Date(Date.now() + 9 * 3600000).toISOString().slice(11, 16);
+    return schedAll().filter(function (e) {
+      if (e.date !== now) return e.date > now;
+      var end = String(e.time || '').split(/[–~-]/)[1];
+      return !end || end.trim() > hm;
+    }).slice(0, n);
+  }
+  function ddayTxt(iso) {
+    var n = Math.round((isoDate(iso) - isoDate(nowIso())) / 86400000);
+    return n === 0 ? '오늘' : n === 1 ? '내일' : n + '일 뒤';
+  }
+  function isTentative(iso) { return ((SCHEDULE && SCHEDULE.tentative) || []).indexOf(iso.slice(0, 7)) >= 0; }
+  function nextHTML() {
+    var ev = nextEvents(3);
+    if (!ev.length) return '<section class="card"><h2 class="h2">다음 일정</h2><p class="plain-p">아직 나온 일정이 없어요.</p></section>';
+    var a = ev[0];
+    return '<section class="card next-card"><h2 class="h2">다음 일정</h2>' +
+      '<button type="button" class="nx-main' + (a.game ? ' is-gm' : '') + '" data-day="' + a.date + '">' +
+        '<span class="nx-d">' + ddayTxt(a.date) + '</span>' +
+        '<span class="nx-b"><b>' + dateWithDow(a.date) + ' ' + esc(a.time || '') + '</b><small>' + esc(a.title) + ' · ' + esc(a.place || '장소 미정') + (isTentative(a.date) ? ' · 예정' : '') + '</small></span>' +
+      '</button>' +
+      ev.slice(1).map(function (e) {
+        return '<button type="button" class="nx-row" data-day="' + e.date + '"><b>' + dateWithDow(e.date) + '</b><span>' + esc(e.time || '') + '<small>' + esc(e.title) + ' · ' + esc(e.place || '장소 미정') + (isTentative(e.date) ? ' · 예정' : '') + '</small></span>' + icon('chevron-right') + '</button>';
+      }).join('') + '</section>';
+  }
+  function scheduleHTML(ym) {
+    var list = schedAll().filter(function (e) { return e.date.slice(0, 7) === ym; });
+    if (!list.length) return '';
+    var notes = ((SCHEDULE && SCHEDULE.allNotes) || []).filter(function (n) { return n.date && n.date.slice(0, 7) === ym; });
+    var nGame = list.filter(function (e) { return e.game; }).length;
+    return fold(monthNo(ym) + '월 일정 모두 보기 <b>훈련 ' + (list.length - nGame) + (nGame ? ' · 경기 ' + nGame : '') + '</b>',
+      list.map(function (e) {
+        return '<button type="button" class="nx-row' + (e.game ? ' is-gm' : '') + '" data-day="' + e.date + '"><b>' + dateWithDow(e.date) + '</b><span>' + esc(e.time || '') + '<small>' + esc(e.title) + ' · ' + esc(e.place || '장소 미정') + '</small></span>' + icon('chevron-right') + '</button>';
+      }).join('') +
+      notes.map(function (n) { return '<div class="sched-note-mini"><b>' + dateWithDow(n.date) + '</b> ' + esc(n.text || '') + '</div>'; }).join(''));
+  }
+  function acctRow(label, a, price) {
+    if (!a) return '';
+    return '<div class="acct"><div><b>' + label + '</b><small>' + price + '</small><span>' + esc(a.bank) + ' ' + esc(a.number) + ' · ' + esc(a.holder) + '</span></div>' +
+      '<button type="button" class="btn-line" data-copy="' + esc(a.bank + ' ' + a.number) + '" aria-label="' + label + ' 계좌 복사">복사</button></div>';
+  }
+  function feeHTML(m) {
+    var now = D.meta.currentMonth, st = feeState(m, now);
+    var acc = (PAY && PAY.accounts) || {}, mp = (PAY && PAY.prices && PAY.prices.membership) || {};
+    var body = acctRow('월회비', acc.membership, mp.monthly4 ? '4회 ' + won(mp.monthly4) + ' · 8회 ' + won(mp.monthly8) + ' · 12회 ' + won(mp.monthly12) + '원' : '') +
+      acctRow('팀 활동비', acc.annual, mp.annualMonthly ? '매월 ' + won(mp.annualMonthly) + ' 또는 1년 ' + won(mp.annualYearly) + '원' : '');
+    return '<section class="card"><h2 class="h2">회비</h2>' +
+      '<div class="fee-row"><span>' + monthNo(now) + '월 월회비' + (st.k === 'paid' ? ' <small>' + purchasedOf(m, now) + '회</small>' : '') + '</span><strong class="chip ' + st.c + '">' + st.t + '</strong></div>' +
+      (body ? fold('내는 곳 · 금액 보기', body + '<p class="stamp">매월 1일부터 5일까지 내 주세요. 남은 횟수는 다음 달로 넘어가지 않아요.</p>', st.k === 'unpaid') : '') +
+      annualFinanceHTML() +
     '</section>';
   }
 
   /* ---------- home ---------- */
   function viewHome() {
-    var m = curMember();
-    var ym = D.meta.currentMonth;
-    var ds = datesOf(m, ym);
-    var up = upcomingSessions();
-    var fi = futureInfo(m);
-    var attList = ds.length
-      ? '<div class="datechips" style="margin-top:2px">' + ds.map(function (d) {
-          return '<button type="button" class="dchip link' + (schedEventsOn(d).length ? ' is-game' : '') + '" data-day="' + d + '">' + shortDate(d) + ' <small>(' + dow(d) + ')</small></button>';
-        }).join('') + '</div>'
-      : '<span class="muted">이번 달은 아직 출석 기록이 없어요</span>';
-    var viewBar = (STATE.auth && m.id !== STATE.auth.id)
-      ? '<div class="att-line" style="margin:0 0 10px;display:flex;align-items:center;justify-content:space-between;gap:8px"><span><b>관리자 보기</b>' + esc(m.name) + ' 회원 페이지</span><button type="button" class="mini-btn" data-member="' + STATE.auth.id + '">내 페이지로</button></div>'
-      : '';
-    return viewBar + heroHTML(m) + summaryHTML(m) +
-      '<section class="card" data-calslot="cal">' +
-        '<div class="sec-hd"><div class="sec-title">이번 달 출석</div><div class="sec-sub">' + fmtMonth(ym) + ' · 오늘 ' + shortDate(D.meta.today) + '</div></div>' +
-        calendarHTML(m) +
-        '<div class="legend">' +
-          '<span><i class="lg-dot on"></i>출석</span>' +
-          '<span><i class="lg-dot up"></i>예정</span>' +
-          '<span><i class="lg-dot miss"></i>결석</span>' +
-          '<span><i class="lg-dot today"></i>오늘</span>' +
-          '<span>날짜를 누르면 그날 일정·사진·영상이 열려요</span>' +
-        '</div>' +
-        '<div class="att-line"><b>출석한 날</b>' + attList + '</div>' +
-        '<div class="att-line"><b>앞으로 일정</b>' + (up.length ? up.map(function (d) { return dateWithDow(d); }).join(' · ') : '없음') +
-          (fi.text ? '<div class="att-future">' + fi.text + '</div>' : '') + '</div>' +
-        (m.attTracked === false ? '<div class="att-line">날짜별 출석체크 명단에 없는 회원(코치 등)이라 실제 출석은 집계되지 않아요. 코치 가상 출석은 <b>코치 활동</b> 탭에서 볼 수 있어요.</div>' : '') +
-        '<div class="day-detail-slot" data-calslot="cal"></div>' +
+    var m = curMember(), ym = curHomeMonth(), ms = homeMonths(), i = ms.indexOf(ym);
+    var media = monthMediaHTML(m, ym);
+    return backBarHTML(m) + heroHTML(m) +
+      '<div class="cols"><div>' + summaryHTML(m) + nextHTML() + feeHTML(m) + '</div><div>' +
+      '<section class="card">' +
+        '<div class="cal-hd"><button type="button" data-homemonth="' + (ms[i - 1] || '') + '"' + (i <= 0 ? ' disabled' : '') + ' aria-label="지난달">' + icon('back') + '</button>' +
+          '<h2>' + fmtMonth(ym) + '</h2>' +
+          '<button type="button" data-homemonth="' + (ms[i + 1] || '') + '"' + (i >= ms.length - 1 ? ' disabled' : '') + ' aria-label="다음 달">' + icon('chevron-right') + '</button></div>' +
+        calendarHTML(m, ym) +
+        '<p class="stamp">' + (isTentative(ym) ? '아직 예정이라 바뀔 수 있어요. ' : '') + '날짜를 누르면 시간과 장소가 나와요.</p>' +
+        scheduleHTML(ym) + media +
       '</section>' +
-      monthMediaHTML(m, ym) +
-      scheduleHTML() +
-      annualFinanceHTML() +
-      '<button class="btn-detail" type="button" data-go="monthly">' +
-        '<span class="bd-txt"><b>자세히 보기</b><small>월별 기록 · 경기 기록</small></span>' + icon('chevron-right') +
-      '</button>';
+      '<div class="bigs">' +
+        '<button type="button" class="big" data-go="monthly">' + icon('cal') + '<b>월별 기록</b></button>' +
+        '<button type="button" class="big" data-go="games">' + icon('trophy') + '<b>경기 기록</b></button>' +
+        '<a class="big" href="https://pf.kakao.com/_hxcnxin/chat" target="_blank" rel="noopener">' + icon('chat') + '<b>카톡 문의</b></a>' +
+        '<a class="big" href="index.html">' + icon('globe') + '<b>홈페이지</b></a>' +
+      '</div></div></div>';
+  }
+
+  /* ---------- 운영진: 한눈에 / 더보기 ---------- */
+  function rosterFilter(key) {
+    var ym = D.meta.currentMonth;
+    return function (m) {
+      if (key === '전체') return true;
+      if (key === '미납') return feeState(m, ym).k === 'unpaid';
+      if (key === '횟수 없음') { var r = remainingOf(m, ym); return !exemptOf(m, ym) && feeState(m, ym).k !== 'unpaid' && r !== null && r <= 0; }
+      return m.role === key;
+    };
+  }
+  function annualUnpaid() {
+    var list = (ADMIN && ADMIN.summary && ADMIN.summary.annual_fee && ADMIN.summary.annual_fee.unpaid) || [];
+    return list.map(function (x) { return SORTED.filter(function (m) { return m.name === x.name; })[0] || { name: x.name }; })
+      .filter(function (m) { return !m.id || canViewMember(m); });
+  }
+  function nameBtns(list) {
+    return '<div class="nchips">' + list.map(function (m) {
+      return m.id ? '<button type="button" class="nchip" data-open-member="' + m.id + '">' + esc(m.name) + '</button>' : '<span class="nchip plain">' + esc(m.name) + '</span>';
+    }).join('') + '</div>';
+  }
+  function unpaidHTML() {
+    var ym = D.meta.currentMonth, a = rosterMembers().filter(rosterFilter('미납')), b = annualUnpaid();
+    return '<section class="card"><h2 class="h2">회비 확인할 분</h2>' +
+      '<div class="fee-row"><span>' + monthNo(ym) + '월 월회비</span><strong class="chip ' + (a.length ? 'red">' + a.length + '명' : 'green">모두 냈어요') + '</strong></div>' + (a.length ? nameBtns(a) : '') +
+      '<div class="fee-row"><span>팀 활동비</span><strong class="chip ' + (b.length ? 'red">' + b.length + '명' : 'green">모두 냈어요') + '</strong></div>' + (b.length ? nameBtns(b) : '') +
+    '</section>';
+  }
+  /* 달력과 첫 화면의 인원: 실제로 기록된 사람만. 코치 가상 출석은 넣지 않는다. */
+  function cameOnDay(di) { return di.actual.length + di.exp.length + di.guests.length; }
+  function lastTraining() {
+    var all = [];
+    Object.keys(D.sessionDates).forEach(function (ym) { all = all.concat(D.sessionDates[ym]); });
+    all = all.filter(function (d) { return d < D.meta.today && dayInfo(d).actual.length; }).sort();
+    return all[all.length - 1] || null;
+  }
+  function tile(attrs, k, v, s, cls) {
+    return '<button type="button" class="tile' + (cls ? ' ' + cls : '') + '" ' + attrs + '><span>' + k + '</span><b>' + v + '</b><small>' + s + '</small></button>';
+  }
+  function viewOps() {
+    var ym = D.meta.currentMonth, mo = monthNo(ym) + '월', mem = rosterMembers();
+    var un = mem.filter(rosterFilter('미납')).length, em = mem.filter(rosterFilter('횟수 없음')).length;
+    var last = lastTraining(), exps = D.experiences.filter(function (e) { return e.ym === ym; });
+    return '<h1 class="h1">' + esc(STATE.auth.name) + ' 님, 안녕하세요</h1>' +
+      '<button type="button" class="pk-main" data-roster="전체">' + icon('search') + '회원 찾기</button>' +
+      '<div class="tiles">' +
+        tile('data-roster="미납"', mo + ' 회비 안 낸 분', un + '<i>명</i>', '누르면 명단', un ? 'warn' : '') +
+        tile('data-roster="횟수 없음"', mo + ' 횟수 다 쓴 분', em + '<i>명</i>', '누르면 명단') +
+        (last ? tile('data-attend="' + last + '"', shortDate(last) + '(' + dow(last) + ') 온 사람', cameOnDay(dayInfo(last)) + '<i>명</i>', '누르면 누가 왔는지') : '') +
+        tile('data-go="guests"', mo + ' 원데이 체험', exps.length + '<i>명</i>', '누르면 자세히') +
+      '</div>' +
+      '<div class="cols"><div>' + nextHTML() + '</div><div>' + unpaidHTML() + '</div></div>' +
+      '<p class="stamp">회비와 출석은 ' + shortDate(D.meta.today) + '에 시트에서 가져온 자료예요.</p>';
+  }
+  function viewMore() {
+    function row(attrs, ic, t, s) { return '<button type="button" class="more-row" ' + attrs + '>' + icon(ic) + '<span><b>' + t + '</b><small>' + s + '</small></span>' + icon('chevron-right') + '</button>'; }
+    return '<h1 class="h1">더보기</h1><section class="card rows">' +
+      row('data-go="guests"', 'users', '게스트 · 원데이 체험', '달마다 누가 왔는지, 얼마인지') +
+      (canSeeCoachTab() ? row('data-go="coach"', 'star', '코치 활동 · 인센티브', '코치별 출석과 체험 코칭') : '') +
+      row('data-go="goals"', 'flag', '팀 목표 · 2027 계획', '초안') +
+      row('data-go="passwords"', 'key', '회원 비밀번호', '바꾼 회원 확인') +
+      '</section><section class="card rows">' +
+      row('data-member="' + STATE.auth.id + '"', 'home', '내 화면', '내 출석, 횟수, 회비') +
+      row('data-go="pw"', 'key', '내 비밀번호 바꾸기', '') +
+      '</section>';
   }
 
   /* ---------- monthly ---------- */
@@ -1284,23 +1567,23 @@ button.cd:active { transform: scale(.96); }
     var h = '<section class="card" data-calslot="month">' +
       '<div class="sec-hd"><div class="sec-title">' + fmtMonth(ym) + '</div><div class="sec-sub">' + tags + '</div></div>';
     if (!e && !tracked) {
-      h += '<div class="note" style="margin:0">이 달은 시트에 회비(횟수권) 기록이 없어요.</div>';
+      h += '<div class="note" style="margin:0">이 달은 기록이 없어요.</div>';
     } else {
       var bVal, bSub;
       if (!e) { bVal = '—'; bSub = '회비 기록 없음'; }
       else if (ex) { bVal = '면제'; bSub = '횟수권 면제'; }
       else { bVal = p + '<small>회</small>'; bSub = '횟수권 ' + (e.hq || 0) + (e.add ? ' + 추가 ' + e.add : ''); }
       var uVal = tracked ? (u + '<small>회</small>') : '—';
-      var uSub = tracked ? '출석 체크' : '10월부터 집계';
+      var uSub = tracked ? '출석 체크' : '10월부터 세요';
       var rVal = rem === null ? '—' : (rem + '<small>회</small>');
       var rCls = (rem !== null && rem < 0) ? 'neg' : 'gold';
-      var rSub = rem === null ? (tracked ? '—' : '10월부터 집계') : (rem < 0 ? '구입보다 많이 출석' : '구입 − 사용');
+      var rSub = rem === null ? (tracked ? '—' : '10월부터 세요') : (rem < 0 ? '산 횟수보다 많아요' : '');
       h += '<div class="mstats">' +
-        mstat('구입 횟수', bVal, bSub) +
-        mstat('사용(출석)', uVal, uSub) +
+        mstat('산 횟수', bVal, bSub) +
+        mstat('나온 횟수', uVal, uSub) +
         mstat('남은 횟수', rVal, rSub, rCls) +
       '</div>';
-      if (ex && tracked) h += '<div class="note" style="margin-top:12px">이 달은 <b>횟수권 면제</b>라 구입 횟수 없이 출석만 집계돼요.</div>';
+      if (ex && tracked) h += '<div class="note" style="margin-top:12px">횟수권 <b>면제</b> 달이에요.</div>';
       if (tracked) {
         var ds = datesOf(m, ym);
         h += '<div class="sub-hd">출석한 날<span>' + u + '회</span></div>';
@@ -1310,7 +1593,7 @@ button.cd:active { transform: scale(.96); }
           }).join('') + '</div>';
         } else h += '<div class="note" style="margin:0">이 달은 출석 기록이 없어요.</div>';
       } else {
-        h += '<div class="note" style="margin-top:12px">출석 상세는 <b>2026년 10월부터</b> 집계돼요. 이전 달은 구입 횟수권 기준 기록이에요.</div>';
+        h += '<div class="note" style="margin-top:12px">날짜별 출석은 <b>2026년 10월</b>부터 있어요.</div>';
       }
       if (ym === D.meta.currentMonth) {
         var fi = futureInfo(m);
@@ -1321,7 +1604,7 @@ button.cd:active { transform: scale(.96); }
             return '<span class="dchip" style="background:var(--fill);color:var(--quiet)">' + shortDate(d) + ' <small>(' + dow(d) + ')</small></span>';
           }).join('') + '</div>';
         }
-        if (fi.text) h += '<div class="att-line"><b>참석 안내</b>' + fi.text + '</div>';
+        if (fi.text) h += '<p class="plain-p">' + fi.text + '</p>';
       }
     }
     h += '</section>';
@@ -1334,9 +1617,9 @@ button.cd:active { transform: scale(.96); }
       : '—<small>10월부터 집계</small>';
     return '<section class="card">' +
       '<div class="sec-hd"><div class="sec-title">' + year + '년 합계</div><div class="sec-sub">기록 ' + ys.recorded + '개월</div></div>' +
-      '<div class="tot-row"><div class="k">구입 횟수</div><div class="v">' + ys.purchased + '회' + (ys.exemptCount ? '<small>면제 ' + ys.exemptCount + '개월</small>' : '') + '</div></div>' +
-      '<div class="tot-row"><div class="k">사용(출석)</div><div class="v">' + usedTxt + '</div></div>' +
-      '<div class="note" style="margin-top:10px">구입 횟수 = 횟수권 + 추가 횟수권 (면제 달 제외) · 출석 상세는 2026년 10월부터 집계돼요.</div>' +
+      '<div class="tot-row"><div class="k">산 횟수</div><div class="v">' + ys.purchased + '회' + (ys.exemptCount ? '<small>면제 ' + ys.exemptCount + '개월</small>' : '') + '</div></div>' +
+      '<div class="tot-row"><div class="k">나온 횟수</div><div class="v">' + usedTxt + '</div></div>' +
+      '<div class="note" style="margin-top:10px">산 횟수는 횟수권과 추가 횟수를 더한 숫자예요. 면제 달은 빼고 셌어요.</div>' +
     '</section>';
   }
   function incentiveBriefHTML(m) {
@@ -1378,7 +1661,6 @@ button.cd:active { transform: scale(.96); }
         '<div class="mgrid">' + chips + '</div>' +
       '</section>' +
       monthDetailHTML(m, STATE.month) +
-      '<div class="day-detail-slot" data-calslot="month" style="margin:-6px 0 12px"></div>' +
       monthMediaHTML(m, STATE.month) +
       yearSummaryHTML(m, STATE.year) +
       (isAdmin() ? incentiveBriefHTML(m) : '');  /* 회원 로그인에서는 인센티브 기록을 보이지 않는다 (2026-12-26) */
@@ -1393,7 +1675,7 @@ button.cd:active { transform: scale(.96); }
     var l = games.filter(function (g) { return g.res === '패'; }).length;
     var rows = games.map(function (g) {
       var cls = resClass(g.res);
-      var score = (g.gf == null) ? (g.res + ' · 점수 미기재') : (g.gf + '–' + g.ga + ' ' + g.res);
+      var score = (g.gf == null) ? (g.res + ' · 점수 기록 없음') : (g.gf + '–' + g.ga + ' ' + g.res);
       var links = [];
       (g.youtube || []).slice(0, 2).forEach(function (y) {
         var u = safeUrl(y.url); if (u) links.push('<a href="' + esc(u) + '" target="_blank" rel="noopener">▶ ' + esc(y.label) + '</a>');
@@ -1404,19 +1686,19 @@ button.cd:active { transform: scale(.96); }
       if (g.instagram && g.instagram.length) {
         var iu = safeUrl(g.instagram[0].url); if (iu) links.push('<a href="' + esc(iu) + '" target="_blank" rel="noopener">📷 ' + esc(g.instagram[0].label) + '</a>');
       }
-      links.push('<a href="index.html#games" target="_blank" rel="noopener">경기 상세 · 전체 링크</a>');
+      links.push('<a href="index.html#games" target="_blank" rel="noopener">자세히</a>');
       return '<div class="game">' +
         '<div class="g-date"><b>' + shortDate(g.date) + '</b><span>' + dow(g.date) + '</span></div>' +
         '<div class="g-main">' +
           '<div class="g-opp">' + esc(g.opp) + '<span class="tag ' + cls + ' g-res">' + esc(score) + '</span></div>' +
-          '<div class="g-sub">' + (g.mvp ? ('🏆 MVP ' + esc(g.mvp) + ' · ') : '') + esc([g.homeAway, g.venue].filter(Boolean).join(' · ') || '경기 장소 미기재') + '</div>' +
+          '<div class="g-sub">' + (g.mvp ? ('🏆 MVP ' + esc(g.mvp) + ' · ') : '') + esc([g.homeAway, g.venue].filter(Boolean).join(' · ') || '장소 기록 없음') + '</div>' +
           '<div class="g-links">' + links.join('') + '</div>' +
         '</div>' +
       '</div>';
     }).join('');
     return '<section class="card">' +
-      '<div class="sec-hd"><div class="sec-title">2025~2026 실제 팀 경기 기록</div><div class="sec-sub">대외 ' + games.length + '경기 · ' + w + '승 ' + d + '무 ' + l + '패</div></div>' +
-      '<div class="note" style="margin-bottom:10px">공개 홈페이지 GAME 탭의 실제 경기 기록이에요. 흑백전 등 자체 경기 <b>' + ((PGAMES.internalGames || []).length) + '건</b>은 상대 전적과 팀 기록에 합산하지 않아요. 위 개인별 기록은 예시 데이터예요.</div>' +
+      '<div class="sec-hd"><div class="sec-title">팀 경기 결과</div><div class="sec-sub">대외 ' + games.length + '경기 · ' + w + '승 ' + d + '무 ' + l + '패</div></div>' +
+      '<p class="stamp">흑백전 같은 자체 경기 ' + ((PGAMES.internalGames || []).length) + '건은 빼고 셌어요.</p>' +
       rows + '</section>';
   }
   function playerStatInGame(g, id) {
@@ -1497,18 +1779,13 @@ button.cd:active { transform: scale(.96); }
         '</div></section>';
       mySub = mine.length + '경기 · ' + goals + '골 ' + assists + '도움';
     }
-    return idbarHTML(m) +
-      '<div class="note" style="margin-bottom:12px">위 <b>개인별 출전·득점 기록은 예시 데이터</b>예요. 회원·출석·회비(횟수권) 정보는 실제 시트에서 가져왔고, 팀의 실제 2025~2026 경기 결과는 아래 섹션에 표시돼요.</div>' +
-      topCard +
-      realTeamGamesHtml() +
-      '<section class="card">' +
-        '<div class="sec-hd"><div class="sec-title">내 출전 경기 (예시)</div><div class="sec-sub">' + mySub + '</div></div>' +
-        (mine.length ? mine.map(function (g) { return gameRowMine(g, m); }).join('') : '<div class="note" style="margin:0">출전한 경기가 없어요.</div>') +
-      '</section>' +
-      '<section class="card">' +
-        '<div class="sec-hd"><div class="sec-title">팀 10경기 결과 (예시)</div><div class="sec-sub">최근순 · 예시 데이터</div></div>' +
-        games.map(function (g) { return gameRowAll(g, m); }).join('') +
-      '</section>';
+    return idbarHTML(m) + realTeamGamesHtml() +
+      '<div class="ex-fold">' + fold('개인 기록 미리보기 <b>예시</b>',
+        '<div class="note" style="margin-bottom:12px">아래 숫자는 <b>실제 기록이 아닌 예시</b>예요.</div>' + topCard +
+        '<div class="sub-hd">내 출전 경기 (예시) <span>' + mySub + '</span></div>' +
+        (mine.length ? mine.map(function (g) { return gameRowMine(g, m); }).join('') : '<p class="plain-p">출전한 경기가 없어요.</p>') +
+        '<div class="sub-hd">팀 10경기 결과 (예시)</div>' +
+        games.map(function (g) { return gameRowAll(g, m); }).join('')) + '</div>';
   }
 
   /* ---------- coach activity (owner + coaches) ---------- */
@@ -1577,7 +1854,7 @@ button.cd:active { transform: scale(.96); }
     var yearAtt = allAtt.filter(function (d) { return d.slice(0, 4) === String(STATE.coachYear); });
     var yearAmt = yearExps.reduce(function (s, e) { return s + e.amount; }, 0);
 
-    return idbarHTML(c) +
+    return adminTitleHTML('코치 활동', true) +
       '<section class="card">' +
         '<div class="sec-hd"><div class="sec-title">코치 활동·인센티브</div><div class="sec-sub">테스트 버전 · 가상 배분</div></div>' +
         '<div class="rolechips" style="margin-top:0;margin-bottom:10px">' + coachChips + '</div>' +
@@ -1586,8 +1863,8 @@ button.cd:active { transform: scale(.96); }
           mstat('올해 체험 코칭', sumExps2026.length + '<small>명</small>', '원데이') +
           mstat('올해 인센티브', won(sumExps2026.reduce(function (s, e) { return s + e.amount; }, 0)) + '<small>원</small>', '가상 배분', 'gold') +
         '</div>' +
-        '<div class="note" style="margin-top:10px"><b>계산식</b> · 장비 있음 3만원 / 없음 4만원 / 지인·리뷰 표기 시 무료 · 체험은 원데이 설문지에서 회원 명단에 없는 응답만 집계 · 코치 3명에게 날짜순 1건씩 순환 배분(이세민→강준혁→김종현) · 출석은 가상 기록으로 실제 출석체크와 섞지 않았어요.</div>' +
-        (c.virtualAttendance ? '<div class="note" style="margin-top:6px">가상 출석 기간: <b>' + c.virtualAttendance.from + ' ~ ' + c.virtualAttendance.until + '</b> · 월·수·토·일 전부 참석 가정</div>' : '') +
+        fold('어떻게 계산하나요?', '<div class="note"> 장비 있음 3만원 / 없음 4만원 / 지인·리뷰 표기 시 무료 · 체험은 원데이 설문지에서 회원 명단에 없는 응답만 집계 · 코치 3명에게 날짜순 1건씩 순환 배분(이세민→강준혁→김종현) · 출석은 가상 기록으로 실제 출석체크와 섞지 않았어요.</div>' +
+        (c.virtualAttendance ? '<div class="note" style="margin-top:6px">가상 출석 기간: <b>' + c.virtualAttendance.from + ' ~ ' + c.virtualAttendance.until + '</b> · 월·수·토·일 전부 참석 가정</div>' : '')) +
       '</section>' +
       '<div class="years" role="tablist" aria-label="연도">' + yrBtns + '</div>' +
       '<section class="card">' +
@@ -1610,35 +1887,27 @@ button.cd:active { transform: scale(.96); }
     return c;
   }
   function memRowHTML(m) {
-    var ym = D.meta.currentMonth;
-    var ds = datesOf(m, ym);
-    var fi = futureInfo(m);
-    var ex = exemptOf(m, ym);
-    var rem = remainingOf(m, ym);
-    var line1 = ds.length ? ('12월 출석 ' + ds.map(shortDate).join(' · ')) : '12월 출석 없음';
-    var negCls = (!ex && rem !== null && rem < 0) ? ' neg' : '';
-    var backTxt = (m.back !== null && m.back !== undefined) ? '#' + m.back : '번호 없음';
-    var cur = (m.id === STATE.memberId) ? '<span class="me-tag">보는 중</span>' : '';
+    var ym = D.meta.currentMonth, st = feeState(m, ym), rem = remainingOf(m, ym), ex = exemptOf(m, ym);
+    var badge = st.k === 'unpaid' ? '<span class="chip red">미납</span>'
+      : ex ? '<span class="chip green">면제</span>'
+      : rem === null ? '<span class="chip plain">기록 없음</span>'
+      : rem < 0 ? '<span class="chip red">' + (-rem) + '회 초과</span>'
+      : rem === 0 ? '<span class="chip plain">0회 남음</span>'
+      : '<span class="chip gold">' + rem + '회 남음</span>';
     return '<button type="button" class="memrow" data-member="' + m.id + '">' +
       '<div class="m-av"><img src="' + esc(avatarImg(m)) + '" alt="" loading="lazy"></div>' +
-      '<div class="m-main">' +
-        '<div class="m-top"><span class="m-name">' + esc(m.name) + '</span>' +
-          '<span class="tag ' + (m.pos === 'G' ? 'gold' : 'plain') + ' m-role">' + esc(m.role) + '</span>' +
-          permTag(m) +
-          '<span class="m-back">' + esc(backTxt) + '</span>' + cur + '</div>' +
-        '<div class="m-line1">' + line1 + '</div>' +
-        '<div class="m-line2' + negCls + '">' + fi.short + '</div>' +
-      '</div>' +
-      '<span class="m-chev">' + icon('chevron-right', 'chev') + '</span>' +
+      '<div class="m-main"><div class="m-top"><span class="m-name">' + esc(m.name) + '</span>' + permTag(m) + '</div>' +
+        '<div class="m-line1">' + esc(m.role) + ' · ' + esc(backTxt(m)) + ' · ' + (m.attTracked === false ? '출석 안 셈' : '출석 ' + (usedOf(m, ym) || 0) + '회') + '</div></div>' +
+      badge + icon('chevron-right', 'chev') +
     '</button>';
   }
   function filteredRoster() {
-    var q = STATE.q.trim().toLowerCase();
+    var q = STATE.q.trim().toLowerCase(), pass = rosterFilter(STATE.role);
     return rosterMembers().filter(function (m) {
-      if (STATE.role !== '전체' && m.role !== STATE.role) return false;
+      if (!pass(m)) return false;
       if (!q) return true;
       return m.name.toLowerCase().indexOf(q) >= 0 ||
-        (m.back !== null && m.back !== undefined && String(m.back) === q) ||
+        (m.back !== null && m.back !== undefined && String(m.back) === q.replace(/^#/, '')) ||
         m.role.indexOf(q) >= 0;
     });
   }
@@ -1647,53 +1916,33 @@ button.cd:active { transform: scale(.96); }
     var cntEl = document.getElementById('roster-count');
     if (!listEl) return;
     var list = filteredRoster();
-    if (cntEl) cntEl.textContent = list.length + '명 · 가나다순';
-    listEl.innerHTML = list.length
-      ? list.map(memRowHTML).join('')
-      : '<div class="note" style="margin:6px 0 0">조건에 맞는 회원이 없어요.</div>';
+    if (cntEl) cntEl.textContent = (STATE.role === '전체' ? '' : STATE.role + ' ') + list.length + '명';
+    listEl.innerHTML = list.length ? list.map(memRowHTML).join('') : '<p class="plain-p">맞는 회원이 없어요.</p>';
   }
   function viewRoster() {
     if (!isAdmin()) return viewHome();
-    var visible = rosterMembers();
-    var counts = roleCounts(visible);
-    var roleKeys = ['전체'].concat(['정회원', '코치', '골리', '부주장', '총무'].filter(function (r) { return counts[r]; }));
-    Object.keys(counts).forEach(function (r) { if (roleKeys.indexOf(r) < 0) roleKeys.push(r); });
-    var chips = roleKeys.map(function (r) {
-      var n = r === '전체' ? visible.length : counts[r];
-      return '<button type="button" class="rchip' + (STATE.role === r ? ' on' : '') + '" data-role="' + esc(r) + '">' + esc(r) + ' <small>' + n + '</small></button>';
+    var visible = rosterMembers(), counts = roleCounts(visible);
+    var keys = ['전체', '미납', '횟수 없음'].concat(['골리', '코치', '부주장', '총무', '정회원'].filter(function (r) { return counts[r]; }));
+    Object.keys(counts).forEach(function (r) { if (keys.indexOf(r) < 0) keys.push(r); });
+    var chips = keys.map(function (r) {
+      return '<button type="button" class="rchip' + (STATE.role === r ? ' on' : '') + '" data-role="' + esc(r) + '" aria-pressed="' + (STATE.role === r) + '">' + esc(r) + ' <small>' + visible.filter(rosterFilter(r)).length + '</small></button>';
     }).join('');
-    var permDesc = perm() === 'owner'
-      ? '전체 권한 · 활동 회원 ' + visible.length + '명 전원을 가나다순으로 봅니다.'
-      : perm() === 'treasurer'
-        ? '총무 권한 · 자기 자신 + 전체 회원 (' + visible.length + '명, 코치진 제외)'
-        : '코치 권한 · 자기 자신 + 다른 코치 + 전체 회원 (' + visible.length + '명, 총무 제외)';
-    return '<section class="card">' +
-        '<div class="adm-head">' +
-          '<img class="adm-mark" src="assets/puckers-badge.jpg" alt="퍽커스 아이스하키 마크">' +
-          '<div class="adm-head-m">' +
-            '<div class="adm-brand">BUSAN PUCKERS ICE HOCKEY</div>' +
-            '<div class="sec-hd" style="margin-bottom:0"><div class="sec-title">회원 목록</div><div class="sec-sub">활동 ' + visible.length + '명</div></div>' +
-          '</div>' +
-        '</div>' +
-        '<div class="adm-note">' + permDesc + '<br>회원을 누르면 그 회원의 활동 페이지로 이동해요. 회원별 고유 링크는 <b>?k=…</b> 비밀 키로만 열립니다.</div>' +
-        '<input class="search" id="roster-q" type="search" placeholder="이름 · 등번호 검색" autocomplete="off" value="' + esc(STATE.q) + '">' +
-        '<div class="rolechips">' + chips + '</div>' +
-      '</section>' +
-      '<section class="card">' +
-        '<div class="sec-hd"><div class="sec-title">활동 회원</div><div class="sec-sub" id="roster-count"></div></div>' +
-        '<div id="roster-list"></div>' +
-      '</section>';
+    var hidden = perm() === 'treasurer' ? '코치진은 보이지 않아요. ' : perm() === 'coach' ? '총무는 보이지 않아요. ' : '';
+    return '<h1 class="h1">회원 <small id="roster-count"></small></h1>' +
+      '<label class="searchbox">' + icon('search') + '<input id="roster-q" type="search" placeholder="이름이나 등번호" aria-label="회원 찾기" autocomplete="off" value="' + esc(STATE.q) + '"></label>' +
+      '<div class="rolechips">' + chips + '</div>' +
+      '<section class="card rows" id="roster-list"></section>' +
+      '<p class="stamp">' + hidden + shortDate(D.meta.today) + ' 자료 기준이에요.</p>';
   }
 
 
   /* ---------- 비밀번호 변경 (회원 본인) ---------- */
   function viewPw() {
-    var m = curMember();
+    var m = STATE.auth;
     var myId = STATE.loginId || normLoginId(STATE.auth.name + String(STATE.auth.back == null ? 0 : STATE.auth.back));
-    return idbarHTML(m) +
+    return (isAdmin() ? adminTitleHTML('비밀번호 바꾸기', true) : '<h1 class="h1">비밀번호 바꾸기</h1>') +
       '<section class="card">' +
-        '<div class="sec-hd"><div class="sec-title">비밀번호 변경</div><div class="sec-sub">내 계정</div></div>' +
-        '<div class="note">로그인 아이디는 <b>' + esc(myId) + '</b> 입니다. 새 비밀번호를 정하면 <b>다른 기기에서도 새 비밀번호</b>로 로그인할 수 있어요. 변경 내용은 운영진 확인용으로 저장됩니다.</div>' +
+        '<div class="note">내 아이디는 <b>' + esc(myId) + '</b>예요. 바꾼 비밀번호는 <b>운영진도 볼 수 있어요.</b></div>' +
         '<form class="pw-form" id="pw-form" autocomplete="off" novalidate>' +
           '<label class="pw-field">현재 비밀번호<input id="pw-cur" type="password" autocomplete="current-password" placeholder="현재 비밀번호" required></label>' +
           '<label class="pw-field">새 비밀번호 (4~40자)<input id="pw-new" type="password" autocomplete="new-password" placeholder="새 비밀번호" required></label>' +
@@ -1701,7 +1950,7 @@ button.cd:active { transform: scale(.96); }
           '<button class="pw-btn" type="submit" id="pw-submit">비밀번호 변경</button>' +
           '<p class="pw-msg" id="pw-msg" role="status" aria-live="polite"></p>' +
         '</form>' +
-        '<div class="note" style="margin-top:10px">비밀번호를 잊으셨다면 퍽커스 운영진(카카오채널)에 문의해 주세요. 받으신 <b>고유 링크(?k=…)</b>는 바꾼 뒤에도 그대로 사용할 수 있어요.</div>' +
+        '<div class="note" style="margin-top:10px">잊으셨으면 카톡으로 문의해 주세요. 받으신 내 링크는 바꾼 뒤에도 그대로 열려요.</div>' +
       '</section>';
   }
   var pwChanging = false;
@@ -1806,7 +2055,7 @@ button.cd:active { transform: scale(.96); }
         }).join('') || '<div class="note" style="margin:0">검색 결과가 없어요.</div>');
     } else {
       body = '<form class="pw-form" id="adminpw-form" autocomplete="off">' +
-        '<label class="pw-field">관리자 비밀번호 확인<input id="adminpw-pw" type="password" placeholder="김종현 계정 비밀번호" required></label>' +
+        '<label class="pw-field">관리자 비밀번호 확인<input id="adminpw-pw" type="password" placeholder="관리자 비밀번호" required></label>' +
         '<button class="pw-btn" type="submit" id="adminpw-submit">회원 비밀번호 목록 불러오기</button>' +
         '<p class="pw-msg" id="adminpw-msg">' + esc(STATE.adminPwMsg || '') + '</p>' +
       '</form>';
@@ -1845,97 +2094,69 @@ button.cd:active { transform: scale(.96); }
   }
 
   /* ---------- admin: goals / finance / calendar / guests ---------- */
-  function adminTabsHTML() {
-    var tabs = [
-      { id: 'goals', label: '목표·2027' },
-      { id: 'finance', label: '회비·잔액' },
-      { id: 'calendar', label: '출석 달력' },
-      { id: 'guests', label: '게스트·체험' },
-      { id: 'passwords', label: '🔑 비밀번호' }
-    ];
-    return '<div class="achips">' + tabs.map(function (t) {
-      return '<button type="button" class="achip' + (STATE.adminTab === t.id ? ' on' : '') + '" data-atab="' + t.id + '">' + t.label + '</button>';
-    }).join('') + '</div>';
+  function adminTitleHTML(t, sub) {
+    return (sub ? '<button type="button" class="backbar" data-go="more">' + icon('back') + '더보기로</button>' : '') + '<h1 class="h1">' + t + '</h1>';
   }
   function viewAdmin() {
     if (!isAdmin()) return viewHome();
-    var body;
     switch (STATE.adminTab) {
-      case 'finance': body = adminFinanceHTML(); break;
-      case 'calendar': body = adminCalendarHTML(); break;
-      case 'guests': body = adminGuestsHTML(); break;
-      case 'passwords': body = adminPasswordsHTML(); break;
-      default: body = adminGoalsHTML();
+      case 'finance': return adminTitleHTML('회비') + adminFinanceHTML();
+      case 'calendar': return adminTitleHTML('출석') + adminCalendarHTML();
+      case 'guests': return adminTitleHTML('게스트 · 체험', true) + adminGuestsHTML();
+      case 'passwords': return adminTitleHTML('회원 비밀번호', true) + adminPasswordsHTML();
+      default: return adminTitleHTML('목표 · 2027 계획', true) + adminGoalsHTML();
     }
-    return adminTabsHTML() + body;
   }
   function adminGoalsHTML() {
     if (!GOALS) return '<div class="note">목표 데이터를 불러오지 못했어요.</div>';
     var sections = GOALS.sections.map(function (s) {
       return '<div class="goal-block">' +
-        '<div class="goal-head"><div class="goal-title">' + esc(s.title) + '</div>' + (s.draft ? '<span class="tag amber">초안</span>' : '<span class="tag green">확정</span>') + '</div>' +
-        '<ul class="goal-list">' + s.items.map(function (it) { return '<li>' + esc(it) + '</li>'; }).join('') + '</ul>' +
+        '<div class="goal-head"><div class="goal-title">' + esc(feeWord(s.title)) + '</div>' + (s.draft ? '<span class="tag amber">초안</span>' : '<span class="tag green">확정</span>') + '</div>' +
+        '<ul class="goal-list">' + s.items.map(function (it) { return '<li>' + esc(feeWord(it)) + '</li>'; }).join('') + '</ul>' +
       '</div>';
     }).join('');
     var plans = GOALS.plans2027.map(function (p, i) {
       return '<div class="plan-card">' +
         '<div class="plan-no">' + pad2(i + 1) + '</div>' +
-        '<div><div class="plan-t">' + esc(p.title) + ' ' + (p.draft ? '<span class="tag amber">초안</span>' : '') + '</div>' +
-        '<div class="plan-d">' + esc(p.desc) + '</div></div>' +
+        '<div><div class="plan-t">' + esc(feeWord(p.title)) + ' ' + (p.draft ? '<span class="tag amber">초안</span>' : '') + '</div>' +
+        '<div class="plan-d">' + esc(feeWord(p.desc)) + '</div></div>' +
       '</div>';
     }).join('');
     return '<section class="card">' +
         '<div class="sec-hd"><div class="sec-title">팀 목표 · 개선점</div><div class="sec-sub"><span class="tag amber">초안</span></div></div>' +
         '<div class="goals-doc">' + sections + '</div>' +
-        '<div class="note" style="margin-top:10px">' + esc(GOALS.draftNotice) + ' 문구는 <b>data/goals.json</b>에서 바꿀 수 있어요.</div>' +
+        '<div class="note" style="margin-top:10px">' + esc(GOALS.draftNotice) + '</div>' +
       '</section>' +
       '<section class="card">' +
-        '<div class="sec-hd"><div class="sec-title">2027년 큰 계획</div><div class="sec-sub">노션형 로드맵 · 초안</div></div>' +
+        '<div class="sec-hd"><div class="sec-title">2027년 큰 계획</div><div class="sec-sub">초안</div></div>' +
         '<div class="plan-grid">' + plans + '</div>' +
-        '<div class="note" style="margin-top:10px">시트에 별도 계획 항목은 없어 모두 <b>초안</b>으로 표시했어요.</div>' +
-      '</section>';
+              '</section>';
   }
   function adminFinanceHTML() {
-    if (!ADMIN) return '<div class="note">관리자 데이터를 불러오지 못했어요.</div>';
-    var f = ADMIN.finance, s = ADMIN.summary || {}, lines = ADMIN.summaryLines || {};
-    var yt = f.yearTotals || {};
-    var plans = (ADMIN.feePlans || []).map(function (p) {
-      return '<div class="kv"><div class="k">' + esc(p.name) + '<br><small style="font-size:10px">' + esc(p.source) + '</small></div><div class="v">' + won(p.amount) + '원</div></div>';
-    }).join('');
+    if (!ADMIN) return '<div class="note">회비 자료를 불러오지 못했어요.</div>';
+    var f = ADMIN.finance, s = ADMIN.summary || {}, lines = ADMIN.summaryLines || {}, y26 = (f.yearTotals || {})['2026년'] || {};
+    function kv(k, v) { return '<div class="kv"><div class="k">' + k + '</div><div class="v">' + v + '</div></div>'; }
+    var plans = (ADMIN.feePlans || []).map(function (p) { return kv(esc(feeWord(p.name)) + '<br><small>' + esc(feeWord(p.source)) + '</small>', won(p.amount) + '원'); }).join('');
     var vendors = (ADMIN.vendors || []).map(function (v) {
-      return '<div class="vend-row"><div class="vend-m"><div class="vend-n">' + esc(v.name) + '</div><div class="vend-s">' + esc(v.type) + ' · ' + esc(v.source) + '</div></div>' +
+      return '<div class="vend-row"><div class="vend-m"><div class="vend-n">' + esc(feeWord(v.name)) + '</div><div class="vend-s">' + esc(feeWord(v.type)) + ' · ' + esc(feeWord(v.source)) + '</div></div>' +
         '<span class="tag ' + (v.status === '등록' ? 'green' : 'plain') + '">' + esc(v.status) + '</span></div>';
     }).join('');
-    var exp = (f.recentExpenses || []).map(function (e) {
-      return '<div class="kv"><div class="k">' + shortDate(e.date) + ' · ' + esc(e.desc) + '</div><div class="v">' + won(e.amount) + '원</div></div>';
-    }).join('');
-    return '<section class="card">' +
-        '<div class="sec-hd"><div class="sec-title">팀 활동비 잔액</div><div class="sec-sub">' + esc(f.balanceDate) + ' 기준</div></div>' +
+    var exp = (f.recentExpenses || []).map(function (e) { return kv(shortDate(e.date) + ' · ' + esc(feeWord(e.desc)), won(e.amount) + '원'); }).join('');
+    return '<div class="cols"><div>' + unpaidHTML() +
+      '<section class="card"><h2 class="h2">납부 현황</h2>' +
+        kv('활동 팀원', esc(lines.activity || '')) +
+        kv(monthNo(D.meta.currentMonth) + '월 월회비', esc(lines.monthly || '')) +
+        kv('팀 활동비', esc(lines.annual || '')) +
+        kv('대관 신청일', esc(lines.rinkApply || '')) +
+        kv('대관 장소 · 결제', esc((s.rink || {}).place || '') + ' · ' + esc((s.rink || {}).card || '')) +
+        '<p class="stamp">' + esc(s.generated_at || '') + ' 시트 기준</p>' +
+      '</section></div><div>' +
+      '<section class="card"><h2 class="h2">팀 활동비 잔액</h2>' +
         '<div class="fin-big">' + won(f.balance) + '<small>원</small></div>' +
-        '<div class="fin-sub">' + esc(String(f.balanceSource || '').replace(/연회비/g, '팀 활동비')) + ' · 최신 행: ' + esc(String(f.balanceDesc || '').replace(/연회비/g, '팀 활동비')) + '</div>' +
-        '<div class="kv" style="margin-top:8px"><div class="k">2026년 입금</div><div class="v">' + won((yt['2026년'] || {}).in) + '원</div></div>' +
-        '<div class="kv"><div class="k">2026년 출금</div><div class="v">' + won((yt['2026년'] || {}).out) + '원</div></div>' +
+        kv('2026년 입금', won(y26.in) + '원') + kv('2026년 출금', won(y26.out) + '원') +
+        '<p class="stamp">' + esc(f.balanceDate) + ' 기준 · ' + esc(feeWord(f.balanceSource)) + ' · 최신 행: ' + esc(feeWord(f.balanceDesc)) + '</p>' +
       '</section>' +
-      '<section class="card">' +
-        '<div class="sec-hd"><div class="sec-title">운영현황 요약</div><div class="sec-sub">' + esc(s.generated_at || '') + '</div></div>' +
-        '<div class="kv"><div class="k">활동 팀원</div><div class="v">' + esc(lines.activity || '') + '</div></div>' +
-        '<div class="kv"><div class="k">12월 월회비</div><div class="v">' + esc(lines.monthly || '') + '<br><small>미납: ' + esc(lines.monthlyUnpaid || '') + '</small></div></div>' +
-        '<div class="kv"><div class="k">팀 활동비</div><div class="v">' + esc(lines.annual || '') + '<br><small>미납: ' + esc(lines.annualUnpaid || '') + '</small></div></div>' +
-        '<div class="kv"><div class="k">대관 신청일</div><div class="v">' + esc(lines.rinkApply || '') + '</div></div>' +
-        '<div class="kv"><div class="k">대관 장소 · 결제</div><div class="v">' + esc((s.rink || {}).place || '') + ' · ' + esc((s.rink || {}).card || '') + '</div></div>' +
-      '</section>' +
-      '<section class="card">' +
-        '<div class="sec-hd"><div class="sec-title">회비 계획 (시트 기준)</div><div class="sec-sub">실제 금액 규칙</div></div>' +
-        plans +
-      '</section>' +
-      '<section class="card">' +
-        '<div class="sec-hd"><div class="sec-title">상용처 · 계획</div><div class="sec-sub">시트에 있는 만큼</div></div>' +
-        vendors +
-      '</section>' +
-      '<section class="card">' +
-        '<div class="sec-hd"><div class="sec-title">최근 지출 내역</div><div class="sec-sub">정규화데이터 · 최근 6건</div></div>' +
-        exp +
-      '</section>';
+      '<section class="card">' + fold('최근 지출 <b>' + (f.recentExpenses || []).length + '건</b>', exp) + fold('회비 금액표', plans) + fold('자주 쓰는 곳 · 계획', vendors) + '</section></div></div>';
   }
   /* admin attendance calendar */
   function virtualPresent(iso) {
@@ -1966,7 +2187,8 @@ button.cd:active { transform: scale(.96); }
   }
   function defaultCalDate(ym) {
     var dates = D.sessionDates[ym] || [];
-    if (ym === D.meta.currentMonth) return D.meta.today;
+    var last = lastTraining();
+    if (last && last.slice(0, 7) === ym) return last;
     var fallback = null;
     for (var i = dates.length - 1; i >= 0; i--) {
       if (dates[i] < D.meta.today) {
@@ -2002,9 +2224,9 @@ button.cd:active { transform: scale(.96); }
       var di = dayInfo(iso);
       var cls = 'acal-cell train';
       if (di.future) cls += ' future';
-      if (iso === D.meta.today) cls += ' today';
+      if (iso === nowIso()) cls += ' today';
       if (iso === STATE.calDate) cls += ' on';
-      var cnt = di.future ? '예정' : (totalOnDay(di) + '명');
+      var cnt = di.future ? (iso < nowIso() ? '미집계' : '예정') : (cameOnDay(di) + '명');
       cal += '<button type="button" class="' + cls + '" data-caldate="' + iso + '"><span class="dn">' + d + '</span><span class="cnt">' + cnt + '</span></button>';
     }
     cal += '</div>';
@@ -2015,8 +2237,8 @@ button.cd:active { transform: scale(.96); }
       var sd = null;
       sd = schedDaysOn(STATE.calDate)[0] || schedEventsOn(STATE.calDate)[0] || null;
       detail = '<section class="card">' +
-        '<div class="day-hd"><div class="day-title">' + shortDate(di.iso) + ' (' + dow(di.iso) + ')</div><span class="tag gold">예정</span></div>' +
-        '<div class="note" style="margin:0">아직 열리지 않은 훈련일이에요.' + (sd ? (' <b>' + esc(sd.time) + ' · ' + esc(sd.place) + '</b>') : '') + '</div>' +
+        '<div class="day-hd"><div class="day-title">' + shortDate(di.iso) + ' (' + dow(di.iso) + ')</div><span class="tag gold">' + (di.iso < nowIso() ? '집계 전' : '예정') + '</span></div>' +
+        '<div class="note" style="margin:0">' + (di.iso < nowIso() ? '출석이 아직 집계되지 않았어요.' : '아직 훈련 전이에요.') + (sd ? (' <b>' + esc(sd.time) + ' · ' + esc(sd.place) + '</b>') : '') + '</div>' +
       '</section>';
     } else {
       var counts = '회원 <b>' + di.actual.length + '명</b> · 코치·운영진(가상) <b>' + di.virtualCoaches.length + '명</b> · 체험 <b>' + di.exp.length + '명</b> · 게스트 <b>' + (di.hasGuestData ? di.guests.length + '명' : '데이터 없음') + '</b>';
@@ -2051,7 +2273,7 @@ button.cd:active { transform: scale(.96); }
       '</section>';
     }
     return '<section class="card">' +
-        '<div class="sec-hd"><div class="sec-title">출석 달력</div><div class="sec-sub">관리자 전용 · ' + esc(D.meta.trainingWeekdays) + '</div></div>' +
+        '<div class="sec-hd"><div class="sec-title">출석 달력</div><div class="sec-sub">날짜를 눌러 보세요</div></div>' +
         '<div class="rolechips" style="margin-top:0;margin-bottom:10px">' + mChips + '</div>' +
         cal +
         '<div class="legend">' +
@@ -2061,7 +2283,7 @@ button.cd:active { transform: scale(.96); }
         '</div>' +
       '</section>' +
       detail +
-      '<div class="note">실제 출석은 2026.10~12 <b>날짜별 출석체크</b> 기준 · 코치·운영진(김종현·이준신·이세민·강준혁)은 <b>가상 기록</b>(월·수·토·일 전부 참석 가정)으로 실제 출석과 따로 셉니다 · 체험은 원데이 설문지(회원 미등록자) · 게스트는 2026-12 출석 명단의 비회원입니다.<br>날짜를 누르면 그날 나온 사람, 이름을 누르면 회원 정보와 페이지로 이어져요.</div>';
+      fold('숫자는 어떻게 세나요?', '<div class="note">달력 숫자는 회원·체험·게스트만 센 것이고 코치 가상 기록은 빼요.<br>실제 출석은 2026.10~12 <b>날짜별 출석체크</b> 기준 · 코치·운영진(김종현·이준신·이세민·강준혁)은 <b>가상 기록</b>(월·수·토·일 전부 참석 가정)으로 실제 출석과 따로 셉니다 · 체험은 원데이 설문지(회원 미등록자) · 게스트는 2026-12 출석 명단의 비회원입니다.<br>날짜를 누르면 그날 나온 사람, 이름을 누르면 회원 정보와 페이지로 이어져요.</div>');
   }
   /* admin guests & experiences */
   function guestMonthsForYear(year) { return year === 2026 ? [1,2,3,4,5,6,7,8,9,10,11,12] : [7,8,9,10,11,12]; }
@@ -2116,11 +2338,7 @@ button.cd:active { transform: scale(.96); }
       }).join('');
     }
 
-    return '<section class="card">' +
-        '<div class="sec-hd"><div class="sec-title">게스트 · 체험 인원</div><div class="sec-sub"><span class="tag amber">테스트 버전</span></div></div>' +
-        '<div class="note"><b>계산 규칙</b> · 장비 있음 3만원 / 없음 4만원 / 지인·리뷰 표기 시 무료<br>체험 = <b>원데이 설문지 응답</b> 중 회원 명단에 없는 사람 · 게스트 = <b>출석 명단</b>에 있는 비회원. 데이터가 없는 달은 &lsquo;데이터 없음&rsquo;으로 표시해요.</div>' +
-      '</section>' +
-      '<div class="years" role="tablist" aria-label="연도">' + yrBtns + '</div>' +
+    return '<div class="years" role="tablist" aria-label="연도">' + yrBtns + '</div>' +
       '<section class="card">' +
         '<div class="sec-hd"><div class="sec-title">월 선택</div><div class="sec-sub">' + STATE.guestYear + '년</div></div>' +
         '<div class="mgrid">' + chips + '</div>' +
@@ -2135,6 +2353,9 @@ button.cd:active { transform: scale(.96); }
         (exps.length ? expHTML : '<div class="note" style="margin:0">이 달은 원데이 설문 응답 데이터가 없어요.</div>') +
         '<div class="sub-hd">게스트 상세 <span>' + (hasGuestData ? guestN + '명' : '데이터 없음') + '</span></div>' +
         guestHTML +
+      '</section>' +
+      '<section class="card">' +
+        fold('어떻게 세나요? <b>테스트 버전</b>', '<div class="note"> 장비 있음 3만원 / 없음 4만원 / 지인·리뷰 표기 시 무료<br>체험 = <b>원데이 설문지 응답</b> 중 회원 명단에 없는 사람 · 게스트 = <b>출석 명단</b>에 있는 비회원. 데이터가 없는 달은 &lsquo;데이터 없음&rsquo;으로 표시해요.</div>') +
       '</section>';
   }
 
@@ -2166,23 +2387,31 @@ button.cd:active { transform: scale(.96); }
           '<button type="button" class="modal-close" data-close-modal="1" aria-label="닫기">✕</button>' +
         '</div>' +
         '<div class="modal-stats">' +
-          mstat('구입', ex ? '면제' : (p === null ? '—' : p + '<small>회</small>'), '12월') +
-          mstat('사용', u + '<small>회</small>', '12월 출석') +
-          mstat('남은', rem === null ? '—' : rem + '<small>회</small>', '구입 − 사용', (rem !== null && rem < 0) ? 'neg' : 'gold') +
+          mstat('산 횟수', ex ? '면제' : (p === null ? '—' : p + '<small>회</small>'), monthNo(ym) + '월') +
+          mstat('나온 횟수', u + '<small>회</small>', monthNo(ym) + '월') +
+          mstat('남은 횟수', rem === null ? '—' : rem + '<small>회</small>', '', (rem !== null && rem < 0) ? 'neg' : 'gold') +
         '</div>' +
+        '<div class="fee-row"><span>' + monthNo(ym) + '월 월회비</span><strong class="chip ' + feeState(t, ym).c + '">' + (feeState(t, ym).k === 'unpaid' ? '미납' : feeState(t, ym).t) + '</strong></div>' +
         '<div class="sub-hd">최근 출석 <span>' + (recent.length ? '최근 ' + recent.length + '회' : '') + '</span></div>' +
         '<div class="datechips">' + recentHtml + '</div>' +
         vdHtml +
         '<div class="modal-actions">' +
-          (allow ? '<button type="button" class="btn-gold" data-gomember="' + t.id + '">회원 페이지 열기</button>' : '<button type="button" class="btn-plain" disabled>권한 없음</button>') +
+          (allow ? '<button type="button" class="btn-gold" data-gomember="' + t.id + '">이 회원 화면 보기</button>' : '<button type="button" class="btn-plain" disabled>권한 없음</button>') +
           '<button type="button" class="btn-plain" data-close-modal="1">닫기</button>' +
         '</div>' +
       '</div>' +
     '</div>';
   }
+  function dayModalHTML(iso) {
+    return '<div class="modal-ov" data-modal-ov="1"><div class="modal sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-t">' +
+      dayDetailHTML(curMember(), iso) +
+      '<div class="modal-actions"><button type="button" class="btn-gold" data-close-modal="1">닫기</button></div></div></div>';
+  }
   function renderModal() {
-    if (STATE.modalMemberId) modalRoot.innerHTML = modalHTML(STATE.modalMemberId);
-    else modalRoot.innerHTML = '';
+    var open = STATE.modalMemberId || STATE.dayDetail;
+    modalRoot.innerHTML = STATE.modalMemberId ? modalHTML(STATE.modalMemberId) : STATE.dayDetail ? dayModalHTML(STATE.dayDetail) : '';
+    document.body.classList.toggle('has-modal', !!open);
+    if (open) { var b = modalRoot.querySelector('[data-close-modal]'); if (b) b.focus({ preventScroll: true }); }
   }
   function openModal(id) {
     var t = BY_ID[id];
@@ -2192,8 +2421,11 @@ button.cd:active { transform: scale(.96); }
     renderModal();
   }
   function closeModal() {
-    STATE.modalMemberId = null;
-    modalRoot.innerHTML = '';
+    var iso = STATE.dayDetail;
+    STATE.modalMemberId = null; STATE.dayDetail = null;
+    renderModal();
+    var b = iso && view.querySelector('[data-day="' + iso + '"]');
+    if (b) b.focus({ preventScroll: true });
   }
 
   /* ---------- gate / toast ---------- */
@@ -2211,13 +2443,19 @@ button.cd:active { transform: scale(.96); }
     if (toastTimer) clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { el.style.display = 'none'; }, 2200);
   }
+  function copyText(t) {
+    var fail = function () { toast('복사하지 못했어요. 계좌를 길게 눌러 복사해 주세요'); };
+    if (!navigator.clipboard) { fail(); return; }
+    navigator.clipboard.writeText(t).then(function () { toast('계좌를 복사했어요'); }, fail);
+  }
   function renderGate(kind) {
     tabsEl.innerHTML = '';
     var sub = document.getElementById('subnav');
     if (sub) sub.hidden = true;
+    document.body.classList.remove('has-nav');
     var msg;
-    if (kind === 'no-key') msg = '회원 전용 페이지예요.<br>회원 아이디와 비밀번호로 로그인하거나, 받으신 <b>고유 링크(?k=…)</b>로 접속해 주세요.';
-    else if (kind === 'invalid') msg = '링크를 확인할 수 없어요.<br>받으신 고유 링크를 다시 확인하거나 아래에서 로그인해 주세요.';
+    if (kind === 'no-key') msg = '내 출석, 남은 횟수, 일정을 볼 수 있어요.';
+    else if (kind === 'invalid') msg = '받으신 링크가 맞지 않아요. 아래에서 로그인해 주세요.';
     else if (kind === 'no-crypto') {
       view.innerHTML = '<div class="gate">' +
         '<img src="assets/puckers-badge.jpg" alt="퍽커스 아이스하키">' +
@@ -2231,16 +2469,17 @@ button.cd:active { transform: scale(.96); }
       '<h1>회원 로그인</h1>' +
       '<p class="gate-lead">' + msg + '</p>' +
       '<form class="login-form" id="login-form" autocomplete="on" novalidate>' +
-        '<label class="login-field">아이디 (이름 + 등번호, 없으면 0)' +
-          '<input id="login-id" name="username" type="text" inputmode="text" autocomplete="username" placeholder="예: 홍길동0" required>' +
+        '<label class="login-field">아이디' +
+          '<input id="login-id" name="username" type="text" inputmode="text" autocomplete="username" placeholder="이름+등번호 (예: 홍길동7)" required>' +
         '</label>' +
         '<label class="login-field">비밀번호' +
-          '<input id="login-pw" name="password" type="password" autocomplete="current-password" placeholder="비밀번호 (휴대폰 번호 뒷 4자리)" required>' +
+          '<input id="login-pw" name="password" type="password" autocomplete="current-password" placeholder="처음엔 휴대폰 뒷 4자리" required>' +
         '</label>' +
         '<button class="btn-gold" type="submit" id="login-submit">로그인</button>' +
         '<p class="login-msg" id="login-msg" role="status" aria-live="polite"></p>' +
       '</form>' +
-      '<p class="login-help">아이디는 <b>이름 + 등번호</b>(등번호가 없으면 <b>0</b>), 초기 비밀번호는 <b>휴대폰 번호 뒷 4자리</b>예요.<br>(김종현 계정만 별도 비밀번호를 사용해요.)<br>로그인 후 <b>비밀번호 변경</b> 탭에서 내 비밀번호를 직접 바꿀 수 있어요.<br>비밀번호를 잊으셨다면 퍽커스 운영진(카카오채널)에 문의해 주세요.<br><a href="index.html">← 공개 홈페이지로</a></p>' +
+      fold('로그인이 안 되나요?', '<ul class="help"><li>아이디는 <b>이름 + 등번호</b>예요. 등번호가 없으면 <b>0</b>을 붙여요. (예: 홍길동0)</li><li>처음 비밀번호는 <b>휴대폰 번호 뒷 4자리</b>예요.</li><li>김종현 계정만 별도 비밀번호를 써요.</li><li>받으신 내 링크로 열어도 돼요.</li></ul>') +
+      '<div class="bigs"><a class="big" href="https://pf.kakao.com/_hxcnxin/chat" target="_blank" rel="noopener">' + icon('chat') + '<b>카톡 문의</b></a><a class="big" href="index.html">' + icon('globe') + '<b>홈페이지</b></a></div>' +
     '</div>';
     var form = document.getElementById('login-form');
     if (form) form.addEventListener('submit', function (ev) { ev.preventDefault(); doLogin(); });
@@ -2367,9 +2606,9 @@ button.cd:active { transform: scale(.96); }
     STATE.coachYear = 2026; STATE.coachMonth = D.meta.currentMonth;
     STATE.guestYear = 2026; STATE.guestMonth = D.meta.currentMonth;
     STATE.calMonth = D.meta.currentMonth;
-    STATE.calDate = D.meta.today;
+    STATE.calDate = defaultCalDate(STATE.calMonth);
     STATE.adminTab = 'goals';
-    STATE.dayDetail = null; STATE.daySlot = 'cal';
+    STATE.dayDetail = null;
     var sub = document.getElementById('subnav');
     if (sub) sub.hidden = false;
     parseHash();
@@ -2380,31 +2619,35 @@ button.cd:active { transform: scale(.96); }
   /* ---------- router ---------- */
   function renderTabs(active) {
     tabsEl.innerHTML = tabsFor().map(function (t) {
-      return '<button type="button" class="tab' + (t.id === active ? ' on' : '') + '" role="tab" aria-selected="' + (t.id === active) + '" data-go="' + t.id + '">' + t.label + '</button>';
+      return '<button type="button" class="tab' + (t.id === active ? ' on' : '') + '"' + (t.id === active ? ' aria-current="page"' : '') +
+        (t.id === 'roster' ? ' data-roster="전체"' : ' data-go="' + t.id + '"') + '>' + icon(t.ic) + '<span>' + t.label + '</span></button>';
     }).join('');
+    document.body.classList.add('has-nav');
   }
   function parseHash() {
     var h = location.hash.replace(/^#/, '');
-    var ids = tabsFor().map(function (t) { return t.id; });
-    STATE.view = ids.indexOf(h) >= 0 ? h : 'home';
+    if (h === 'admin') h = 'more';  /* 예전 주소 */
+    STATE.view = viewIds().indexOf(h) >= 0 ? h : (isAdmin() ? 'ops' : 'home');
+    STATE.dayDetail = null; STATE.modalMemberId = null;
   }
   function render() {
     if (!D || !STATE.auth) return;
-    var ids = tabsFor().map(function (t) { return t.id; });
-    if (ids.indexOf(STATE.view) < 0) STATE.view = 'home';
-    renderTabs(STATE.view);
+    if (ADMIN_VIEWS[STATE.view]) STATE.adminTab = ADMIN_VIEWS[STATE.view];
+    renderTabs(activeTab());
     var html;
     switch (STATE.view) {
       case 'monthly': html = viewMonthly(); break;
       case 'games': html = viewGames(); break;
       case 'coach': html = viewCoach(); break;
       case 'roster': html = viewRoster(); break;
-      case 'admin': html = viewAdmin(); break;
+      case 'ops': html = viewOps(); break;
+      case 'more': html = viewMore(); break;
+      case 'attend': case 'fee': case 'guests': case 'goals': case 'passwords': html = viewAdmin(); break;
       case 'pw': html = viewPw(); break;
       default: html = viewHome();
     }
     view.innerHTML = html;
-    if (STATE.view === 'admin' && STATE.adminTab === 'passwords' && !STATE.adminPwItems && !STATE.adminPwLoading && STATE.loginPw && !STATE.adminPwAuto) {
+    if (STATE.view === 'passwords' && !STATE.adminPwItems && !STATE.adminPwLoading && STATE.loginPw && !STATE.adminPwAuto) {
       STATE.adminPwAuto = true;
       setTimeout(function () { loadAdminPwList(false); }, 0);
     }
@@ -2413,17 +2656,11 @@ button.cd:active { transform: scale(.96); }
       if (qEl) qEl.addEventListener('input', function () { STATE.q = qEl.value; renderRosterList(); });
       renderRosterList();
     }
-    var slotList = view.querySelectorAll('.day-detail-slot');
-    for (var si = 0; si < slotList.length; si++) {
-      if (STATE.dayDetail && slotList[si].getAttribute('data-calslot') === STATE.daySlot) slotList[si].innerHTML = dayDetailHTML(curMember(), STATE.dayDetail);
-      else slotList[si].innerHTML = '';
-    }
     renderModal();
   }
   function setView(id) {
-    var ids = tabsFor().map(function (t) { return t.id; });
-    if (ids.indexOf(id) < 0) return;
-    STATE.dayDetail = null; STATE.daySlot = 'cal';
+    if (viewIds().indexOf(id) < 0) return;
+    STATE.dayDetail = null;
     if (location.hash === '#' + id) {
       STATE.view = id;
       render();
@@ -2442,9 +2679,9 @@ button.cd:active { transform: scale(.96); }
     STATE.month = D.meta.currentMonth;
     STATE.q = '';
     STATE.role = '전체';
-    STATE.dayDetail = null; STATE.daySlot = 'cal';
+    STATE.dayDetail = null;
     closeModal();
-    if (location.hash && location.hash !== '#home') location.hash = 'home';
+    if (location.hash !== '#home') location.hash = 'home';
     else { render(); window.scrollTo(0, 0); }
   }
 
@@ -2458,13 +2695,13 @@ button.cd:active { transform: scale(.96); }
     if ((el = e.target.closest('[data-member]'))) { openMember(+el.getAttribute('data-member')); return; }
     if ((el = e.target.closest('[data-day]'))) {
       STATE.dayDetail = el.getAttribute('data-day');
-      var cs = el.closest('[data-calslot]');
-      STATE.daySlot = cs ? cs.getAttribute('data-calslot') : 'cal';
-      render();
-      var slotEl = view.querySelector('.day-detail-slot[data-calslot="' + STATE.daySlot + '"]');
-      if (slotEl && slotEl.scrollIntoView) { try { slotEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (err) {} }
+      renderModal();
       return;
     }
+    if ((el = e.target.closest('[data-homemonth]'))) { STATE.homeMonth = el.getAttribute('data-homemonth'); render(); return; }
+    if ((el = e.target.closest('[data-roster]'))) { STATE.role = el.getAttribute('data-roster'); STATE.q = ''; setView('roster'); return; }
+    if ((el = e.target.closest('[data-attend]'))) { STATE.calDate = el.getAttribute('data-attend'); STATE.calMonth = STATE.calDate.slice(0, 7); setView('attend'); return; }
+    if ((el = e.target.closest('[data-copy]'))) { copyText(el.getAttribute('data-copy')); return; }
     if ((el = e.target.closest('[data-year]'))) {
       STATE.year = +el.getAttribute('data-year');
       if (String(STATE.month).slice(0, 4) !== String(STATE.year)) STATE.month = STATE.year + '-12';
@@ -2478,7 +2715,6 @@ button.cd:active { transform: scale(.96); }
       for (var i = 0; i < chips.length; i++) chips[i].classList.toggle('on', chips[i].getAttribute('data-role') === STATE.role);
       renderRosterList(); return;
     }
-    if ((el = e.target.closest('[data-atab]'))) { STATE.adminTab = el.getAttribute('data-atab'); render(); window.scrollTo(0, 0); return; }
     if ((el = e.target.closest('[data-calmonth]'))) {
       STATE.calMonth = el.getAttribute('data-calmonth');
       STATE.calDate = defaultCalDate(STATE.calMonth);
@@ -2520,7 +2756,7 @@ button.cd:active { transform: scale(.96); }
   });
 
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && STATE.modalMemberId) closeModal();
+    if (e.key === 'Escape' && (STATE.modalMemberId || STATE.dayDetail)) closeModal();
   });
 
   window.addEventListener('hashchange', function () {
@@ -2548,7 +2784,7 @@ button.cd:active { transform: scale(.96); }
      schedule.json은 경기 메모와 특이사항을 더하거나, 새 자료를 못 읽었을 때 쓴다. */
   function buildSchedule(old, months) {
     old = old || { days: [], events: [] };
-    if (!months || !months.days) { old.allDays = old.days; old.allEvents = old.events || []; return old; }
+    if (!months || !months.days) { old.allDays = old.days; old.allEvents = old.events || []; old.allNotes = old.specialNotes || []; return old; }
     var ym = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 7);
     if (ym < months.from) ym = months.from;
     if (ym > months.to) ym = months.to;
@@ -2565,7 +2801,7 @@ button.cd:active { transform: scale(.96); }
     function inMonth(x) { return x.date && x.date.slice(0, 7) === ym; }
     return { month: ym, title: '퍽커스 ' + (+ym.slice(5, 7)) + '월 일정', weekdays: old.weekdays,
       days: days.filter(inMonth), events: events.filter(inMonth), specialNotes: (old.specialNotes || []).filter(inMonth),
-      allDays: days, allEvents: events };
+      allDays: days, allEvents: events, allNotes: old.specialNotes || [], to: months.to, tentative: months.tentative || [] };
   }
   Promise.all([
     loadJson('data/puckers_data.json'),
@@ -2574,9 +2810,10 @@ button.cd:active { transform: scale(.96); }
     loadJson('data/goals.json'),
     loadJson('data/member_auth.json'),
     loadJson('data/public_games.json'),
-    loadJson('data/schedule_months.json').catch(function () { return null; })
+    loadJson('data/schedule_months.json').catch(function () { return null; }),
+    loadJson("data/payment.json").catch(function () { return null; })
   ]).then(function (res) {
-    D = res[0]; ADMIN = res[1]; SCHEDULE = buildSchedule(res[2], res[6]); GOALS = res[3]; AUTH = res[4]; PGAMES = res[5];
+    D = res[0]; ADMIN = res[1]; SCHEDULE = buildSchedule(res[2], res[6]); GOALS = res[3]; AUTH = res[4]; PGAMES = res[5]; PAY = res[7];
     BY_ID = {};
     D.members.forEach(function (m) { BY_ID[m.id] = m; });
     SORTED = D.members.slice().sort(function (a, b) { return a.name.localeCompare(b.name, 'ko'); });
