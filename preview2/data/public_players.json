@@ -2282,6 +2282,50 @@
    "games": [],
    "internalGames": [],
    "note": ""
+  },
+  {
+   "id": 101,
+   "name": "류민우",
+   "back": 0,
+   "pos": "F",
+   "role": "정회원",
+   "badge": null,
+   "photo": null,
+   "totals": {
+    "games": 0,
+    "goals": 0,
+    "assists": 0,
+    "points": 0,
+    "mvp": 0,
+    "goalie": 0,
+    "seasons": 0
+   },
+   "seasons": [],
+   "games": [],
+   "internalGames": [],
+   "note": ""
+  },
+  {
+   "id": 102,
+   "name": "김우찬",
+   "back": 0,
+   "pos": "F",
+   "role": "정회원",
+   "badge": null,
+   "photo": null,
+   "totals": {
+    "games": 0,
+    "goals": 0,
+    "assists": 0,
+    "points": 0,
+    "mvp": 0,
+    "goalie": 0,
+    "seasons": 0
+   },
+   "seasons": [],
+   "games": [],
+   "internalGames": [],
+   "note": ""
   }
  ],
  "unmatchedRecords": [
