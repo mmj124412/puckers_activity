@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>퍽커스 홈페이지 · 모바일용</title>
+<script>/* 휴대폰이면 홈페이지를 그대로 열고, PC나 패드면 휴대폰 크기 틀 안에 보여 준다. */
+if (Math.min(screen.width, innerWidth || 9999) <= 600) location.replace('./' + location.hash);</script>
+<style>
+html,body{height:100%;margin:0}body{display:grid;place-items:center;background:#e9edf3}
+iframe{width:390px;max-width:100%;height:min(844px,calc(100vh - 40px));border:10px solid #14181f;border-radius:36px;background:#fff;box-sizing:content-box}
+</style></head><body><iframe id="f" title="퍽커스 홈페이지 휴대폰 화면"></iframe>
+<script>document.getElementById('f').src = './' + location.hash;</script></body></html>

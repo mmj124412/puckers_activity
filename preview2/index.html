@@ -29,6 +29,8 @@
   try {
     var p = new URLSearchParams(location.search);
     if (p.has('k')) location.replace('member.html' + location.search + location.hash);
+    /* ?view=pc 로 열면 휴대폰에서도 PC 화면으로 보여 준다. */
+    if (p.get('view') === 'pc' && Math.min(screen.width, innerWidth || 9999) < 1280) document.querySelector('meta[name=viewport]').content = 'width=1280';
   } catch (e) {}
 })();
 </script>
