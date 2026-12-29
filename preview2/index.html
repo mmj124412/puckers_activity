@@ -3512,6 +3512,22 @@ button.v3-date:hover { background: var(--gold); }
   .team-line { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 10px; margin: 0 -14px; padding: 0 14px 6px; }
   .team-line .tl-card { flex: 0 0 78%; scroll-snap-align: center; }
 }
+
+/* ---------- 상대 팀 마크 (동그란 그림) ---------- */
+.team-mark { display: inline-block; width: 40px; height: 40px; border-radius: 50%; object-fit: contain; background: #fff; flex: 0 0 auto; vertical-align: middle; }
+.gm-team .team-mark { width: 46px; height: 46px; border: 0; }
+.vs-card h4 { display: flex; align-items: center; justify-content: center; gap: 10px; text-align: left; }
+.vs-card h4 .team-mark, .vs-card h4 .opp-badge { width: 48px; height: 48px; }
+.nu-last strong .team-mark { width: 20px; height: 20px; margin-right: 5px; vertical-align: -4px; }
+.v3-form .team-mark { width: 34px; height: 34px; margin: 2px 0; }
+.tm-row { display: inline-flex; align-items: center; gap: 8px; }
+.tm-row .team-mark, .tm-row .opp-badge { width: 30px; height: 30px; }
+.v3-best button { position: relative; }
+.v3-best .team-mark { position: absolute; right: 12px; top: 12px; width: 38px; height: 38px; }
+.k13-ev .team-mark { display: block; width: 30px; height: 30px; margin: 3px 0; }
+.calm-item.game .team-mark { float: right; width: 54px; height: 54px; margin-left: 10px; }
+.kw-row .team-mark { width: 34px; height: 34px; }
+@media (max-width: 720px) { .k13-ev .team-mark { width: 26px; height: 26px; margin: 3px auto; } }
 </style>
 </head>
 <body>
@@ -5544,16 +5560,29 @@ button.v3-date:hover { background: var(--gold); }
     '창원 퍽커스': 'CHANGWON PUCKERS', '부산 브레이커스': 'BUSAN BREAKERS', '부산 브레이커스 중등부': 'BUSAN BREAKERS',
     '대구 몬스터즈': 'DAEGU MONSTERS', '구미 이글스': 'GUMI EAGLES', '부산 U15 (중등대표팀)': 'BUSAN U15',
     '부산 블루윙즈': 'BUSAN BLUEWINGS', '울산 해적': 'ULSAN HAEJEOK', '대구 아이언이글스': 'DAEGU IRON EAGLES',
-    '창원 퍽커스 & 리카온즈 연합팀': 'CHANGWON PUCKERS & LYCAONS', '대구 피닉스': 'DAEGU PHOENIX'
+    '창원 퍽커스 & 리카온즈 연합팀': 'CHANGWON PUCKERS & LYCAONS', '대구 피닉스': 'DAEGU PHOENIX',
+    '대구 스파르탄스': 'DAEGU SPARTANS', '대구 울브즈': 'DAEGU WOLVES', '레드라이언': 'RED LION'
   };
   var OPP_SHORT = {
     '창원 퍽커스': ['창원 퍽커스', 'Changwon', 'Changwon'], '부산 브레이커스': ['브레이\u200B커스', 'Breakers', 'Breakers'],
     '대구 피닉스': ['대구 피닉스', 'Phoenix', 'Phoenix']
   };
   function oppEn(ko) { return OPP_EN[ko] || ko; }
-  /* 상대 마크 사진을 받기 전까지는 영어 이름의 머리글자로 보여 준다. */
+  /* 상대 팀 마크. 새 팀은 assets/marks/teams 에 그림을 넣고 여기에 한 줄을 더한다. 마크가 없는 팀은 영어 이름의 머리글자로 보여 준다. */
+  var OPP_MARK = {
+    '창원 퍽커스': 'changwon-puckers', '창원 퍽커스 & 리카온즈 연합팀': 'changwon-puckers', '부산 브레이커스': 'busan-breakers', '부산 브레이커스 중등부': 'busan-breakers',
+    '부산 U15 (중등대표팀)': 'busan-u15', '부산 블루윙즈': 'busan-bluewings', '울산 해적': 'ulsan-haejeok', '구미 이글스': 'gumi-eagles',
+    '대구 피닉스': 'daegu-phoenix', '대구 몬스터즈': 'daegu-monsters', '대구 아이언이글스': 'daegu-iron-eagles',
+    '대구 스파르탄스': 'daegu-spartans', '대구 울브즈': 'daegu-wolves', '레드라이언': 'red-lion'
+  };
   function oppInitial(ko) {
     return oppEn(ko).charAt(0);
+  }
+  /* cls: 마크가 없을 때 머리글자에 쓸 모양 이름 */
+  function oppMark(ko, cls) {
+    var f = OPP_MARK[ko];
+    return f ? '<img class="team-mark" src="assets/marks/teams/' + f + '.webp" alt="" width="120" height="120" decoding="async">'
+      : (cls ? '<span class="' + cls + '" aria-hidden="true">' + esc(oppInitial(ko)) + '</span>' : '');
   }
   var PLACES = {
     '동래아이스링크': ['동래아이스링크', 'Dongrae Ice Rink', 'Ледовый каток Тоннэ', '동래', 'Dongrae', 'Тоннэ', 'dongrae'],
@@ -5655,7 +5684,7 @@ button.v3-date:hover { background: var(--gold); }
     return '<div class="ng-vs">' +
       '<span class="ng-team"><img src="assets/marks/puckers-mark-now-160.webp" alt="" width="56" height="56"><b>BUSAN PUCKERS</b></span>' +
       '<i>VS</i>' +
-      '<span class="ng-team"><span class="ng-ini" aria-hidden="true">' + esc(oppInitial(e.opp)) + '</span><b>' + esc(oppEn(e.opp)) + '</b></span></div>';
+      '<span class="ng-team">' + oppMark(e.opp, 'ng-ini') + '<b>' + esc(oppEn(e.opp)) + '</b></span></div>';
   }
   /* 카운트다운: 흰 판이 넘기는 달력처럼 넘어간다. 숫자가 바뀐 판만 움직인다. */
   function cdParts(el) {
@@ -5732,7 +5761,7 @@ button.v3-date:hover { background: var(--gold); }
     return list.map(function (g) {
       var r = g.res === '승' ? 'W' : (g.res === '패' ? 'L' : 'D'), d = g.date.split('-');
       var sc = (g.gf == null || g.ga == null) ? { W: T('승리', 'Win', 'Победа'), L: T('패배', 'Loss', 'Поражение'), D: T('무승부', 'Draw', 'Ничья') }[r] : g.gf + ' : ' + g.ga;
-      return '<button type="button" class="nu-last" data-k13-game="' + esc(g.id) + '" aria-label="' + esc(T('지난 경기 ', 'Past game ', 'Прошлый матч ') + g.date + ' ' + oppEn(g.oppGroup) + ' ' + sc) + '"><b class="wl ' + r + '">' + r + '</b><strong>' + esc(sc) + '</strong><small>' + (+d[1]) + '.' + (+d[2]) + ' ' + esc(oppEn(g.oppGroup).replace(/ .*/, '')) + '</small></button>';
+      return '<button type="button" class="nu-last" data-k13-game="' + esc(g.id) + '" aria-label="' + esc(T('지난 경기 ', 'Past game ', 'Прошлый матч ') + g.date + ' ' + oppEn(g.oppGroup) + ' ' + sc) + '"><b class="wl ' + r + '">' + r + '</b><strong>' + oppMark(g.opp) + esc(sc) + '</strong><small>' + (+d[1]) + '.' + (+d[2]) + ' ' + esc(oppEn(g.oppGroup).replace(/ .*/, '')) + '</small></button>';
     }).join('');
   }
 
@@ -5805,7 +5834,7 @@ button.v3-date:hover { background: var(--gold); }
       var h = '<span class="kw-date"><b>' + (+iso.slice(5, 7)) + '.' + (+iso.slice(8, 10)) + '</b><small>' + esc(pick(DOWS[dowOf(iso)])) + '</small></span><span class="kw-body">' +
         (day ? '<em class="kw-day">' + esc(day) + '</em>' : '') + tentTag(iso);
       if (on) {
-        h += '<strong>' + esc(name(e)) + '</strong>' + (e.split ? '<span>OFF 16:45–17:45</span><span>ON 18:00–19:00</span>' : '<span>' + esc(e.time) + '</span>') +
+        h += (e.type === 'game' ? oppMark(e.opp) : '') + '<strong>' + esc(name(e)) + '</strong>' + (e.split ? '<span>OFF 16:45–17:45</span><span>ON 18:00–19:00</span>' : '<span>' + esc(e.time) + '</span>') +
           '<span>' + esc(place(e.place)) + '</span>' + (c ? '<em class="kw-chg">' + esc(c.text) + '</em>' : '') + bringHtml(e) +
           (slot ? '<em class="k13-tag ' + slotKind(iso) + '">' + esc(kindText(slotKind(iso))) + '</em>' : '');
         rows.push('<button type="button" class="kw-row' + (isMatch(e) ? ' game' : '') + '" data-date="' + iso + '">' + h + '</span></button>');
@@ -5832,7 +5861,7 @@ button.v3-date:hover { background: var(--gold); }
     var h = '<span class="k13-ev' + (isMatch(e) ? ' game' : '') + '">';
     if (e.split) h += '<small>16:45 OFF</small><small>18:00 ON</small>';
     else if (e.time) h += '<small>' + esc(e.time.replace(/:00/g, '')) + (/:[1-9]/.test(e.time) ? '' : T('시', '', '')) + '</small>';
-    h += '<b>' + esc(cellName(e)) + '</b><small>' + esc(placeShort(e.place)) + '</small></span>';
+    h += (e.type === 'game' ? oppMark(e.opp) : '') + '<b>' + esc(cellName(e)) + '</b><small>' + esc(placeShort(e.place)) + '</small></span>';
     var s = slotOn(iso);
     if (s) h += '<span class="k13-tag ' + slotKind(iso) + '">' + esc(kindText(slotKind(iso))) + '</span>';
     return h;
@@ -5963,7 +5992,7 @@ button.v3-date:hover { background: var(--gold); }
     $('calm-tag').textContent = isMatch(e) ? T('경기', 'Game', 'Матч') : T('훈련', 'Training', 'Тренировка');
     $('calm-kicker').textContent = T(iso.slice(0, 4) + '년', iso.slice(0, 4), iso.slice(0, 4));
     var full = e.type === 'game' ? 'VS ' + oppEn(e.opp) : name(e) + (e.fmt ? ' · ' + e.fmt : '');
-    var h = '<div class="calm-item' + (isMatch(e) ? ' game' : '') + '"><b class="ci-t">' + esc(full) + '</b>' +
+    var h = '<div class="calm-item' + (isMatch(e) ? ' game' : '') + '">' + (e.type === 'game' ? oppMark(e.opp) : '') + '<b class="ci-t">' + esc(full) + '</b>' +
       '<div class="ci-m">' + (e.split ? splitHtml() : esc(e.time)) + '</div><div class="ci-m">' + esc(place(e.place)) + '</div></div>';
     var act = '';
     if (over) {
@@ -6101,7 +6130,7 @@ button.v3-date:hover { background: var(--gold); }
   }
 
   window.PK13 = {
-    openSlots: openSlots, slotKind: slotKind, renderDay: renderDay, oppEn: oppEn, oppInitial: oppInitial, shootout: shootout,
+    openSlots: openSlots, slotKind: slotKind, renderDay: renderDay, oppEn: oppEn, oppInitial: oppInitial, oppMark: oppMark, shootout: shootout,
     closedSlots: closedSlots, refundHtml: refundHtml, dateLabel: dateLabel, place: place, placeShort: placeShort, weekOf: weekOf, dayOf: function (iso) { return S.by[iso]; }, spotsText: spotsText, nextGame: nextGame, vsHtml: vsHtml, whenWhere: whenWhere, today: today, days: function () { return S.days; }, eventName: name, isMatch: isMatch, isTent: isTent, isOver: isOver, month: function () { return S.month; }, formNotice: function () { return S.notice || ''; },
     onSlots: function (f) { waiters.push(f); if (loaded) f(); }
   };
@@ -6773,7 +6802,7 @@ button.v3-date:hover { background: var(--gold); }
   }
   function oppHtml(g) {
     var en = window.PK13.oppEn(g.opp);
-    return '<span class="opp-badge">' + esc(window.PK13.oppInitial(g.opp)) + '</span><span class="opp-names"><span>' + esc(en) + '</span>' + (en !== g.opp ? '<small>' + esc(g.opp) + '</small>' : '') + '</span>';
+    return window.PK13.oppMark(g.opp, 'opp-badge') + '<span class="opp-names"><span>' + esc(en) + '</span>' + (en !== g.opp ? '<small>' + esc(g.opp) + '</small>' : '') + '</span>';
   }
   function scoreHtmlOf(g) {
     if (g.gf == null || g.ga == null) return '<span class="score-na">' + esc({ '승': '승리', '패': '패배', '무': '무승부' }[g.res] || '') + '</span>';
@@ -6790,7 +6819,7 @@ button.v3-date:hover { background: var(--gold); }
       '<div class="game-main">' +
         '<div class="sch-date">' + esc(fmtDate(g.date)) + '<small>(' + isoDow(g.date) + ')</small></div>' +
         '<div class="sch-matchup">' +
-          '<img src="assets/puckers-badge.jpg" alt=""><span>BUSAN PUCKERS</span>' +
+          '<img src="assets/marks/puckers-mark-now-160.webp" alt=""><span>BUSAN PUCKERS</span>' +
           '<span class="vs">vs</span>' +
           '<span class="sch-opp">' + oppHtml(g) + '</span>' +
         '</div>' +
@@ -6808,7 +6837,7 @@ button.v3-date:hover { background: var(--gold); }
       gamePhotoHtml(g) +
       '<div class="game-main">' +
         '<div class="sch-date">' + esc(fmtDate(g.date)) + '<small>(' + isoDow(g.date) + ')</small></div>' +
-        '<div class="sch-matchup"><img src="assets/puckers-badge.jpg" alt=""><span>' + esc(g.title || g.kind) + '</span></div>' +
+        '<div class="sch-matchup"><img src="assets/marks/puckers-mark-now-160.webp" alt=""><span>' + esc(g.title || g.kind) + '</span></div>' +
         (g.scoreText ? '<div class="sch-result"><span class="score" style="font-size:16px">' + esc(g.scoreText) + '</span></div>' : '') +
       '</div>' +
       (links ? '<div class="game-links">' + links + '</div>' : '') +
@@ -6912,7 +6941,7 @@ button.v3-date:hover { background: var(--gold); }
       var rec = [];
       if (o.w) rec.push(o.w + '승'); if (o.d) rec.push(o.d + '무'); if (o.l) rec.push(o.l + '패');
       return '<div class="vs-card">' +
-        '<h4>' + esc(window.PK13.oppEn(o.opp)) + '<small>' + esc(o.opp) + '</small></h4>' +
+        '<h4>' + window.PK13.oppMark(o.opp, 'opp-badge') + '<span>' + esc(window.PK13.oppEn(o.opp)) + '<small>' + esc(o.opp) + '</small></span></h4>' +
         '<div class="win-rate">' + rate + '%</div>' +
         '<div class="vs-record">' + esc(o.n + '경기 · ' + (rec.join(' ') || '기록 없음')) + '</div>' +
         '<div class="vs-rate-line">경기당 ' + (o.scored ? (o.gf / o.scored).toFixed(1) : '0.0') + '득점 · ' + (o.scored ? (o.ga / o.scored).toFixed(1) : '0.0') + '실점' + (o.scored < o.n ? ' (스코어 ' + o.scored + '경기)' : '') + '</div>' +
@@ -6968,7 +6997,7 @@ button.v3-date:hover { background: var(--gold); }
         ? '<span style="font-size:18px">' + esc({ '승': '승리', '패': '패배', '무': '무승부' }[g.res] || '') + '</span>'
         : scoreHtmlOf(g);
       body += '<div class="gm-score">' +
-        '<div class="gm-team"><img src="assets/puckers-badge.jpg" alt="Busan Puckers">BUSAN PUCKERS</div>' +
+        '<div class="gm-team"><img src="assets/marks/puckers-mark-now-160.webp" alt="Busan Puckers">BUSAN PUCKERS</div>' +
         '<div class="gm-score-big">' + scoreBig + '<div><span class="res-badge res-' + resOf(g) + '">' + esc(g.res) + '</span></div></div>' +
         '<div class="gm-team">' + oppHtml(g) + '</div>' +
       '</div>';
@@ -10143,7 +10172,7 @@ button.v3-date:hover { background: var(--gold); }
     var list = B().games().slice().sort(byDate).slice(0, 5);
     put('games-form', '<div class="v3-form"><b>' + esc(T('최근 5경기', 'Last 5 games', 'Последние 5')) + '</b><div>' + list.map(function (g) {
       var so = K().shootout(g), sc = g.gf == null ? '-' : (so ? so[0] + ' SO' : g.gf + ':' + g.ga), r = wl(g.res);
-      return '<button type="button" data-detail="' + esc(g.id) + '" aria-label="' + esc(g.date + ' ' + K().oppEn(g.opp) + ' ' + r + ' ' + sc) + '"><i class="wl ' + r + '">' + r + '</i><strong>' + esc(sc) + '</strong><small>' + (+g.date.slice(5, 7)) + '.' + (+g.date.slice(8)) + ' ' + esc(K().oppEn(g.opp).replace(/^(BUSAN|DAEGU|GUMI) /, '').split(' ')[0]) + '</small></button>';
+      return '<button type="button" data-detail="' + esc(g.id) + '" aria-label="' + esc(g.date + ' ' + K().oppEn(g.opp) + ' ' + r + ' ' + sc) + '"><i class="wl ' + r + '">' + r + '</i>' + K().oppMark(g.opp) + '<strong>' + esc(sc) + '</strong><small>' + (+g.date.slice(5, 7)) + '.' + (+g.date.slice(8)) + ' ' + esc(K().oppEn(g.opp).replace(/^(BUSAN|DAEGU|GUMI) /, '').split(' ')[0]) + '</small></button>';
     }).join('') + '</div><a class="v3-go" href="#records">' + esc(T('기록실 가기 →', 'Records →', 'Рекорды →')) + '</a></div>');
   }
 
@@ -10214,13 +10243,13 @@ button.v3-date:hover { background: var(--gold); }
     }), 'num gk') + '<p class="v3-small">' + esc(T('골리 이름이 남은 경기만 셌습니다. 실점은 점수가 있는 경기 기준입니다.', 'Only games with a recorded goalie. Goals against needs a score on record.', 'Только матчи с записанным вратарём и счётом.')) + '</p>' : '<div class="stat-pending">' + esc(T('확인된 골리 기록이 없습니다.', 'No goalie records.', 'Записей нет.')) + '</div>');
 
     h += '<h2 class="game-stats-title">' + esc(T('팀 최다 기록', 'Team bests', 'Рекорды команды')) + '</h2><div class="v3-best">' + teamBest(t.games).map(function (x) {
-      return '<button type="button" data-detail="' + esc(x[2].id) + '"><small>' + esc(x[0]) + '</small><b>' + esc(x[1]) + '</b><span>' + esc(x[2].date.replace(/-/g, '.') + ' ' + K().oppEn(x[2].opp)) + '</span></button>';
+      return '<button type="button" data-detail="' + esc(x[2].id) + '"><small>' + esc(x[0]) + '</small><b>' + esc(x[1]) + '</b><span>' + esc(x[2].date.replace(/-/g, '.') + ' ' + K().oppEn(x[2].opp)) + '</span>' + K().oppMark(x[2].opp) + '</button>';
     }).join('') + '</div>';
 
     var vs = {};
     t.games.forEach(function (g) { var o = vs[g.oppGroup] || (vs[g.oppGroup] = { n: 0, W: 0, D: 0, L: 0, gf: 0, ga: 0, last: '' }); o.n++; o[wl(g.res)]++; if (g.gf != null) { o.gf += +g.gf; o.ga += +g.ga; } if (g.date > o.last) o.last = g.date; });
     h += '<h2 class="game-stats-title">' + esc(T('상대 전적', 'Head to head', 'Личные встречи')) + '</h2>' + table([{ t: esc(T('상대', 'Opponent', 'Соперник')) }, { t: esc(T('경기', 'GP', 'И')) }, { t: esc(T('승', 'W', 'В')) }, { t: esc(T('무', 'D', 'Н')) }, { t: esc(T('패', 'L', 'П')) }, { t: esc(T('득점:실점', 'Goals', 'Голы')) }], Object.keys(vs).sort(function (a, b) { return vs[b].n - vs[a].n || (vs[a].last < vs[b].last ? 1 : -1); }).map(function (n) {
-      var o = vs[n]; return '<tr><th scope="row">' + esc(T(n, K().oppEn(n), K().oppEn(n))) + '</th><td>' + o.n + '</td><td>' + o.W + '</td><td>' + o.D + '</td><td>' + o.L + '</td><td>' + (o.gf + o.ga ? o.gf + ':' + o.ga : '-') + '</td></tr>';
+      var o = vs[n]; return '<tr><th scope="row"><span class="tm-row">' + K().oppMark(n, 'opp-badge') + '<span>' + esc(T(n, K().oppEn(n), K().oppEn(n))) + '</span></span></th><td>' + o.n + '</td><td>' + o.W + '</td><td>' + o.D + '</td><td>' + o.L + '</td><td>' + (o.gf + o.ga ? o.gf + ':' + o.ga : '-') + '</td></tr>';
     }), 'num vs') + '<p class="v3-small">' + esc(T('흑백전 같은 자체 경기는 넣지 않았습니다.', 'In-house games are not included.', 'Внутренние матчи не учитываются.')) + '</p>';
     put('records-body', h);
   }
