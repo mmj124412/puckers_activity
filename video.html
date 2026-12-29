@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>훈련 영상 보기</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0d1826;color:#f6f1e6;font:16px/1.5 "Noto Sans KR",system-ui,sans-serif;word-break:keep-all}
+header{position:sticky;top:0;z-index:1;background:#0d1826;padding:14px 16px;border-bottom:1px solid #2b3a4d}h1{margin:0;font-size:20px}header p{margin:2px 0 0;font-size:14px;color:#b9c3d0}
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px;padding:14px;max-width:1300px;margin:auto}
+section{scroll-margin-top:84px;background:#16243a;border-radius:12px;overflow:hidden}section.on{outline:3px solid #d8b36a}h2{margin:0;padding:8px 12px;font-size:15px}
+iframe{display:block;width:100%;aspect-ratio:1;border:0;background:#000}
+</style></head><body>
+<header><h1>훈련 영상 보기</h1><p id="s"></p></header><main id="m"></main>
+<script>
+// 블로그 앱이 주소의 # 뒤에 영상 번호를 붙여 연다: #고른순서,번호,번호... 이 페이지에는 어떤 영상 번호도 적어 두지 않는다.
+{const draw=()=>{const p=location.hash.slice(1).split(','),at=+p[0]||0,L=p.slice(1).filter(i=>/^[\w-]{20,60}$/.test(i)),m=document.getElementById('m');m.replaceChildren();
+document.getElementById('s').textContent=L.length?`${L.length}개예요. 가운데 단추를 누르면 바로 재생돼요.`:'블로그 앱에서 영상을 눌러 열어 주세요.';
+L.forEach((id,n)=>{const s=document.createElement('section'),h=document.createElement('h2'),f=document.createElement('iframe');h.textContent=`${n+1}번 영상`;f.loading='lazy';f.allow='autoplay; fullscreen';f.allowFullscreen=true;f.title=h.textContent;f.src=`https://drive.google.com/file/d/${id}/preview`;if(n+1===at)s.className='on';s.append(h,f);m.append(s)});
+if(at>1)m.children[at-1]?.scrollIntoView()};draw();addEventListener('hashchange',draw)}
+</script></body></html>
