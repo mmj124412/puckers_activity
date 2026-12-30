@@ -4306,6 +4306,12 @@
       "goals": 1,
       "assists": 0,
       "side": "화이트"
+     },
+     {
+      "name": "임현재",
+      "goals": 1,
+      "assists": 0,
+      "side": "블랙"
      }
     ],
     "scoringLog": [
@@ -4319,7 +4325,7 @@
      "5 : 3 화이트 선수",
      "6 : 3 화이트 심지율",
      "7 : 3 화이트 선수",
-     "7 : 4 블랙 선수",
+     "7 : 4 블랙 임현재",
      "7 : 5 블랙 김종현",
      "7 : 6 블랙 강동훈",
      "7 : 7 블랙 강동훈"
@@ -4328,7 +4334,7 @@
     "drivePhotoCount": null,
     "photoNote": null,
     "needsConsentCheck": false,
-    "others": 4
+    "others": 3
    },
    "facts": {
     "venue": null,
@@ -4973,6 +4979,12 @@
       "side": "블랙"
      },
      {
+      "name": "임현재",
+      "goals": 1,
+      "assists": 0,
+      "side": "화이트"
+     },
+     {
       "name": "이세민",
       "goals": 1,
       "assists": 0,
@@ -4992,7 +5004,7 @@
      }
     ],
     "scoringLog": [
-     "1 : 0 화이트 선수",
+     "1 : 0 화이트 임현재",
      "1 : 1 블랙 장문정",
      "1 : 2 블랙 장문정",
      "1 : 3 블랙 김다훈",
@@ -5008,7 +5020,7 @@
     "drivePhotoCount": null,
     "photoNote": null,
     "needsConsentCheck": false,
-    "others": 2
+    "others": 1
    },
    "facts": {
     "venue": null,

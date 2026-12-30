@@ -463,6 +463,53 @@
      ]
     },
     {
+     "id": "2025-12-22-bw",
+     "date": "2025-12-22",
+     "kind": "북구 흑백전",
+     "title": "북구 흑백전",
+     "scoreText": "화이트 7 : 7 블랙",
+     "record": "1골 (블랙)",
+     "note": "",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=aILEjG3-_OA"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=cOkInKXyPGM"
+      },
+      {
+       "type": "youtube",
+       "label": "슛아웃",
+       "url": "https://www.youtube.com/watch?v=foooxGWt2rg"
+      }
+     ]
+    },
+    {
+     "id": "2025-10-28-bw",
+     "date": "2025-10-28",
+     "kind": "흑백전",
+     "title": "흑백전",
+     "scoreText": "화이트 3 : 8 블랙",
+     "record": "1골 (화이트)",
+     "note": "",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=Lj480QfkI5o"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=RjkIGxUN-0k"
+      }
+     ]
+    },
+    {
      "id": "2025-08-25-cb",
      "date": "2025-08-25",
      "kind": "북구 흑백전",
