@@ -3382,6 +3382,27 @@ button.v3-date:hover { background: var(--gold); }
 /* 기록실 · 표 */
 .v3-seg { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
 .v3-seg button { min-height: 44px; padding: 0 16px; border: 1px solid #C9D2DF; background: #fff; color: #041E42; font-family: inherit; font-size: max(11px, calc(15px * var(--fs))); font-weight: 800; cursor: pointer; }
+#home-records { margin-top: 18px; }
+#home-records:empty { display: none; }
+.v3-hr { display: grid; grid-template-columns: repeat(5, 1fr); background: #041E42; color: #fff; text-decoration: none; border-top: var(--bar) solid var(--gold); }
+.v3-hr span { padding: 14px 6px; text-align: center; font-size: max(11px, calc(14px * var(--fs))); font-weight: 700; }
+.v3-hr b { display: block; color: var(--gold); font-size: max(11px, calc(22px * var(--fs))); font-weight: 900; line-height: 1.25; }
+.v3-hr small { display: block; font-size: max(11px, calc(13px * var(--fs))); }
+.v3-big { display: grid; grid-template-columns: 1fr 1fr; background: #041E42; color: #fff; text-align: center; border-top: var(--bar) solid var(--gold); }
+.v3-big > div { padding: 18px 8px; }
+.v3-big > div + div { border-left: 1px solid rgba(255,255,255,.2); }
+.v3-big small, .v3-big span { display: block; font-size: max(11px, calc(14px * var(--fs))); font-weight: 700; }
+.v3-big b { display: block; color: var(--gold); font-size: max(11px, calc(54px * var(--fs))); font-weight: 900; line-height: 1.15; }
+.v3-first { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.v3-f1 { display: flex; gap: 12px; align-items: center; padding: 12px; border: 1px solid var(--line); background: #fff; color: #041E42; min-width: 0; }
+.v3-f1 > img, .v3-f1 > i { flex: none; width: 64px; height: 80px; object-fit: cover; object-position: top; background: #041E42; color: var(--gold); display: grid; place-items: center; font: 900 34px/1 inherit; font-style: normal; }
+.v3-f1 > div { min-width: 0; }
+.v3-f1 small, .v3-f1 span, .v3-f1 button { display: block; font-size: max(11px, calc(13px * var(--fs))); font-weight: 700; color: #4A5568; text-align: left; }
+.v3-f1 b { display: block; font-size: max(11px, calc(20px * var(--fs))); font-weight: 900; }
+.v3-f1 strong { display: block; font-size: max(11px, calc(18px * var(--fs))); font-weight: 900; color: #8A5A00; }
+.v3-f1 button { min-height: 44px; padding: 0; border: 0; background: none; font-family: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+@media (max-width: 900px) { .v3-first { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .v3-first { grid-template-columns: 1fr; } .v3-hr { grid-template-columns: repeat(6, 1fr); } .v3-hr span { grid-column: span 2; } .v3-hr span:nth-child(-n+2) { grid-column: span 3; } }
 .v3-seg button small { font-weight: 700; opacity: .75; }
 .v3-seg button.on { background: #041E42; border-color: #041E42; color: var(--gold); }
 .v3-sum { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); background: #041E42; }
@@ -3676,6 +3697,7 @@ button.v3-date:hover { background: var(--gold); }
       <p>2017년 1월 창단, 부산 성인 아마추어 아이스하키 클럽입니다. 성인팀이지만 고등학생도 함께 뜁니다.</p>
       <div id="home-people" data-no-i18n></div>
       <div class="fam-numbers" id="home-numbers" data-no-i18n></div>
+      <div id="home-records" data-no-i18n></div>
     </div>
 
     <details class="v3-fold" id="growth-fold"><summary>퍽커스가 커 온 이야기와 팀마크</summary>
@@ -10200,7 +10222,7 @@ button.v3-date:hover { background: var(--gold); }
   /* ---------- 기록실 ----------
      연도별 순위는 지금 선수단에 있는 분만, 역대 순위는 기록이 있는 분 모두 나온다.
      득점자는 public_games.json의 scorers와 선수별 기록(public_players.json)에서만 센다. */
-  var R = { year: 'all', key: 'pts', dir: -1 };
+  var R = { year: 'all', key: 'pts', dir: -1, kind: 'sum' };
   function tally(year) {
     var games = B().games().filter(function (g) { return year === 'all' || g.date.slice(0, 4) === year; }), ids = {}, rows = {}, known = {};
     games.forEach(function (g) { ids[g.id] = 1; });
@@ -10234,6 +10256,62 @@ button.v3-date:hover { background: var(--gold); }
     });
     return { n: n, rows: Object.keys(rows).map(function (k) { return rows[k]; }).sort(function (a, b) { return b.pts - a.pts || b.g - a.g || a.name.localeCompare(b.name, 'ko'); }) };
   }
+  /* 친선과 흑백전을 더한 합계, 그리고 부문별 1등 */
+  function tallySum(year) {
+    var m = {};
+    tally(year).rows.concat(tallyIn(year).rows).forEach(function (r) {
+      var o = m[r.name] || (m[r.name] = { name: r.name, id: r.id, gp: 0, g: 0, a: 0, pts: 0, mvp: 0 });
+      o.id = o.id || r.id; ['gp', 'g', 'a', 'pts', 'mvp'].forEach(function (k) { o[k] += r[k] || 0; });
+    });
+    return Object.keys(m).map(function (k) { return m[k]; });
+  }
+  function inYear(year) { return function (g) { return year === 'all' || g.date.slice(0, 4) === year; }; }
+  function totals(year) {
+    var ex = B().games().filter(inYear(year)), hs = B().internal().filter(inYear(year)), o = { ex: ex.length, hs: hs.length, exG: 0, exA: 0, hsG: 0, scored: 0 };
+    ex.forEach(function (g) { if (g.gf == null) return; o.scored++; o.exG += +g.gf; o.exA += +g.ga; });
+    hs.forEach(function (g) { if (g.white == null) return; o.scored++; o.hsG += (+g.white) + (+g.black); });
+    o.n = o.ex + o.hs; o.g = o.exG + o.hsG;
+    return o;
+  }
+  function leaders(year) {
+    var S = tallySum(year), by = {}, hat = {}, one = [], out = [];
+    S.forEach(function (r) { by[r.name] = r; });
+    B().games().concat(B().internal()).filter(inYear(year)).forEach(function (g) {
+      (g.scorers || []).forEach(function (x) {
+        if (!by[x.name] || !+x.goals) return;
+        one.push({ name: x.name, id: by[x.name].id, v: +x.goals, g: g });
+        if (+x.goals >= 3) { var o = hat[x.name] || (hat[x.name] = { name: x.name, id: by[x.name].id, v: 0 }); o.v++; }
+      });
+    });
+    function add(label, list, unit, more) {
+      var L = list.filter(function (x) { return x.v; }).sort(function (a, b) { return b.v - a.v || a.name.localeCompare(b.name, 'ko'); });
+      if (!L.length) return;
+      var top = L.filter(function (x) { return x.v === L[0].v; }), next = L.filter(function (x) { return x.v < L[0].v; })[0];
+      out.push({ label: label, top: top, v: unit(L[0].v), sub: more ? more(L[0]) : (next ? T('2위 ', '2nd ', '2-е ') + next.name + ' ' + unit(next.v) : ''), g: more && top.length === 1 ? L[0].g : null });
+    }
+    function col(k) { return S.map(function (r) { return { name: r.name, id: r.id, v: r[k] }; }); }
+    function u(ko, en, ru) { return function (v) { return T(v + ko, v + ' ' + en, v + ' ' + ru); }; }
+    add(T('득점 1등', 'Most goals', 'Голы'), col('g'), u('골', 'goals', 'голов'));
+    add(T('도움 1등', 'Most assists', 'Передачи'), col('a'), u('도움', 'assists', 'передач'));
+    add(T('포인트 1등 (골＋도움)', 'Most points', 'Очки'), col('pts'), u('점', 'points', 'очков'));
+    add(T('한 경기 최다 골', 'Most goals in a game', 'Голы за матч'), one, u('골', 'goals', 'голов'), function (x) { return x.g.date.replace(/-/g, '.') + ' ' + (x.g.opp ? T(x.g.opp, K().oppEn(x.g.opp), K().oppEn(x.g.opp)) : T('흑백전', 'In-house', 'Внутренний матч')); });
+    add(T('해트트릭 1등 (한 경기 3골 이상)', 'Most hat-tricks', 'Хет-трики'), Object.keys(hat).map(function (n) { return hat[n]; }), u('번', 'times', 'раз'));
+    add(T('MVP 1등', 'Most MVPs', 'MVP'), col('mvp'), u('번', 'times', 'раз'));
+    return out;
+  }
+  function leadersHtml(year) {
+    var ph = {}; B().players().forEach(function (p) { if (/^assets\//.test(p.photo || '')) ph[p.name] = p.photo; });
+    return '<div class="v3-first">' + leaders(year).map(function (x) {
+      var one = x.top.length === 1, im = one && ph[x.top[0].name];
+      return '<div class="v3-f1">' + (im ? '<img src="' + esc(im) + '" alt="" loading="lazy" decoding="async">' : '<i aria-hidden="true">1</i>') + '<div><small>' + esc(x.label) + '</small><b>' + x.top.slice(0, 3).map(function (p) { return p.id ? '<a href="#player/' + esc(p.id) + '">' + esc(p.name) + '</a>' : esc(p.name); }).join(', ') + (x.top.length > 3 ? T(' 외 ' + (x.top.length - 3) + '명', ' +' + (x.top.length - 3), ' +' + (x.top.length - 3)) : '') + '</b><strong>' + esc(x.v) + '</strong>' +
+        (x.sub ? (x.g ? '<button type="button" data-detail="' + esc(x.g.id) + '">' + esc(x.sub) + ' →</button>' : '<span>' + esc(x.sub) + '</span>') : '') + '</div></div>';
+    }).join('') + '</div>';
+  }
+  function homeRecords() {
+    if (!$('home-records') || !B() || !B().ready()) return;
+    var o = totals('all'), L = leaders('all').slice(0, 3);
+    put('home-records', '<div class="cm-rowhd"><h2>' + esc(T('우리 팀 기록', 'Team records', 'Рекорды команды')) + '</h2><a href="#records">' + esc(T('기록실 가기 →', 'Records →', 'Рекорды →')) + '</a></div><a class="v3-hr" href="#records"><span><b>' + o.n + '</b>' + esc(T('경기', 'games', 'матчей')) + '</span><span><b>' + o.g + '</b>' + esc(T('골', 'goals', 'голов')) + '</span>' + L.map(function (x) { return '<span><small>' + esc(x.label.replace(/ \(.*/, '')) + '</small><b>' + esc(x.top[0].name) + '</b>' + esc(x.v) + '</span>'; }).join('') + '</a>');
+  }
   function teamBest(games) {
     var s = games.filter(function (g) { return g.gf != null; }), out = [];
     function top(f, ok) { return s.filter(ok || function () { return true; }).sort(function (a, b) { return f(b) - f(a) || (a.date < b.date ? 1 : -1); })[0]; }
@@ -10262,19 +10340,18 @@ button.v3-date:hover { background: var(--gold); }
     var t = tally(R.year), k = R.key;
     t.rows.sort(function (a, b) { return k === 'name' ? R.dir * -1 * a.name.localeCompare(b.name, 'ko') : (R.dir * (a[k] - b[k]) || b.pts - a.pts || b.g - a.g || a.name.localeCompare(b.name, 'ko')); });
     var h = '<div class="v3-seg" role="group" aria-label="' + esc(T('기간', 'Period', 'Период')) + '"><button type="button" data-v3-year="all" class="' + (R.year === 'all' ? 'on' : '') + '" aria-pressed="' + (R.year === 'all') + '">' + esc(T('역대 전체', 'All-time', 'За всё время')) + '</button>' + years.map(function (y) { return '<button type="button" data-v3-year="' + y + '" class="' + (R.year === y ? 'on' : '') + '" aria-pressed="' + (R.year === y) + '">' + y + '</button>'; }).join('') + '</div>';
-    var w = t.games.filter(function (g) { return g.res === '승'; }).length, l = t.games.filter(function (g) { return g.res === '패'; }).length, d = t.games.length - w - l;
-    h += '<div class="v3-sum"><div><b>' + t.games.length + '</b><span>' + esc(T('경기', 'games', 'матчей')) + '</span></div><div><b>' + w + '</b><span>' + esc(T('승', 'wins', 'побед')) + '</span></div><div><b>' + d + '</b><span>' + esc(T('무', 'draws', 'ничьих')) + '</span></div><div><b>' + l + '</b><span>' + esc(T('패', 'losses', 'поражений')) + '</span></div></div>';
-    h += '<h2 class="game-stats-title">' + esc(T('득점 순위', 'Scoring leaders', 'Бомбардиры')) + '</h2><p class="v3-small">' + esc(t.scored ? T('득점자가 확인된 ' + t.scored + '경기 기준입니다. 제목을 누르면 순서가 바뀝니다.', 'Based on ' + t.scored + ' games with known scorers. Tap a heading to sort.', 'По ' + t.scored + ' матчам с известными авторами голов. Нажмите заголовок для сортировки.') : T('득점자가 확인된 경기가 없습니다.', 'No games with known scorers.', 'Нет матчей с известными авторами голов.')) + '</p>';
-    h += t.rows.length ? table([{ t: '#' }, { t: esc(T('선수', 'Player', 'Игрок')), sort: 'name' }, { t: 'GP', sort: 'gp' }, { t: 'G', sort: 'g' }, { t: 'A', sort: 'a' }, { t: 'P', sort: 'pts' }, { t: 'MVP', sort: 'mvp' }], t.rows.map(function (p, i) {
+    var w = t.games.filter(function (g) { return g.res === '승'; }).length, l = t.games.filter(function (g) { return g.res === '패'; }).length, d = t.games.length - w - l, o = totals(R.year);
+    h += '<div class="v3-big"><div><small>' + esc(T('총 경기', 'Games', 'Матчи')) + '</small><b>' + o.n + '</b><span>' + esc(T('친선 ' + o.ex + ' · 흑백전 등 ' + o.hs, o.ex + ' friendlies · ' + o.hs + ' in-house', 'Товарищеских ' + o.ex + ' · внутренних ' + o.hs)) + '</span></div><div><small>' + esc(T('총 골', 'Goals', 'Голы')) + '</small><b>' + o.g + '</b><span>' + esc(T('친선 ' + o.exG + ' · 흑백전 등 ' + o.hsG, o.exG + ' friendlies · ' + o.hsG + ' in-house', 'Товарищеских ' + o.exG + ' · внутренних ' + o.hsG)) + '</span></div></div>' +
+      '<p class="v3-small">' + esc(T('골은 점수가 남은 ' + o.scored + '경기를 셌습니다. 흑백전은 두 팀이 넣은 골을 모두 더했습니다.', 'Goals from ' + o.scored + ' games with a score. In-house games count both sides.', 'Голы по ' + o.scored + ' матчам со счётом. Во внутренних матчах учтены обе команды.')) + '</p>';
+    h += '<h2 class="game-stats-title">' + esc(T('우리 팀 1등', 'Our leaders', 'Наши лидеры')) + '</h2>' + (leadersHtml(R.year)) + '<p class="v3-small">' + esc(T('친선 경기와 흑백전을 더했습니다. 이름이 확인된 골과 도움만 셌습니다.' + (R.year === 'all' ? '' : ' 연도별 순위에는 지금 선수단만 나옵니다.'), 'Friendlies and in-house games together, confirmed names only.', 'Товарищеские и внутренние матчи вместе, только подтверждённые имена.')) + '</p>';
+    var ti = tallyIn(R.year), KD = { sum: T('모두', 'All', 'Все'), ex: T('친선 경기', 'Friendlies', 'Товарищеские'), hs: T('흑백전', 'In-house', 'Внутренние') }, rows = R.kind === 'ex' ? t.rows : R.kind === 'hs' ? ti.rows : tallySum(R.year), cnt = R.kind === 'ex' ? t.scored : R.kind === 'hs' ? ti.n : t.scored + ti.n;
+    rows.sort(function (a, b) { return k === 'name' ? R.dir * -1 * a.name.localeCompare(b.name, 'ko') : (R.dir * ((a[k] || 0) - (b[k] || 0)) || b.pts - a.pts || b.g - a.g || a.name.localeCompare(b.name, 'ko')); });
+    h += '<h2 class="game-stats-title">' + esc(T('선수 순위', 'Player rankings', 'Рейтинг игроков')) + '</h2><div class="v3-seg" role="group" aria-label="' + esc(T('경기 종류', 'Game type', 'Тип матча')) + '">' + Object.keys(KD).map(function (x) { return '<button type="button" data-v3-kind="' + x + '" class="' + (R.kind === x ? 'on' : '') + '" aria-pressed="' + (R.kind === x) + '">' + esc(KD[x]) + '</button>'; }).join('') + '</div><p class="v3-small">' + esc(T('득점자가 확인된 ' + cnt + '경기 기준입니다. 제목을 누르면 순서가 바뀝니다.', 'Based on ' + cnt + ' games with known scorers. Tap a heading to sort.', 'По ' + cnt + ' матчам с известными авторами голов. Нажмите заголовок для сортировки.')) + '</p>';
+    h += rows.length ? table([{ t: '#' }, { t: esc(T('선수', 'Player', 'Игрок')), sort: 'name' }, { t: 'GP', sort: 'gp' }, { t: 'G', sort: 'g' }, { t: 'A', sort: 'a' }, { t: 'P', sort: 'pts' }, { t: 'MVP', sort: 'mvp' }], rows.map(function (p, i) {
       return '<tr><td>' + (i + 1) + '</td><th scope="row">' + (p.id ? '<a href="#player/' + esc(p.id) + '">' + esc(p.name) + '</a>' : esc(p.name)) + '</th><td>' + dash(p.gp) + '</td><td>' + dash(p.g) + '</td><td>' + dash(p.a) + '</td><td><b>' + dash(p.pts) + '</b></td><td>' + dash(p.mvp) + '</td></tr>';
     }), 'num') : '<div class="stat-pending">' + esc(T('이 해에 확인된 개인 기록이 없습니다.', 'No player records for this year.', 'Личных рекордов за этот год нет.')) + '</div>';
-    h += '<p class="v3-legend">' + T('<b>GP</b> 기록이 남은 경기 · <b>G</b> 골 · <b>A</b> 어시스트(골을 도운 패스) · <b>P</b> 포인트(골＋어시스트) · <b>MVP</b> 그날의 최고 선수', '<b>GP</b> games on record · <b>G</b> goals · <b>A</b> assists · <b>P</b> points (G+A) · <b>MVP</b> best player', '<b>GP</b> матчи с записью · <b>G</b> голы · <b>A</b> передачи · <b>P</b> очки (G+A) · <b>MVP</b> лучший игрок') + '</p>';
-
-    var ti = tallyIn(R.year);
-    if (ti.n) h += '<h2 class="game-stats-title">' + esc(T('흑백전 득점 순위', 'In-house scoring', 'Внутренние матчи')) + '</h2><p class="v3-small">' + esc(T('점수가 남은 자체 경기 ' + ti.n + '경기 기준입니다. 위 대외 경기 기록과 더하지 않습니다.', ti.n + ' in-house games on record, counted separately.', 'Внутренних матчей: ' + ti.n + ', считаются отдельно.')) + '</p>' +
-      table([{ t: '#' }, { t: esc(T('선수', 'Player', 'Игрок')) }, { t: 'GP' }, { t: 'G' }, { t: 'A' }, { t: 'P' }], ti.rows.map(function (p, i) {
-        return '<tr><td>' + (i + 1) + '</td><th scope="row">' + (p.id ? '<a href="#player/' + esc(p.id) + '">' + esc(p.name) + '</a>' : esc(p.name)) + '</th><td>' + p.gp + '</td><td>' + dash(p.g) + '</td><td>' + dash(p.a) + '</td><td><b>' + p.pts + '</b></td></tr>';
-      }), 'num');
+    h += '<p class="v3-legend">' + T('<b>GP</b> 골, 도움, MVP로 이름이 남은 경기 (나온 경기 수가 아님) · <b>G</b> 골 · <b>A</b> 도움 · <b>P</b> 골＋도움 · <b>MVP</b> 그날의 최고 선수', '<b>GP</b> games on record · <b>G</b> goals · <b>A</b> assists · <b>P</b> points (G+A) · <b>MVP</b> best player', '<b>GP</b> матчи с записью · <b>G</b> голы · <b>A</b> передачи · <b>P</b> очки (G+A) · <b>MVP</b> лучший игрок') + '</p>';
+    h += '<h2 class="game-stats-title">' + esc(T('친선 경기 전적', 'Friendly results', 'Товарищеские матчи')) + '</h2><div class="v3-sum"><div><b>' + t.games.length + '</b><span>' + esc(T('경기', 'games', 'матчей')) + '</span></div><div><b>' + w + '</b><span>' + esc(T('승', 'wins', 'побед')) + '</span></div><div><b>' + d + '</b><span>' + esc(T('무', 'draws', 'ничьих')) + '</span></div><div><b>' + l + '</b><span>' + esc(T('패', 'losses', 'поражений')) + '</span></div></div>';
 
     var gk = {};
     t.games.forEach(function (g) { if (!g.goalie) return; var o = gk[g.goalie] || (gk[g.goalie] = { name: g.goalie, n: 0, s: 0, ga: 0 }); o.n++; if (g.ga != null) { o.s++; o.ga += +g.ga; } });
@@ -10510,6 +10587,7 @@ button.v3-date:hover { background: var(--gold); }
     }
     if ((b = t.closest('[data-v3-news]'))) { B().openNews(b.getAttribute('data-v3-news')); return; }
     if ((b = t.closest('[data-v3-year]'))) { R.year = b.getAttribute('data-v3-year'); records(); return; }
+    if ((b = t.closest('[data-v3-kind]'))) { R.kind = b.getAttribute('data-v3-kind'); records(); return; }
     if ((b = t.closest('[data-v3-sort]'))) { var k = b.getAttribute('data-v3-sort'); R.dir = R.key === k ? -R.dir : -1; R.key = k; records(); return; }
     if ((b = t.closest('[data-v3-pos]'))) { POS = b.getAttribute('data-v3-pos'); roster(); return; }
     if ((b = t.closest('[data-v3-sch]'))) { SHOW = b.getAttribute('data-v3-sch'); schedule(); return; }
@@ -10519,7 +10597,7 @@ button.v3-date:hover { background: var(--gold); }
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('v3-mega').hidden) { mega(false); $('v3-all').focus(); } });
 
   /* ---------- 그리기 ---------- */
-  function fromData() { quotes(); numbers(); people(); news(); form(); records(); roster(); }
+  function fromData() { quotes(); numbers(); people(); news(); form(); records(); homeRecords(); roster(); }
   function fromDays() { oneday(); schedule(); playerNext(); if (B() && B().ready()) form(); }
   function all() { fromData(); if (K().days().length) fromDays(); boards.forEach(function (b) { b.draw(); }); if (!$('v3-mega').hidden) mega(true); }
   document.addEventListener('pk-data-ready', fromData);
