@@ -7059,7 +7059,7 @@ button.v3-date:hover { background: var(--gold); }
     document.body.style.overflow = 'hidden';
     try { $('game-modal-close').focus(); } catch (e) {}
   }
-  function othersHtml(g) { return g.others ? '<span class="gm-scorer">그 밖의 선수 ' + (+g.others) + '골</span>' : ''; }
+  function othersHtml(g) { return (g.guests ? '<span class="gm-scorer">게스트 ' + (+g.guests) + '골</span>' : '') + (g.others ? '<span class="gm-scorer">그 밖의 선수 ' + (+g.others) + '골</span>' : ''); }
   function goalLogHtml(g, log) {
     var n = (g.scoringLog || []).length;
     return n > 6 ? '<details><summary style="cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center">골 ' + n + '개 순서 보기</summary><ul class="gm-list">' + log + '</ul></details>' : '<ul class="gm-list">' + log + '</ul>';
@@ -7075,7 +7075,7 @@ button.v3-date:hover { background: var(--gold); }
     var both = (g.scorers || []).filter(function (s) { return s.side !== '화이트' && s.side !== '블랙'; }).map(chip).join('');
     var rows = [['화이트 ' + g.white, side('화이트')], ['블랙 ' + g.black, side('블랙')]];
     if (both) rows.push(['양 팀', '<div class="gm-scorers">' + both + '</div>']);
-    if (g.others) rows.push(['그 밖', '<div class="gm-scorers">' + othersHtml(g) + '</div>']);
+    if (g.others || g.guests) rows.push(['그 밖', '<div class="gm-scorers">' + othersHtml(g) + '</div>']);
     if (log) rows.push(['골 순서', goalLogHtml(g, log)]);
     return '<div class="gm-section"><h4>경기 기록</h4><div class="v3-report">' + rows.map(function (r) { return '<div><b>' + esc(r[0]) + '</b><div>' + r[1] + '</div></div>'; }).join('') + '</div></div>';
   }

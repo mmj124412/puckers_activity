@@ -184,7 +184,7 @@
      "goalie": false,
      "notes": [],
      "gameMvp": "",
-     "gameGoalie": "김종빈",
+     "gameGoalie": "황재정",
      "links": [
       {
        "type": "youtube",
@@ -346,7 +346,7 @@
       "강동훈 역전골 — 어시 임현재 (경기 기록 scoringLog·인스타 캡션 「임현재의 어시스트를 받은 강동훈의 역전골」)"
      ],
      "gameMvp": "",
-     "gameGoalie": "김종빈",
+     "gameGoalie": "황재정",
      "links": [
       {
        "type": "youtube",
@@ -1742,7 +1742,7 @@
       "어시 임현재 (경기 기록 scoringLog·인스타 캡션 「임현재의 어시스트를 받은 강동훈의 역전골」)"
      ],
      "gameMvp": "",
-     "gameGoalie": "김종빈",
+     "gameGoalie": "황재정",
      "links": [
       {
        "type": "youtube",
@@ -2275,23 +2275,23 @@
    "badge": null,
    "photo": "assets/members/45.webp",
    "totals": {
-    "games": 6,
+    "games": 5,
     "goals": 0,
     "assists": 0,
     "points": 0,
     "mvp": 2,
-    "goalie": 5,
+    "goalie": 4,
     "seasons": 2
    },
    "seasons": [
     {
      "season": 2026,
-     "games": 5,
+     "games": 4,
      "goals": 0,
      "assists": 0,
      "points": 0,
      "mvp": 2,
-     "goalie": 4
+     "goalie": 3
     },
     {
      "season": 2025,
@@ -2340,62 +2340,6 @@
        "type": "instagram",
        "label": "예고",
        "url": "https://www.instagram.com/p/DgW2s7ZTEwq/"
-      }
-     ]
-    },
-    {
-     "id": "2026-11-02-changwon",
-     "date": "2026-11-02",
-     "season": 2026,
-     "kind": "friendly",
-     "label": "친선 경기",
-     "opp": "창원 퍽커스",
-     "homeAway": "홈",
-     "venue": "북구문화빙상센터",
-     "gf": 4,
-     "ga": 3,
-     "res": "승",
-     "scoreText": "4 : 3",
-     "scoreNote": "정규 시간 3 : 3 무승부 후 슛아웃 승",
-     "goals": 0,
-     "assists": 0,
-     "mvp": false,
-     "goalie": true,
-     "notes": [],
-     "gameMvp": "",
-     "gameGoalie": "김종빈",
-     "links": [
-      {
-       "type": "youtube",
-       "label": "하이라이트",
-       "url": "https://www.youtube.com/watch?v=pGno__DSS9Q",
-       "kind": "highlight"
-      },
-      {
-       "type": "youtube",
-       "label": "풀영상",
-       "url": "https://www.youtube.com/watch?v=GQm-eeHGzO4",
-       "kind": "full"
-      },
-      {
-       "type": "instagram",
-       "label": "결과",
-       "url": "https://www.instagram.com/p/DfQwGzhzKm8/"
-      },
-      {
-       "type": "instagram",
-       "label": "현장 릴스",
-       "url": "https://www.instagram.com/p/DfWKBSMsVro/"
-      },
-      {
-       "type": "instagram",
-       "label": "경기 사진",
-       "url": "https://www.instagram.com/p/DfZE2BTj9F_/"
-      },
-      {
-       "type": "instagram",
-       "label": "예고",
-       "url": "https://www.instagram.com/p/DfOdPlHTgpq/"
       }
      ]
     },
@@ -2887,11 +2831,9 @@
      "assists": 0,
      "mvp": false,
      "goalie": true,
-     "notes": [
-      "슛아웃 골리"
-     ],
+     "notes": [],
      "gameMvp": "",
-     "gameGoalie": "김종빈",
+     "gameGoalie": "황재정",
      "links": [
       {
        "type": "youtube",
@@ -3073,7 +3015,7 @@
      "goalie": false,
      "notes": [],
      "gameMvp": "",
-     "gameGoalie": "김종빈",
+     "gameGoalie": "황재정",
      "links": [
       {
        "type": "youtube",
@@ -3809,7 +3751,7 @@
      "goalie": false,
      "notes": [],
      "gameMvp": "",
-     "gameGoalie": "김종빈",
+     "gameGoalie": "황재정",
      "links": [
       {
        "type": "youtube",
