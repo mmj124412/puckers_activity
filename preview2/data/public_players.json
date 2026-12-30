@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-24",
+ "updatedAt": "2026-12-30",
  "note": "2025~2026 대외 경기 24경기의 공개 게시물·경기 기록에 이름이 확인된 기록만 선수별로 모았습니다. 출전 명단이 남아 있지 않은 경기는 집계에 포함되지 않으므로, 경기 수는 「기록이 확인된 경기」 수입니다. 청백전·흑백전 등 자체 경기는 통산 기록에 합산하지 않고 확인된 경우에만 따로 표시합니다.",
  "privacyNote": "이 파일에는 회원 개인의 회비·이용 내역 정보가 전혀 들어 있지 않습니다(공개용). 해당 정보는 회원 로그인 페이지(member.html)에서만 확인할 수 있습니다.",
  "captains": [
@@ -184,7 +184,7 @@
      "goalie": false,
      "notes": [],
      "gameMvp": "",
-     "gameGoalie": "황재정",
+     "gameGoalie": "김종빈",
      "links": [
       {
        "type": "youtube",
@@ -221,7 +221,34 @@
      ]
     }
    ],
-   "internalGames": [],
+   "internalGames": [
+    {
+     "id": "2026-09-28-cb",
+     "date": "2026-09-28",
+     "kind": "청백전",
+     "title": "청백전",
+     "scoreText": "화이트 8 : 5 블랙",
+     "record": "1골 (블랙)",
+     "note": "",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=CM26x3C_Lqo"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=MS9A8mXc6Kg"
+      },
+      {
+       "type": "instagram",
+       "label": "경기 사진",
+       "url": "https://www.instagram.com/p/DeSxoUuk2zd/"
+      }
+     ]
+    }
+   ],
    "note": ""
   },
   {
@@ -319,7 +346,7 @@
       "강동훈 역전골 — 어시 임현재 (경기 기록 scoringLog·인스타 캡션 「임현재의 어시스트를 받은 강동훈의 역전골」)"
      ],
      "gameMvp": "",
-     "gameGoalie": "황재정",
+     "gameGoalie": "김종빈",
      "links": [
       {
        "type": "youtube",
@@ -356,7 +383,174 @@
      ]
     }
    ],
-   "internalGames": [],
+   "internalGames": [
+    {
+     "id": "2026-12-07-bw",
+     "date": "2026-12-07",
+     "kind": "북구 흑백전",
+     "title": "북구 흑백전",
+     "scoreText": "화이트 6 : 6 블랙",
+     "record": "2골 (블랙)",
+     "note": "",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=9tq9KGe1hp4"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=AMYD3SDCfn0"
+      },
+      {
+       "type": "instagram",
+       "label": "현장 릴스",
+       "url": "https://www.instagram.com/p/Dgtvi3NztM7/"
+      },
+      {
+       "type": "instagram",
+       "label": "경기 사진",
+       "url": "https://www.instagram.com/p/DgriodjgCCh/"
+      }
+     ]
+    },
+    {
+     "id": "2026-09-28-cb",
+     "date": "2026-09-28",
+     "kind": "청백전",
+     "title": "청백전",
+     "scoreText": "화이트 8 : 5 블랙",
+     "record": "2골 (화이트)",
+     "note": "",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=CM26x3C_Lqo"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=MS9A8mXc6Kg"
+      },
+      {
+       "type": "instagram",
+       "label": "경기 사진",
+       "url": "https://www.instagram.com/p/DeSxoUuk2zd/"
+      }
+     ]
+    },
+    {
+     "id": "2026-01-26-bw",
+     "date": "2026-01-26",
+     "kind": "북구 흑백전",
+     "title": "북구 흑백전",
+     "scoreText": "화이트 3 : 6 블랙",
+     "record": "1골 (블랙)",
+     "note": "",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=4_Onb_SLhaQ"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=55cYsQiiyBc"
+      }
+     ]
+    },
+    {
+     "id": "2025-08-25-cb",
+     "date": "2025-08-25",
+     "kind": "북구 흑백전",
+     "title": "북구 흑백전",
+     "scoreText": "화이트 13 : 8 블랙",
+     "record": "2골 · 1어시 (블랙)",
+     "note": "",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=RB9RMcDkbEc"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=RFK5HUEWKQU"
+      },
+      {
+       "type": "instagram",
+       "label": "경기 사진",
+       "url": "https://www.instagram.com/p/DOQNiEDgCHc/"
+      }
+     ]
+    },
+    {
+     "id": "2025-03-31-cb",
+     "date": "2025-03-31",
+     "kind": "북구 흑백전",
+     "title": "북구 흑백전 (5on5)",
+     "scoreText": "화이트 14 : 11 블랙",
+     "record": "1골 (블랙)",
+     "note": "",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=gKiVD4IrAAM"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=0IJ_9A2_VEk"
+      },
+      {
+       "type": "instagram",
+       "label": "결과",
+       "url": "https://www.instagram.com/p/DH4zQDqyBJy/"
+      },
+      {
+       "type": "instagram",
+       "label": "골 릴스 (1조)",
+       "url": "https://www.instagram.com/p/DIBqW4SydJO/"
+      }
+     ]
+    },
+    {
+     "id": "2025-01-20-cb",
+     "date": "2025-01-20",
+     "kind": "북구 흑백전",
+     "title": "북구 흑백전 (OB vs YB)",
+     "scoreText": "화이트 1 : 5 블랙",
+     "record": "1골 (블랙)",
+     "note": "",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=djlLVCQf6P0"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=Ko8efpt9QJ0"
+      },
+      {
+       "type": "instagram",
+       "label": "경기 사진",
+       "url": "https://www.instagram.com/p/DFjmbYtS1Tc/"
+      },
+      {
+       "type": "instagram",
+       "label": "경기 사진",
+       "url": "https://www.instagram.com/p/DFmLIrEy2jh/"
+      }
+     ]
+    }
+   ],
    "note": ""
   },
   {
@@ -400,7 +594,60 @@
    },
    "seasons": [],
    "games": [],
-   "internalGames": [],
+   "internalGames": [
+    {
+     "id": "2026-12-07-bw",
+     "date": "2026-12-07",
+     "kind": "북구 흑백전",
+     "title": "북구 흑백전",
+     "scoreText": "화이트 6 : 6 블랙",
+     "record": "1골 (화이트)",
+     "note": "",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=9tq9KGe1hp4"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=AMYD3SDCfn0"
+      },
+      {
+       "type": "instagram",
+       "label": "현장 릴스",
+       "url": "https://www.instagram.com/p/Dgtvi3NztM7/"
+      },
+      {
+       "type": "instagram",
+       "label": "경기 사진",
+       "url": "https://www.instagram.com/p/DgriodjgCCh/"
+      }
+     ]
+    },
+    {
+     "id": "2026-05-25-bw",
+     "date": "2026-05-25",
+     "kind": "북구 흑백전",
+     "title": "북구 흑백전",
+     "scoreText": "화이트 5 : 8 블랙",
+     "record": "1골 (블랙)",
+     "note": "",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=oshEz59JVeQ"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=8ypCwRpvahk"
+      }
+     ]
+    }
+   ],
    "note": ""
   },
   {
@@ -488,7 +735,216 @@
    },
    "seasons": [],
    "games": [],
-   "internalGames": [],
+   "internalGames": [
+    {
+     "id": "2026-12-07-bw",
+     "date": "2026-12-07",
+     "kind": "북구 흑백전",
+     "title": "북구 흑백전",
+     "scoreText": "화이트 6 : 6 블랙",
+     "record": "1골 (블랙)",
+     "note": "",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=9tq9KGe1hp4"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=AMYD3SDCfn0"
+      },
+      {
+       "type": "instagram",
+       "label": "현장 릴스",
+       "url": "https://www.instagram.com/p/Dgtvi3NztM7/"
+      },
+      {
+       "type": "instagram",
+       "label": "경기 사진",
+       "url": "https://www.instagram.com/p/DgriodjgCCh/"
+      }
+     ]
+    },
+    {
+     "id": "2026-09-28-cb",
+     "date": "2026-09-28",
+     "kind": "청백전",
+     "title": "청백전",
+     "scoreText": "화이트 8 : 5 블랙",
+     "record": "1골 (화이트)",
+     "note": "",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=CM26x3C_Lqo"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=MS9A8mXc6Kg"
+      },
+      {
+       "type": "instagram",
+       "label": "경기 사진",
+       "url": "https://www.instagram.com/p/DeSxoUuk2zd/"
+      }
+     ]
+    },
+    {
+     "id": "2026-03-23-internal",
+     "date": "2026-03-23",
+     "kind": "자체경기",
+     "title": "3월 자체경기 (블랙 vs 화이트)",
+     "scoreText": "화이트 9 : 4 블랙",
+     "record": "2골 (블랙)",
+     "note": "",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=4EqmwAEk6Eg"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=opVz7BjV3H0"
+      },
+      {
+       "type": "instagram",
+       "label": "경기 사진",
+       "url": "https://www.instagram.com/p/DWXzwm3D7br/"
+      }
+     ]
+    },
+    {
+     "id": "2025-12-22-bw",
+     "date": "2025-12-22",
+     "kind": "북구 흑백전",
+     "title": "북구 흑백전",
+     "scoreText": "화이트 7 : 7 블랙",
+     "record": "1골 (화이트)",
+     "note": "",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=aILEjG3-_OA"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=cOkInKXyPGM"
+      },
+      {
+       "type": "youtube",
+       "label": "슛아웃",
+       "url": "https://www.youtube.com/watch?v=foooxGWt2rg"
+      }
+     ]
+    },
+    {
+     "id": "2025-10-28-bw",
+     "date": "2025-10-28",
+     "kind": "흑백전",
+     "title": "흑백전",
+     "scoreText": "화이트 3 : 8 블랙",
+     "record": "2골 (블랙)",
+     "note": "",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=Lj480QfkI5o"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=RjkIGxUN-0k"
+      }
+     ]
+    },
+    {
+     "id": "2025-08-25-cb",
+     "date": "2025-08-25",
+     "kind": "북구 흑백전",
+     "title": "북구 흑백전",
+     "scoreText": "화이트 13 : 8 블랙",
+     "record": "3골 (블랙)",
+     "note": "",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=RB9RMcDkbEc"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=RFK5HUEWKQU"
+      },
+      {
+       "type": "instagram",
+       "label": "경기 사진",
+       "url": "https://www.instagram.com/p/DOQNiEDgCHc/"
+      }
+     ]
+    },
+    {
+     "id": "2025-04-28-bw",
+     "date": "2025-04-28",
+     "kind": "북구 흑백전",
+     "title": "북구 흑백전",
+     "scoreText": "화이트 11 : 1 블랙",
+     "record": "2골 (화이트)",
+     "note": "",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=KTy6H1pi9h4"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=O-C_dJ9RgTg"
+      }
+     ]
+    },
+    {
+     "id": "2025-03-31-cb",
+     "date": "2025-03-31",
+     "kind": "북구 흑백전",
+     "title": "북구 흑백전 (5on5)",
+     "scoreText": "화이트 14 : 11 블랙",
+     "record": "3골 (블랙)",
+     "note": "",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=gKiVD4IrAAM"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=0IJ_9A2_VEk"
+      },
+      {
+       "type": "instagram",
+       "label": "결과",
+       "url": "https://www.instagram.com/p/DH4zQDqyBJy/"
+      },
+      {
+       "type": "instagram",
+       "label": "골 릴스 (1조)",
+       "url": "https://www.instagram.com/p/DIBqW4SydJO/"
+      }
+     ]
+    }
+   ],
    "note": ""
   },
   {
@@ -516,9 +972,9 @@
      "date": "2025-09-29",
      "kind": "북구 흑백전",
      "title": "북구 흑백전",
-     "scoreText": "",
-     "record": "골 릴스 확인 (골 수는 게시물에 미기재)",
-     "note": "인스타그램 골 릴스에 No.21 신준이 이름이 확인됨",
+     "scoreText": "화이트 11 : 17 블랙",
+     "record": "1골 (블랙)",
+     "note": "",
      "links": [
       {
        "type": "instagram",
@@ -615,17 +1071,111 @@
    "badge": null,
    "photo": "assets/members/95.webp",
    "totals": {
-    "games": 0,
-    "goals": 0,
+    "games": 1,
+    "goals": 1,
     "assists": 0,
-    "points": 0,
+    "points": 1,
     "mvp": 0,
     "goalie": 0,
-    "seasons": 0
+    "seasons": 1
    },
-   "seasons": [],
-   "games": [],
-   "internalGames": [],
+   "seasons": [
+    {
+     "season": 2025,
+     "games": 1,
+     "goals": 1,
+     "assists": 0,
+     "points": 1,
+     "mvp": 0,
+     "goalie": 0
+    }
+   ],
+   "games": [
+    {
+     "id": "2025-05-04-bluewings",
+     "date": "2025-05-04",
+     "season": 2025,
+     "kind": "friendly",
+     "label": "친선 경기",
+     "opp": "부산 블루윙즈",
+     "homeAway": "",
+     "venue": "",
+     "gf": 10,
+     "ga": 4,
+     "res": "승",
+     "scoreText": "",
+     "scoreNote": "",
+     "goals": 1,
+     "assists": 0,
+     "mvp": false,
+     "goalie": false,
+     "notes": [],
+     "gameMvp": "",
+     "gameGoalie": "",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=Fc5URvSALJg",
+       "kind": "highlight"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=6TASvYUB-0g",
+       "kind": "full"
+      },
+      {
+       "type": "instagram",
+       "label": "결과",
+       "url": "https://www.instagram.com/p/DJQdSKaSmCH/"
+      },
+      {
+       "type": "instagram",
+       "label": "경기 사진",
+       "url": "https://www.instagram.com/p/DJpn-qTTWwi/"
+      },
+      {
+       "type": "instagram",
+       "label": "예고",
+       "url": "https://www.instagram.com/p/DJQdHeOyjaH/"
+      }
+     ]
+    }
+   ],
+   "internalGames": [
+    {
+     "id": "2026-12-07-bw",
+     "date": "2026-12-07",
+     "kind": "북구 흑백전",
+     "title": "북구 흑백전",
+     "scoreText": "화이트 6 : 6 블랙",
+     "record": "1골 (블랙)",
+     "note": "",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=9tq9KGe1hp4"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=AMYD3SDCfn0"
+      },
+      {
+       "type": "instagram",
+       "label": "현장 릴스",
+       "url": "https://www.instagram.com/p/Dgtvi3NztM7/"
+      },
+      {
+       "type": "instagram",
+       "label": "경기 사진",
+       "url": "https://www.instagram.com/p/DgriodjgCCh/"
+      }
+     ]
+    }
+   ],
    "note": ""
   },
   {
@@ -736,7 +1286,60 @@
      ]
     }
    ],
-   "internalGames": [],
+   "internalGames": [
+    {
+     "id": "2026-06-22-bw",
+     "date": "2026-06-22",
+     "kind": "북구 흑백전",
+     "title": "북구 흑백전",
+     "scoreText": "화이트 6 : 4 블랙",
+     "record": "2골 (블랙)",
+     "note": "",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=L2ToAP5iF8k"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=WespBUXfDO4"
+      }
+     ]
+    },
+    {
+     "id": "2026-03-30-event",
+     "date": "2026-03-30",
+     "kind": "이벤트 경기",
+     "title": "3월 이벤트 경기 (부산·경남 연합, 3개 조)",
+     "scoreText": "화이트 10 : 9 블랙",
+     "record": "1골 (화이트)",
+     "note": "",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=rl0u0fVyduQ"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=Om7cdYjJMlY"
+      },
+      {
+       "type": "instagram",
+       "label": "경기 사진",
+       "url": "https://www.instagram.com/p/DWvauCJgExc/"
+      },
+      {
+       "type": "instagram",
+       "label": "안내",
+       "url": "https://www.instagram.com/p/DWejOf-D2Lr/"
+      }
+     ]
+    }
+   ],
    "note": ""
   },
   {
@@ -809,7 +1412,117 @@
      ]
     }
    ],
-   "internalGames": [],
+   "internalGames": [
+    {
+     "id": "2026-03-30-event",
+     "date": "2026-03-30",
+     "kind": "이벤트 경기",
+     "title": "3월 이벤트 경기 (부산·경남 연합, 3개 조)",
+     "scoreText": "화이트 10 : 9 블랙",
+     "record": "1골 (화이트)",
+     "note": "",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=rl0u0fVyduQ"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=Om7cdYjJMlY"
+      },
+      {
+       "type": "instagram",
+       "label": "경기 사진",
+       "url": "https://www.instagram.com/p/DWvauCJgExc/"
+      },
+      {
+       "type": "instagram",
+       "label": "안내",
+       "url": "https://www.instagram.com/p/DWejOf-D2Lr/"
+      }
+     ]
+    },
+    {
+     "id": "2026-03-23-internal",
+     "date": "2026-03-23",
+     "kind": "자체경기",
+     "title": "3월 자체경기 (블랙 vs 화이트)",
+     "scoreText": "화이트 9 : 4 블랙",
+     "record": "1골 (화이트)",
+     "note": "",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=4EqmwAEk6Eg"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=opVz7BjV3H0"
+      },
+      {
+       "type": "instagram",
+       "label": "경기 사진",
+       "url": "https://www.instagram.com/p/DWXzwm3D7br/"
+      }
+     ]
+    },
+    {
+     "id": "2025-10-28-bw",
+     "date": "2025-10-28",
+     "kind": "흑백전",
+     "title": "흑백전",
+     "scoreText": "화이트 3 : 8 블랙",
+     "record": "1골 (화이트)",
+     "note": "",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=Lj480QfkI5o"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=RjkIGxUN-0k"
+      }
+     ]
+    },
+    {
+     "id": "2025-01-20-cb",
+     "date": "2025-01-20",
+     "kind": "북구 흑백전",
+     "title": "북구 흑백전 (OB vs YB)",
+     "scoreText": "화이트 1 : 5 블랙",
+     "record": "1골 (블랙)",
+     "note": "",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=djlLVCQf6P0"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=Ko8efpt9QJ0"
+      },
+      {
+       "type": "instagram",
+       "label": "경기 사진",
+       "url": "https://www.instagram.com/p/DFjmbYtS1Tc/"
+      },
+      {
+       "type": "instagram",
+       "label": "경기 사진",
+       "url": "https://www.instagram.com/p/DFmLIrEy2jh/"
+      }
+     ]
+    }
+   ],
    "note": ""
   },
   {
@@ -931,13 +1644,13 @@
    "badge": "A",
    "photo": "assets/members/12.webp",
    "totals": {
-    "games": 3,
-    "goals": 5,
+    "games": 5,
+    "goals": 8,
     "assists": 0,
-    "points": 5,
+    "points": 8,
     "mvp": 1,
     "goalie": 0,
-    "seasons": 1
+    "seasons": 2
    },
    "seasons": [
     {
@@ -947,6 +1660,15 @@
      "assists": 0,
      "points": 5,
      "mvp": 1,
+     "goalie": 0
+    },
+    {
+     "season": 2025,
+     "games": 2,
+     "goals": 3,
+     "assists": 0,
+     "points": 3,
+     "mvp": 0,
      "goalie": 0
     }
    ],
@@ -973,7 +1695,7 @@
       "어시 임현재 (경기 기록 scoringLog·인스타 캡션 「임현재의 어시스트를 받은 강동훈의 역전골」)"
      ],
      "gameMvp": "",
-     "gameGoalie": "황재정",
+     "gameGoalie": "김종빈",
      "links": [
       {
        "type": "youtube",
@@ -1082,9 +1804,419 @@
        "url": "https://www.instagram.com/p/DXRyyNDj8Xw/"
       }
      ]
+    },
+    {
+     "id": "2025-05-04-bluewings",
+     "date": "2025-05-04",
+     "season": 2025,
+     "kind": "friendly",
+     "label": "친선 경기",
+     "opp": "부산 블루윙즈",
+     "homeAway": "",
+     "venue": "",
+     "gf": 10,
+     "ga": 4,
+     "res": "승",
+     "scoreText": "",
+     "scoreNote": "",
+     "goals": 2,
+     "assists": 0,
+     "mvp": false,
+     "goalie": false,
+     "notes": [],
+     "gameMvp": "",
+     "gameGoalie": "",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=Fc5URvSALJg",
+       "kind": "highlight"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=6TASvYUB-0g",
+       "kind": "full"
+      },
+      {
+       "type": "instagram",
+       "label": "결과",
+       "url": "https://www.instagram.com/p/DJQdSKaSmCH/"
+      },
+      {
+       "type": "instagram",
+       "label": "경기 사진",
+       "url": "https://www.instagram.com/p/DJpn-qTTWwi/"
+      },
+      {
+       "type": "instagram",
+       "label": "예고",
+       "url": "https://www.instagram.com/p/DJQdHeOyjaH/"
+      }
+     ]
+    },
+    {
+     "id": "2025-01-19-bluewings",
+     "date": "2025-01-19",
+     "season": 2025,
+     "kind": "friendly",
+     "label": "친선 경기",
+     "opp": "부산 블루윙즈",
+     "homeAway": "",
+     "venue": "",
+     "gf": 12,
+     "ga": 9,
+     "res": "승",
+     "scoreText": "",
+     "scoreNote": "",
+     "goals": 1,
+     "assists": 0,
+     "mvp": false,
+     "goalie": false,
+     "notes": [],
+     "gameMvp": "",
+     "gameGoalie": "",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=8EUd4_wwd6A",
+       "kind": "highlight"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=-dIcOMRJZgU",
+       "kind": "full"
+      },
+      {
+       "type": "instagram",
+       "label": "결과",
+       "url": "https://www.instagram.com/p/DFJvjD6S8Oe/"
+      },
+      {
+       "type": "instagram",
+       "label": "경기 사진",
+       "url": "https://www.instagram.com/p/DFhdnqVykAd/"
+      }
+     ]
     }
    ],
-   "internalGames": [],
+   "internalGames": [
+    {
+     "id": "2026-12-07-bw",
+     "date": "2026-12-07",
+     "kind": "북구 흑백전",
+     "title": "북구 흑백전",
+     "scoreText": "화이트 6 : 6 블랙",
+     "record": "1골 (화이트)",
+     "note": "",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=9tq9KGe1hp4"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=AMYD3SDCfn0"
+      },
+      {
+       "type": "instagram",
+       "label": "현장 릴스",
+       "url": "https://www.instagram.com/p/Dgtvi3NztM7/"
+      },
+      {
+       "type": "instagram",
+       "label": "경기 사진",
+       "url": "https://www.instagram.com/p/DgriodjgCCh/"
+      }
+     ]
+    },
+    {
+     "id": "2026-09-28-cb",
+     "date": "2026-09-28",
+     "kind": "청백전",
+     "title": "청백전",
+     "scoreText": "화이트 8 : 5 블랙",
+     "record": "2골 (블랙)",
+     "note": "",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=CM26x3C_Lqo"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=MS9A8mXc6Kg"
+      },
+      {
+       "type": "instagram",
+       "label": "경기 사진",
+       "url": "https://www.instagram.com/p/DeSxoUuk2zd/"
+      }
+     ]
+    },
+    {
+     "id": "2026-06-22-bw",
+     "date": "2026-06-22",
+     "kind": "북구 흑백전",
+     "title": "북구 흑백전",
+     "scoreText": "화이트 6 : 4 블랙",
+     "record": "3골 (화이트)",
+     "note": "",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=L2ToAP5iF8k"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=WespBUXfDO4"
+      }
+     ]
+    },
+    {
+     "id": "2026-05-25-bw",
+     "date": "2026-05-25",
+     "kind": "북구 흑백전",
+     "title": "북구 흑백전",
+     "scoreText": "화이트 5 : 8 블랙",
+     "record": "2골 (화이트)",
+     "note": "",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=oshEz59JVeQ"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=8ypCwRpvahk"
+      }
+     ]
+    },
+    {
+     "id": "2026-03-30-event",
+     "date": "2026-03-30",
+     "kind": "이벤트 경기",
+     "title": "3월 이벤트 경기 (부산·경남 연합, 3개 조)",
+     "scoreText": "화이트 10 : 9 블랙",
+     "record": "3골 (화이트)",
+     "note": "",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=rl0u0fVyduQ"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=Om7cdYjJMlY"
+      },
+      {
+       "type": "instagram",
+       "label": "경기 사진",
+       "url": "https://www.instagram.com/p/DWvauCJgExc/"
+      },
+      {
+       "type": "instagram",
+       "label": "안내",
+       "url": "https://www.instagram.com/p/DWejOf-D2Lr/"
+      }
+     ]
+    },
+    {
+     "id": "2026-03-23-internal",
+     "date": "2026-03-23",
+     "kind": "자체경기",
+     "title": "3월 자체경기 (블랙 vs 화이트)",
+     "scoreText": "화이트 9 : 4 블랙",
+     "record": "1골 (화이트)",
+     "note": "",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=4EqmwAEk6Eg"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=opVz7BjV3H0"
+      },
+      {
+       "type": "instagram",
+       "label": "경기 사진",
+       "url": "https://www.instagram.com/p/DWXzwm3D7br/"
+      }
+     ]
+    },
+    {
+     "id": "2026-01-26-bw",
+     "date": "2026-01-26",
+     "kind": "북구 흑백전",
+     "title": "북구 흑백전",
+     "scoreText": "화이트 3 : 6 블랙",
+     "record": "1골 (화이트)",
+     "note": "",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=4_Onb_SLhaQ"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=55cYsQiiyBc"
+      }
+     ]
+    },
+    {
+     "id": "2025-12-22-bw",
+     "date": "2025-12-22",
+     "kind": "북구 흑백전",
+     "title": "북구 흑백전",
+     "scoreText": "화이트 7 : 7 블랙",
+     "record": "3골 (블랙)",
+     "note": "",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=aILEjG3-_OA"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=cOkInKXyPGM"
+      },
+      {
+       "type": "youtube",
+       "label": "슛아웃",
+       "url": "https://www.youtube.com/watch?v=foooxGWt2rg"
+      }
+     ]
+    },
+    {
+     "id": "2025-09-29-cb",
+     "date": "2025-09-29",
+     "kind": "북구 흑백전",
+     "title": "북구 흑백전",
+     "scoreText": "화이트 11 : 17 블랙",
+     "record": "6골 (블랙)",
+     "note": "",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=7IIaesIivh0"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=NsYzDOi9Ta0"
+      },
+      {
+       "type": "instagram",
+       "label": "흑백전 릴스",
+       "url": "https://www.instagram.com/p/DPV4uaHj1LQ/"
+      },
+      {
+       "type": "instagram",
+       "label": "골 릴스 No.21 신준이",
+       "url": "https://www.instagram.com/p/DPwQxaQj1ws/"
+      }
+     ]
+    },
+    {
+     "id": "2025-08-25-cb",
+     "date": "2025-08-25",
+     "kind": "북구 흑백전",
+     "title": "북구 흑백전",
+     "scoreText": "화이트 13 : 8 블랙",
+     "record": "4골 (화이트)",
+     "note": "",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=RB9RMcDkbEc"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=RFK5HUEWKQU"
+      },
+      {
+       "type": "instagram",
+       "label": "경기 사진",
+       "url": "https://www.instagram.com/p/DOQNiEDgCHc/"
+      }
+     ]
+    },
+    {
+     "id": "2025-04-28-bw",
+     "date": "2025-04-28",
+     "kind": "북구 흑백전",
+     "title": "북구 흑백전",
+     "scoreText": "화이트 11 : 1 블랙",
+     "record": "1어시 (화이트)",
+     "note": "",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=KTy6H1pi9h4"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=O-C_dJ9RgTg"
+      }
+     ]
+    },
+    {
+     "id": "2025-03-31-cb",
+     "date": "2025-03-31",
+     "kind": "북구 흑백전",
+     "title": "북구 흑백전 (5on5)",
+     "scoreText": "화이트 14 : 11 블랙",
+     "record": "5골 (화이트)",
+     "note": "",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=gKiVD4IrAAM"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=0IJ_9A2_VEk"
+      },
+      {
+       "type": "instagram",
+       "label": "결과",
+       "url": "https://www.instagram.com/p/DH4zQDqyBJy/"
+      },
+      {
+       "type": "instagram",
+       "label": "골 릴스 (1조)",
+       "url": "https://www.instagram.com/p/DIBqW4SydJO/"
+      }
+     ]
+    }
+   ],
    "note": ""
   },
   {
@@ -1096,23 +2228,23 @@
    "badge": null,
    "photo": "assets/members/45.webp",
    "totals": {
-    "games": 5,
+    "games": 6,
     "goals": 0,
     "assists": 0,
     "points": 0,
     "mvp": 2,
-    "goalie": 4,
+    "goalie": 5,
     "seasons": 2
    },
    "seasons": [
     {
      "season": 2026,
-     "games": 4,
+     "games": 5,
      "goals": 0,
      "assists": 0,
      "points": 0,
      "mvp": 2,
-     "goalie": 3
+     "goalie": 4
     },
     {
      "season": 2025,
@@ -1161,6 +2293,62 @@
        "type": "instagram",
        "label": "예고",
        "url": "https://www.instagram.com/p/DgW2s7ZTEwq/"
+      }
+     ]
+    },
+    {
+     "id": "2026-11-02-changwon",
+     "date": "2026-11-02",
+     "season": 2026,
+     "kind": "friendly",
+     "label": "친선 경기",
+     "opp": "창원 퍽커스",
+     "homeAway": "홈",
+     "venue": "북구문화빙상센터",
+     "gf": 4,
+     "ga": 3,
+     "res": "승",
+     "scoreText": "4 : 3",
+     "scoreNote": "정규 시간 3 : 3 무승부 후 슛아웃 승",
+     "goals": 0,
+     "assists": 0,
+     "mvp": false,
+     "goalie": true,
+     "notes": [],
+     "gameMvp": "",
+     "gameGoalie": "김종빈",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=pGno__DSS9Q",
+       "kind": "highlight"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=GQm-eeHGzO4",
+       "kind": "full"
+      },
+      {
+       "type": "instagram",
+       "label": "결과",
+       "url": "https://www.instagram.com/p/DfQwGzhzKm8/"
+      },
+      {
+       "type": "instagram",
+       "label": "현장 릴스",
+       "url": "https://www.instagram.com/p/DfWKBSMsVro/"
+      },
+      {
+       "type": "instagram",
+       "label": "경기 사진",
+       "url": "https://www.instagram.com/p/DfZE2BTj9F_/"
+      },
+      {
+       "type": "instagram",
+       "label": "예고",
+       "url": "https://www.instagram.com/p/DfOdPlHTgpq/"
       }
      ]
     },
@@ -1282,7 +2470,7 @@
      "homeAway": "홈",
      "venue": "북구문화빙상센터",
      "gf": 5,
-     "ga": 12,
+     "ga": 13,
      "res": "패",
      "scoreText": "",
      "scoreNote": "",
@@ -1440,7 +2628,169 @@
      ]
     }
    ],
-   "internalGames": [],
+   "internalGames": [
+    {
+     "id": "2026-12-07-bw",
+     "date": "2026-12-07",
+     "kind": "북구 흑백전",
+     "title": "북구 흑백전",
+     "scoreText": "화이트 6 : 6 블랙",
+     "record": "2골 (블랙)",
+     "note": "",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=9tq9KGe1hp4"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=AMYD3SDCfn0"
+      },
+      {
+       "type": "instagram",
+       "label": "현장 릴스",
+       "url": "https://www.instagram.com/p/Dgtvi3NztM7/"
+      },
+      {
+       "type": "instagram",
+       "label": "경기 사진",
+       "url": "https://www.instagram.com/p/DgriodjgCCh/"
+      }
+     ]
+    },
+    {
+     "id": "2026-09-28-cb",
+     "date": "2026-09-28",
+     "kind": "청백전",
+     "title": "청백전",
+     "scoreText": "화이트 8 : 5 블랙",
+     "record": "2골 (블랙)",
+     "note": "",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=CM26x3C_Lqo"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=MS9A8mXc6Kg"
+      },
+      {
+       "type": "instagram",
+       "label": "경기 사진",
+       "url": "https://www.instagram.com/p/DeSxoUuk2zd/"
+      }
+     ]
+    },
+    {
+     "id": "2026-06-22-bw",
+     "date": "2026-06-22",
+     "kind": "북구 흑백전",
+     "title": "북구 흑백전",
+     "scoreText": "화이트 6 : 4 블랙",
+     "record": "1골 (블랙)",
+     "note": "",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=L2ToAP5iF8k"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=WespBUXfDO4"
+      }
+     ]
+    },
+    {
+     "id": "2026-05-25-bw",
+     "date": "2026-05-25",
+     "kind": "북구 흑백전",
+     "title": "북구 흑백전",
+     "scoreText": "화이트 5 : 8 블랙",
+     "record": "2골 (블랙)",
+     "note": "",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=oshEz59JVeQ"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=8ypCwRpvahk"
+      }
+     ]
+    },
+    {
+     "id": "2026-03-30-event",
+     "date": "2026-03-30",
+     "kind": "이벤트 경기",
+     "title": "3월 이벤트 경기 (부산·경남 연합, 3개 조)",
+     "scoreText": "화이트 10 : 9 블랙",
+     "record": "1골 (화이트)",
+     "note": "",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=rl0u0fVyduQ"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=Om7cdYjJMlY"
+      },
+      {
+       "type": "instagram",
+       "label": "경기 사진",
+       "url": "https://www.instagram.com/p/DWvauCJgExc/"
+      },
+      {
+       "type": "instagram",
+       "label": "안내",
+       "url": "https://www.instagram.com/p/DWejOf-D2Lr/"
+      }
+     ]
+    },
+    {
+     "id": "2025-09-29-cb",
+     "date": "2025-09-29",
+     "kind": "북구 흑백전",
+     "title": "북구 흑백전",
+     "scoreText": "화이트 11 : 17 블랙",
+     "record": "1골 (화이트)",
+     "note": "",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=7IIaesIivh0"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=NsYzDOi9Ta0"
+      },
+      {
+       "type": "instagram",
+       "label": "흑백전 릴스",
+       "url": "https://www.instagram.com/p/DPV4uaHj1LQ/"
+      },
+      {
+       "type": "instagram",
+       "label": "골 릴스 No.21 신준이",
+       "url": "https://www.instagram.com/p/DPwQxaQj1ws/"
+      }
+     ]
+    }
+   ],
    "note": ""
   },
   {
@@ -1490,9 +2840,11 @@
      "assists": 0,
      "mvp": false,
      "goalie": true,
-     "notes": [],
+     "notes": [
+      "슛아웃 골리"
+     ],
      "gameMvp": "",
-     "gameGoalie": "황재정",
+     "gameGoalie": "김종빈",
      "links": [
       {
        "type": "youtube",
@@ -1590,7 +2942,39 @@
    },
    "seasons": [],
    "games": [],
-   "internalGames": [],
+   "internalGames": [
+    {
+     "id": "2025-03-31-cb",
+     "date": "2025-03-31",
+     "kind": "북구 흑백전",
+     "title": "북구 흑백전 (5on5)",
+     "scoreText": "화이트 14 : 11 블랙",
+     "record": "1골 (블랙)",
+     "note": "",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=gKiVD4IrAAM"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=0IJ_9A2_VEk"
+      },
+      {
+       "type": "instagram",
+       "label": "결과",
+       "url": "https://www.instagram.com/p/DH4zQDqyBJy/"
+      },
+      {
+       "type": "instagram",
+       "label": "골 릴스 (1조)",
+       "url": "https://www.instagram.com/p/DIBqW4SydJO/"
+      }
+     ]
+    }
+   ],
    "note": ""
   },
   {
@@ -1642,7 +3026,7 @@
      "goalie": false,
      "notes": [],
      "gameMvp": "",
-     "gameGoalie": "황재정",
+     "gameGoalie": "김종빈",
      "links": [
       {
        "type": "youtube",
@@ -1719,7 +3103,138 @@
      ]
     }
    ],
-   "internalGames": [],
+   "internalGames": [
+    {
+     "id": "2026-12-07-bw",
+     "date": "2026-12-07",
+     "kind": "북구 흑백전",
+     "title": "북구 흑백전",
+     "scoreText": "화이트 6 : 6 블랙",
+     "record": "1골 (화이트)",
+     "note": "",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=9tq9KGe1hp4"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=AMYD3SDCfn0"
+      },
+      {
+       "type": "instagram",
+       "label": "현장 릴스",
+       "url": "https://www.instagram.com/p/Dgtvi3NztM7/"
+      },
+      {
+       "type": "instagram",
+       "label": "경기 사진",
+       "url": "https://www.instagram.com/p/DgriodjgCCh/"
+      }
+     ]
+    },
+    {
+     "id": "2026-03-30-event",
+     "date": "2026-03-30",
+     "kind": "이벤트 경기",
+     "title": "3월 이벤트 경기 (부산·경남 연합, 3개 조)",
+     "scoreText": "화이트 10 : 9 블랙",
+     "record": "1골 (화이트)",
+     "note": "",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=rl0u0fVyduQ"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=Om7cdYjJMlY"
+      },
+      {
+       "type": "instagram",
+       "label": "경기 사진",
+       "url": "https://www.instagram.com/p/DWvauCJgExc/"
+      },
+      {
+       "type": "instagram",
+       "label": "안내",
+       "url": "https://www.instagram.com/p/DWejOf-D2Lr/"
+      }
+     ]
+    },
+    {
+     "id": "2026-03-23-internal",
+     "date": "2026-03-23",
+     "kind": "자체경기",
+     "title": "3월 자체경기 (블랙 vs 화이트)",
+     "scoreText": "화이트 9 : 4 블랙",
+     "record": "1골 (화이트)",
+     "note": "",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=4EqmwAEk6Eg"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=opVz7BjV3H0"
+      },
+      {
+       "type": "instagram",
+       "label": "경기 사진",
+       "url": "https://www.instagram.com/p/DWXzwm3D7br/"
+      }
+     ]
+    },
+    {
+     "id": "2026-01-26-bw",
+     "date": "2026-01-26",
+     "kind": "북구 흑백전",
+     "title": "북구 흑백전",
+     "scoreText": "화이트 3 : 6 블랙",
+     "record": "1어시 (블랙)",
+     "note": "",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=4_Onb_SLhaQ"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=55cYsQiiyBc"
+      }
+     ]
+    },
+    {
+     "id": "2025-10-28-bw",
+     "date": "2025-10-28",
+     "kind": "흑백전",
+     "title": "흑백전",
+     "scoreText": "화이트 3 : 8 블랙",
+     "record": "1골 (블랙)",
+     "note": "",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=Lj480QfkI5o"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=RjkIGxUN-0k"
+      }
+     ]
+    }
+   ],
    "note": ""
   },
   {
@@ -1731,21 +3246,30 @@
    "badge": null,
    "photo": "assets/members/1.webp",
    "totals": {
-    "games": 1,
-    "goals": 2,
-    "assists": 0,
-    "points": 2,
+    "games": 5,
+    "goals": 20,
+    "assists": 1,
+    "points": 21,
     "mvp": 0,
     "goalie": 0,
-    "seasons": 1
+    "seasons": 2
    },
    "seasons": [
     {
      "season": 2026,
-     "games": 1,
+     "games": 2,
      "goals": 2,
      "assists": 0,
      "points": 2,
+     "mvp": 0,
+     "goalie": 0
+    },
+    {
+     "season": 2025,
+     "games": 3,
+     "goals": 18,
+     "assists": 1,
+     "points": 19,
      "mvp": 0,
      "goalie": 0
     }
@@ -1765,7 +3289,7 @@
      "res": "승",
      "scoreText": "",
      "scoreNote": "",
-     "goals": 2,
+     "goals": 1,
      "assists": 0,
      "mvp": false,
      "goalie": false,
@@ -1801,9 +3325,370 @@
        "url": "https://www.instagram.com/p/DUTKAuNjzJ-/"
       }
      ]
+    },
+    {
+     "id": "2026-01-10-busan-u15",
+     "date": "2026-01-10",
+     "season": 2026,
+     "kind": "friendly",
+     "label": "친선 경기",
+     "opp": "부산 U15 (중등대표팀)",
+     "homeAway": "",
+     "venue": "",
+     "gf": 6,
+     "ga": 1,
+     "res": "승",
+     "scoreText": "",
+     "scoreNote": "",
+     "goals": 1,
+     "assists": 0,
+     "mvp": false,
+     "goalie": false,
+     "notes": [],
+     "gameMvp": "",
+     "gameGoalie": "",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=u2WA1JdHbaA",
+       "kind": "highlight"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=mfc5SZ3coV0",
+       "kind": "full"
+      },
+      {
+       "type": "instagram",
+       "label": "관련 언급 (2/5 예고)",
+       "url": "https://www.instagram.com/p/DUXmIZwjzuv/"
+      }
+     ]
+    },
+    {
+     "id": "2025-11-02-bluewings",
+     "date": "2025-11-02",
+     "season": 2025,
+     "kind": "friendly",
+     "label": "친선 경기",
+     "opp": "부산 블루윙즈",
+     "homeAway": "홈",
+     "venue": "북구문화빙상센터",
+     "gf": 5,
+     "ga": 13,
+     "res": "패",
+     "scoreText": "",
+     "scoreNote": "",
+     "goals": 3,
+     "assists": 0,
+     "mvp": false,
+     "goalie": false,
+     "notes": [],
+     "gameMvp": "",
+     "gameGoalie": "김종빈",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=yD3GUxZRkXk",
+       "kind": "highlight"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=hbnIlhUA_R8",
+       "kind": "full"
+      },
+      {
+       "type": "instagram",
+       "label": "결과",
+       "url": "https://www.instagram.com/p/DQlTxezD4kl/"
+      },
+      {
+       "type": "instagram",
+       "label": "경기 릴스",
+       "url": "https://www.instagram.com/p/DQlT9yaj3Ez/"
+      },
+      {
+       "type": "instagram",
+       "label": "경기 사진",
+       "url": "https://www.instagram.com/p/DQvbBIHj9N1/"
+      },
+      {
+       "type": "instagram",
+       "label": "예고",
+       "url": "https://www.instagram.com/p/DQhZgMQkr3N/"
+      }
+     ]
+    },
+    {
+     "id": "2025-05-04-bluewings",
+     "date": "2025-05-04",
+     "season": 2025,
+     "kind": "friendly",
+     "label": "친선 경기",
+     "opp": "부산 블루윙즈",
+     "homeAway": "",
+     "venue": "",
+     "gf": 10,
+     "ga": 4,
+     "res": "승",
+     "scoreText": "",
+     "scoreNote": "",
+     "goals": 5,
+     "assists": 0,
+     "mvp": false,
+     "goalie": false,
+     "notes": [],
+     "gameMvp": "",
+     "gameGoalie": "",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=Fc5URvSALJg",
+       "kind": "highlight"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=6TASvYUB-0g",
+       "kind": "full"
+      },
+      {
+       "type": "instagram",
+       "label": "결과",
+       "url": "https://www.instagram.com/p/DJQdSKaSmCH/"
+      },
+      {
+       "type": "instagram",
+       "label": "경기 사진",
+       "url": "https://www.instagram.com/p/DJpn-qTTWwi/"
+      },
+      {
+       "type": "instagram",
+       "label": "예고",
+       "url": "https://www.instagram.com/p/DJQdHeOyjaH/"
+      }
+     ]
+    },
+    {
+     "id": "2025-01-19-bluewings",
+     "date": "2025-01-19",
+     "season": 2025,
+     "kind": "friendly",
+     "label": "친선 경기",
+     "opp": "부산 블루윙즈",
+     "homeAway": "",
+     "venue": "",
+     "gf": 12,
+     "ga": 9,
+     "res": "승",
+     "scoreText": "",
+     "scoreNote": "",
+     "goals": 10,
+     "assists": 1,
+     "mvp": false,
+     "goalie": false,
+     "notes": [],
+     "gameMvp": "",
+     "gameGoalie": "",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=8EUd4_wwd6A",
+       "kind": "highlight"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=-dIcOMRJZgU",
+       "kind": "full"
+      },
+      {
+       "type": "instagram",
+       "label": "결과",
+       "url": "https://www.instagram.com/p/DFJvjD6S8Oe/"
+      },
+      {
+       "type": "instagram",
+       "label": "경기 사진",
+       "url": "https://www.instagram.com/p/DFhdnqVykAd/"
+      }
+     ]
     }
    ],
-   "internalGames": [],
+   "internalGames": [
+    {
+     "id": "2026-05-25-bw",
+     "date": "2026-05-25",
+     "kind": "북구 흑백전",
+     "title": "북구 흑백전",
+     "scoreText": "화이트 5 : 8 블랙",
+     "record": "2골 (블랙)",
+     "note": "",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=oshEz59JVeQ"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=8ypCwRpvahk"
+      }
+     ]
+    },
+    {
+     "id": "2026-03-30-event",
+     "date": "2026-03-30",
+     "kind": "이벤트 경기",
+     "title": "3월 이벤트 경기 (부산·경남 연합, 3개 조)",
+     "scoreText": "화이트 10 : 9 블랙",
+     "record": "1골 · 1어시 (화이트)",
+     "note": "",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=rl0u0fVyduQ"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=Om7cdYjJMlY"
+      },
+      {
+       "type": "instagram",
+       "label": "경기 사진",
+       "url": "https://www.instagram.com/p/DWvauCJgExc/"
+      },
+      {
+       "type": "instagram",
+       "label": "안내",
+       "url": "https://www.instagram.com/p/DWejOf-D2Lr/"
+      }
+     ]
+    },
+    {
+     "id": "2025-12-22-bw",
+     "date": "2025-12-22",
+     "kind": "북구 흑백전",
+     "title": "북구 흑백전",
+     "scoreText": "화이트 7 : 7 블랙",
+     "record": "2골 (블랙)",
+     "note": "",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=aILEjG3-_OA"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=cOkInKXyPGM"
+      },
+      {
+       "type": "youtube",
+       "label": "슛아웃",
+       "url": "https://www.youtube.com/watch?v=foooxGWt2rg"
+      }
+     ]
+    },
+    {
+     "id": "2025-09-29-cb",
+     "date": "2025-09-29",
+     "kind": "북구 흑백전",
+     "title": "북구 흑백전",
+     "scoreText": "화이트 11 : 17 블랙",
+     "record": "1골 · 4어시 (블랙)",
+     "note": "",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=7IIaesIivh0"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=NsYzDOi9Ta0"
+      },
+      {
+       "type": "instagram",
+       "label": "흑백전 릴스",
+       "url": "https://www.instagram.com/p/DPV4uaHj1LQ/"
+      },
+      {
+       "type": "instagram",
+       "label": "골 릴스 No.21 신준이",
+       "url": "https://www.instagram.com/p/DPwQxaQj1ws/"
+      }
+     ]
+    },
+    {
+     "id": "2025-08-25-cb",
+     "date": "2025-08-25",
+     "kind": "북구 흑백전",
+     "title": "북구 흑백전",
+     "scoreText": "화이트 13 : 8 블랙",
+     "record": "1어시 (블랙)",
+     "note": "",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=RB9RMcDkbEc"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=RFK5HUEWKQU"
+      },
+      {
+       "type": "instagram",
+       "label": "경기 사진",
+       "url": "https://www.instagram.com/p/DOQNiEDgCHc/"
+      }
+     ]
+    },
+    {
+     "id": "2025-03-31-cb",
+     "date": "2025-03-31",
+     "kind": "북구 흑백전",
+     "title": "북구 흑백전 (5on5)",
+     "scoreText": "화이트 14 : 11 블랙",
+     "record": "3골 · 3어시 (화이트)",
+     "note": "",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=gKiVD4IrAAM"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=0IJ_9A2_VEk"
+      },
+      {
+       "type": "instagram",
+       "label": "결과",
+       "url": "https://www.instagram.com/p/DH4zQDqyBJy/"
+      },
+      {
+       "type": "instagram",
+       "label": "골 릴스 (1조)",
+       "url": "https://www.instagram.com/p/DIBqW4SydJO/"
+      }
+     ]
+    }
+   ],
    "note": ""
   },
   {
@@ -1877,7 +3762,7 @@
      "goalie": false,
      "notes": [],
      "gameMvp": "",
-     "gameGoalie": "황재정",
+     "gameGoalie": "김종빈",
      "links": [
       {
        "type": "youtube",
@@ -1965,7 +3850,65 @@
      ]
     }
    ],
-   "internalGames": [],
+   "internalGames": [
+    {
+     "id": "2026-12-07-bw",
+     "date": "2026-12-07",
+     "kind": "북구 흑백전",
+     "title": "북구 흑백전",
+     "scoreText": "화이트 6 : 6 블랙",
+     "record": "1골 (화이트)",
+     "note": "",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=9tq9KGe1hp4"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=AMYD3SDCfn0"
+      },
+      {
+       "type": "instagram",
+       "label": "현장 릴스",
+       "url": "https://www.instagram.com/p/Dgtvi3NztM7/"
+      },
+      {
+       "type": "instagram",
+       "label": "경기 사진",
+       "url": "https://www.instagram.com/p/DgriodjgCCh/"
+      }
+     ]
+    },
+    {
+     "id": "2026-03-23-internal",
+     "date": "2026-03-23",
+     "kind": "자체경기",
+     "title": "3월 자체경기 (블랙 vs 화이트)",
+     "scoreText": "화이트 9 : 4 블랙",
+     "record": "2골 (화이트)",
+     "note": "",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=4EqmwAEk6Eg"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=opVz7BjV3H0"
+      },
+      {
+       "type": "instagram",
+       "label": "경기 사진",
+       "url": "https://www.instagram.com/p/DWXzwm3D7br/"
+      }
+     ]
+    }
+   ],
    "note": ""
   },
   {
@@ -2021,17 +3964,179 @@
    "badge": null,
    "photo": "assets/members/57.webp",
    "totals": {
-    "games": 0,
-    "goals": 0,
+    "games": 1,
+    "goals": 1,
     "assists": 0,
-    "points": 0,
+    "points": 1,
     "mvp": 0,
     "goalie": 0,
-    "seasons": 0
+    "seasons": 1
    },
-   "seasons": [],
-   "games": [],
-   "internalGames": [],
+   "seasons": [
+    {
+     "season": 2026,
+     "games": 1,
+     "goals": 1,
+     "assists": 0,
+     "points": 1,
+     "mvp": 0,
+     "goalie": 0
+    }
+   ],
+   "games": [
+    {
+     "id": "2026-01-10-busan-u15",
+     "date": "2026-01-10",
+     "season": 2026,
+     "kind": "friendly",
+     "label": "친선 경기",
+     "opp": "부산 U15 (중등대표팀)",
+     "homeAway": "",
+     "venue": "",
+     "gf": 6,
+     "ga": 1,
+     "res": "승",
+     "scoreText": "",
+     "scoreNote": "",
+     "goals": 1,
+     "assists": 0,
+     "mvp": false,
+     "goalie": false,
+     "notes": [],
+     "gameMvp": "",
+     "gameGoalie": "",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=u2WA1JdHbaA",
+       "kind": "highlight"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=mfc5SZ3coV0",
+       "kind": "full"
+      },
+      {
+       "type": "instagram",
+       "label": "관련 언급 (2/5 예고)",
+       "url": "https://www.instagram.com/p/DUXmIZwjzuv/"
+      }
+     ]
+    }
+   ],
+   "internalGames": [
+    {
+     "id": "2026-12-07-bw",
+     "date": "2026-12-07",
+     "kind": "북구 흑백전",
+     "title": "북구 흑백전",
+     "scoreText": "화이트 6 : 6 블랙",
+     "record": "2골 (화이트)",
+     "note": "",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=9tq9KGe1hp4"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=AMYD3SDCfn0"
+      },
+      {
+       "type": "instagram",
+       "label": "현장 릴스",
+       "url": "https://www.instagram.com/p/Dgtvi3NztM7/"
+      },
+      {
+       "type": "instagram",
+       "label": "경기 사진",
+       "url": "https://www.instagram.com/p/DgriodjgCCh/"
+      }
+     ]
+    },
+    {
+     "id": "2026-05-25-bw",
+     "date": "2026-05-25",
+     "kind": "북구 흑백전",
+     "title": "북구 흑백전",
+     "scoreText": "화이트 5 : 8 블랙",
+     "record": "2골 (화이트)",
+     "note": "",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=oshEz59JVeQ"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=8ypCwRpvahk"
+      }
+     ]
+    },
+    {
+     "id": "2026-03-30-event",
+     "date": "2026-03-30",
+     "kind": "이벤트 경기",
+     "title": "3월 이벤트 경기 (부산·경남 연합, 3개 조)",
+     "scoreText": "화이트 10 : 9 블랙",
+     "record": "2골 (블랙)",
+     "note": "",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=rl0u0fVyduQ"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=Om7cdYjJMlY"
+      },
+      {
+       "type": "instagram",
+       "label": "경기 사진",
+       "url": "https://www.instagram.com/p/DWvauCJgExc/"
+      },
+      {
+       "type": "instagram",
+       "label": "안내",
+       "url": "https://www.instagram.com/p/DWejOf-D2Lr/"
+      }
+     ]
+    },
+    {
+     "id": "2026-03-23-internal",
+     "date": "2026-03-23",
+     "kind": "자체경기",
+     "title": "3월 자체경기 (블랙 vs 화이트)",
+     "scoreText": "화이트 9 : 4 블랙",
+     "record": "3골 (화이트)",
+     "note": "",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=4EqmwAEk6Eg"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=opVz7BjV3H0"
+      },
+      {
+       "type": "instagram",
+       "label": "경기 사진",
+       "url": "https://www.instagram.com/p/DWXzwm3D7br/"
+      }
+     ]
+    }
+   ],
    "note": ""
   },
   {
@@ -2075,7 +4180,29 @@
    },
    "seasons": [],
    "games": [],
-   "internalGames": [],
+   "internalGames": [
+    {
+     "id": "2026-06-22-bw",
+     "date": "2026-06-22",
+     "kind": "북구 흑백전",
+     "title": "북구 흑백전",
+     "scoreText": "화이트 6 : 4 블랙",
+     "record": "1골 (화이트)",
+     "note": "",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=L2ToAP5iF8k"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=WespBUXfDO4"
+      }
+     ]
+    }
+   ],
    "note": ""
   },
   {
@@ -2214,7 +4341,34 @@
      ]
     }
    ],
-   "internalGames": [],
+   "internalGames": [
+    {
+     "id": "2026-09-28-cb",
+     "date": "2026-09-28",
+     "kind": "청백전",
+     "title": "청백전",
+     "scoreText": "화이트 8 : 5 블랙",
+     "record": "3골 (화이트)",
+     "note": "",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=CM26x3C_Lqo"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=MS9A8mXc6Kg"
+      },
+      {
+       "type": "instagram",
+       "label": "경기 사진",
+       "url": "https://www.instagram.com/p/DeSxoUuk2zd/"
+      }
+     ]
+    }
+   ],
    "note": ""
   },
   {
@@ -2280,7 +4434,91 @@
    },
    "seasons": [],
    "games": [],
-   "internalGames": [],
+   "internalGames": [
+    {
+     "id": "2026-09-28-cb",
+     "date": "2026-09-28",
+     "kind": "청백전",
+     "title": "청백전",
+     "scoreText": "화이트 8 : 5 블랙",
+     "record": "1골 (화이트)",
+     "note": "",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=CM26x3C_Lqo"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=MS9A8mXc6Kg"
+      },
+      {
+       "type": "instagram",
+       "label": "경기 사진",
+       "url": "https://www.instagram.com/p/DeSxoUuk2zd/"
+      }
+     ]
+    },
+    {
+     "id": "2025-08-25-cb",
+     "date": "2025-08-25",
+     "kind": "북구 흑백전",
+     "title": "북구 흑백전",
+     "scoreText": "화이트 13 : 8 블랙",
+     "record": "1골 · 1어시 (화이트)",
+     "note": "",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=RB9RMcDkbEc"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=RFK5HUEWKQU"
+      },
+      {
+       "type": "instagram",
+       "label": "경기 사진",
+       "url": "https://www.instagram.com/p/DOQNiEDgCHc/"
+      }
+     ]
+    },
+    {
+     "id": "2025-03-31-cb",
+     "date": "2025-03-31",
+     "kind": "북구 흑백전",
+     "title": "북구 흑백전 (5on5)",
+     "scoreText": "화이트 14 : 11 블랙",
+     "record": "1골 (블랙)",
+     "note": "",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=gKiVD4IrAAM"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=0IJ_9A2_VEk"
+      },
+      {
+       "type": "instagram",
+       "label": "결과",
+       "url": "https://www.instagram.com/p/DH4zQDqyBJy/"
+      },
+      {
+       "type": "instagram",
+       "label": "골 릴스 (1조)",
+       "url": "https://www.instagram.com/p/DIBqW4SydJO/"
+      }
+     ]
+    }
+   ],
    "note": ""
   },
   {
@@ -2302,7 +4540,34 @@
    },
    "seasons": [],
    "games": [],
-   "internalGames": [],
+   "internalGames": [
+    {
+     "id": "2025-08-25-cb",
+     "date": "2025-08-25",
+     "kind": "북구 흑백전",
+     "title": "북구 흑백전",
+     "scoreText": "화이트 13 : 8 블랙",
+     "record": "3골 (블랙)",
+     "note": "",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=RB9RMcDkbEc"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=RFK5HUEWKQU"
+      },
+      {
+       "type": "instagram",
+       "label": "경기 사진",
+       "url": "https://www.instagram.com/p/DOQNiEDgCHc/"
+      }
+     ]
+    }
+   ],
    "note": ""
   },
   {

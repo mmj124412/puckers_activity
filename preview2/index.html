@@ -6461,7 +6461,7 @@ button.v3-date:hover { background: var(--gold); }
     if (g.goalie) meta.push('<span>🧤 골리 ' + esc(g.goalie) + '</span>');
     if (g.drivePhotoCount) meta.push('<span>📷 드라이브 사진 ' + esc(g.drivePhotoCount) + '장</span>');
     var scorers = (g.scorers || []).map(function (s) {
-      return '<li>⚽ ' + esc(s.name) + ' ' + (+s.goals || 0) + '골' + ((+s.assists) ? ' · ' + (+s.assists) + '어시' : '') + '</li>';
+      return '<li>⚽ ' + esc(s.name) + ' ' + [+s.goals ? +s.goals + '골' : '', +s.assists ? +s.assists + '어시' : ''].filter(Boolean).join(' · ') + '</li>';
     }).join('');
     var log = (g.scoringLog || []).map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('');
     var drives = (g.drive || []).filter(function (d) { return safeUrl(d.url); }).map(function (d) {
@@ -7021,16 +7021,17 @@ button.v3-date:hover { background: var(--gold); }
     if (g.review) {
       body += '<div class="gm-section"><h4>경기 리포트</h4><div class="gm-box gm-text">' + esc(g.review) + '</div></div>';
     }
+    if (isInt && (g.scorers || []).length) body += inhouseHtml(g);
     if (!isInt) {
       var none = '<span class="v3-none">-</span>';
       var log = (g.scoringLog || []).map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('');
       var sc = (g.scorers || []).map(function (s) {
-        return '<span class="gm-scorer">' + esc(s.name) + ' ' + (+s.goals || 0) + '골' + ((+s.assists) ? ' · ' + (+s.assists) + '어시' : '') + '</span>';
+        return '<span class="gm-scorer">' + esc(s.name) + ' ' + [+s.goals ? +s.goals + '골' : '', +s.assists ? +s.assists + '어시' : ''].filter(Boolean).join(' · ') + '</span>';
       }).join('');
       body += '<div class="gm-section"><h4>경기 기록</h4><div class="v3-report">' + [
-        ['피리어드별', log ? '<ul class="gm-list">' + log + '</ul>' : none],
-        ['득점', sc ? '<div class="gm-scorers">' + sc + '</div>' : none],
-        ['골리', g.goalie ? esc(g.goalie) + (g.ga == null ? '' : ' · <span>실점</span> ' + esc(g.ga)) : none],
+        [(g.scoringLog || []).length > 6 || !/^\d+P|^OT|^슛/.test((g.scoringLog || ['1P'])[0]) ? '골 순서' : '피리어드별', log ? goalLogHtml(g, log) : none],
+        ['득점', sc ? '<div class="gm-scorers">' + sc + othersHtml(g) + '</div>' : none],
+        ['골리', g.goalie ? esc(g.goalie) + (g.soGoalie ? ' · 슛아웃 ' + esc(g.soGoalie) : '') + (g.ga == null ? '' : ' · <span>실점</span> ' + esc(g.ga)) : none],
         ['MVP', g.mvp ? esc(g.mvp) : none]
       ].map(function (r) { return '<div><b>' + r[0] + '</b><div>' + r[1] + '</div></div>'; }).join('') + '</div></div>';
     }
@@ -7057,6 +7058,26 @@ button.v3-date:hover { background: var(--gold); }
     $('game-modal').hidden = false;
     document.body.style.overflow = 'hidden';
     try { $('game-modal-close').focus(); } catch (e) {}
+  }
+  function othersHtml(g) { return g.others ? '<span class="gm-scorer">그 밖의 선수 ' + (+g.others) + '골</span>' : ''; }
+  function goalLogHtml(g, log) {
+    var n = (g.scoringLog || []).length;
+    return n > 6 ? '<details><summary style="cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center">골 ' + n + '개 순서 보기</summary><ul class="gm-list">' + log + '</ul></details>' : '<ul class="gm-list">' + log + '</ul>';
+  }
+  /* 흑백전 상세: 팀별 득점과 골 순서 */
+  function inhouseHtml(g) {
+    var log = (g.scoringLog || []).map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('');
+    function side(n) {
+      var t = (g.scorers || []).filter(function (s) { return s.side === n; }).map(chip).join('');
+      return t ? '<div class="gm-scorers">' + t + '</div>' : '<span class="v3-none">-</span>';
+    }
+    function chip(s) { return '<span class="gm-scorer">' + esc(s.name) + (+s.goals ? ' ' + (+s.goals) + '골' : '') + (+s.assists ? ' ' + (+s.assists) + '어시' : '') + '</span>'; }
+    var both = (g.scorers || []).filter(function (s) { return s.side !== '화이트' && s.side !== '블랙'; }).map(chip).join('');
+    var rows = [['화이트 ' + g.white, side('화이트')], ['블랙 ' + g.black, side('블랙')]];
+    if (both) rows.push(['양 팀', '<div class="gm-scorers">' + both + '</div>']);
+    if (g.others) rows.push(['그 밖', '<div class="gm-scorers">' + othersHtml(g) + '</div>']);
+    if (log) rows.push(['골 순서', goalLogHtml(g, log)]);
+    return '<div class="gm-section"><h4>경기 기록</h4><div class="v3-report">' + rows.map(function (r) { return '<div><b>' + esc(r[0]) + '</b><div>' + r[1] + '</div></div>'; }).join('') + '</div></div>';
   }
   function closeGameModal() {
     $('game-modal').hidden = true;
@@ -10198,6 +10219,21 @@ button.v3-date:hover { background: var(--gold); }
     var out = Object.keys(rows).map(function (n) { rows[n].pts = rows[n].g + rows[n].a; return rows[n]; });
     return { rows: out, games: games, scored: games.filter(function (g) { return (g.scorers || []).length; }).length };
   }
+  /* 흑백전 득점 순위: 따로 세고 대외 경기 기록과 더하지 않는다 */
+  function tallyIn(year) {
+    var rows = {}, ids = {}, n = 0;
+    B().players().forEach(function (p) { ids[p.name] = p.id; });
+    B().internal().forEach(function (g) {
+      if ((year !== 'all' && g.date.slice(0, 4) !== year) || !(g.scorers || []).length) return;
+      n++;
+      g.scorers.forEach(function (s) {
+        if (year !== 'all' && !ids[s.name]) return;
+        var o = rows[s.name] || (rows[s.name] = { name: s.name, id: ids[s.name], gp: 0, g: 0, a: 0, pts: 0 });
+        o.gp++; o.g += +s.goals || 0; o.a += +s.assists || 0; o.pts = o.g + o.a;
+      });
+    });
+    return { n: n, rows: Object.keys(rows).map(function (k) { return rows[k]; }).sort(function (a, b) { return b.pts - a.pts || b.g - a.g || a.name.localeCompare(b.name, 'ko'); }) };
+  }
   function teamBest(games) {
     var s = games.filter(function (g) { return g.gf != null; }), out = [];
     function top(f, ok) { return s.filter(ok || function () { return true; }).sort(function (a, b) { return f(b) - f(a) || (a.date < b.date ? 1 : -1); })[0]; }
@@ -10233,6 +10269,12 @@ button.v3-date:hover { background: var(--gold); }
       return '<tr><td>' + (i + 1) + '</td><th scope="row">' + (p.id ? '<a href="#player/' + esc(p.id) + '">' + esc(p.name) + '</a>' : esc(p.name)) + '</th><td>' + dash(p.gp) + '</td><td>' + dash(p.g) + '</td><td>' + dash(p.a) + '</td><td><b>' + dash(p.pts) + '</b></td><td>' + dash(p.mvp) + '</td></tr>';
     }), 'num') : '<div class="stat-pending">' + esc(T('이 해에 확인된 개인 기록이 없습니다.', 'No player records for this year.', 'Личных рекордов за этот год нет.')) + '</div>';
     h += '<p class="v3-legend">' + T('<b>GP</b> 기록이 남은 경기 · <b>G</b> 골 · <b>A</b> 어시스트(골을 도운 패스) · <b>P</b> 포인트(골＋어시스트) · <b>MVP</b> 그날의 최고 선수', '<b>GP</b> games on record · <b>G</b> goals · <b>A</b> assists · <b>P</b> points (G+A) · <b>MVP</b> best player', '<b>GP</b> матчи с записью · <b>G</b> голы · <b>A</b> передачи · <b>P</b> очки (G+A) · <b>MVP</b> лучший игрок') + '</p>';
+
+    var ti = tallyIn(R.year);
+    if (ti.n) h += '<h2 class="game-stats-title">' + esc(T('흑백전 득점 순위', 'In-house scoring', 'Внутренние матчи')) + '</h2><p class="v3-small">' + esc(T('점수가 남은 자체 경기 ' + ti.n + '경기 기준입니다. 위 대외 경기 기록과 더하지 않습니다.', ti.n + ' in-house games on record, counted separately.', 'Внутренних матчей: ' + ti.n + ', считаются отдельно.')) + '</p>' +
+      table([{ t: '#' }, { t: esc(T('선수', 'Player', 'Игрок')) }, { t: 'GP' }, { t: 'G' }, { t: 'A' }, { t: 'P' }], ti.rows.map(function (p, i) {
+        return '<tr><td>' + (i + 1) + '</td><th scope="row">' + (p.id ? '<a href="#player/' + esc(p.id) + '">' + esc(p.name) + '</a>' : esc(p.name)) + '</th><td>' + p.gp + '</td><td>' + dash(p.g) + '</td><td>' + dash(p.a) + '</td><td><b>' + p.pts + '</b></td></tr>';
+      }), 'num');
 
     var gk = {};
     t.games.forEach(function (g) { if (!g.goalie) return; var o = gk[g.goalie] || (gk[g.goalie] = { name: g.goalie, n: 0, s: 0, ga: 0 }); o.n++; if (g.ga != null) { o.s++; o.ga += +g.ga; } });
