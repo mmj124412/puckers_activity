@@ -617,11 +617,16 @@ footer.site-footer .copy { margin-top: 12px; font-size: max(11px, calc(12px * va
 .gm-list { margin: 0; padding-left: 18px; font-size: max(11px, calc(13px * var(--fs))); line-height: 1.8; color: #2C3849; }
 .gm-scorers { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
 .gm-scorer { display: inline-flex; align-items: center; gap: 4px; background: var(--gold-soft); border: 1px solid var(--gold-line); padding: 5px 9px; font-size: max(11px, calc(13px * var(--fs))); font-weight: 800; color: #6B4A00; }
-.gm-clip-btn { min-height: 44px; margin: 4px 0 4px 8px; padding: 0 14px; border: 0; border-radius: 8px; background: #101418; color: #fff; font: inherit; font-size: max(12px, calc(13px * var(--fs))); font-weight: 800; cursor: pointer; }
+.gm-clip-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin: 4px 0 4px 8px; padding: 4px 14px 4px 6px; border: 0; border-radius: 999px; background: #101418; color: #fff; font: inherit; font-size: max(12px, calc(13px * var(--fs))); font-weight: 800; cursor: pointer; vertical-align: middle; }
+.gm-clip-btn i { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--gold); color: #041E42; display: grid; place-items: center; font-style: normal; font-size: 14px; padding-left: 2px; }
 .gm-clip-btn:focus-visible { outline: 3px solid var(--gold-line); outline-offset: 2px; }
-.gm-clip { margin: 8px 0 12px; max-width: 420px; }
-.gm-clip iframe { display: block; width: 100%; aspect-ratio: 9 / 16; border: 0; border-radius: 10px; background: #000; }
-.gm-clip p { margin: 8px 0 0; }
+.gm-pop { position: fixed; inset: 0; z-index: 600; background: rgba(5,8,14,.94); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 10px; overflow-y: auto; }
+.gm-pop-top { flex: none; width: min(100%, 560px); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.gm-pop-top b { font-size: max(14px, calc(15px * var(--fs))); }
+.gm-pop-x { flex: none; width: 48px; height: 48px; border: 0; border-radius: 50%; background: #fff; color: #041E42; font-size: 26px; font-weight: 900; line-height: 1; cursor: pointer; }
+.gm-pop-x:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.gm-pop iframe { flex: none; display: block; aspect-ratio: 9 / 16; width: min(calc(100vw - 20px), calc((100vh - 150px) * 9 / 16)); border: 0; border-radius: 10px; background: #000; }
+.gm-pop p { flex: none; margin: 0; width: min(100%, 560px); max-height: 66px; overflow-y: auto; text-align: center; font-size: max(12px, calc(13px * var(--fs))); }
 .gm-yt-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
 .gm-yt { display: flex; flex-direction: column; border: 1px solid var(--line); background: #fff; }
 .gm-yt:hover { border-color: #0B2A55; }
@@ -7113,23 +7118,27 @@ button.v3-date:hover { background: var(--gold); }
   /* 골 클립과 골리 하이라이트: goalClips[골 순서 번호] = {id, text}, goalies[].clip = 드라이브 영상 id. 없으면 단추도 없다 */
   function clipBtn(id, label, text) {
     if (!/^[\w-]{20,60}$/.test(id || '')) return '';
-    return '<button type="button" class="gm-clip-btn" data-clip="' + esc(id) + '" data-clip-text="' + esc(text || '') + '" aria-expanded="false">▶ ' + esc(label) + '</button>';
+    return '<button type="button" class="gm-clip-btn" data-clip="' + esc(id) + '" data-clip-text="' + esc(text || '') + '" aria-haspopup="dialog"><i aria-hidden="true">▶</i>' + esc(label) + '</button>';
   }
   function logLis(g) {
     return (g.scoringLog || []).map(function (l, i) { var c = [].concat((g.goalClips || {})[i] || []); return '<li>' + esc(l) + c.map(function (x) { return clipBtn(x.id, x.label || '영상 보기', x.text); }).join('') + '</li>'; }).join('');
   }
+  /* 영상 단추를 누르면 화면 가득 재생 창을 띄우고 바로 재생한다. 닫으면 영상도 멈춘다 */
   function toggleClip(b) {
-    var box = b.nextElementSibling, open = box && box.classList.contains('gm-clip');
-    Array.prototype.forEach.call(document.querySelectorAll('#game-modal-body .gm-clip'), function (x) { x.previousElementSibling.setAttribute('aria-expanded', 'false'); x.parentNode.removeChild(x); });
-    if (open) return;
-    var d = document.createElement('div'), t = b.getAttribute('data-clip-text');
-    d.className = 'gm-clip';
-    d.innerHTML = '<iframe src="https://drive.google.com/file/d/' + esc(b.getAttribute('data-clip')) + '/preview" title="' + esc(b.textContent) + '" allow="autoplay; fullscreen" allowfullscreen></iframe>' + (t ? '<p>' + esc(t) + '</p>' : '');
-    b.parentNode.insertBefore(d, b.nextSibling); b.setAttribute('aria-expanded', 'true');
+    var d = document.createElement('div'), t = b.getAttribute('data-clip-text'), li = b.closest ? b.closest('li') : null;
+    var ttl = li && li.firstChild && li.firstChild.nodeType === 3 ? li.firstChild.nodeValue : b.textContent.replace(/^▶\s*/, '');
+    d.className = 'gm-pop'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', ttl);
+    d.innerHTML = '<div class="gm-pop-top"><b>' + esc(ttl) + '</b><button type="button" class="gm-pop-x" aria-label="영상 닫기">×</button></div>' +
+      '<iframe src="https://drive.google.com/file/d/' + esc(b.getAttribute('data-clip')) + '/preview?autoplay=1" title="' + esc(ttl) + '" allow="autoplay; fullscreen" allowfullscreen></iframe>' + (t ? '<p>' + esc(t) + '</p>' : '');
+    function close() { window.removeEventListener('keydown', key, true); if (d.parentNode) d.parentNode.removeChild(d); b.focus(); }
+    function key(e) { if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); close(); } }
+    d.addEventListener('click', function (e) { if (e.target === d || e.target.className === 'gm-pop-x') close(); });
+    window.addEventListener('keydown', key, true);
+    document.body.appendChild(d); d.querySelector('.gm-pop-x').focus();
   }
   function goalLogHtml(g, log) {
     var n = (g.scoringLog || []).length;
-    return n > 6 ? '<details><summary style="cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center">골 ' + n + '개 순서 보기</summary><ul class="gm-list">' + log + '</ul></details>' : '<ul class="gm-list">' + log + '</ul>';
+    return n > 6 ? '<details' + (g.goalClips ? ' open' : '') + '><summary style="cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center">골 ' + n + '개 순서 보기</summary><ul class="gm-list">' + log + '</ul></details>' : '<ul class="gm-list">' + log + '</ul>';
   }
   /* 흑백전 상세: 팀별 득점과 골 순서 */
   function inhouseHtml(g) {
