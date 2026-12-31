@@ -7271,6 +7271,7 @@ details[open] > summary.pd-top::after { transform: rotate(225deg); margin-top: 5
         ['MVP', g.mvp ? esc(g.mvp) : none]
       ].map(function (r) { return '<div><b>' + r[0] + '</b><div>' + r[1] + '</div></div>'; }).join('') + '</div></div>';
     }
+    if ((g.saveClips || []).length) body += '<div class="gm-section"><h4>골리 세이브</h4>' + g.saveClips.map(function (x) { return clipBtn(x.id, x.name + ' 세이브 보기', ''); }).join('') + '</div>';
     if (g.youtube && g.youtube.length) {
       body += '<div class="gm-section"><h4>유튜브 영상 (' + g.youtube.length + ')</h4><div class="gm-yt-grid">' + g.youtube.map(function (y) {
         var yu = safeUrl(y.url), tu = safeUrl(y.thumbnail);
