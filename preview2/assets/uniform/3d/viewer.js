@@ -69,6 +69,7 @@
     blackset: { box: [112, 168], items: [['stocking', 'black', 0, 43.5], ['game', 'black', 0, -40]] },
     whiteset: { box: [112, 168], items: [['stocking', 'white', 0, 43.5], ['game', 'white', 0, -40]] },
     'practice-both': { box: [156, 162], items: [['practice', 'black', -25, -35], ['practice', 'white', 25, 35]] },
+    'stocking-both': { box: [150, 104], items: [['stocking', 'black', -36, 0], ['stocking', 'white', 36, 0]] },
     'game-wide': { box: [214, 92], items: [['game', 'black', -54, 0], ['game', 'white', 54, 0]] },
     'practice-wide': { box: [214, 92], items: [['practice', 'black', -54, 0], ['practice', 'white', 54, 0]] }
   };
