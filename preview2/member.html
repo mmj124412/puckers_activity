@@ -871,6 +871,10 @@ main > .fold { padding: 0 16px; margin-bottom: 14px; background: var(--card); bo
 .cal-hd h2 { margin: 0; font-size: max(11px, calc(20px * var(--fs))); font-weight: 800; text-align: center; }
 .cal-hd button { width: 52px; height: 48px; display: grid; place-items: center; border: 1px solid var(--gold-line); background: var(--card); color: var(--text); cursor: pointer; }
 .cal-hd button:disabled { opacity: .3; cursor: default; }
+.cal-lg { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0 0 12px; font-size: max(12px, calc(15px * var(--fs))); font-weight: 700; }
+.cal-lg span { display: inline-flex; align-items: center; gap: 7px; }
+.cal-lg i { width: 18px; height: 18px; background: var(--fill); border: 1px solid var(--gold-line); flex: none; }
+.cal-lg .gm-i { background: var(--red-soft); border: 2px solid var(--red); } .cal-lg .at-i { background: var(--gold); border-color: var(--gold); }
 .cal2 { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
 .cal-w { font-size: max(11px, calc(14px * var(--fs))); } .cal-w.sat { color: var(--quiet); }
 .c2 { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; height: 56px; padding: 0; border: 1px solid transparent; background: none; color: var(--text); font-family: inherit; line-height: 1.15; }
@@ -881,6 +885,7 @@ button.c2 { cursor: pointer; }
 .c2.next { background: var(--card); border-color: var(--quiet); }
 .c2.past, .c2.miss { background: var(--fill); color: var(--quiet); }
 .c2.is-gm:not(.att) { background: var(--red-soft); color: var(--red); border-color: var(--red); }
+.c2.is-gm.att { border: 3px solid #C4231A; }
 .c2.today { box-shadow: 0 0 0 3px var(--ring); }
 
 /* 큰 버튼 */
@@ -1489,6 +1494,7 @@ span.dchip, span.nchip { min-height: 40px; }
         '<div class="cal-hd"><button type="button" data-homemonth="' + (ms[i - 1] || '') + '"' + (i <= 0 ? ' disabled' : '') + ' aria-label="지난달">' + icon('back') + '</button>' +
           '<h2>' + fmtMonth(ym) + '</h2>' +
           '<button type="button" data-homemonth="' + (ms[i + 1] || '') + '"' + (i >= ms.length - 1 ? ' disabled' : '') + ' aria-label="다음 달">' + icon('chevron-right') + '</button></div>' +
+        '<div class="cal-lg"><span><i class="gm-i"></i>경기</span><span><i></i>훈련</span><span><i class="at-i"></i>나온 날</span></div>' +
         calendarHTML(m, ym) +
         '<p class="stamp">' + (isTentative(ym) ? '아직 예정이라 바뀔 수 있어요. ' : '') + '날짜를 누르면 시간과 장소가 나와요.</p>' +
         scheduleHTML(ym) + media +
