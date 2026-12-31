@@ -704,7 +704,7 @@ body *:not(.bar-logo img):not(.me-photo img):not(.hero-photo):not(.hero-photo im
 
 <style id="member-day-theme">
 /* =====================================================================
-   2026-12-22 — 날짜 터치 상세 · 이 달 사진·영상 · 팀 활동비 현황 · 12월 일정
+   2026-12-22 — 날짜 터치 상세 · 이 달 사진·영상 · 연회비 현황 · 12월 일정
    ===================================================================== */
 button.cd { appearance: none; -webkit-appearance: none; border: 0; padding: 0; font-family: inherit; cursor: pointer; background: transparent; }
 button.cd:active { transform: scale(.96); }
@@ -1073,7 +1073,7 @@ span.dchip, span.nchip { min-height: 40px; }
   function fold(title, body, open) {
     return '<details class="fold"' + (open ? ' open' : '') + '><summary>' + title + '</summary><div class="fold-in">' + body + '</div></details>';
   }
-  function feeWord(s) { return String(s == null ? '' : s).replace(/연회비/g, '팀 활동비'); }
+  function feeWord(s) { return String(s == null ? '' : s).replace(/연회비/g, '연회비'); }
   function safeUrl(u) { u = String(u || '').trim(); return /^https?:\/\//i.test(u) ? u : ''; }
   function cleanSchedTitle(t) {
     return String(t || '').replace(/기본기\s*off\s*\/?\s*on[\s-]*ice/ig, '기본기 수업').replace(/\s+/g, ' ').trim();
@@ -1179,7 +1179,7 @@ span.dchip, span.nchip { min-height: 40px; }
     var f = ADMIN.finance, yt = f.yearTotals || {};
     var yy = yNow(), y26 = yt[yy + '년'] || { in: 0, out: 0 }, y27 = yt[(yy + 1) + '년'] || {};
     var stampTxt = String(f.capturedAt || ADMIN.generatedAt || '').replace('T', ' ').slice(0, 16);
-    return fold('팀 활동비 잔액 <b>' + won(f.balance) + '원</b>',
+    return fold('연회비 잔액 <b>' + won(f.balance) + '원</b>',
       '<p class="plain-p">회식, 이벤트, 촬영, 유니폼 교체처럼 팀 모두를 위해 쓰는 돈이에요.</p>' +
       '<div class="kv"><div class="k">' + yy + '년 입금</div><div class="v">' + won(y26.in) + '원</div></div>' +
       '<div class="kv"><div class="k">' + yy + '년 지출</div><div class="v">' + won(y26.out) + '원</div></div>' +
@@ -1470,7 +1470,7 @@ span.dchip, span.nchip { min-height: 40px; }
     var now = D.meta.currentMonth, st = feeState(m, now);
     var acc = (PAY && PAY.accounts) || {}, mp = (PAY && PAY.prices && PAY.prices.membership) || {};
     var body = acctRow('월회비', acc.membership, mp.monthly4 ? '4회 ' + won(mp.monthly4) + ' · 8회 ' + won(mp.monthly8) + ' · 12회 ' + won(mp.monthly12) + '원' : '') +
-      acctRow('팀 활동비', acc.annual, mp.annualMonthly ? '매월 ' + won(mp.annualMonthly) + ' 또는 1년 ' + won(mp.annualYearly) + '원' : '');
+      acctRow('연회비', acc.annual, mp.annualMonthly ? '매월 ' + won(mp.annualMonthly) + ' 또는 1년 ' + won(mp.annualYearly) + '원' : '');
     return '<section class="card"><h2 class="h2">회비</h2>' +
       '<div class="fee-row"><span>' + monthNo(now) + '월 월회비' + (st.k === 'paid' ? ' <small>' + ((m.months[now] || {}).won ? won(m.months[now].won) + '원 · ' : '') + purchasedOf(m, now) + '회</small>' : '') + '</span><strong class="chip ' + st.c + '">' + st.t + '</strong></div>' +
       (body ? fold('내는 곳 · 금액 보기', body + '<p class="stamp">매월 1일부터 5일까지 내 주세요. 남은 횟수는 다음 달로 넘어가지 않아요.</p>', st.k === 'unpaid') : '') +
@@ -1525,7 +1525,7 @@ span.dchip, span.nchip { min-height: 40px; }
     var ym = D.meta.currentMonth, a = rosterMembers().filter(rosterFilter('미납')), b = annualUnpaid();
     return '<section class="card"><h2 class="h2">회비 확인할 분</h2>' +
       '<div class="fee-row"><span>' + monthNo(ym) + '월 월회비</span><strong class="chip ' + (a.length ? 'red">' + a.length + '명' : 'green">모두 냈어요') + '</strong></div>' + (a.length ? nameBtns(a) : '') +
-      '<div class="fee-row"><span>팀 활동비</span><strong class="chip ' + (b.length ? 'red">' + b.length + '명' : 'green">모두 냈어요') + '</strong></div>' + (b.length ? nameBtns(b) : '') +
+      '<div class="fee-row"><span>연회비</span><strong class="chip ' + (b.length ? 'red">' + b.length + '명' : 'green">모두 냈어요') + '</strong></div>' + (b.length ? nameBtns(b) : '') +
     '</section>';
   }
   /* 달력과 첫 화면의 인원: 실제로 기록된 사람만. 코치 가상 출석은 넣지 않는다. */
@@ -2147,12 +2147,12 @@ span.dchip, span.nchip { min-height: 40px; }
       '<section class="card"><h2 class="h2">납부 현황</h2>' +
         kv('활동 팀원', esc(lines.activity || '')) +
         kv(monthNo(D.meta.currentMonth) + '월 월회비', esc(lines.monthly || '')) +
-        kv('팀 활동비', esc(lines.annual || '')) +
+        kv('연회비', esc(lines.annual || '')) +
         kv('대관 신청일', esc(lines.rinkApply || '')) +
         kv('대관 장소 · 결제', esc((s.rink || {}).place || '') + ' · ' + esc((s.rink || {}).card || '')) +
         '<p class="stamp">' + esc(s.generated_at || '') + ' 시트 기준</p>' +
       '</section></div><div>' +
-      '<section class="card"><h2 class="h2">팀 활동비 잔액</h2>' +
+      '<section class="card"><h2 class="h2">연회비 잔액</h2>' +
         '<div class="fin-big">' + won(f.balance) + '<small>원</small></div>' +
         kv(yNow() + '년 입금', won(y26.in) + '원') + kv(yNow() + '년 출금', won(y26.out) + '원') +
         '<p class="stamp">' + esc(f.balanceDate) + ' 기준 · ' + esc(feeWord(f.balanceSource)) + ' · 최신 행: ' + esc(feeWord(f.balanceDesc)) + '</p>' +
