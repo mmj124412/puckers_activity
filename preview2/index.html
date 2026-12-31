@@ -11047,5 +11047,15 @@ details[open] > summary.pd-top::after { transform: rotate(225deg); margin-top: 5
   mark();
 })();
 </script>
+<script>
+/* 이 기기에서 회원 페이지를 연 적이 있으면 "회원 로그인"을 "내 페이지"로 바꾼다. 누르면 바로 자기 화면이 열린다. */
+(function () {
+  try { if (!localStorage.getItem('puckers_member_key')) return; } catch (e) { return; }
+  document.querySelectorAll('a[href="member.html"]').forEach(function (a) {
+    var w = document.createTreeWalker(a, NodeFilter.SHOW_TEXT), n;
+    while ((n = w.nextNode())) { var t = n.nodeValue; if (/회원 로그인|로그인/.test(t)) n.nodeValue = t.replace(/회원 로그인|로그인/, '내 페이지'); else if (/LOGIN/.test(t)) n.nodeValue = t.replace('LOGIN', 'MY'); }
+  });
+})();
+</script>
 </body>
 </html>
