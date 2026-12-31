@@ -10318,6 +10318,18 @@ button.v3-date:hover { background: var(--gold); }
       (p.games || []).forEach(function (x) { if (!ids[x.id] || (x.goalie && !x.goals && !x.assists && !x.mvp)) return; o.gp++; o.g += +x.goals || 0; o.a += +x.assists || 0; if (x.mvp) o.mvp++; });
       if (o.g || o.a || o.mvp) rows[p.name] = o;
     });
+    if (year === 'all') games.forEach(function (g) {
+      var seen = {};
+      (g.scorers || []).forEach(function (s) {
+        if (known[s.name]) return;
+        var o = rows[s.name] || (rows[s.name] = { name: s.name, id: null, gp: 0, g: 0, a: 0, pts: 0, mvp: 0 });
+        seen[s.name] = 1; o.gp++; o.g += +s.goals || 0; o.a += +s.assists || 0;
+      });
+      if (g.mvp && !known[g.mvp]) {
+        var m = rows[g.mvp] || (rows[g.mvp] = { name: g.mvp, id: null, gp: 0, g: 0, a: 0, pts: 0, mvp: 0 });
+        m.mvp++; if (!seen[g.mvp]) m.gp++;
+      }
+    });
     var out = Object.keys(rows).map(function (n) { rows[n].pts = rows[n].g + rows[n].a; return rows[n]; });
     return { rows: out, games: games, scored: games.filter(function (g) { return (g.scorers || []).length; }).length };
   }
@@ -10329,8 +10341,8 @@ button.v3-date:hover { background: var(--gold); }
       if ((year !== 'all' && g.date.slice(0, 4) !== year) || !(g.scorers || []).length) return;
       n++;
       g.scorers.forEach(function (s) {
-        if (!ids[s.name]) return;
-        var o = rows[s.name] || (rows[s.name] = { name: s.name, id: ids[s.name], gp: 0, g: 0, a: 0, pts: 0 });
+        if (!ids[s.name] && year !== 'all') return;
+        var o = rows[s.name] || (rows[s.name] = { name: s.name, id: ids[s.name] || null, gp: 0, g: 0, a: 0, pts: 0 });
         o.gp++; o.g += +s.goals || 0; o.a += +s.assists || 0; o.pts = o.g + o.a;
       });
     });
@@ -10442,7 +10454,7 @@ button.v3-date:hover { background: var(--gold); }
   function goalieHtml(games, q) {
     var L = goalies(games), ids = {}, k = R.gkey, on = L.some(function (o) { return o.sn; });
     B().players().forEach(function (p) { ids[p.name] = p.id; });
-    L = L.filter(function (o) { return ids[o.name]; });
+    if (R.year !== 'all') L = L.filter(function (o) { return ids[o.name]; });
     if (!L.length) return '<div class="stat-pending">' + esc(T('확인된 골리 기록이 없습니다.', 'No goalie records.', 'Записей нет.')) + '</div>';
     function v(o) { return k === 'sv' ? (o.sn ? o.sv : null) : o[k]; }
     L.sort(function (a, b) { var x = v(a), y = v(b); if (x == null || y == null) return (x == null) - (y == null) || b.n - a.n; return GKEY[k] * (x - y) || b.n - a.n || a.name.localeCompare(b.name, 'ko'); });
@@ -10512,7 +10524,7 @@ button.v3-date:hover { background: var(--gold); }
     var gl = '<h2 class="game-stats-title">' + esc(T('친선 경기 득점과 실점', 'Friendlies: goals for and against', 'Товарищеские: забито и пропущено')) + '</h2><div class="v3-sum five"><div><b>' + t.games.length + '</b><span>' + esc(T('경기', 'games', 'матчей')) + '</span></div><div><b>' + w + '</b><span>' + esc(T('승', 'wins', 'побед')) + '</span></div><div><b>' + d + '</b><span>' + esc(T('무', 'draws', 'ничьих')) + '</span></div><div><b>' + l + '</b><span>' + esc(T('패', 'losses', 'поражений')) + '</span></div><div><b>' + rate(goalLine(t.games)) + '</b><span>' + esc(T('승률', 'win rate', '% побед')) + '</span></div></div>' + goalsHtml(t.games);
     if (q === 'ex') h += gl;
 
-    var years1 = ' 지금 선수단만 나옵니다.', ti = tallyIn(R.year), cnt = q === 'ex' ? t.scored : q === 'hs' ? ti.n : t.scored + ti.n;
+    var years1 = R.year === 'all' ? ' 지난 선수와 게스트도 함께 나옵니다.' : ' 지금 선수단만 나옵니다.', ti = tallyIn(R.year), cnt = q === 'ex' ? t.scored : q === 'hs' ? ti.n : t.scored + ti.n;
     h += '<h2 class="game-stats-title">' + esc(T('우리 팀 1등', 'Our leaders', 'Наши лидеры')) + '</h2>' + leadersHtml(R.year, q) + '<p class="v3-small">' + esc(T((q === 'sum' ? '친선 경기와 흑백전을 더했습니다. ' : '') + '이름이 확인된 골과 도움만 셌습니다.' + years1, 'Confirmed names only.', 'Только подтверждённые имена.')) + '</p>';
     var SK = { g: T('골', 'Goals', 'Голы'), pts: T('포인트', 'Points', 'Очки'), a: T('어시스트', 'Assists', 'Передачи'), gp: T('출전', 'Games', 'Матчи'), mvp: 'MVP' }; if (q === 'hs') delete SK.mvp; if (q === 'hs' && k === 'mvp') k = R.key = 'g';
     var rows = rowsOf(R.year, q).filter(function (p) { return k === 'name' || k === 'gp' || p[k]; });
