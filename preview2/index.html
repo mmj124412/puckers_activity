@@ -9893,7 +9893,7 @@ details[open] > summary.pd-top::after { transform: rotate(225deg); margin-top: 5
     var q = formChoiceOptions().map(function (f) { return [UNI_ENTRY.choice, f]; });
     var body = ordVal('h') && ordVal('w') ? ordVal('h') + 'cm, ' + ordVal('w') + 'kg · ' : '';
     if (cart.length) q.push([UNI_ENTRY.sizeWeight, body + formNotes()]);
-    q.push([UNI_ENTRY.name, ordVal('name')], [UNI_ENTRY.number, ordVal('num')]);
+    q.push([UNI_ENTRY.name, ordVal('ko').trim() ? ordVal('ko').trim() + ' (' + ordVal('name').trim() + ')' : ordVal('name')], [UNI_ENTRY.number, ordVal('num')]);
     if (sent) q.push([UNI_ENTRY.paid, '입금 완료!']);
     return q.filter(function (x) { return x[1]; });
   }
@@ -9905,6 +9905,7 @@ details[open] > summary.pd-top::after { transform: rotate(225deg); margin-top: 5
       return '<label class="od-field"><span class="od-lab">' + esc(label) + '</span><input type="text" data-ord="' + k + '" value="' + esc(ordVal(k)) + '" placeholder="' + esc(ph) + '" maxlength="' + max + '"' + (mode ? ' inputmode="' + mode + '"' : '') + ' autocomplete="off"></label>';
     }
     return '<div id="ord-send"><div class="od-fgrid ord-grid">' +
+      inp('ko', T('이름 (한글)', 'Name in Korean', 'Имя (по-корейски)'), '홍길동', 20) +
       inp('name', T('유니폼에 새길 영문 이름', 'Name on jersey (English)', 'Имя на джерси (латиницей)'), 'PUCKERS', 20) +
       '<label class="od-field"><span class="od-lab">' + esc(T('등번호 (남은 번호만)', 'Number (available only)', 'Номер (свободные)')) + '</span><select data-ord="num"><option value="">' + esc(T('고르기', 'Choose', 'Выбрать')) + '</option>' +
         UNI_NUMS.map(function (x) { return '<option' + (x === ordVal('num') ? ' selected' : '') + '>' + x + '</option>'; }).join('') + '</select></label>' +
@@ -9914,6 +9915,7 @@ details[open] > summary.pd-top::after { transform: rotate(225deg); margin-top: 5
   }
   function ordGo() {
     var bad = [];
+    if (document.documentElement.lang === 'ko' && !/[가-힣]{2,}/.test(ordVal('ko'))) bad.push('이름을 한글로 적어 주세요.');
     if (!/^[A-Za-z][A-Za-z .'-]*$/.test(ordVal('name').trim())) bad.push(T('이름을 영문으로 적어 주세요.', 'Enter the name in English letters.', 'Введите имя латиницей.'));
     if (!ordVal('num')) bad.push(T('등번호를 골라 주세요.', 'Choose a number.', 'Выберите номер.'));
     if (!(+ordVal('h') >= 100 && +ordVal('h') <= 220 && +ordVal('w') >= 20 && +ordVal('w') <= 200)) bad.push(T('키와 체중을 확인해 주세요.', 'Check height and weight.', 'Проверьте рост и вес.'));
