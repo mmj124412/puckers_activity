@@ -94,7 +94,7 @@ def main():
         for n in g['names']:
             if not any(near(nm(n), nm(x[0])) for x in G.get(g['date'], [])): G.setdefault(g['date'], []).append([n, 0])
     guests = [{'date': d, 'names': G[d]} for d in sorted(G, reverse=True)]
-    # 운영 요약과 팀 활동비
+    # 운영 요약과 연회비
     ops = {S(r[0]): [S(x) for x in r[1:]] for r in rd('ops') if r}
     led = [r for r in pad(rd('ledger')[1:], 8) if day(r[0]) and S(r[4])]; Y = {}
     for r in led: y = Y.setdefault(S(r[1]), {'in': 0, 'out': 0}); y['in' if S(r[5]) == '입금' else 'out'] += abs(num(r[4]))
