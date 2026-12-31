@@ -7265,13 +7265,10 @@ details[open] > summary.pd-top::after { transform: rotate(225deg); margin-top: 5
         return '<span class="gm-scorer">' + esc(s.name) + ' ' + [+s.goals ? +s.goals + '골' : '', +s.assists ? +s.assists + '어시' : ''].filter(Boolean).join(' · ') + '</span>';
       }).join('');
       body += '<div class="gm-section"><h4>경기 기록</h4><div class="v3-report">' + [
-        [(g.scoringLog || []).length > 6 || !/^\d+P|^OT|^슛/.test((g.scoringLog || ['1P'])[0]) ? '골 순서' : '피리어드별', log ? goalLogHtml(g, log) : none],
-        ['득점', sc ? '<div class="gm-scorers">' + sc + othersHtml(g) + '</div>' : none],
-        ['골리', g.goalie || (g.goalies || []).length ? esc(g.goalie || g.goalies.map(function (x) { return x.name; }).join(' · ')) + (g.soGoalie ? ' · 슛아웃 ' + esc(g.soGoalie) : '') + (g.ga == null ? '' : ' · <span>실점</span> ' + esc(g.ga)) + (g.goalies || []).map(function (x) { return x.clip || x.saves != null ? '<div>' + (g.goalies.length > 1 ? esc(x.name) + ' ' : '') + (x.saves == null ? '' : '세이브 ' + (+x.saves) + (x.ga == null || !(+x.saves + +x.ga) ? '' : ' (' + Math.round(100 * x.saves / (+x.saves + +x.ga)) + '%)') + ' ') + clipBtn(x.clip, '골리 하이라이트 보기', x.clipText) + '</div>' : ''; }).join('') : none],
-        ['MVP', g.mvp ? esc(g.mvp) : none]
-      ].map(function (r) { return '<div><b>' + r[0] + '</b><div>' + r[1] + '</div></div>'; }).join('') + '</div></div>';
+        /* 골 순서는 아래 골 기록 카드로 (2026-12-31) */
+        ['득점', sc ? '<div class="gm-scorers">' + sc + othersHtml(g) + '</div>' : none]
+      ].map(function (r) { return '<div><b>' + r[0] + '</b><div>' + r[1] + '</div></div>'; }).join('') + '</div></div>' + goalCards(g, log);
     }
-    if ((g.saveClips || []).length) body += '<div class="gm-section"><h4>골리 세이브</h4>' + g.saveClips.map(function (x) { return clipBtn(x.id, x.name + ' 세이브 보기', ''); }).join('') + '</div>';
     if (g.youtube && g.youtube.length) {
       body += '<div class="gm-section"><h4>유튜브 영상 (' + g.youtube.length + ')</h4><div class="gm-yt-grid">' + g.youtube.map(function (y) {
         var yu = safeUrl(y.url), tu = safeUrl(y.thumbnail);
@@ -7306,12 +7303,15 @@ details[open] > summary.pd-top::after { transform: rotate(225deg); margin-top: 5
     return (g.scoringLog || []).map(function (l, i) { var c = [].concat((g.goalClips || {})[i] || []); return '<li>' + esc(l) + c.map(function (x) { return clipBtn(x.id, x.label || '영상 보기', x.text); }).join('') + '</li>'; }).join('');
   }
   /* 영상 단추를 누르면 화면 가득 재생 창을 띄우고 바로 재생한다. 닫으면 영상도 멈춘다 */
+  var LOCAL = {}; fetch('data/clips_local.json').then(function (r) { return r.json(); }).then(function (a) { a.forEach(function (i) { LOCAL[i] = 1; }); }).catch(function () {});
   function toggleClip(b) {
     var d = document.createElement('div'), t = b.getAttribute('data-clip-text'), id = b.getAttribute('data-clip'), li = b.closest ? b.closest('li') : null;
-    var ttl = li && li.firstChild && li.firstChild.nodeType === 3 ? li.firstChild.nodeValue : b.textContent.replace(/^▶\s*/, '');
+    var gc = b.closest ? b.closest('.gc') : null;
+    var st = b.closest ? b.closest('.st') : null;
+    var ttl = st ? st.querySelector('strong').textContent : gc ? gc.querySelector('.gc-n strong').textContent.replace(/\s*\(\d+\)$/, '') + ' ' + [].map.call(gc.querySelectorAll('.gc-s i'), function (x) { return x.textContent; }).join(' : ') : li && li.firstChild && li.firstChild.nodeType === 3 ? li.firstChild.nodeValue : b.textContent.replace(/^▶\s*/, '');
     d.className = 'gm-pop'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', ttl);
     d.innerHTML = '<div class="gm-pop-top"><b>' + esc(ttl) + '</b><button type="button" class="gm-pop-x" aria-label="영상 닫기">×</button></div>' +
-      '<iframe src="' + (id.length === 11 ? 'https://www.youtube-nocookie.com/embed/' + esc(id) + '?autoplay=1&amp;playsinline=1&amp;rel=0' : 'https://drive.google.com/file/d/' + esc(id) + '/preview?autoplay=1') + '" title="' + esc(ttl) + '" allow="autoplay; fullscreen" allowfullscreen></iframe>' + (t ? '<p>' + esc(t) + '</p>' : '');
+      (LOCAL[id] ? '<video src="assets/clips/' + esc(id) + '.mp4" controls autoplay playsinline></video>' : '<iframe src="' + (id.length === 11 ? 'https://www.youtube-nocookie.com/embed/' + esc(id) + '?autoplay=1&amp;playsinline=1&amp;rel=0' : 'https://drive.google.com/file/d/' + esc(id) + '/preview?autoplay=1') + '" title="' + esc(ttl) + '" allow="autoplay; fullscreen" allowfullscreen></iframe>') + (t ? '<p>' + esc(t) + '</p>' : '');
     function close() { window.removeEventListener('keydown', key, true); if (d.parentNode) d.parentNode.removeChild(d); b.focus(); }
     function key(e) { if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); close(); } }
     d.addEventListener('click', function (e) { if (e.target === d || e.target.className === 'gm-pop-x') close(); });
@@ -7321,6 +7321,60 @@ details[open] > summary.pd-top::after { transform: rotate(225deg); margin-top: 5
   function goalLogHtml(g, log) {
     var n = (g.scoringLog || []).length;
     return n > 6 ? '<details' + (g.goalClips ? ' open' : '') + '><summary style="cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center">골 ' + n + '개 순서 보기</summary><ul class="gm-list">' + log + '</ul></details>' : '<ul class="gm-list">' + log + '</ul>';
+  }
+  /* 골 기록 카드: 사진, 이름(그해 몇 번째 골), 도움(그해 몇 번째), 양 팀 마크와 점수, 영상 (2026-12-31) */
+  function goalsOf(g) {
+    if (g.goals) return g.goals.map(function (x) { return { p: x.p, a: x.a, b: x.b, who: x.who, as: x.as ? [x.as] : [], us: x.who !== '상대', clip: x.clip ? [{ id: x.clip, text: x.text }] : [] }; });
+    var L = (g.scoringLog || []).map(function (l, i) {
+      var m = /^(\d+) : (\d+) (?:(화이트|블랙) )?(.+?)(?: \(도움 (.+)\))?$/.exec(l); if (!m) return null;
+      return { a: +m[1], b: +m[2], who: m[4], as: m[5] ? m[5].split(/\s*,\s*/) : [], us: m[3] ? m[3] === '화이트' : m[4] !== '상대', clip: [].concat((g.goalClips || {})[i] || []) };
+    });
+    return L.length && L.every(Boolean) ? L : [];
+  }
+  /* 그날의 선수: MVP와 골리 세이브. 기록이 없으면 안 나온다 */
+  function starCards(g, L) {
+    var T = gcT(), ph = {}, h = ''; window.PK_BOARD.players().forEach(function (p) { ph[p.name] = p; });
+    function card(tag, n, rows, btn) {
+      var p = ph[n], pic = p && /^assets\//.test(p.photo || '') ? '<img src="' + esc(p.photo) + '" alt="" loading="lazy">' : '<b>' + esc(n.charAt(0)) + '</b>';
+      return '<div class="st"><div class="gc-p">' + pic + '</div><div><small>' + tag + '</small><strong>' + (p ? '<a href="#player/' + esc(p.id) + '" data-gc-go>' + esc(n) + '</a>' : esc(n)) + '</strong></div>' + (btn || '') +
+        (rows.length ? '<dl>' + rows.map(function (r) { return '<div><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>'; }).join('') + '</dl>' : '') + '</div>';
+    }
+    if (g.mvp) {
+      var s = (g.scorers || []).filter(function (x) { return x.name === g.mvp; })[0];
+      h += card('MVP', g.mvp, s ? [[T('골', 'G', 'Г'), +s.goals || 0], [T('도움', 'A', 'П'), +s.assists || 0], [T('포인트', 'P', 'О'), (+s.goals || 0) + (+s.assists || 0)]] : []);
+    }
+    var used = {}, G0 = (g.goalies || []).length ? g.goalies : (g.goalie ? [{ name: g.goalie, ga: g.ga }] : []);
+    G0.forEach(function (x) {
+      var rows = []; if (x.saves != null) rows.push([T('세이브', 'SV', 'Сейвы'), +x.saves]);
+      if (x.saves != null && x.ga != null && +x.saves + +x.ga) rows.push([T('세이브율', 'SV%', '%'), Math.round(100 * x.saves / (+x.saves + +x.ga)) + '%']);
+      if (x.ga != null) rows.push([T('실점', 'GA', 'ПШ'), +x.ga]);
+      var sv = (g.saveClips || []).filter(function (c) { return c.name === x.name || c.name === (x.side ? x.side + ' ' : '') + x.name; })[0]; if (sv) used[sv.id] = 1;
+      h += card((x.side ? { '화이트': T('화이트', 'White', 'Белые'), '블랙': T('블랙', 'Black', 'Чёрные') }[x.side] + ' ' : '') + T('골리', 'Goalie', 'Вратарь'), x.name, rows, clipBtn(x.clip || (sv && sv.id), T('세이브 보기', 'Watch saves', 'Сейвы'), x.clipText));
+    });
+    (g.saveClips || []).forEach(function (c) { if (used[c.id]) return; var m = /^(블랙|화이트) (.+)$/.exec(c.name); h += card(m && m[2] !== '골리' ? m[1] + ' ' + T('골리', 'Goalie', 'Вратарь') : T('골리', 'Goalie', 'Вратарь'), m ? (m[2] === '골리' ? m[1] : m[2]) : c.name, [], clipBtn(c.id, T('세이브 보기', 'Watch saves', 'Сейвы'), '')); });
+    return h ? '<div class="gm-section" data-no-i18n><h4>' + T('그날의 선수', 'Stars of the Game', 'Лучшие игроки') + '</h4><div class="st-l">' + h + '</div></div>' : '';
+  }
+  function gcT() { var l = document.documentElement.lang; return function (k, e, r) { return l === 'en' ? e : l === 'ru' ? r : k; }; }
+  function goalCards(g, log) { return starCards(g) + goalCards0(g, log); }
+  function goalCards0(g, log) {
+    var L = goalsOf(g); if (!L.length) return log ? '<div class="gm-section"><h4>골 기록</h4>' + goalLogHtml(g, log) + '</div>' : '';
+    var K = window.PK13, T = gcT(), TM = g.goalTimes && g.goalTimes.length === L.length && g.clipLen ? g.goalTimes : null, est = false;
+    if (TM) L.forEach(function (x, i) { x.t = TM[i]; if (!g.goals) { x.p = Math.min(2, Math.floor(3 * x.t / g.clipLen)) + 1 + 'P'; est = true; } });
+    var int = g.type === 'internal', cnt = {}, ph = {};
+    window.PK_BOARD.players().forEach(function (p) { ph[p.name] = p; });
+    window.PK_BOARD.games().concat(window.PK_BOARD.internal()).forEach(function (o) { if (o.date.slice(0, 4) !== g.date.slice(0, 4) || o.date >= g.date) return; (o.scorers || []).forEach(function (s) { var c = cnt[s.name] = cnt[s.name] || [0, 0]; c[0] += +s.goals || 0; c[1] += +s.assists || 0; }); });
+    function nth(n, k) { if (/^(선수|게스트|상대)$/.test(n)) return ''; var c = cnt[n] = cnt[n] || [0, 0]; return ' <em>(' + (++c[k]) + ')</em>'; }
+    var M = int ? ['<b class="gc-t w">W</b>', '<b class="gc-t k">B</b>'] : ['<img src="assets/marks/puckers-mark-now-160.webp" alt="퍽커스">', K.oppMark(g.opp)];
+    var P = { '1P': T('1피리어드', '1st Period', '1-й период'), '2P': T('2피리어드', '2nd Period', '2-й период'), '3P': T('3피리어드', '3rd Period', '3-й период'), SO: T('슛아웃', 'Shootout', 'Буллиты') }, last = null, h = '';
+    L.forEach(function (x) {
+      if (x.p && x.p !== last) { last = x.p; h += '<h5>' + P[x.p] + '</h5>'; }
+      var them = x.who === '상대', tm = x.t == null ? '' : '<span class="gc-m"><small>TIME</small>' + Math.floor(x.t / 60) + ':' + ('0' + x.t % 60).slice(-2) + '</span>', p = ph[x.who], pic = p && /^assets\//.test(p.photo || '') ? '<img src="' + esc(p.photo) + '" alt="" loading="lazy">' : them ? K.oppMark(g.opp) : '<b>' + esc(x.who.charAt(0)) + '</b>';
+      var so = x.p === 'SO', who = them ? '-' : (p ? '<a href="#player/' + esc(p.id) + '" data-gc-go>' + esc(x.who) + '</a>' : esc(x.who)) + (so ? '' : nth(x.who, 0));
+      h += '<div class="gc"><div class="gc-p">' + pic + '</div><div class="gc-n"><strong>' + who + '</strong>' + (x.as.length ? '<span>' + x.as.map(function (n) { return esc(n) + nth(n, 1); }).join(', ') + '</span>' : '') + '</div>' +
+        x.clip.map(function (c) { return clipBtn(c.id, T('영상 보기', 'Watch', 'Видео'), c.text); }).join('') +
+        '<div class="gc-s"><span class="' + (x.us ? 'on' : '') + '">' + M[0] + '<i>' + x.a + '</i></span><span class="' + (x.us ? '' : 'on') + '">' + M[1] + '<i>' + x.b + '</i></span>' + tm + '</div></div>';
+    });
+    return '<div class="gm-section gc-l" data-no-i18n><h4>' + T('골 기록', 'Scoring Summary', 'Голы') + '</h4>' + h + (TM ? '<p class="gc-e">' + T('시간은 하이라이트 영상 기준입니다.', 'Times are from the highlight video.', 'Время по видео лучших моментов.') + (est ? ' ' + T('피리어드는 영상 길이를 셋으로 나눈 것입니다.', 'Periods are the video split into thirds.', 'Периоды: видео разделено на три части.') : '') + '</p>' : '') + '</div>';
   }
   /* 흑백전 상세: 팀별 득점과 골 순서 */
   function inhouseHtml(g) {
@@ -7334,9 +7388,7 @@ details[open] > summary.pd-top::after { transform: rotate(225deg); margin-top: 5
     var rows = [['화이트 ' + g.white, side('화이트')], ['블랙 ' + g.black, side('블랙')]];
     if (both) rows.push(['양 팀', '<div class="gm-scorers">' + both + '</div>']);
     if (g.others || g.guests) rows.push(['그 밖', '<div class="gm-scorers">' + othersHtml(g) + '</div>']);
-    if ((g.goalies || []).length) rows.push(['골리', '<div class="gm-scorers">' + g.goalies.map(function (x) { return '<span class="gm-scorer">' + esc((x.side ? x.side + ' ' : '') + x.name) + (x.saves == null ? '' : ' 세이브 ' + (+x.saves) + (x.ga == null || !(+x.saves + +x.ga) ? '' : ' (' + Math.round(100 * x.saves / (+x.saves + +x.ga)) + '%)')) + (x.ga == null ? '' : ' · 실점 ' + (+x.ga)) + '</span>' + clipBtn(x.clip, '골리 하이라이트 보기', x.clipText); }).join('') + '</div>']);
-    if (log) rows.push(['골 순서', goalLogHtml(g, log)]);
-    return '<div class="gm-section"><h4>경기 기록</h4><div class="v3-report">' + rows.map(function (r) { return '<div><b>' + esc(r[0]) + '</b><div>' + r[1] + '</div></div>'; }).join('') + '</div></div>';
+    return '<div class="gm-section"><h4>경기 기록</h4><div class="v3-report">' + rows.map(function (r) { return '<div><b>' + esc(r[0]) + '</b><div>' + r[1] + '</div></div>'; }).join('') + '</div></div>' + goalCards(g, log);
   }
   function closeGameModal() {
     $('game-modal').hidden = true;
@@ -11645,5 +11697,22 @@ body[data-view="book"] .pk-bar { display: none; } .bk-form .od-fgrid, .bk-form .
   setTimeout(reveal, 400); setTimeout(reveal, 1600);
 })();
 </script>
+<style id="pk-gc-css">
+.gc-l h5 { margin: 22px 0 8px; font-size: 20px; font-weight: 900; color: #041E42; } .gc-l h4 + h5 { margin-top: 8px; }
+.gc { display: grid; grid-template-columns: 58px minmax(0, 1fr) auto; gap: 12px 14px; align-items: center; padding: 14px; margin-bottom: 10px; border: 1.5px solid #CFD7E3; border-radius: 8px; background: #fff; color: #041E42; }
+.gc-p { width: 58px; height: 58px; border-radius: 50%; overflow: hidden; background: #041E42; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 22px; } .gc-p img, .gc-p .team-mark, .gc-p .opp-badge { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; border-radius: 0; margin: 0; } .gc-p .team-mark { object-fit: contain; background: #fff; }
+.gc-n strong { display: block; font-size: 18px; font-weight: 900; line-height: 1.3; } .gc-n a { color: inherit; text-decoration: none; } .gc-n em { font-style: normal; font-weight: 700; color: #5A6780; } .gc-n span { display: block; margin-top: 2px; font-size: 16px; font-weight: 500; color: #5A6780; }
+.gc .gm-clip-btn { width: 48px; height: 48px; min-height: 0; margin: 0; padding: 0; border: 0; border-radius: 50%; background: #FFB81C; color: #041E42; font-size: 0; display: flex; align-items: center; justify-content: center; transition: transform .25s cubic-bezier(.22,.8,.24,1); } .gc .gm-clip-btn i { width: auto; height: auto; margin: 0 0 0 3px; padding: 0; background: none; color: #041E42; font-size: 19px; font-style: normal; line-height: 1; } .gc .gm-clip-btn:hover { transform: scale(1.12); }
+.gc-s { grid-column: 1 / -1; display: flex; gap: 34px; padding-left: 6px; } .gc-s span { display: flex; align-items: center; gap: 14px; opacity: .45; } .gc-s span.on { opacity: 1; } .gc-s i { font: 700 28px/1 "Oswald", sans-serif; font-style: normal; } .gc-s img, .gc-s .team-mark, .gc-s .opp-badge { width: 34px; height: 34px; object-fit: contain; border-radius: 50%; margin: 0; }
+.gc-m { margin-left: auto; opacity: 1 !important; gap: 8px !important; font: 700 20px/1 "Oswald", sans-serif; } .gc-m small { font: 700 13px/1 inherit; font-family: inherit; color: #5A6780; } .gc-e { margin: 6px 0 0; font-size: 14px; color: #5A6780; }
+.gm-pop video { width: 100%; max-height: 82vh; max-width: 520px; margin: 0 auto; display: block; background: #000; }
+.st-l { display: grid; gap: 10px; } .st { display: grid; grid-template-columns: 58px minmax(0, 1fr) auto; gap: 10px 14px; align-items: center; padding: 14px; border: 1.5px solid #CFD7E3; border-radius: 8px; background: #fff; color: #041E42; } .st small { display: block; font-size: 14px; font-weight: 700; color: #5A6780; } .st strong { font-size: 19px; font-weight: 900; } .st a { color: inherit; text-decoration: none; }
+.st dl { grid-column: 1 / -1; display: flex; margin: 0; background: #EEF1F6; border-radius: 6px; } .st dl div { flex: 1; padding: 9px 6px; text-align: center; } .st dt { font-size: 14px; color: #5A6780; } .st dd { margin: 2px 0 0; font: 700 26px/1.1 "Oswald", sans-serif; }
+.st .gm-clip-btn { width: 48px; height: 48px; min-height: 0; margin: 0; padding: 0; border: 0; border-radius: 50%; background: #FFB81C; color: #041E42; font-size: 0; display: flex; align-items: center; justify-content: center; } .st .gm-clip-btn i { width: auto; height: auto; margin: 0 0 0 3px; padding: 0; background: none; color: #041E42; font-size: 19px; font-style: normal; }
+@media (min-width: 760px) { .st-l { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); } }
+.gc-t { width: 34px; height: 34px; border-radius: 50%; border: 2px solid #041E42; display: flex; align-items: center; justify-content: center; font: 700 17px/1 "Oswald", sans-serif; background: #fff; color: #041E42; } .gc-t.k { background: #111; color: #fff; border-color: #111; }
+@media (min-width: 760px) { .gc { grid-template-columns: 64px minmax(0, 1fr) auto 48px; } .gc-s { grid-column: 3; grid-row: 1; gap: 26px; } .gc-m { min-width: 84px; justify-content: flex-end; } .gc .gm-clip-btn { grid-column: 4; grid-row: 1; } }
+</style>
+<script>document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('[data-gc-go]')) { var c = document.getElementById('game-modal-close'); if (c) c.click(); } });</script>
 </body>
 </html>
