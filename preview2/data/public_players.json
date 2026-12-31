@@ -2508,7 +2508,29 @@
      ]
     }
    ],
-   "internalGames": [],
+   "internalGames": [
+    {
+     "id": "2026-12-07-bw",
+     "date": "2026-12-07",
+     "kind": "북구 흑백전",
+     "title": "북구 흑백전",
+     "scoreText": "화이트 6 : 6 블랙",
+     "record": "골리 (화이트) · 유효슛 38개 중 32개 막음",
+     "note": "",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=9tq9KGe1hp4"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=AMYD3SDCfn0"
+      }
+     ]
+    }
+   ],
    "note": ""
   },
   {
@@ -3511,6 +3533,27 @@
     }
    ],
    "internalGames": [
+    {
+     "id": "2026-12-07-bw",
+     "date": "2026-12-07",
+     "kind": "북구 흑백전",
+     "title": "북구 흑백전",
+     "scoreText": "화이트 6 : 6 블랙",
+     "record": "골리 (블랙) · 유효슛 37개 중 31개 막음",
+     "note": "",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=9tq9KGe1hp4"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=AMYD3SDCfn0"
+      }
+     ]
+    },
     {
      "id": "2026-05-25-bw",
      "date": "2026-05-25",
