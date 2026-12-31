@@ -6,7 +6,8 @@
 <meta name="theme-color" content="#0A0A0A">
 <meta name="description" content="부산 퍽커스 아이스하키 회원 전용 페이지 · 로그인 또는 회원 고유 링크(?k=)로 접속">
 <meta name="robots" content="noindex,nofollow">
-<title>[미리보기] 회원 전용 페이지 · 부산 퍽커스 아이스하키</title>
+<meta name="referrer" content="origin">
+<title>회원 페이지 · 부산 퍽커스 아이스하키</title>
 <link rel="icon" type="image/jpeg" href="assets/puckers-badge.jpg">
 <link rel="apple-touch-icon" href="assets/puckers-badge.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -964,6 +965,10 @@ span.dchip, span.nchip { min-height: 40px; }
   .tiles { grid-template-columns: repeat(4, 1fr); }
   .c2 { height: 62px; }
 }
+.rec4{grid-template-columns:repeat(4,1fr)!important}
+.bar-home{margin-left:auto;margin-right:18px;color:#fff;font-size:.92em;text-decoration:underline;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center}
+.gl-note{margin:4px 0 16px;color:#52606f}.gl{margin-bottom:12px}.gl summary{display:flex;justify-content:space-between;align-items:center;min-height:44px;cursor:pointer;list-style:none;font-size:1.1em}.gl summary::-webkit-details-marker{display:none}
+.gl-d{display:flex;gap:12px;padding:12px 0;border-top:1px solid rgba(20,35,60,.12)}.gl-t{flex:0 0 76px;font-weight:700}.gl-n{display:flex;flex-wrap:wrap;gap:6px 14px}.gl-n small{margin-left:4px;color:#52606f}
 </style>
 
 </head>
@@ -987,7 +992,7 @@ span.dchip, span.nchip { min-height: 40px; }
   <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
 </svg>
 
-<header class="bar"><a href="index.html" class="bar-logo"><img src="assets/puckers-badge.jpg" alt=""><b>퍽커스 회원</b></a><span id="subnav" hidden><button type="button" id="logout-btn">로그아웃</button></span></header>
+<header class="bar"><a href="index.html" class="bar-logo"><img src="assets/puckers-badge.jpg" alt=""><b>퍽커스 회원</b></a><a href="index.html" class="bar-home">홈페이지</a><span id="subnav" hidden><button type="button" id="logout-btn">로그아웃</button></span></header>
 <div class="wrap">
   <nav class="tabs" id="tabs" aria-label="회원 페이지 메뉴"></nav>
   <main id="view"><div class="loading">불러오는 중…</div></main>
@@ -1172,13 +1177,13 @@ span.dchip, span.nchip { min-height: 40px; }
   function annualFinanceHTML() {
     if (!ADMIN || !ADMIN.finance) return '';
     var f = ADMIN.finance, yt = f.yearTotals || {};
-    var y26 = yt['2026년'] || { in: 0, out: 0 }, y27 = yt['2027년'] || {};
+    var yy = yNow(), y26 = yt[yy + '년'] || { in: 0, out: 0 }, y27 = yt[(yy + 1) + '년'] || {};
     var stampTxt = String(f.capturedAt || ADMIN.generatedAt || '').replace('T', ' ').slice(0, 16);
     return fold('팀 활동비 잔액 <b>' + won(f.balance) + '원</b>',
       '<p class="plain-p">회식, 이벤트, 촬영, 유니폼 교체처럼 팀 모두를 위해 쓰는 돈이에요.</p>' +
-      '<div class="kv"><div class="k">2026년 입금</div><div class="v">' + won(y26.in) + '원</div></div>' +
-      '<div class="kv"><div class="k">2026년 지출</div><div class="v">' + won(y26.out) + '원</div></div>' +
-      (y27.in ? '<div class="kv"><div class="k">2027년 미리 낸 돈</div><div class="v">' + won(y27.in) + '원</div></div>' : '') +
+      '<div class="kv"><div class="k">' + yy + '년 입금</div><div class="v">' + won(y26.in) + '원</div></div>' +
+      '<div class="kv"><div class="k">' + yy + '년 지출</div><div class="v">' + won(y26.out) + '원</div></div>' +
+      (y27.in ? '<div class="kv"><div class="k">' + (yy + 1) + '년 미리 낸 돈</div><div class="v">' + won(y27.in) + '원</div></div>' : '') +
       '<p class="stamp">' + esc(stampTxt) + ' 시트 기준</p>');
   }
   function sha256Hex(text) {
@@ -1192,6 +1197,8 @@ span.dchip, span.nchip { min-height: 40px; }
   /* ---------- permission ---------- */
   function perm() { return STATE.auth ? STATE.auth.permission : 'member'; }
   function isAdmin() { return perm() !== 'member'; }
+  /* 운영진: 다른 회원 기록은 없고 게스트가 누가 왔는지만 더 본다 (2026-12-31 대표) */
+  function seesGuests() { return !!(STATE.auth && STATE.auth.guestList); }
   function isOwner() { return perm() === 'owner'; }
   function canSeeCoachTab() { return perm() === 'owner' || perm() === 'coach'; }
   function canViewMember(target) {
@@ -1201,7 +1208,11 @@ span.dchip, span.nchip { min-height: 40px; }
     if (perm() === 'coach') return target.role !== '총무';     // 코치: 총무 안 보임
     return target.id === STATE.auth.id;                        // 일반 회원: 자기만
   }
-  function rosterMembers() { return SORTED.filter(canViewMember); }
+  function rosterMembers() { return SORTED.filter(function (m) { return !m.rest && canViewMember(m); }); }
+  function yNow() { return +D.meta.currentMonth.slice(0, 4); }
+  function yearsAll() { var o = []; for (var y = yNow(); y >= 2025; y--) o.push(y); return o; }
+  function monthsIn(y) { var o = []; for (var i = y === 2025 ? 7 : 1; i <= (y === yNow() ? +D.meta.currentMonth.slice(5, 7) : 12); i++) o.push(i); return o; }
+  function attMonths() { var o = [], k = D.meta.currentMonth; while (k >= D.meta.attendanceFrom) { o.unshift(k); k = k.slice(5) === '01' ? (+k.slice(0, 4) - 1) + '-12' : k.slice(0, 5) + pad2(+k.slice(5) - 1); } return o; }
   function permTag(m) {
     if (m.permission === 'owner') return '<span class="tag gold m-role">전체관리자</span>';
     if (m.permission === 'treasurer' || m.permission === 'coach') return '<span class="tag gold m-role">관리자</span>';
@@ -1212,6 +1223,7 @@ span.dchip, span.nchip { min-height: 40px; }
   function viewIds() {
     var t = ['home', 'monthly', 'games', 'pw'];
     if (canSeeCoachTab()) t.push('coach');
+    if (seesGuests()) t.push('guests');
     if (isAdmin()) t = t.concat(['ops', 'roster', 'more'], Object.keys(ADMIN_VIEWS));
     return t;
   }
@@ -1226,9 +1238,10 @@ span.dchip, span.nchip { min-height: 40px; }
     return [
       { id: 'home', label: '홈', ic: 'home' },
       { id: 'monthly', label: '내 기록', ic: 'cal' },
-      { id: 'games', label: '경기', ic: 'trophy' },
+      { id: 'games', label: '경기', ic: 'trophy' }
+    ].concat(seesGuests() ? [{ id: 'guests', label: '게스트', ic: 'users' }] : [], [
       { id: 'pw', label: '비밀번호', ic: 'key' }
-    ];
+    ]);
   }
   function activeTab() {
     if (!isAdmin()) return STATE.view;
@@ -1459,7 +1472,7 @@ span.dchip, span.nchip { min-height: 40px; }
     var body = acctRow('월회비', acc.membership, mp.monthly4 ? '4회 ' + won(mp.monthly4) + ' · 8회 ' + won(mp.monthly8) + ' · 12회 ' + won(mp.monthly12) + '원' : '') +
       acctRow('팀 활동비', acc.annual, mp.annualMonthly ? '매월 ' + won(mp.annualMonthly) + ' 또는 1년 ' + won(mp.annualYearly) + '원' : '');
     return '<section class="card"><h2 class="h2">회비</h2>' +
-      '<div class="fee-row"><span>' + monthNo(now) + '월 월회비' + (st.k === 'paid' ? ' <small>' + purchasedOf(m, now) + '회</small>' : '') + '</span><strong class="chip ' + st.c + '">' + st.t + '</strong></div>' +
+      '<div class="fee-row"><span>' + monthNo(now) + '월 월회비' + (st.k === 'paid' ? ' <small>' + ((m.months[now] || {}).won ? won(m.months[now].won) + '원 · ' : '') + purchasedOf(m, now) + '회</small>' : '') + '</span><strong class="chip ' + st.c + '">' + st.t + '</strong></div>' +
       (body ? fold('내는 곳 · 금액 보기', body + '<p class="stamp">매월 1일부터 5일까지 내 주세요. 남은 횟수는 다음 달로 넘어가지 않아요.</p>', st.k === 'unpaid') : '') +
       annualFinanceHTML() +
     '</section>';
@@ -1470,7 +1483,8 @@ span.dchip, span.nchip { min-height: 40px; }
     var m = curMember(), ym = curHomeMonth(), ms = homeMonths(), i = ms.indexOf(ym);
     var media = monthMediaHTML(m, ym);
     return backBarHTML(m) + heroHTML(m) +
-      '<div class="cols"><div>' + summaryHTML(m) + nextHTML() + feeHTML(m) + '</div><div>' +
+      (m.say ? '<section class="card"><p class="plain-p">' + esc(m.say) + '</p></section>' : '') +
+      '<div class="cols"><div>' + summaryHTML(m) + myRecordCard(m) + nextHTML() + feeHTML(m) + '</div><div>' +
       '<section class="card">' +
         '<div class="cal-hd"><button type="button" data-homemonth="' + (ms[i - 1] || '') + '"' + (i <= 0 ? ' disabled' : '') + ' aria-label="지난달">' + icon('back') + '</button>' +
           '<h2>' + fmtMonth(ym) + '</h2>' +
@@ -1484,7 +1498,7 @@ span.dchip, span.nchip { min-height: 40px; }
         '<button type="button" class="big" data-go="games">' + icon('trophy') + '<b>경기 기록</b></button>' +
         '<a class="big" href="https://pf.kakao.com/_hxcnxin/chat" target="_blank" rel="noopener">' + icon('chat') + '<b>카톡 문의</b></a>' +
         '<a class="big" href="index.html">' + icon('globe') + '<b>홈페이지</b></a>' +
-      '</div></div></div>';
+      '</div>' + asofHTML() + '</div></div>';
   }
 
   /* ---------- 운영진: 한눈에 / 더보기 ---------- */
@@ -1618,7 +1632,7 @@ span.dchip, span.nchip { min-height: 40px; }
   function yearSummaryHTML(m, year) {
     var ys = monthTotals(m, year);
     var usedTxt = (year >= +D.meta.attendanceFrom.slice(0, 4))
-      ? (ys.used + '회<small>' + (+D.meta.attendanceFrom.slice(5, 7)) + '~12월</small>')
+      ? (ys.used + '회<small>' + (year === +D.meta.attendanceFrom.slice(0, 4) ? +D.meta.attendanceFrom.slice(5, 7) : 1) + '월부터</small>')
       : '—<small>10월부터 집계</small>';
     return '<section class="card">' +
       '<div class="sec-hd"><div class="sec-title">' + year + '년 합계</div><div class="sec-sub">기록 ' + ys.recorded + '개월</div></div>' +
@@ -1649,9 +1663,9 @@ span.dchip, span.nchip { min-height: 40px; }
   }
   function viewMonthly() {
     var m = curMember();
-    if (String(STATE.month).slice(0, 4) !== String(STATE.year)) STATE.month = STATE.year + '-12';
-    var years = [2026, 2025];
-    var monthsOfYear = (STATE.year === 2026) ? [1,2,3,4,5,6,7,8,9,10,11,12] : [7,8,9,10,11,12];
+    if (String(STATE.month).slice(0, 4) !== String(STATE.year)) STATE.month = STATE.year === yNow() ? D.meta.currentMonth : STATE.year + '-12';
+    var years = yearsAll();
+    var monthsOfYear = monthsIn(STATE.year);
     var yrBtns = years.map(function (y) {
       return '<button type="button" class="year' + (STATE.year === y ? ' on' : '') + '" data-year="' + y + '">' + y + '년' + (y === 2025 ? ' (7~12월)' : '') + '</button>';
     }).join('');
@@ -1706,91 +1720,64 @@ span.dchip, span.nchip { min-height: 40px; }
       '<p class="stamp">흑백전 같은 자체 경기 ' + ((PGAMES.internalGames || []).length) + '건은 빼고 셌어요.</p>' +
       rows + '</section>';
   }
-  function playerStatInGame(g, id) {
-    var gs = 0, as = 0;
-    g.goals.forEach(function (x) {
-      if (x.g === id) gs++;
-      if (x.a.indexOf(id) >= 0) as++;
-    });
-    return { g: gs, a: as };
-  }
   function resClass(res) { return res === '승' ? 'green' : res === '패' ? 'red' : 'amber'; }
-  function gameRowAll(g, m) {
-    var mine = (m.pos === 'G') ? (g.gk === m.id) : (g.lineup.indexOf(m.id) >= 0);
-    var scorers = g.goals.map(function (x) { return nameOf(x.g); }).join(', ');
-    var sub = m.pos === 'G'
-      ? ('골리 ' + esc(nameOf(g.gk)) + ' · ' + g.ga + '실점')
-      : ('골리 ' + esc(nameOf(g.gk)) + ' · ' + g.ga + '실점 · 득점 ' + esc(scorers));
-    return '<div class="game">' +
-      '<div class="g-date"><b>' + shortDate(g.date) + '</b><span>' + dow(g.date) + '</span></div>' +
-      '<div class="g-main">' +
-        '<div class="g-opp">' + esc(g.opp) + '<span class="tag ' + resClass(g.res) + ' g-res">' + g.gf + '–' + g.ga + ' ' + g.res + '</span></div>' +
-        '<div class="g-sub">' + sub + '</div>' +
-      '</div>' +
-      (mine ? '<span class="tag gold">내 경기</span>' : '') +
-    '</div>';
+  /* 진짜 경기 기록: 홈페이지 기록실과 같은 자료(public_games.json)에서 이름으로 찾는다 */
+  function hasName(v, n) { return String(v || '').split(/[^가-힣A-Za-z]+/).indexOf(n) >= 0; }
+  function myGames(m) {
+    var out = [];
+    [['games', false], ['internalGames', true]].forEach(function (p) {
+      ((PGAMES && PGAMES[p[0]]) || []).forEach(function (g) {
+        var s = (g.scorers || []).filter(function (x) { return x.name === m.name; });
+        var r = { g: g, inh: p[1], goals: 0, assists: 0, gk: hasName(g.goalie, m.name), mvp: hasName(g.mvp, m.name) };
+        s.forEach(function (x) { r.goals += +x.goals || 0; r.assists += +x.assists || 0; });
+        if (s.length || r.gk || r.mvp) out.push(r);
+      });
+    });
+    return out.sort(function (a, b) { return a.g.date < b.g.date ? 1 : -1; });
   }
-  function gameRowMine(g, m) {
-    var isG = m.pos === 'G';
-    var sub;
-    if (isG) sub = g.ga + '실점 · 팀 ' + g.res;
-    else {
-      var st = playerStatInGame(g, m.id);
-      var parts = [];
-      if (st.g) parts.push(st.g + '골');
-      if (st.a) parts.push(st.a + '도움');
-      sub = (parts.length ? parts.join(' ') : '출전 · 기록 없음') + ' · 골리 ' + nameOf(g.gk) + ' ' + g.ga + '실점';
-    }
+  function recSum(L) {
+    var o = { goals: 0, assists: 0, mvp: 0, gk: 0, ga: 0, gaN: 0, win: 0 };
+    L.forEach(function (r) {
+      o.goals += r.goals; o.assists += r.assists; if (r.mvp) o.mvp++;
+      if (r.gk) { o.gk++; if (r.g.ga != null) { o.ga += +r.g.ga; o.gaN++; } if (r.g.res === '승') o.win++; }
+    });
+    return o;
+  }
+  function recTiles(m, o) {
+    var t = m.pos === 'G'
+      ? [[o.gk, '골리 경기'], [o.win, '승리'], [o.gaN ? n2(o.ga / o.gaN) : '—', '평균 실점'], [o.mvp, 'MVP']]
+      : [[o.goals, '골'], [o.assists, '도움'], [o.goals + o.assists, '포인트'], [o.mvp, 'MVP']];
+    return '<div class="gm-tiles rec4">' + t.map(function (x) { return '<div><b>' + x[0] + '</b><span>' + x[1] + '</span></div>'; }).join('') + '</div>';
+  }
+  function myRecordCard(m) {
+    var L = myGames(m);
+    return '<section class="card"><h2 class="h2">활동 기록</h2>' + (L.length ? recTiles(m, recSum(L)) : '<p class="plain-p">아직 적힌 골이나 도움이 없어요. 첫 기록을 기다릴게요!</p>') +
+      '<button type="button" class="btn-line" data-go="games" style="margin-top:12px">경기마다 보기</button></section>';
+  }
+  function asofHTML() {
+    if (!ASOF) return '';
+    return '<p class="stamp">출석과 회비는 ' + shortDate(ASOF.slice(0, 10)) + ' ' + ASOF.slice(11, 16) + '에 새로 가져왔어요.</p>';
+  }
+  function gameRowMine(r, m) {
+    var g = r.g, p = [];
+    if (r.goals) p.push(r.goals + '골');
+    if (r.assists) p.push(r.assists + '도움');
+    if (r.gk) p.push('골리' + (g.ga != null ? ' ' + g.ga + '실점' : ''));
+    if (r.mvp) p.push('MVP');
+    var score = g.gf != null && g.ga != null ? g.gf + '–' + g.ga + (g.res ? ' ' + g.res : '') : (g.res || '');
     return '<div class="game">' +
-      '<div class="g-date"><b>' + shortDate(g.date) + '</b><span>' + dow(g.date) + '</span></div>' +
-      '<div class="g-main">' +
-        '<div class="g-opp">' + esc(g.opp) + '<span class="tag ' + resClass(g.res) + ' g-res">' + g.gf + '–' + g.ga + ' ' + g.res + '</span></div>' +
-        '<div class="g-sub">' + sub + '</div>' +
-      '</div>' +
-    '</div>';
+      '<div class="g-date"><b>' + shortDate(g.date) + '</b><span>' + g.date.slice(0, 4) + '</span></div>' +
+      '<div class="g-main"><div class="g-opp">' + esc(r.inh ? gameLabel(g) : 'vs ' + g.opp) + (score ? '<span class="tag ' + (g.res === '승' ? 'green' : g.res === '패' ? 'red' : 'amber') + ' g-res">' + esc(score) + '</span>' : '') + '</div>' +
+      '<div class="g-sub"><b>' + esc(p.join(' · ')) + '</b>' + (g.venue ? ' · ' + esc(g.venue) : '') + '</div></div></div>';
   }
   function viewGames() {
-    var m = curMember();
-    var isG = m.pos === 'G';
-    var games = D.games.slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; });
-    var mine, topCard, mySub;
-    if (isG) {
-      mine = games.filter(function (g) { return g.gk === m.id; });
-      var gp = mine.length;
-      var ga = mine.reduce(function (s, g) { return s + g.ga; }, 0);
-      var avg = gp ? ga / gp : 0;
-      topCard = '<section class="card">' +
-        '<div class="sec-hd"><div class="sec-title">골리 기록</div><div class="sec-sub">개인 기록 예시 10경기</div></div>' +
-        '<div class="gm"><div class="gm-big">' + n2(avg) + '<small>점/경기</small></div>' +
-          '<div class="gm-txt"><div class="gm-k">골키퍼 평균 실점</div><div class="gm-s">' + gp + '경기 출전 · ' + ga + '실점</div></div></div>' +
-        '<div class="gm-tiles">' +
-          '<div><b>' + gp + '</b><span>출전 경기</span></div>' +
-          '<div><b>' + ga + '</b><span>실점</span></div>' +
-          '<div><b>' + n2(avg) + '</b><span>평균 실점</span></div>' +
-        '</div></section>';
-      mySub = gp + '경기 · ' + ga + '실점 · 평균 ' + n2(avg);
-    } else {
-      mine = games.filter(function (g) { return g.lineup.indexOf(m.id) >= 0; });
-      var goals = 0, assists = 0;
-      mine.forEach(function (g) { var st = playerStatInGame(g, m.id); goals += st.g; assists += st.a; });
-      topCard = '<section class="card">' +
-        '<div class="sec-hd"><div class="sec-title">플레이어 기록</div><div class="sec-sub">개인 기록 예시 10경기</div></div>' +
-        '<div class="gm"><div class="gm-big">' + goals + '<small>골</small> ' + assists + '<small>도움</small></div>' +
-          '<div class="gm-txt"><div class="gm-k">' + esc(m.name) + ' 선수 기록</div><div class="gm-s">' + mine.length + '경기 출전</div></div></div>' +
-        '<div class="gm-tiles">' +
-          '<div><b>' + mine.length + '</b><span>출전 경기</span></div>' +
-          '<div><b>' + goals + '</b><span>득점</span></div>' +
-          '<div><b>' + assists + '</b><span>어시스트</span></div>' +
-        '</div></section>';
-      mySub = mine.length + '경기 · ' + goals + '골 ' + assists + '도움';
-    }
-    return idbarHTML(m) + realTeamGamesHtml() +
-      '<div class="ex-fold">' + fold('개인 기록 미리보기 <b>예시</b>',
-        '<div class="note" style="margin-bottom:12px">아래 숫자는 <b>실제 기록이 아닌 예시</b>예요.</div>' + topCard +
-        '<div class="sub-hd">내 출전 경기 (예시) <span>' + mySub + '</span></div>' +
-        (mine.length ? mine.map(function (g) { return gameRowMine(g, m); }).join('') : '<p class="plain-p">출전한 경기가 없어요.</p>') +
-        '<div class="sub-hd">팀 10경기 결과 (예시)</div>' +
-        games.map(function (g) { return gameRowAll(g, m); }).join('')) + '</div>';
+    var m = curMember(), L = myGames(m), a = L.filter(function (r) { return !r.inh; }), b = L.filter(function (r) { return r.inh; });
+    function part(t, X) { return X.length ? '<div class="sub-hd">' + t + '<span>' + X.length + '경기</span></div>' + recTiles(m, recSum(X)) : ''; }
+    return idbarHTML(m) + '<section class="card"><div class="sec-hd"><div class="sec-title">' + esc(m.name) + ' 님 기록</div><div class="sec-sub">골, 도움, 골리, MVP</div></div>' +
+      (L.length ? recTiles(m, recSum(L)) + part('친선 경기', a) + part('흑백전과 이벤트', b) : '<p class="plain-p">아직 적힌 골이나 도움이 없어요.</p>') +
+      '<p class="stamp">득점자가 적힌 경기만 셌어요. 빠진 기록이 있으면 카톡으로 알려 주세요.</p></section>' +
+      (L.length ? '<section class="card">' + fold('기록이 있는 경기 <b>' + L.length + '경기</b>', L.map(function (r) { return gameRowMine(r, m); }).join(''), true) + '</section>' : '') +
+      realTeamGamesHtml();
   }
 
   /* ---------- coach activity (owner + coaches) ---------- */
@@ -1798,7 +1785,7 @@ span.dchip, span.nchip { min-height: 40px; }
     if (!canSeeCoachTab()) return viewHome();
     if (COACH_IDS.indexOf(STATE.coachSel) < 0) STATE.coachSel = (perm() === 'coach' ? STATE.auth.id : 1);
     var c = BY_ID[STATE.coachSel];
-    if (String(STATE.coachMonth).slice(0, 4) !== String(STATE.coachYear)) STATE.coachMonth = STATE.coachYear + '-12';
+    if (String(STATE.coachMonth).slice(0, 4) !== String(STATE.coachYear)) STATE.coachMonth = STATE.coachYear === yNow() ? D.meta.currentMonth : STATE.coachYear + '-12';
 
     var coachChips = COACH_IDS.map(function (id) {
       var cm = BY_ID[id];
@@ -1807,13 +1794,13 @@ span.dchip, span.nchip { min-height: 40px; }
 
     var allExps = coachExps(c.id);
     var allAtt = virtualDatesOf(c);
-    var sumExps2026 = allExps.filter(function (e) { return e.ym.slice(0, 4) === '2026'; });
-    var sumAtt2026 = allAtt.filter(function (d) { return d.slice(0, 4) === '2026'; });
+    var sumExps2026 = allExps.filter(function (e) { return e.ym.slice(0, 4) === String(yNow()); });
+    var sumAtt2026 = allAtt.filter(function (d) { return d.slice(0, 4) === String(yNow()); });
 
-    var yrBtns = [2026, 2025].map(function (y) {
+    var yrBtns = yearsAll().map(function (y) {
       return '<button type="button" class="year' + (STATE.coachYear === y ? ' on' : '') + '" data-cyear="' + y + '">' + y + '년</button>';
     }).join('');
-    var months = (STATE.coachYear === 2026) ? [1,2,3,4,5,6,7,8,9,10,11,12] : [7,8,9,10,11,12];
+    var months = monthsIn(STATE.coachYear);
     var chips = months.map(function (mo) {
       var ym = STATE.coachYear + '-' + pad2(mo);
       var vd = virtualDatesIn(c, ym).length;
@@ -1864,7 +1851,7 @@ span.dchip, span.nchip { min-height: 40px; }
         '<div class="sec-hd"><div class="sec-title">코치 활동·인센티브</div><div class="sec-sub">테스트 버전 · 가상 배분</div></div>' +
         '<div class="rolechips" style="margin-top:0;margin-bottom:10px">' + coachChips + '</div>' +
         '<div class="coachsum">' +
-          mstat('2026 가상 출석', sumAtt2026.length + '<small>회</small>', '월·수·토·일', 'gold') +
+          mstat(yNow() + ' 가상 출석', sumAtt2026.length + '<small>회</small>', '월·수·토·일', 'gold') +
           mstat('올해 체험 코칭', sumExps2026.length + '<small>명</small>', '원데이') +
           mstat('올해 인센티브', won(sumExps2026.reduce(function (s, e) { return s + e.amount; }, 0)) + '<small>원</small>', '가상 배분', 'gold') +
         '</div>' +
@@ -1950,7 +1937,7 @@ span.dchip, span.nchip { min-height: 40px; }
         '<div class="note">내 아이디는 <b>' + esc(myId) + '</b>예요. 바꾼 비밀번호는 <b>운영진도 볼 수 있어요.</b></div>' +
         '<form class="pw-form" id="pw-form" autocomplete="off" novalidate>' +
           '<label class="pw-field">현재 비밀번호<input id="pw-cur" type="password" autocomplete="current-password" placeholder="현재 비밀번호" required></label>' +
-          '<label class="pw-field">새 비밀번호 (4~40자)<input id="pw-new" type="password" autocomplete="new-password" placeholder="새 비밀번호" required></label>' +
+          '<label class="pw-field">새 비밀번호 (8~40자)<input id="pw-new" type="password" autocomplete="new-password" placeholder="새 비밀번호" required></label>' +
           '<label class="pw-field">새 비밀번호 확인<input id="pw-new2" type="password" autocomplete="new-password" placeholder="새 비밀번호 한 번 더" required></label>' +
           '<button class="pw-btn" type="submit" id="pw-submit">비밀번호 변경</button>' +
           '<p class="pw-msg" id="pw-msg" role="status" aria-live="polite"></p>' +
@@ -1967,7 +1954,7 @@ span.dchip, span.nchip { min-height: 40px; }
     var curPw = curEl.value, newPw = newEl.value, new2 = new2El.value;
     msgEl.className = 'pw-msg'; msgEl.textContent = '';
     if (!curPw || !newPw || !new2) { msgEl.textContent = '모든 칸을 입력해 주세요.'; return; }
-    if (newPw.length < 4 || newPw.length > 40) { msgEl.textContent = '새 비밀번호는 4~40자로 정해 주세요.'; return; }
+    if (newPw.length < 8 || newPw.length > 40) { msgEl.textContent = '새 비밀번호는 8~40자로 정해 주세요.'; return; }
     if (newPw !== new2) { msgEl.textContent = '새 비밀번호가 서로 달라요.'; return; }
     if (newPw === curPw) { msgEl.textContent = '현재 비밀번호와 다른 새 비밀번호를 정해 주세요.'; return; }
     if (!window.crypto || !crypto.subtle) { msgEl.textContent = '보안 연결(https)에서 열어 주세요.'; return; }
@@ -1986,10 +1973,8 @@ span.dchip, span.nchip { min-height: 40px; }
         return crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64ToBytes(entry.iv) }, k1, b64ToBytes(entry.ct)).then(null, function () { throw new Error('bad-cur'); });
       }).then(function (buf) { return new TextDecoder().decode(buf); });
     }).then(function (k) {
-      return sha256Hex(k).then(function (kh) {
-        if (!auth || kh !== auth.keyHash) throw new Error('bad-cur');
-        return k;
-      });
+      if (!auth || k !== STATE.key) throw new Error('bad-cur');
+      return k;
     }).then(function (k) {
       var salt = crypto.getRandomValues(new Uint8Array(16));
       var iv = crypto.getRandomValues(new Uint8Array(12));
@@ -2049,13 +2034,13 @@ span.dchip, span.nchip { min-height: 40px; }
         if (!q) return true;
         return String(m.name).toLowerCase().indexOf(q) >= 0 || String(m.loginId).toLowerCase().indexOf(q) >= 0;
       });
-      body = '<div class="pw-result"><b>비밀번호를 바꾼 회원 ' + changed.length + '명</b> / 활동 회원 ' + items.length + '명 · 바꾸지 않은 회원은 초기 비밀번호(휴대폰 번호 뒷 4자리)예요.<br>이 목록은 시트 <b>홈페이지 비밀번호 변경</b>에 저장되고 AI도 같은 시트로 확인해요.</div>' +
+      body = '<div class="pw-result"><b>비밀번호를 바꾼 회원 ' + changed.length + '명</b> / 활동 회원 ' + items.length + '명 · 바꾸지 않은 회원의 비밀번호는 시트 <b>퍽커스 회원 링크</b>에 있어요.<br>이 목록은 시트 <b>홈페이지 비밀번호 변경</b>에 저장되고 AI도 같은 시트로 확인해요.</div>' +
         '<input class="pw-search" id="adminpw-q" type="search" placeholder="이름 · 아이디 검색" autocomplete="off" value="' + esc(STATE.adminPwQ || '') + '">' +
         (list.map(function (m) {
           return '<div class="pwt-item" data-pw-id="' + esc(m.id) + '" data-pw-changed="' + (m.changed ? '1' : '0') + '">' +
             '<div class="pwt-av"><img src="assets/puckers-badge.jpg" alt=""></div>' +
             '<div class="pwt-m"><div class="pwt-n">' + esc(m.name) + ' ' + (m.changed ? '<span class="tag changed">변경됨</span>' : '<span class="tag plain">초기</span>') + '</div><div class="pwt-s">' + esc(m.loginId) + ' · ' + esc(m.role || '') + '</div></div>' +
-            '<div class="pwt-pw">' + (m.changed ? '<b>' + esc(m.newPw) + '</b><span>' + esc(m.changedAt) + '</span>' : '<b>' + esc(m.defaultPw || '휴대폰 번호 뒷 4자리') + '</b><span>변경 기록 없음</span>') + '</div>' +
+            '<div class="pwt-pw">' + (m.changed ? '<b>' + esc(m.newPw) + '</b><span>' + esc(m.changedAt) + '</span>' : '<b>' + '시트에서 확인' + '</b><span>변경 기록 없음</span>') + '</div>' +
           '</div>';
         }).join('') || '<div class="note" style="margin:0">검색 결과가 없어요.</div>');
     } else {
@@ -2102,6 +2087,17 @@ span.dchip, span.nchip { min-height: 40px; }
   function adminTitleHTML(t, sub) {
     return (sub ? '<button type="button" class="backbar" data-go="more">' + icon('back') + '더보기로</button>' : '') + '<h1 class="h1">' + t + '</h1>';
   }
+  function viewGuestList() {
+    var G = D.guests || [], by = {}, ms = [];
+    G.forEach(function (g) { var k = g.date.slice(0, 7); if (!by[k]) { by[k] = []; ms.push(k); } by[k].push(g); });
+    return '<h1 class="h1">게스트</h1><p class="gl-note">누가 언제 왔는지 보여요. 체험은 원데이클래스로 온 분이에요.</p>' + (ms.length ? ms.map(function (k, i) {
+      var n = by[k].reduce(function (a, g) { return a + g.names.length; }, 0);
+      return '<details class="card gl"' + (i ? '' : ' open') + '><summary><b>' + k.slice(0, 4) + '년 ' + (+k.slice(5)) + '월</b><span>' + n + '명</span></summary>' + by[k].map(function (g) {
+        var d = new Date(g.date + 'T00:00:00Z');
+        return '<div class="gl-d"><div class="gl-t">' + (+g.date.slice(5, 7)) + '/' + (+g.date.slice(8)) + ' (' + '일월화수목금토'.charAt(d.getUTCDay()) + ')</div><div class="gl-n">' + g.names.map(function (x) { return '<span>' + esc(x[0]) + '<small>' + (x[1] ? '체험' : '게스트') + '</small></span>'; }).join('') + '</div></div>';
+      }).join('') + '</details>';
+    }).join('') : '<div class="note">아직 게스트 기록이 없어요.</div>');
+  }
   function viewAdmin() {
     if (!isAdmin()) return viewHome();
     switch (STATE.adminTab) {
@@ -2139,7 +2135,7 @@ span.dchip, span.nchip { min-height: 40px; }
   }
   function adminFinanceHTML() {
     if (!ADMIN) return '<div class="note">회비 자료를 불러오지 못했어요.</div>';
-    var f = ADMIN.finance, s = ADMIN.summary || {}, lines = ADMIN.summaryLines || {}, y26 = (f.yearTotals || {})['2026년'] || {};
+    var f = ADMIN.finance, s = ADMIN.summary || {}, lines = ADMIN.summaryLines || {}, y26 = (f.yearTotals || {})[yNow() + '년'] || { in: 0, out: 0 };
     function kv(k, v) { return '<div class="kv"><div class="k">' + k + '</div><div class="v">' + v + '</div></div>'; }
     var plans = (ADMIN.feePlans || []).map(function (p) { return kv(esc(feeWord(p.name)) + '<br><small>' + esc(feeWord(p.source)) + '</small>', won(p.amount) + '원'); }).join('');
     var vendors = (ADMIN.vendors || []).map(function (v) {
@@ -2158,7 +2154,7 @@ span.dchip, span.nchip { min-height: 40px; }
       '</section></div><div>' +
       '<section class="card"><h2 class="h2">팀 활동비 잔액</h2>' +
         '<div class="fin-big">' + won(f.balance) + '<small>원</small></div>' +
-        kv('2026년 입금', won(y26.in) + '원') + kv('2026년 출금', won(y26.out) + '원') +
+        kv(yNow() + '년 입금', won(y26.in) + '원') + kv(yNow() + '년 출금', won(y26.out) + '원') +
         '<p class="stamp">' + esc(f.balanceDate) + ' 기준 · ' + esc(feeWord(f.balanceSource)) + ' · 최신 행: ' + esc(feeWord(f.balanceDesc)) + '</p>' +
       '</section>' +
       '<section class="card">' + fold('최근 지출 <b>' + (f.recentExpenses || []).length + '건</b>', exp) + fold('회비 금액표', plans) + fold('자주 쓰는 곳 · 계획', vendors) + '</section></div></div>';
@@ -2205,7 +2201,7 @@ span.dchip, span.nchip { min-height: 40px; }
     return fallback || dates[0] || D.meta.today;
   }
   function adminCalendarHTML() {
-    var months = ['2026-10', '2026-11', '2026-12'];
+    var months = attMonths().slice(-6);
     if (months.indexOf(STATE.calMonth) < 0) STATE.calMonth = D.meta.currentMonth;
     var mChips = months.map(function (ym) {
       return '<button type="button" class="achip' + (STATE.calMonth === ym ? ' on' : '') + '" data-calmonth="' + ym + '">' + (+ym.slice(5, 7)) + '월</button>';
@@ -2291,14 +2287,14 @@ span.dchip, span.nchip { min-height: 40px; }
       fold('숫자는 어떻게 세나요?', '<div class="note">달력 숫자는 회원·체험·게스트만 센 것이고 코치 가상 기록은 빼요.<br>실제 출석은 2026.10~12 <b>날짜별 출석체크</b> 기준 · 코치·운영진(김종현·이준신·이세민·강준혁)은 <b>가상 기록</b>(월·수·토·일 전부 참석 가정)으로 실제 출석과 따로 셉니다 · 체험은 원데이 설문지(회원 미등록자) · 게스트는 2026-12 출석 명단의 비회원입니다.<br>날짜를 누르면 그날 나온 사람, 이름을 누르면 회원 정보와 페이지로 이어져요.</div>');
   }
   /* admin guests & experiences */
-  function guestMonthsForYear(year) { return year === 2026 ? [1,2,3,4,5,6,7,8,9,10,11,12] : [7,8,9,10,11,12]; }
+  function guestMonthsForYear(year) { return monthsIn(year); }
   function adminGuestsHTML() {
-    var ys = [2026, 2025];
+    var ys = yearsAll();
     var yrBtns = ys.map(function (y) {
       return '<button type="button" class="year' + (STATE.guestYear === y ? ' on' : '') + '" data-gyear="' + y + '">' + y + '년' + (y === 2025 ? ' (7~12월)' : '') + '</button>';
     }).join('');
     var months = guestMonthsForYear(STATE.guestYear);
-    if (String(STATE.guestMonth).slice(0, 4) !== String(STATE.guestYear)) STATE.guestMonth = STATE.guestYear + '-12';
+    if (String(STATE.guestMonth).slice(0, 4) !== String(STATE.guestYear)) STATE.guestMonth = STATE.guestYear === yNow() ? D.meta.currentMonth : STATE.guestYear + '-12';
     var chips = months.map(function (mo) {
       var ym = STATE.guestYear + '-' + pad2(mo);
       var exps = D.experiences.filter(function (e) { return e.ym === ym; });
@@ -2375,7 +2371,7 @@ span.dchip, span.nchip { min-height: 40px; }
     var u = usedOf(t, ym) || 0;
     var rem = ex ? null : (p === null ? null : p - u);
     var allDates = [];
-    ['2026-10', '2026-11', '2026-12'].forEach(function (m) { datesOf(t, m).forEach(function (d) { allDates.push(d); }); });
+    attMonths().forEach(function (m) { datesOf(t, m).forEach(function (d) { allDates.push(d); }); });
     allDates.sort(); allDates.reverse();
     var recent = allDates.slice(0, 4);
     var recentHtml = recent.length ? recent.map(function (d) { return '<span class="dchip">' + shortDate(d) + ' <small>(' + dow(d) + ')</small></span>'; }).join('') : '<span class="muted" style="font-size:11.5px">최근 실제 출석 기록 없음</span>';
@@ -2468,7 +2464,8 @@ span.dchip, span.nchip { min-height: 40px; }
         '<p>보안 연결(https)에서 열어 주세요.<br>지금 환경에서는 고유 링크를 확인할 수 없어요.</p>' +
       '</div>';
       return;
-    } else msg = '페이지를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.';
+    } else if (kind === 'net') msg = '인터넷이 잠깐 끊겼어요. 새로 고치거나 다시 열어 주세요.';
+    else msg = '페이지를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.';
     view.innerHTML = '<div class="gate login-gate">' +
       '<div class="gate-logo"><img src="assets/puckers-badge.jpg" alt="퍽커스 아이스하키"></div>' +
       '<h1>회원 로그인</h1>' +
@@ -2478,12 +2475,12 @@ span.dchip, span.nchip { min-height: 40px; }
           '<input id="login-id" name="username" type="text" inputmode="text" autocomplete="username" placeholder="이름+등번호 (예: 홍길동7)" required>' +
         '</label>' +
         '<label class="login-field">비밀번호' +
-          '<input id="login-pw" name="password" type="password" autocomplete="current-password" placeholder="처음엔 휴대폰 뒷 4자리" required>' +
+          '<input id="login-pw" name="password" type="password" autocomplete="current-password" placeholder="받으신 비밀번호" required>' +
         '</label>' +
         '<button class="btn-gold" type="submit" id="login-submit">로그인</button>' +
         '<p class="login-msg" id="login-msg" role="status" aria-live="polite"></p>' +
       '</form>' +
-      fold('로그인이 안 되나요?', '<ul class="help"><li>아이디는 <b>이름 + 등번호</b>예요. 등번호가 없으면 <b>0</b>을 붙여요. (예: 홍길동0)</li><li>처음 비밀번호는 <b>휴대폰 번호 뒷 4자리</b>예요.</li><li>김종현 계정만 별도 비밀번호를 써요.</li><li>받으신 내 링크로 열어도 돼요.</li></ul>') +
+      fold('로그인이 안 되나요?', '<ul class="help"><li>아이디는 <b>이름 + 등번호</b>예요. 등번호가 없으면 <b>0</b>을 붙여요. (예: 홍길동0)</li><li>비밀번호는 <b>운영진이 알려 드린 8글자</b>예요.</li><li>받으신 내 링크로 열어도 돼요.</li></ul>') +
       '<div class="bigs"><a class="big" href="https://pf.kakao.com/_hxcnxin/chat" target="_blank" rel="noopener">' + icon('chat') + '<b>카톡 문의</b></a><a class="big" href="index.html">' + icon('globe') + '<b>홈페이지</b></a></div>' +
     '</div>';
     var form = document.getElementById('login-form');
@@ -2510,9 +2507,9 @@ span.dchip, span.nchip { min-height: 40px; }
     loggingIn = true; btn.disabled = true; btn.textContent = '확인 중…'; msgEl.textContent = '';
     var enc = new TextEncoder();
     var savedPw = pw;
-    loadOverrides().then(function () { return sha256Hex(loginId); }).then(function (idHash) {
-      var entry = authEntryFor(idHash);
-      if (!entry) throw new Error('no-id');
+    /* 시트의 비밀번호로 먼저 열어 보고, 안 맞으면 본인이 바꾼 비밀번호로 열어 본다 */
+    function tryEntry(entry) {
+      if (!entry) return Promise.reject(new Error('no-id'));
       return crypto.subtle.importKey('raw', enc.encode(pw), 'PBKDF2', false, ['deriveKey']).then(function (baseKey) {
         return crypto.subtle.deriveKey(
           { name: 'PBKDF2', salt: b64ToBytes(entry.salt), iterations: entry.iterations || AUTH.iterations || 120000, hash: 'SHA-256' },
@@ -2520,16 +2517,13 @@ span.dchip, span.nchip { min-height: 40px; }
         );
       }).then(function (aesKey) {
         return crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64ToBytes(entry.iv) }, aesKey, b64ToBytes(entry.ct));
-      });
-    }).then(function (buf) {
-      var k = new TextDecoder().decode(buf);
-      return sha256Hex(k).then(function (kh) {
-        var found = null;
-        for (var i = 0; i < D.members.length; i++) { if (D.members[i].keyHash === kh) { found = D.members[i]; break; } }
-        if (!found) throw new Error('no-key');
-        try { history.replaceState(null, '', location.pathname + '?k=' + encodeURIComponent(k) + location.hash); } catch (e) {}
-        enterAs(found, true, k, savedPw);
-      });
+      }).then(function (buf) { return new TextDecoder().decode(buf); });
+    }
+    sha256Hex(loginId).then(function (idHash) {
+      var first = ((AUTH && AUTH.entries) || []).filter(function (e) { return e.idHash === idHash; })[0];
+      return tryEntry(first).catch(function () { return loadOverrides().then(function () { return tryEntry(OVERRIDES[idHash]); }); });
+    }).then(function (k) {
+      return openWithKey(k, true, savedPw);
     }).catch(function () {
       msgEl.textContent = '아이디 또는 비밀번호가 맞지 않아요.';
     }).then(function () {
@@ -2607,9 +2601,9 @@ span.dchip, span.nchip { min-height: 40px; }
     STATE.loginId = normLoginId(found.name + String(found.back == null ? 0 : found.back));
     STATE.loginPw = loginPw || null;
     STATE.coachSel = (found.permission === 'coach') ? found.id : 1;
-    STATE.year = 2026; STATE.month = D.meta.currentMonth;
-    STATE.coachYear = 2026; STATE.coachMonth = D.meta.currentMonth;
-    STATE.guestYear = 2026; STATE.guestMonth = D.meta.currentMonth;
+    STATE.year = yNow(); STATE.month = D.meta.currentMonth;
+    STATE.coachYear = yNow(); STATE.coachMonth = D.meta.currentMonth;
+    STATE.guestYear = yNow(); STATE.guestMonth = D.meta.currentMonth;
     STATE.calMonth = D.meta.currentMonth;
     STATE.calDate = defaultCalDate(STATE.calMonth);
     STATE.adminTab = 'goals';
@@ -2647,7 +2641,8 @@ span.dchip, span.nchip { min-height: 40px; }
       case 'roster': html = viewRoster(); break;
       case 'ops': html = viewOps(); break;
       case 'more': html = viewMore(); break;
-      case 'attend': case 'fee': case 'guests': case 'goals': case 'passwords': html = viewAdmin(); break;
+      case 'guests': html = seesGuests() ? viewGuestList() : viewAdmin(); break;
+      case 'attend': case 'fee': case 'goals': case 'passwords': html = viewAdmin(); break;
       case 'pw': html = viewPw(); break;
       default: html = viewHome();
     }
@@ -2680,7 +2675,7 @@ span.dchip, span.nchip { min-height: 40px; }
     if (!canViewMember(t)) { toast('권한상 볼 수 없는 회원이에요'); return; }
     STATE.memberId = id;
     STATE.view = 'home';
-    STATE.year = 2026;
+    STATE.year = yNow();
     STATE.month = D.meta.currentMonth;
     STATE.q = '';
     STATE.role = '전체';
@@ -2709,7 +2704,7 @@ span.dchip, span.nchip { min-height: 40px; }
     if ((el = e.target.closest('[data-copy]'))) { copyText(el.getAttribute('data-copy')); return; }
     if ((el = e.target.closest('[data-year]'))) {
       STATE.year = +el.getAttribute('data-year');
-      if (String(STATE.month).slice(0, 4) !== String(STATE.year)) STATE.month = STATE.year + '-12';
+      if (String(STATE.month).slice(0, 4) !== String(STATE.year)) STATE.month = STATE.year === yNow() ? D.meta.currentMonth : STATE.year + '-12';
       STATE.dayDetail = null;
       render(); window.scrollTo(0, 0); return;
     }
@@ -2729,13 +2724,13 @@ span.dchip, span.nchip { min-height: 40px; }
     if ((el = e.target.closest('[data-coach]'))) { STATE.coachSel = +el.getAttribute('data-coach'); render(); window.scrollTo(0, 0); return; }
     if ((el = e.target.closest('[data-cyear]'))) {
       STATE.coachYear = +el.getAttribute('data-cyear');
-      if (String(STATE.coachMonth).slice(0, 4) !== String(STATE.coachYear)) STATE.coachMonth = STATE.coachYear + '-12';
+      if (String(STATE.coachMonth).slice(0, 4) !== String(STATE.coachYear)) STATE.coachMonth = STATE.coachYear === yNow() ? D.meta.currentMonth : STATE.coachYear + '-12';
       render(); window.scrollTo(0, 0); return;
     }
     if ((el = e.target.closest('[data-cmonth]'))) { STATE.coachMonth = el.getAttribute('data-cmonth'); render(); return; }
     if ((el = e.target.closest('[data-gyear]'))) {
       STATE.guestYear = +el.getAttribute('data-gyear');
-      if (String(STATE.guestMonth).slice(0, 4) !== String(STATE.guestYear)) STATE.guestMonth = STATE.guestYear + '-12';
+      if (String(STATE.guestMonth).slice(0, 4) !== String(STATE.guestYear)) STATE.guestMonth = STATE.guestYear === yNow() ? D.meta.currentMonth : STATE.guestYear + '-12';
       render(); window.scrollTo(0, 0); return;
     }
     if ((el = e.target.closest('[data-gmonth]'))) { STATE.guestMonth = el.getAttribute('data-gmonth'); render(); return; }
@@ -2774,6 +2769,7 @@ span.dchip, span.nchip { min-height: 40px; }
   document.addEventListener('click', function (e) {
     var b = e.target.closest ? e.target.closest('#logout-btn') : null;
     if (!b) return;
+    saveKey('');
     try { history.replaceState(null, '', location.pathname); } catch (err) {}
     location.href = 'member.html';
   });
@@ -2808,33 +2804,56 @@ span.dchip, span.nchip { min-height: 40px; }
       days: days.filter(inMonth), events: events.filter(inMonth), specialNotes: (old.specialNotes || []).filter(inMonth),
       allDays: days, allEvents: events, allNotes: old.specialNotes || [], to: months.to, tentative: months.tentative || [] };
   }
+  /* 2026-12-31: 회원 자료는 회원마다 따로 잠근 파일(data/m)에 있고, 열쇠는 회원 링크(?k=)에만 있다.
+     tools/build_members.py가 시트를 읽어 새로 만든다. 다른 회원의 자료는 받을 수도 풀 수도 없다. */
+  var KEEP = 'puckers_member_key', ASOF = null;
+  function savedKey() { try { return localStorage.getItem(KEEP) || ''; } catch (e) { return ''; } }
+  function saveKey(k) { try { k ? localStorage.setItem(KEEP, k) : localStorage.removeItem(KEEP); } catch (e) {} }
+  function loadBundle(k) {
+    var enc = new TextEncoder();
+    return sha256Hex('file|' + k).then(function (h) {
+      return fetch('data/m/' + h.slice(0, 24) + '.json', { cache: 'no-cache' }).catch(function () { throw new Error('net'); });
+    }).then(function (res) {
+      if (res.status === 404) throw new Error('bad-key');
+      if (!res.ok) throw new Error('net');
+      return res.json();
+    }).then(function (o) {
+      return crypto.subtle.digest('SHA-256', enc.encode('data|' + k)).then(function (raw) {
+        return crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
+      }).then(function (key) { return crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64ToBytes(o.iv) }, key, b64ToBytes(o.ct)); });
+    }).then(function (buf) {
+      var b = JSON.parse(new TextDecoder().decode(buf));
+      D = b.D; ADMIN = b.ADMIN; BY_ID = {};
+      D.members.forEach(function (m) { BY_ID[m.id] = m; });
+      SORTED = D.members.slice().sort(function (a, c) { return a.name.localeCompare(c.name, 'ko'); });
+      return BY_ID[b.me];
+    });
+  }
+  function openWithKey(k, viaLogin, pw) {
+    return loadBundle(k).then(function (me) {
+      saveKey(k);
+      /* 주소에서 열쇠를 지운다: 화면을 찍거나 주소를 복사해 보내도 남이 열 수 없게 */
+      try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) {}
+      enterAs(me, viaLogin, k, pw);
+    });
+  }
   Promise.all([
-    loadJson('../data/puckers_data.json'),
-    loadJson('../data/admin_data.json'),
-    loadJson('../data/schedule.json'),
-    loadJson('../data/goals.json'),
-    loadJson('../data/member_auth.json'),
-    loadJson('../data/public_games.json'),
+    loadJson('data/schedule.json'),
+    loadJson('../data/goals.json').catch(function () { return null; }),
+    loadJson('data/member_auth.json'),
+    loadJson('data/public_games.json'),
     loadJson('data/schedule_months.json').catch(function () { return null; }),
-    loadJson("data/payment.json").catch(function () { return null; })
+    loadJson('data/payment.json').catch(function () { return null; }),
+    loadJson('data/m/asof.json').catch(function () { return null; })
   ]).then(function (res) {
-    D = res[0]; ADMIN = res[1]; SCHEDULE = buildSchedule(res[2], res[6]); GOALS = res[3]; AUTH = res[4]; PGAMES = res[5]; PAY = res[7];
-    BY_ID = {};
-    D.members.forEach(function (m) { BY_ID[m.id] = m; });
-    SORTED = D.members.slice().sort(function (a, b) { return a.name.localeCompare(b.name, 'ko'); });
-
-    var p = new URLSearchParams(location.search);
-    var k = p.get('k');
+    SCHEDULE = buildSchedule(res[0], res[4]); GOALS = res[1]; AUTH = res[2]; PGAMES = res[3]; PAY = res[5]; ASOF = res[6] && res[6].at;
+    var link = new URLSearchParams(location.search).get('k'), k = link || savedKey();
     if (!k) { renderGate('no-key'); return; }
     if (!window.crypto || !crypto.subtle) { renderGate('no-crypto'); return; }
-    sha256Hex(k).then(function (h) {
-      var found = null;
-      for (var i = 0; i < D.members.length; i++) {
-        if (D.members[i].keyHash === h) { found = D.members[i]; break; }
-      }
-      if (!found) { renderGate('invalid'); return; }
-      enterAs(found, false, k);
-    }).catch(function () { renderGate('invalid'); });
+    openWithKey(k, false).catch(function (e) {
+      if (e && e.message === 'bad-key' && !link) saveKey('');
+      renderGate(e && e.message === 'net' ? 'net' : link ? 'invalid' : 'no-key');
+    });
   }).catch(function (err) {
     view.innerHTML = '<div class="err">데이터를 불러오지 못했어요.<br>' + esc(err && err.message ? err.message : err) + '</div>';
   });
