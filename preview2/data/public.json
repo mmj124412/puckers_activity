@@ -484,32 +484,87 @@
       "v": "버스정류장과 동해선 지하철역이 도보 1~2분 거리"
      }
     ],
-    "stepsTitle": "단계별로 따라오세요",
+    "stepsTitle": "번호대로 따라오세요",
     "steps": [
      {
       "no": "01",
-      "title": "안락종합타운 6층 — 위치",
-      "text": "부산광역시 동래구 충렬대로 420 안락종합타운 6층(지번: 안락동 606-4)입니다. 버스정류장과 동해선 지하철역이 도보 1~2분 거리이고, 건물 안내판에서도 6F 동래아이스링크 · B1 지하주차장을 확인할 수 있어요."
+      "title": "안락종합타운 앞",
+      "text": "충렬대로 420입니다. 버스정류장과 동해선 역에서 걸어서 1~2분입니다.",
+      "titleEn": "In front of Anrak Town",
+      "textEn": "420 Chungnyeol-daero. 1–2 minutes on foot from the bus stop and Donghae Line station.",
+      "titleRu": "У здания Анрак",
+      "textRu": "Чхуннёль-дэро 420. 1–2 минуты пешком от остановки и станции линии Тонхэ.",
+      "src": "assets/rinks/dongrae-location.webp"
      },
      {
       "no": "02",
-      "title": "주차 — 1층 · 지하주차장",
-      "text": "1층과 지하주차장을 이용할 수 있습니다. 주차권을 받았다면 나갈 때 링크장 도장을 찍으면 되고, 주차권을 받지 못했다면 출차 시 아이스링크를 이용했다고 말하면 됩니다. 링크장 이용 시 3시간 무료주차예요."
+      "title": "1층 주차장",
+      "text": "3시간 무료입니다. 주차권을 받으면 나갈 때 링크장 도장을 찍어 주세요.",
+      "titleEn": "Parking, 1st floor",
+      "textEn": "Free for 3 hours. If you get a ticket, have it stamped at the rink.",
+      "titleRu": "Парковка, 1 этаж",
+      "textRu": "3 часа бесплатно. Талон нужно проштамповать на катке.",
+      "src": "assets/rinks/dongrae-parking-street.webp"
      },
      {
       "no": "03",
-      "title": "입구 — 6층 동래아이스링크 문",
-      "text": "건물 6층 동래아이스링크 입구로 들어가 주세요. 문 옆에 운영시간·이용요금 안내가 붙어 있습니다."
+      "title": "지하 주차장",
+      "text": "지하 1층에도 세울 수 있습니다.",
+      "titleEn": "Underground parking",
+      "textEn": "You can also park on B1.",
+      "titleRu": "Подземная парковка",
+      "textRu": "Можно парковаться и на этаже B1.",
+      "src": "assets/rinks/dongrae-parking-underground.webp"
      },
      {
       "no": "04",
-      "title": "계단 위 2층 — 장비 세팅 공간",
-      "text": "안으로 들어오면 계단이 보입니다. 계단 위 매점 쪽으로 올라오면 넓은 2층 공간에 코치진이 장비를 세팅해 두고 기다리고 있어요. 개인 장비가 있으면 링크장 안 편한 자리에서 직접 착용해도 됩니다."
+      "title": "6층으로 올라오기",
+      "text": "안내판에서 6F 동래아이스링크를 확인해 주세요.",
+      "titleEn": "Go up to the 6th floor",
+      "textEn": "Look for 6F Dongnae Ice Rink on the sign.",
+      "titleRu": "Поднимитесь на 6 этаж",
+      "textRu": "На указателе: 6F, каток Тоннэ.",
+      "src": "assets/rinks/dongrae-sign.webp"
      },
      {
       "no": "05",
-      "title": "20:30 장비 착용 → 21:00 링크장 입장",
-      "text": "20:30부터 코치님들이 장비 착용을 도와드리고, 9시 전까지 준비가 끝나면 링크장에 들어갑니다. 시작 전 간단한 주의사항과 기본 안내를 전달하고, 준비·스트레칭 후 21:00부터 23:00까지 훈련을 진행해요."
+      "title": "링크장 입구",
+      "text": "이 문으로 들어오시면 됩니다.",
+      "titleEn": "Rink entrance",
+      "textEn": "Come in through this door.",
+      "titleRu": "Вход на каток",
+      "textRu": "Входите в эту дверь.",
+      "src": "assets/rinks/dongrae-entrance.webp"
+     },
+     {
+      "no": "06",
+      "title": "안쪽 계단 오르기",
+      "text": "들어오면 계단이 보입니다. 계단 위로 올라오세요.",
+      "titleEn": "Up the stairs inside",
+      "textEn": "You will see stairs inside. Go up.",
+      "titleRu": "Вверх по лестнице",
+      "textRu": "Внутри увидите лестницу. Поднимитесь.",
+      "src": "assets/rinks/dongrae-stairs.webp"
+     },
+     {
+      "no": "07",
+      "title": "장비 준비하는 곳",
+      "text": "매점 쪽에 장비를 준비해 두었습니다. 20:30까지 오시면 코치가 입는 것을 도와드려요.",
+      "titleEn": "Gear area",
+      "textEn": "Your gear is ready near the snack bar. Come by 20:30 and a coach will help you.",
+      "titleRu": "Место для экипировки",
+      "textRu": "Экипировка ждёт у буфета. Приходите к 20:30, тренер поможет.",
+      "src": "assets/rinks/dongrae-2f-snack.webp"
+     },
+     {
+      "no": "08",
+      "title": "링크장 들어가기",
+      "text": "21:00에 시작합니다.",
+      "titleEn": "Onto the ice",
+      "textEn": "We start at 21:00.",
+      "titleRu": "Выход на лёд",
+      "textRu": "Начало в 21:00.",
+      "src": "assets/rinks/dongrae-rink.webp"
      }
     ],
     "galleryTitle": "사진으로 보는 오시는 길",
@@ -594,27 +649,47 @@
       "v": "21:30까지 (운동 시작 30분 전)"
      }
     ],
-    "stepsTitle": "단계별로 따라오세요",
+    "stepsTitle": "번호대로 따라오세요",
     "steps": [
      {
       "no": "01",
-      "title": "21:30까지 도착 — 부산실내빙상장",
-      "text": "훈련 장소는 부산 덕천동에 있는 부산실내빙상장(북구 금곡대로46번길 50, 덕천공원 내)입니다. 장비 착용과 준비 시간이 필요해서 운동 시작 30분 전인 21:30까지 도착해 주세요."
+      "title": "빙상장 도착, 주차",
+      "text": "금곡대로46번길 50, 덕천공원 안입니다. 주차장은 무료이고 21:30까지 와 주세요.",
+      "titleEn": "Arrive and park",
+      "textEn": "50 Geumgok-daero 46beon-gil, inside Deokcheon Park. Free parking. Please come by 21:30.",
+      "titleRu": "Приезд и парковка",
+      "textRu": "Кымгок-дэро 46бон-гиль 50, в парке Токчхон. Парковка бесплатная. Приходите к 21:30.",
+      "icon": "🅿️"
      },
      {
       "no": "02",
-      "title": "안쪽으로 들어가면 코치진이 장비 세팅",
-      "text": "부산실내빙상장에 들어가 안쪽으로 들어오시면 코치진이 장비를 미리 세팅해 두고 안내를 도와드립니다. 개인 장비가 있으면 링크장 안 편한 자리에서 직접 착용해도 됩니다."
+      "title": "안쪽 장비 준비하는 곳",
+      "text": "안쪽으로 들어오시면 코치가 장비를 준비해 두었습니다.",
+      "titleEn": "Gear area inside",
+      "textEn": "Walk inside; the coaches have the gear ready.",
+      "titleRu": "Место для экипировки",
+      "textRu": "Пройдите внутрь, экипировка уже готова.",
+      "src": "assets/rinks/bukgu-gear-setup.webp"
      },
      {
       "no": "03",
-      "title": "장비 착용 후 몸풀기 · 게스트 인사",
-      "text": "장비 착용이 끝나면 링크장에 들어가 개인적으로 스트레칭·몸풀기를 하고, 게스트 인사와 당일 훈련 진행 방식 설명을 들은 뒤 수업이 시작됩니다."
+      "title": "스틱 고르기",
+      "text": "내 장비가 있으면 편한 자리에서 입으시면 됩니다.",
+      "titleEn": "Pick a stick",
+      "textEn": "With your own gear, change wherever you like.",
+      "titleRu": "Выбор клюшки",
+      "textRu": "Со своей экипировкой переодевайтесь где удобно.",
+      "src": "assets/rinks/bukgu-own-gear.webp"
      },
      {
       "no": "04",
-      "title": "22:00~24:00 훈련 — 팀 훈련 1시간 30분 + 미니게임 30분",
-      "text": "보통 1시간 30분은 스케이팅과 다양한 팀 훈련, 마지막 30분은 미니게임으로 진행합니다. 1대1·2대1·3대0·5대0 같은 실전적인 훈련도 자주 하고, 참여자 수준에 맞춰 보완 수업과 코치의 집중 케어도 함께 진행해요. 월요일 훈련은 아이스하키 경험자만 참석할 수 있습니다."
+      "title": "헬멧과 유니폼 입고 입장",
+      "text": "창밖으로 링크장이 보입니다. 22:00에 시작합니다. 월요일은 경험자만 참여합니다.",
+      "titleEn": "Helmet and jersey, then the ice",
+      "textEn": "The rink is right behind the window. We start at 22:00. Mondays are for experienced players.",
+      "titleRu": "Шлем, джерси и на лёд",
+      "textRu": "Лёд сразу за окном. Начало в 22:00. По понедельникам — только опытные.",
+      "src": "assets/rinks/bukgu-rink.webp"
      }
     ],
     "galleryTitle": "사진으로 보는 오시는 길",
