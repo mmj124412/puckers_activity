@@ -442,6 +442,37 @@
      ]
     },
     {
+     "id": "2026-03-30-event",
+     "date": "2026-03-30",
+     "kind": "이벤트 경기",
+     "title": "3월 이벤트 경기 (부산·경남 연합, 3개 조)",
+     "scoreText": "화이트 10 : 9 블랙",
+     "record": "1골 (화이트)",
+     "note": "",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=rl0u0fVyduQ"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=Om7cdYjJMlY"
+      },
+      {
+       "type": "instagram",
+       "label": "경기 사진",
+       "url": "https://www.instagram.com/p/DWvauCJgExc/"
+      },
+      {
+       "type": "instagram",
+       "label": "안내",
+       "url": "https://www.instagram.com/p/DWejOf-D2Lr/"
+      }
+     ]
+    },
+    {
      "id": "2026-01-26-bw",
      "date": "2026-01-26",
      "kind": "북구 흑백전",
@@ -841,6 +872,37 @@
      ]
     },
     {
+     "id": "2026-03-30-event",
+     "date": "2026-03-30",
+     "kind": "이벤트 경기",
+     "title": "3월 이벤트 경기 (부산·경남 연합, 3개 조)",
+     "scoreText": "화이트 10 : 9 블랙",
+     "record": "1어시 (화이트)",
+     "note": "",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=rl0u0fVyduQ"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=Om7cdYjJMlY"
+      },
+      {
+       "type": "instagram",
+       "label": "경기 사진",
+       "url": "https://www.instagram.com/p/DWvauCJgExc/"
+      },
+      {
+       "type": "instagram",
+       "label": "안내",
+       "url": "https://www.instagram.com/p/DWejOf-D2Lr/"
+      }
+     ]
+    },
+    {
      "id": "2026-03-23-internal",
      "date": "2026-03-23",
      "kind": "자체경기",
@@ -1106,7 +1168,34 @@
    },
    "seasons": [],
    "games": [],
-   "internalGames": [],
+   "internalGames": [
+    {
+     "id": "2026-09-28-cb",
+     "date": "2026-09-28",
+     "kind": "청백전",
+     "title": "청백전",
+     "scoreText": "화이트 8 : 5 블랙",
+     "record": "1골 (화이트)",
+     "note": "",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=CM26x3C_Lqo"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=MS9A8mXc6Kg"
+      },
+      {
+       "type": "instagram",
+       "label": "경기 사진",
+       "url": "https://www.instagram.com/p/DeSxoUuk2zd/"
+      }
+     ]
+    }
+   ],
    "note": ""
   },
   {
@@ -1266,7 +1355,29 @@
    },
    "seasons": [],
    "games": [],
-   "internalGames": [],
+   "internalGames": [
+    {
+     "id": "2026-06-22-bw",
+     "date": "2026-06-22",
+     "kind": "북구 흑백전",
+     "title": "북구 흑백전",
+     "scoreText": "화이트 6 : 4 블랙",
+     "record": "1골 (화이트)",
+     "note": "",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=L2ToAP5iF8k"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=WespBUXfDO4"
+      }
+     ]
+    }
+   ],
    "note": ""
   },
   {
@@ -1340,7 +1451,7 @@
      "kind": "북구 흑백전",
      "title": "북구 흑백전",
      "scoreText": "화이트 6 : 4 블랙",
-     "record": "2골 (블랙)",
+     "record": "2골 · 1어시 (블랙)",
      "note": "",
      "links": [
       {
@@ -2773,6 +2884,32 @@
      ]
     },
     {
+     "id": "2026-03-23-internal",
+     "date": "2026-03-23",
+     "kind": "자체경기",
+     "title": "3월 자체경기 (블랙 vs 화이트)",
+     "scoreText": "화이트 9 : 4 블랙",
+     "record": "1어시 (화이트)",
+     "note": "",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=4EqmwAEk6Eg"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=opVz7BjV3H0"
+      },
+      {
+       "type": "instagram",
+       "label": "경기 사진",
+       "url": "https://www.instagram.com/p/DWXzwm3D7br/"
+      }
+     ]
+    },
+    {
      "id": "2025-09-29-cb",
      "date": "2025-09-29",
      "kind": "북구 흑백전",
@@ -3259,8 +3396,8 @@
    "totals": {
     "games": 5,
     "goals": 20,
-    "assists": 1,
-    "points": 21,
+    "assists": 2,
+    "points": 22,
     "mvp": 0,
     "goalie": 0,
     "seasons": 2
@@ -3270,8 +3407,8 @@
      "season": 2026,
      "games": 2,
      "goals": 2,
-     "assists": 0,
-     "points": 2,
+     "assists": 1,
+     "points": 3,
      "mvp": 0,
      "goalie": 0
     },
@@ -3352,7 +3489,7 @@
      "scoreText": "",
      "scoreNote": "",
      "goals": 1,
-     "assists": 0,
+     "assists": 1,
      "mvp": false,
      "goalie": false,
      "notes": [],
@@ -3560,7 +3697,7 @@
      "kind": "북구 흑백전",
      "title": "북구 흑백전",
      "scoreText": "화이트 5 : 8 블랙",
-     "record": "2골 (블랙)",
+     "record": "2골 · 2어시 (블랙)",
      "note": "",
      "links": [
       {
@@ -4380,7 +4517,7 @@
      "kind": "청백전",
      "title": "청백전",
      "scoreText": "화이트 8 : 5 블랙",
-     "record": "3골 (화이트)",
+     "record": "3골 · 1어시 (화이트)",
      "note": "",
      "links": [
       {
@@ -4397,6 +4534,27 @@
        "type": "instagram",
        "label": "경기 사진",
        "url": "https://www.instagram.com/p/DeSxoUuk2zd/"
+      }
+     ]
+    },
+    {
+     "id": "2026-05-25-bw",
+     "date": "2026-05-25",
+     "kind": "북구 흑백전",
+     "title": "북구 흑백전",
+     "scoreText": "화이트 5 : 8 블랙",
+     "record": "1골 (화이트)",
+     "note": "",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=oshEz59JVeQ"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=8ypCwRpvahk"
       }
      ]
     }
@@ -4444,7 +4602,29 @@
    },
    "seasons": [],
    "games": [],
-   "internalGames": [],
+   "internalGames": [
+    {
+     "id": "2026-06-22-bw",
+     "date": "2026-06-22",
+     "kind": "북구 흑백전",
+     "title": "북구 흑백전",
+     "scoreText": "화이트 6 : 4 블랙",
+     "record": "1어시 (화이트)",
+     "note": "",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=L2ToAP5iF8k"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=WespBUXfDO4"
+      }
+     ]
+    }
+   ],
    "note": ""
   },
   {
