@@ -3708,12 +3708,14 @@ details[open] > summary.pd-top::after { transform: rotate(225deg); margin-top: 5
 <!-- 머리글: 왼쪽 메뉴 버튼 · 가운데 이름 · 오른쪽 로그인과 장바구니 (2026-12-31 종현 님) -->
 <div class="top-header">
   <div class="pk-top">
-    <button type="button" class="pk-menu" id="pk-menu" aria-controls="pk-drawer" aria-expanded="false" aria-label="메뉴 열기"><i></i><i></i><i></i></button>
+    <div class="pk-lf"><button type="button" class="pk-menu" id="pk-menu" aria-controls="pk-drawer" aria-expanded="false" aria-label="메뉴 열기"><i></i><i></i><i></i></button><a href="#home" data-pk-home aria-label="첫 화면으로"><img src="assets/marks/puckers-mark-now-160.webp" alt="" width="46" height="46"></a></div>
     <a class="pk-brand" href="#home" data-nav-home aria-label="부산 퍽커스 아이스하키 홈으로">
       <img src="assets/marks/puckers-mark-now.webp" alt="" width="46" height="46">
       <span data-no-i18n><b class="wm" data-t="BUSAN PUCKERS">BUSAN PUCKERS</b><small>BUSAN AMATEUR ICE HOCKEY CLUB</small></span>
     </a>
     <div class="pk-ics">
+      <button type="button" id="pk-search" aria-label="찾기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500 21 21"/></svg></button>
+      <a class="d-only" href="https://www.instagram.com/puckers_icehockey/" target="_blank" rel="noopener" aria-label="인스타그램"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.200" y="3.200" width="17.600" height="17.600" rx="5"/><circle cx="12" cy="12" r="4.100"/></svg></a>
       <a href="member.html" aria-label="회원 로그인"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.7-4.2 3.8-6.4 8-6.4s7.3 2.2 8 6.4"/></svg></a>
       <button type="button" id="pk-cart" aria-label="장바구니 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 8h15l1 13h-17l1-13Z"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></svg><em id="pk-cart-n" hidden>0</em></button>
     </div>
@@ -3765,6 +3767,11 @@ details[open] > summary.pd-top::after { transform: rotate(225deg); margin-top: 5
 <section class="view active" data-view="home" id="view-home">
   <div id="home">
     <!-- 히어로 캐러셀 + Quick Links (2단 인트로) -->
+    <section class="ih" aria-label="부산 퍽커스 아이스하키" data-no-i18n>
+      <div class="ih-p" aria-hidden="true"><img class="on" src="assets/hero/hero-1.webp" alt="" fetchpriority="high"><img data-src="assets/hero/oneday-1216-close.webp" alt=""><img data-src="assets/hero/hero-2.webp" alt=""><img data-src="assets/hero/oneday-758.webp" alt=""></div>
+      <div class="ih-in"><h1 id="ih-t">부산에서 뛰는<br>아이스하키 팀, 퍽커스</h1><p id="ih-s">2017년에 시작한 부산 성인 아이스하키 클럽입니다. 처음 스케이트를 신는 분도 함께합니다.</p><div class="ck-act" id="ih-a"></div></div>
+    </section>
+    <section class="gs" id="ice-games" aria-label="경기" data-no-i18n></section>
     <section class="home-top" aria-label="부산 퍽커스 아이스하키">
       <div class="pk-wrap home-top-grid">
         <div class="hero-section">
@@ -3781,7 +3788,7 @@ details[open] > summary.pd-top::after { transform: rotate(225deg); margin-top: 5
             <div class="hero-text">
               <div class="hero-banner-inner">
                 <div class="hero-eyebrow">초보 환영 · 장비 없어도 OK</div>
-                <h1 class="hero-title ko">부산 성인 아마추어 아이스하키 클럽 <span class="dot">퍽커스</span></h1>
+                <h2 class="hero-title ko">부산 성인 아마추어 아이스하키 클럽 <span class="dot">퍽커스</span></h2>
                 <p class="hero-sub">스틱을 처음 잡는 입문자부터 경력자까지, 수준별 수업으로 함께 배우고, 장비 대여부터 보관까지 모두 준비되어 있으니, 부산에서 짜릿한 겨울 이색 스포츠 아이스하키를 지금 바로 경험해 보세요.</p>
                 <div class="hero-cta">
                   <a class="btn-class" href="#oneday">원데이 신청하기</a>
@@ -3819,6 +3826,9 @@ details[open] > summary.pd-top::after { transform: rotate(225deg); margin-top: 5
   <a href="#shop"><img src="assets/uniform/360/v3/game-both.webp" class="fit" alt="" loading="lazy" decoding="async"><b>유니폼</b></a>
 </section>
 
+    <section data-no-i18n aria-labelledby="ice-lh"><div class="ice-h" id="ice-lh"></div><div id="ice-lead"></div></section>
+    <section class="wv" data-no-i18n aria-label="Welcome to the Puckers"><video id="wv-v" muted loop playsinline preload="none" poster="assets/video/welcome.webp" src="assets/video/welcome.mp4"></video><button type="button" id="wv-b"></button><div class="wv-t"><h2 id="wv-h"></h2><p id="wv-p"></p></div></section>
+    <section data-no-i18n><div class="ice-h" id="ar-h"></div><div class="ar-g" id="ar-g"></div></section>
     <!-- 처음 온 분이 궁금한 순서: 어떤 팀 · 얼마 · 언제 어디서 · 신청 -->
     <section class="fv" id="first-visit" aria-labelledby="fv-title">
       <h2 id="fv-title">처음 오셨나요?</h2>
@@ -3957,6 +3967,7 @@ details[open] > summary.pd-top::after { transform: rotate(225deg); margin-top: 5
       </div>
     </section>
 
+    <section class="fo-s" data-no-i18n><div class="ice-h" id="fo-h"></div><div class="fo" id="fo-g"></div></section>
     <!-- 골드 밴드: 전체 메뉴 타일 -->
     <section class="menu-section" aria-label="메뉴">
       <div class="pk-wrap">
@@ -7699,8 +7710,14 @@ details[open] > summary.pd-top::after { transform: rotate(225deg); margin-top: 5
       box.innerHTML = '<div class="other-hd">다른 메뉴로 이동</div><div class="other-grid">' + tiles + '<a class="other-tile home" href="#home"><span>🏠</span>홈으로</a></div>';
     });
   }
+  var VT_ON = false;
   function showView(id, opts) {
     opts = opts || {};
+    /* 다른 화면으로 넘어갈 때 부드럽게 (2026-12-31) */
+    if (VT_ON && !opts.vt && document.startViewTransition && !document.hidden && document.body.getAttribute('data-view') !== id && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+      opts.vt = 1; document.startViewTransition(function () { var h = document.documentElement; h.style.scrollBehavior = 'auto'; showView(id, opts); h.style.scrollBehavior = ''; }); return;
+    }
+    VT_ON = true;
     if (!VIEW_MAP[id]) id = 'home';
     var views = document.querySelectorAll('.view');
     for (var i = 0; i < views.length; i++) views[i].classList.toggle('active', views[i].getAttribute('data-view') === id);
@@ -10652,6 +10669,7 @@ details[open] > summary.pd-top::after { transform: rotate(225deg); margin-top: 5
     o.n = o.ex + o.hs; o.g = o.exG + o.hsG;
     return o;
   }
+  window.PK_REC = function (y, k) { return rowsOf(y, k); };
   function rowsOf(year, kind) { return kind === 'ex' ? tally(year).rows : kind === 'hs' ? tallyIn(year).rows : tallySum(year); }
   function leaders(year, kind) {
     var S = rowsOf(year, kind), by = {}, hat = {}, one = [], out = [];
@@ -11412,6 +11430,218 @@ body[data-view="book"] .pk-bar { display: none; } .bk-form .od-fgrid, .bk-form .
     var w = document.createTreeWalker(a, NodeFilter.SHOW_TEXT), n;
     while ((n = w.nextNode())) { var t = n.nodeValue; if (/회원 로그인|로그인/.test(t)) n.nodeValue = t.replace(/회원 로그인|로그인/, '내 페이지'); else if (/LOGIN/.test(t)) n.nodeValue = t.replace('LOGIN', 'MY'); }
   });
+})();
+</script>
+<div class="sr" id="sr" role="dialog" aria-modal="true" aria-label="찾기" data-no-i18n hidden><div class="sr-in"><button type="button" class="sr-x" id="sr-x" aria-label="닫기">×</button><input id="sr-q" type="search" autocomplete="off" aria-label="찾을 말"><div class="sr-l" id="sr-l"></div></div></div>
+<style id="pk-ice-css">
+/* 2026-12-31: 부드러운 움직임 · 첫 화면 · 경기 줄 · 스코어 리더 · 아레나 · 영상 · 팔로우 */
+@view-transition { navigation: auto; }
+:root { --ez: cubic-bezier(.22, .8, .24, 1); }
+::view-transition-old(root) { animation: ice-out .22s ease-in both; }
+::view-transition-new(root) { animation: ice-in .52s var(--ez) both; }
+@keyframes ice-out { to { opacity: 0; transform: translateY(-10px); } }
+@keyframes ice-in { from { opacity: 0; transform: translateY(26px); } }
+.pk-topbar-vt { view-transition-name: pk-top; }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .rv0 { opacity: 0; transform: translateY(38px); }
+  .rv0.rv1 { opacity: 1; transform: none; transition: opacity .8s var(--ez), transform .8s var(--ez); transition-delay: calc(var(--i, 0) * 80ms); }
+}
+/* 머리글: 왼쪽 마크, 가운데 이름, 오른쪽 돋보기·인스타·로그인·장바구니 */
+.pk-top { grid-template-columns: 190px minmax(0, 1fr) 190px; }
+.pk-lf { display: flex; align-items: center; gap: 10px; } .pk-lf a { display: flex; } .pk-lf img { width: 46px; height: 46px; object-fit: contain; transition: transform .35s var(--ez); } .pk-lf a:hover img { transform: scale(1.12) rotate(-6deg); }
+.pk-brand > img { display: none; }
+.pk-ics > * { transition: transform .25s var(--ez); } .pk-ics > *:hover { transform: scale(1.14); }
+@media (max-width: 1040px) { .pk-top { grid-template-columns: 88px minmax(0, 1fr) 88px; } .pk-lf { gap: 2px; } .pk-lf img { width: 36px; height: 36px; } .pk-ics .d-only { display: none; } .pk-ics #pk-cart:has(em[hidden]) { display: none; } .pk-menu { width: 42px; } .wm { font-size: 21px; } .pk-brand small { font-size: 8px; } }
+/* 위 메뉴: 화면 폭으로 쭉 내려온다 */
+@media (min-width: 1041px) {
+  .pn-g { position: static; }
+  .pn-sub { left: 0; right: 0; transform: none; padding: 26px max(20px, calc((100vw - 1184px) / 2)) 32px; display: flex; flex-wrap: wrap; gap: 4px 8px; justify-content: center; clip-path: inset(0 0 100% 0); opacity: 1; transition: clip-path .42s var(--ez), visibility 0s .42s; max-height: none; box-shadow: 0 24px 40px rgba(2, 19, 43, .3); }
+  .pn-g:hover > .pn-sub, .pn-g.open > .pn-sub { clip-path: inset(0 0 -60px 0); transition: clip-path .42s var(--ez), visibility 0s; }
+  .pn-sub a { font-size: 18px; font-weight: 800; padding: 14px 20px; opacity: 0; transform: translateY(16px); transition: opacity .4s var(--ez), transform .4s var(--ez), color .15s; }
+  .pn-g:hover > .pn-sub a, .pn-g.open > .pn-sub a { opacity: 1; transform: none; }
+  .pn-sub a:nth-child(2) { transition-delay: .03s; } .pn-sub a:nth-child(3) { transition-delay: .06s; } .pn-sub a:nth-child(4) { transition-delay: .09s; } .pn-sub a:nth-child(5) { transition-delay: .12s; } .pn-sub a:nth-child(6) { transition-delay: .15s; } .pn-sub a:nth-child(7) { transition-delay: .18s; } .pn-sub a:nth-child(n+8) { transition-delay: .21s; }
+}
+.pk-drawer { animation: pk-in .38s var(--ez); } .pk-shade { animation: ice-fade .3s ease; } @keyframes ice-fade { from { opacity: 0; } }
+.pd-g[open] > a { animation: ice-in .34s var(--ez) both; }
+.gmodal { animation: ice-in .38s var(--ez); }
+/* 돋보기 */
+.sr { position: fixed; inset: 0; z-index: 420; background: rgba(4, 30, 66, .97); color: #fff; overflow: auto; animation: ice-fade .25s ease; } .sr[hidden] { display: none; }
+.sr-in { max-width: 760px; margin: 0 auto; padding: 20px 20px 60px; } .sr-x { display: block; margin: 0 0 8px auto; width: 48px; height: 48px; border: 0; background: none; color: #fff; font-size: 36px; line-height: 1; cursor: pointer; }
+.sr input { width: 100%; padding: 14px 2px; border: 0; border-bottom: 3px solid var(--gold); background: none; color: #fff; font: inherit; font-size: 26px; font-weight: 800; outline: none; border-radius: 0; } .sr input::placeholder { color: #A9B7CC; }
+.sr-l a { display: flex; align-items: center; gap: 12px; min-height: 56px; border-bottom: 1px solid rgba(255, 255, 255, .18); color: #fff; font-size: 18px; font-weight: 700; } .sr-l img { width: 40px; height: 40px; object-fit: cover; } .sr-l small { margin-left: auto; font-size: 14px; font-weight: 600; color: #C6D1E2; } .sr-l p { padding: 18px 0; }
+/* 첫 화면 */
+#view-home .home-top { display: none; }
+.ih { position: relative; overflow: hidden; background: #041E42; color: #fff; min-height: min(82vh, 720px); display: flex; align-items: flex-end; }
+.ih-p { position: absolute; inset: 0; } .ih-p img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.4s ease; } .ih-p img.on { opacity: 1; animation: ice-kb 9s linear both; } @keyframes ice-kb { from { transform: scale(1); } to { transform: scale(1.09); } }
+.ih::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(4,30,66,.08) 20%, rgba(4,30,66,.9) 88%); }
+.ih-in { position: relative; z-index: 1; width: 100%; max-width: 1184px; margin: 0 auto; padding: 0 20px 44px; }
+.ih h1 { margin: 0 0 12px; font-size: clamp(36px, 6.4vw, 76px); line-height: 1.08; font-weight: 900; letter-spacing: -.045em; color: #fff; text-wrap: balance; } .ih p { margin: 0 0 22px; font-size: clamp(17px, 1.8vw, 22px); font-weight: 600; line-height: 1.55; max-width: 34em; color: #fff; }
+.ih .ck-act .btn-outline { border-color: #fff; color: #fff; background: none; }
+.ice-h { max-width: 1184px; margin: 0 auto; padding: 56px 20px 18px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; } .ice-h h2 { margin: 0; font-size: clamp(30px, 4.4vw, 52px); line-height: 1.05; font-weight: 900; letter-spacing: -.04em; color: #041E42; } .ice-h a { font-size: 16px; font-weight: 800; color: #041E42; border-bottom: 3px solid var(--gold); padding: 10px 0 4px; }
+/* 옆으로 넘기는 줄 */
+.sl { position: relative; } .sl-t { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; padding: 6px max(20px, calc((100vw - 1184px) / 2)) 14px; } .sl-t::-webkit-scrollbar { display: none; } .sl-t > * { flex: none; scroll-snap-align: center; }
+.sl-b { display: flex; justify-content: flex-end; gap: 6px; max-width: 1184px; margin: 0 auto; padding: 0 20px; } .sl-b button { width: 48px; height: 48px; border: 1.5px solid #041E42; background: none; color: #041E42; font-size: 20px; font-weight: 800; cursor: pointer; transition: background .2s, color .2s; } .sl-b button:hover { background: #041E42; color: #fff; }
+.gs { background: #041E42; padding: 18px 0 16px; border-bottom: 4px solid var(--gold); } .gs .sl-b button { border-color: rgba(255,255,255,.6); color: #fff; } .gs .sl-b button:hover { background: var(--gold); color: #041E42; }
+.gs-c { width: 306px; border: 0; background: #0B2A55; color: #fff; font: inherit; text-align: left; padding: 14px 16px; cursor: pointer; transition: transform .35s var(--ez), background .25s; } .gs-c:hover { transform: translateY(-6px) scale(1.02); background: #123468; }
+.gs-c > span { display: flex; justify-content: space-between; font-size: 14px; font-weight: 700; margin-bottom: 10px; } .gs-c > span b { color: var(--gold); letter-spacing: .04em; }
+.gs-r { display: grid; grid-template-columns: 36px 1fr auto; align-items: center; gap: 10px; min-height: 42px; font-size: 15.5px; font-weight: 800; } .gs-r img, .gs-r .team-mark, .gs-r .opp-badge { width: 36px; height: 36px; border-radius: 50%; object-fit: contain; background: #fff; transition: transform .35s var(--ez); } .gs-c:hover .gs-r img { transform: scale(1.14); } .gs-r i { font-style: normal; font: 700 28px/1 "Oswald", sans-serif; } .gs-r.lose { color: #C3CEDF; }
+/* 스코어 리더 */
+.sg { max-width: 1184px; margin: 0 auto; padding: 0 20px 14px; display: flex; flex-wrap: wrap; gap: 10px 22px; } .sg div { display: flex; border: 1.5px solid #041E42; } .sg button { min-height: 46px; padding: 0 16px; border: 0; background: none; font: inherit; font-size: 15.5px; font-weight: 800; color: #041E42; cursor: pointer; transition: background .2s; } .sg button.on { background: #041E42; color: #fff; }
+.ld { position: relative; width: min(66vw, 264px); background: #041E42; color: #fff; overflow: hidden; display: block; } .ld-p { aspect-ratio: 4 / 5; overflow: hidden; background: #0B2A55; display: flex; align-items: center; justify-content: center; } .ld-p img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s var(--ez); } .ld-p img.mk { width: 60%; height: 60%; object-fit: contain; } .ld:hover .ld-p img { transform: scale(1.07); }
+#ice-lead .ld { animation: ice-in .6s var(--ez) both; } #ice-lead .ld:nth-child(2) { animation-delay: .06s; } #ice-lead .ld:nth-child(3) { animation-delay: .12s; } #ice-lead .ld:nth-child(4) { animation-delay: .18s; } #ice-lead .ld:nth-child(n+5) { animation-delay: .24s; }
+.ld-n { position: absolute; left: 0; top: 0; background: var(--gold); color: #041E42; font-size: 17px; font-weight: 900; padding: 8px 12px; } .ld-b { padding: 14px 16px 16px; display: grid; grid-template-columns: 1fr auto; align-items: center; } .ld-b b { font-size: 21px; font-weight: 900; } .ld-b i { grid-row: 1 / 3; grid-column: 2; font-style: normal; font: 700 44px/1 "Oswald", sans-serif; color: var(--gold); } .ld-b small { font-size: 14.5px; font-weight: 600; color: #DCE4F0; }
+/* 영상 */
+.wv { position: relative; margin-top: 64px; background: #041E42; color: #fff; overflow: hidden; height: min(78vh, 700px); min-height: 420px; } .wv video { width: 100%; height: 100%; object-fit: cover; display: block; } .wv::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(4,30,66,.82), rgba(4,30,66,.12) 60%); pointer-events: none; }
+.wv-t { position: absolute; z-index: 1; left: max(20px, calc((100vw - 1184px) / 2 + 20px)); right: 20px; bottom: 36px; } .wv-t h2 { margin: 0 0 8px; font-size: clamp(38px, 7vw, 92px); line-height: 1; font-weight: 900; letter-spacing: -.04em; color: #fff; } .wv-t p { margin: 0; font-size: 18px; font-weight: 600; color: #fff; } .wv button { position: absolute; z-index: 2; right: 20px; top: 20px; width: 48px; height: 48px; border: 1.5px solid #fff; background: rgba(4,30,66,.5); color: #fff; font-size: 16px; cursor: pointer; }
+/* 아레나 */
+.ar-g { display: grid; gap: 14px; max-width: 1184px; margin: 0 auto; padding: 0 20px; } .ar { position: relative; display: block; overflow: hidden; background: #041E42; color: #fff; min-height: 380px; } .ar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ez); } .ar:hover img { transform: scale(1.06); } .ar::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(4,30,66,.94), rgba(4,30,66,.05) 72%); } .ar div { position: absolute; z-index: 1; left: 20px; right: 20px; bottom: 20px; } .ar b { display: block; font-size: clamp(26px, 3vw, 36px); font-weight: 900; line-height: 1.15; letter-spacing: -.03em; } .ar p { margin: 8px 0 0; font-size: 16px; font-weight: 600; line-height: 1.55; color: #fff; } .ar u { display: inline-block; margin-top: 12px; text-decoration: none; font-size: 16px; font-weight: 800; color: var(--gold); }
+@media (min-width: 860px) { .ar-g { grid-template-columns: 1.25fr 1fr; } .ar { min-height: 520px; } }
+/* 팔로우 */
+.fo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin: 0 0 0; } .fo a { position: relative; overflow: hidden; aspect-ratio: 1; background: #041E42; color: #fff; display: block; } .fo img { width: 100%; height: 100%; object-fit: cover; opacity: .72; transition: transform .8s var(--ez), opacity .4s; } .fo a:hover img { transform: scale(1.08); opacity: .92; } .fo b { position: absolute; left: 16px; bottom: 14px; font-size: clamp(18px, 2vw, 26px); font-weight: 900; text-shadow: 0 1px 10px rgba(4,30,66,.9); } .fo svg { position: absolute; left: 16px; top: 16px; width: 30px; height: 30px; fill: none; stroke: #fff; stroke-width: 1.8; filter: drop-shadow(0 1px 6px rgba(4,30,66,.9)); }
+@media (min-width: 860px) { .fo { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.fo-s { padding-bottom: 0; }
+.ih :focus-visible, .gs-c:focus-visible, .ld:focus-visible, .ar:focus-visible, .fo a:focus-visible { outline: 3px solid var(--gold); outline-offset: -3px; }
+</style>
+<script id="pk-ice-js">
+/* 2026-12-31: 첫 화면, 경기 줄, 스코어 리더, 아레나, 영상, 팔로우, 돋보기, 내릴 때 하나씩 나오기 */
+(function () {
+  'use strict';
+  function $(i) { return document.getElementById(i); }
+  function L() { return document.documentElement.lang || 'ko'; }
+  function T(k, e, r) { return L() === 'en' ? e : L() === 'ru' ? r : k; }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function put(i, h) { if ($(i)) $(i).innerHTML = h; }
+  var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var MK = 'assets/marks/puckers-mark-now-160.webp', K = function () { return window.PK13; }, B = function () { return window.PK_BOARD; };
+
+  /* ---------- 내릴 때 하나씩 나오기 ---------- */
+  var io = !still && 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('rv1'); io.unobserve(e.target); var t = e.target; setTimeout(function () { t.classList.remove('rv0', 'rv1'); }, 1700); } });
+  }, { rootMargin: '0px 0px -7% 0px' }) : null;
+  var SEL = '.pk-tiles > a, .fv-grid > li, .fv > h2, .fam-hero > *, .v3-news > *, .tl-card, .reel-card, .ice-h, .sg, .sl, .ar, .fo a, .od-block, .od-price-card, .facility-grid > *, .shooting-card, .hp-g > a, .ph-g > a, .rg-card > *, .roster-pos, .gm-tiles, .cm-board, .ft-in > *, .hl-card, .bk-cal, .bk-slots, .bk-picked, .bk-form fieldset';
+  function reveal(root) {
+    if (!io) return;
+    var v = document.querySelector('.view.active'); if (!v) return;
+    var h = window.innerHeight, L0 = [].slice.call((root || v).querySelectorAll(SEL)).concat(root ? [] : [].slice.call(document.querySelectorAll('.site-footer .ft-in > *')));
+    L0.forEach(function (e) {
+      if (e.dataset.rv) return; var r = e.getBoundingClientRect(); if (!r.height && !r.width) return;
+      e.dataset.rv = 1; if (r.top < h * .92) return;
+      var i = 0, p = e.previousElementSibling; while (p && i < 5) { if (Math.abs(p.getBoundingClientRect().top - r.top) < 8) i++; else break; p = p.previousElementSibling; }
+      e.style.setProperty('--i', i); e.classList.add('rv0'); io.observe(e);
+    });
+  }
+
+  /* ---------- 넘기는 줄 ---------- */
+  function slider(box, auto) {
+    var t = box.querySelector('.sl-t'), hold = false, on = auto && !still, tm;
+    function step(d) {
+      var c = t.children[0]; if (!c) return; var w = c.offsetWidth + 12, end = t.scrollWidth - t.clientWidth - 4;
+      var x = d > 0 && t.scrollLeft >= end ? 0 : d < 0 && t.scrollLeft < 4 ? end : t.scrollLeft + d * w;
+      t.scrollTo({ left: x, behavior: still ? 'auto' : 'smooth' });
+    }
+    box.addEventListener('pointerenter', function () { hold = true; }); box.addEventListener('pointerleave', function () { hold = false; });
+    box.addEventListener('focusin', function () { hold = true; }); box.addEventListener('focusout', function () { hold = false; });
+    box.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-sl]'); if (!b) return; var k = b.getAttribute('data-sl');
+      if (k === 'p') { on = !on; b.textContent = on ? 'Ⅱ' : '▶'; b.setAttribute('aria-label', on ? T('멈추기', 'Pause', 'Пауза') : T('넘기기', 'Play', 'Пуск')); } else step(+k);
+    });
+    if (auto) tm = setInterval(function () { if (!document.body.contains(box)) { clearInterval(tm); return; } if (on && !hold && !document.hidden && box.offsetParent) step(1); }, 3200);
+  }
+  function btns(auto) { return '<div class="sl-b"><button type="button" data-sl="-1" aria-label="' + T('이전', 'Previous', 'Назад') + '">‹</button>' + (auto && !still ? '<button type="button" data-sl="p" aria-label="' + T('멈추기', 'Pause', 'Пауза') + '">Ⅱ</button>' : '') + '<button type="button" data-sl="1" aria-label="' + T('다음', 'Next', 'Вперёд') + '">›</button></div>'; }
+
+  /* ---------- 경기 줄 ---------- */
+  function md(d) { return d.slice(0, 4) + '.' + +d.slice(5, 7) + '.' + +d.slice(8); }
+  function games() {
+    if (!$('ice-games')) return;
+    var next = K().days().filter(function (e) { return e.type === 'game' && !K().isOver(e); }).slice(0, 2).map(function (e) {
+      return '<a class="gs-c" href="#schedule"><span><b>NEXT</b>' + esc(md(e.date) + ' ' + String(e.time || '').split('–')[0]) + '</span>' + row(MKI(), 'BUSAN PUCKERS', '') + row(K().oppMark(e.opp), K().oppEn(e.opp), '') + '</a>';
+    });
+    var done = B().games().slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; }).slice(0, 12).map(function (g) {
+      var so = K().shootout(g), ours = g.gf == null ? '-' : g.gf, th = g.gf == null ? '-' : g.ga;
+      return '<button type="button" class="gs-c" data-detail="' + esc(g.id) + '"><span><b>FINAL' + (so ? ' · SO' : '') + '</b>' + esc(md(g.date)) + '</span>' + row(MKI(), 'BUSAN PUCKERS', ours, g.res === '패') + row(K().oppMark(g.opp), K().oppEn(g.opp), th, g.res === '승') + '</button>';
+    });
+    function row(m, n, s, lose) { return '<div class="gs-r' + (lose ? ' lose' : '') + '">' + m + '<b>' + esc(n) + '</b><i>' + esc(s) + '</i></div>'; }
+    function MKI() { return '<img src="' + MK + '" alt="">'; }
+    put('ice-games', '<div class="sl"><div class="sl-t">' + next.concat(done).join('') + '</div>' + btns(true) + '</div>');
+    slider($('ice-games').firstChild, true);
+  }
+
+  /* ---------- 스코어 리더 ---------- */
+  var S = { y: 'all', k: 'sum' };
+  function lead() {
+    if (!$('ice-lead') || !window.PK_REC) return;
+    var Y = ['all'].concat(B().games().concat(B().internal()).map(function (g) { return g.date.slice(0, 4); }).filter(function (y, i, a) { return a.indexOf(y) === i; }).sort().reverse());
+    var ph = {}; B().players().forEach(function (p) { ph[p.id] = p; });
+    var R = window.PK_REC(S.y, S.k).filter(function (r) { return r.id && ph[r.id] && r.pts > 0; }).sort(function (a, b) { return b.pts - a.pts || b.g - a.g || a.name.localeCompare(b.name, 'ko'); }).slice(0, 12);
+    function seg(k, L1) { return '<div role="group">' + L1.map(function (x) { return '<button type="button" data-ld="' + k + '" data-v="' + x[0] + '" aria-pressed="' + (S[k] === x[0]) + '"' + (S[k] === x[0] ? ' class="on"' : '') + '>' + esc(x[1]) + '</button>'; }).join('') + '</div>'; }
+    var h = '<div class="sg">' + seg('y', Y.map(function (y) { return [y, y === 'all' ? T('전체', 'All time', 'Всё время') : y]; })) + seg('k', [['sum', T('모두', 'All games', 'Все')], ['ex', T('친선 경기', 'Friendlies', 'Товарищеские')], ['hs', T('흑백전', 'Black & White', 'Внутренние')]]) + '</div>';
+    h += R.length ? '<div class="sl"><div class="sl-t">' + R.map(function (r) {
+      var n = R.filter(function (x) { return x.pts > r.pts; }).length + 1, tie = R.filter(function (x) { return x.pts === r.pts; }).length > 1, p = ph[r.id].photo || '', ok = /^assets\//.test(p);
+      return '<a class="ld" href="#player/' + esc(r.id) + '"><div class="ld-p"><img src="' + esc(ok ? p : MK) + '"' + (ok ? '' : ' class="mk"') + ' alt="" loading="lazy" decoding="async"></div><span class="ld-n">' + (tie ? T('공동 ' + n + '위', 'T' + n, n + '=') : T(n + '위', '#' + n, '№' + n)) + '</span><div class="ld-b"><b>' + esc(r.name) + '</b><i>' + r.pts + '</i><small>' + T(r.g + '골 ' + r.a + '도움', r.g + 'G ' + r.a + 'A', r.g + 'Г ' + r.a + 'П') + '</small></div></a>';
+    }).join('') + '</div>' + btns(false) + '</div>' : '<p class="ck-in bk-no">' + T('아직 기록이 없습니다.', 'No records yet.', 'Пока нет данных.') + '</p>';
+    put('ice-lead', h); var s = $('ice-lead').querySelector('.sl'); if (s) slider(s, false);
+  }
+
+  /* ---------- 글이 들어가는 곳 ---------- */
+  function words() {
+    put('ih-t', T('부산에서 뛰는<br>아이스하키 팀, 퍽커스', 'Busan plays hockey<br>with the Puckers', 'Хоккей в Пусане —<br>это Puckers'));
+    put('ih-s', T('2017년에 시작한 부산 성인 아이스하키 클럽입니다. 처음 스케이트를 신는 분도 함께합니다.', 'An adult ice hockey club in Busan since 2017. First-timers are welcome.', 'Любительский хоккейный клуб в Пусане с 2017 года. Новичкам рады.'));
+    put('ih-a', '<a class="btn-class" href="#book">' + T('원데이 신청하기', 'Book a one-day class', 'Пробное занятие') + '</a><a class="btn-outline" href="#family">' + T('팀 소개', 'About us', 'О команде') + '</a>');
+    put('ice-lh', '<h2>SCORING LEADERS</h2><a href="#records">' + T('기록실 보기', 'All records', 'Все рекорды') + '</a>');
+    put('wv-h', 'WELCOME TO<br>THE PUCKERS'); put('wv-p', T('월, 수, 토, 일. 부산 빙판에서 만나요.', 'Mon, Wed, Sat, Sun. See you on the ice in Busan.', 'Пн, ср, сб, вс. Увидимся на льду.'));
+    put('ar-h', '<h2>ARENA</h2><a href="#facilities">' + T('오시는 길 모두 보기', 'All directions', 'Как добраться') + '</a>');
+    put('ar-g', [['assets/rinks/dongrae-rink.webp', T('동래아이스링크', 'Dongnae Ice Rink', 'Каток Тоннэ'), T('수, 토, 일 훈련과 원데이 클래스<br>부산 동래구 충렬대로 420, 6층', 'Wed, Sat, Sun and one-day classes<br>6F, 420 Chungnyeol-daero, Dongnae-gu', 'Ср, сб, вс и пробные занятия')], ['assets/rinks/bukgu-rink.webp', T('북구문화빙상센터', 'Bukgu Ice Center', 'Каток Пукку'), T('월요일 훈련과 경기<br>부산 북구 금곡대로46번길 50', 'Monday training and games<br>50 Geumgok-daero 46beon-gil, Buk-gu', 'Понедельник и матчи')]].map(function (a) { return '<a class="ar" href="#facilities"><img src="' + a[0] + '" alt="" loading="lazy" decoding="async"><div><b>' + a[1] + '</b><p>' + a[2] + '</p><u>' + T('오시는 길 →', 'Directions →', 'Маршрут →') + '</u></div></a>'; }).join(''));
+    put('fo-h', '<h2>FOLLOW US</h2>');
+    var ig = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5"/><circle cx="12" cy="12" r="4.1"/></svg>', yt = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.6" y="5.6" width="18.8" height="12.8" rx="3.4"/><path d="M10.2 9.2v5.6L15.2 12z" fill="#fff"/></svg>', bl = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5h14v17H5zM8.500 8h7M8.500 12h7M8.500 16h4"/></svg>', kk = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4C6.900 4 3 7.100 3 11c0 2.500 1.700 4.700 4.200 5.900L6.300 20.500l4-2.600c.6.1 1.100.1 1.700.1 5.100 0 9-3.100 9-7s-3.900-7-9-7z"/></svg>';
+    put('fo-g', [['https://www.instagram.com/puckers_icehockey/', 'assets/hero/hero-2.webp', 'Instagram', ig], ['https://www.youtube.com/@Puckers_Icehockey', 'assets/games/2026-11-30-changwon-away.webp', 'YouTube', yt], ['https://blog.naver.com/busanpuckers', 'assets/hero/oneday-1216-close.webp', T('네이버 블로그', 'Blog', 'Блог'), bl], ['https://pf.kakao.com/_hxcnxin', 'assets/hero/hero-3.webp', T('카카오톡 채널', 'KakaoTalk', 'KakaoTalk'), kk]].map(function (a) { return '<a href="' + a[0] + '" target="_blank" rel="noopener"><img src="' + a[1] + '" alt="" loading="lazy" decoding="async">' + a[3] + '<b>' + a[2] + '</b></a>'; }).join(''));
+  }
+  function hero() {
+    var P = document.querySelectorAll('.ih-p img'), i = 0; if (still || P.length < 2) return;
+    setInterval(function () {
+      if (document.hidden || document.body.getAttribute('data-view') !== 'home') return;
+      var n = (i + 1) % P.length; if (P[n].dataset.src) { P[n].src = P[n].dataset.src; delete P[n].dataset.src; }
+      P[i].classList.remove('on'); i = n; P[i].classList.add('on');
+    }, 6500);
+  }
+  function video() {
+    var v = $('wv-v'), b = $('wv-b'), user = false; if (!v) return;
+    function lab() { b.textContent = v.paused ? '▶' : 'Ⅱ'; b.setAttribute('aria-label', v.paused ? T('영상 재생', 'Play video', 'Включить видео') : T('영상 멈추기', 'Pause video', 'Пауза')); }
+    b.addEventListener('click', function () { user = true; if (v.paused) v.play(); else v.pause(); });
+    v.addEventListener('play', lab); v.addEventListener('pause', lab); lab();
+    if (!still && 'IntersectionObserver' in window) new IntersectionObserver(function (e) { if (user) return; if (e[0].isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); }, { threshold: .25 }).observe(v);
+  }
+
+  /* ---------- 돋보기 ---------- */
+  var IX = null, back = null;
+  function index() {
+    IX = []; var seen = {};
+    document.querySelectorAll('#pk-drawer .pd-g > a').forEach(function (a) { var t = a.textContent.trim(), k = t + a.getAttribute('href'); if (!seen[k]) { seen[k] = 1; IX.push({ t: t, h: a.getAttribute('href'), s: a.getAttribute('data-scrollto') || '', n: T('화면', 'Page', 'Раздел'), w: { '#help': '환불 문의 취소 변경 연락처', '#fees': '월회비 연회비 계좌 납부', '#book': '예약 체험 신청 날짜', '#oneday': '체험 가격 환불 취소', '#facilities': '주차 위치 지도 동래 북구', '#gear': '대여 보관 렌탈', '#rules': '휴식 탈퇴', '#uniform': '주문 사이즈 스타킹' }[a.getAttribute('href')] || '' }); } });
+    B().players().forEach(function (p) { IX.push({ t: p.name + (p.back ? ' #' + p.back : ''), h: '#player/' + p.id, i: /^assets\//.test(p.photo || '') ? p.photo : MK, n: T('선수', 'Player', 'Игрок') }); });
+    B().games().forEach(function (g) { IX.push({ t: g.opp + ' ' + (g.scoreText || ''), g: g.id, n: g.date.replace(/-/g, '.') }); });
+  }
+  function find() {
+    var q = $('sr-q').value.replace(/\s+/g, '').toLowerCase(), R = IX.filter(function (x) { return !q ? x.n === T('화면', 'Page', 'Раздел') : (x.t + x.n + (x.w || '')).replace(/\s+/g, '').toLowerCase().indexOf(q) >= 0; }).slice(0, q ? 30 : 8);
+    put('sr-l', R.length ? R.map(function (x) { return '<a href="' + esc(x.h || '#games') + '"' + (x.s ? ' data-scrollto="' + esc(x.s) + '"' : '') + (x.g ? ' data-detail="' + esc(x.g) + '"' : '') + '>' + (x.i ? '<img src="' + esc(x.i) + '" alt="">' : '') + esc(x.t) + '<small>' + esc(x.n) + '</small></a>'; }).join('') : '<p>' + T('찾는 것이 없습니다. 다른 말로 찾아 주세요.', 'Nothing found. Try another word.', 'Ничего не найдено.') + '</p>');
+  }
+  function openS() { back = document.activeElement; index(); $('sr').hidden = false; document.documentElement.classList.add('pk-lock'); $('sr-q').placeholder = T('무엇을 찾으세요?', 'Search', 'Поиск'); $('sr-q').value = ''; find(); $('sr-q').focus(); }
+  function closeS() { if ($('sr').hidden) return; $('sr').hidden = true; document.documentElement.classList.remove('pk-lock'); if (back) back.focus(); }
+
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest) return; var x;
+    if (e.target.closest('#pk-search')) openS();
+    else if (e.target.closest('#sr-x')) closeS();
+    else if (e.target.closest('#sr-l a')) { x = e.target.closest('#sr-l a'); if (x.hasAttribute('data-detail')) e.preventDefault(); setTimeout(closeS, 0); }
+    else if ((x = e.target.closest('[data-ld]'))) { S[x.getAttribute('data-ld')] = x.getAttribute('data-v'); var k = x.getAttribute('data-ld'), v = x.getAttribute('data-v'); lead(); setTimeout(function () { var n = document.querySelector('[data-ld="' + k + '"][data-v="' + v + '"]'); if (n) n.focus({ preventScroll: true }); }, 60); }
+    else if (e.target.closest('#lang-sw button[data-lang]')) setTimeout(all, 70);
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeS(); });
+  if ($('sr-q')) $('sr-q').addEventListener('input', find);
+  function all() { words(); if (B() && B().ready()) { games(); lead(); } }
+  words(); hero(); video();
+  var n = 0, iv = setInterval(function () { if ((B() && B().ready() && window.PK_REC && K().days().length) || ++n > 100) { clearInterval(iv); if (n <= 100) { games(); lead(); setTimeout(reveal, 80); } } }, 120);
+  new MutationObserver(function () { setTimeout(reveal, 60); setTimeout(reveal, 700); }).observe(document.body, { attributes: true, attributeFilter: ['data-view'] });
+  setTimeout(reveal, 400); setTimeout(reveal, 1600);
 })();
 </script>
 </body>

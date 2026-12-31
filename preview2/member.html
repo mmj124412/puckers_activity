@@ -976,6 +976,22 @@ span.dchip, span.nchip { min-height: 40px; }
 .gl-d{display:flex;gap:12px;padding:12px 0;border-top:1px solid rgba(20,35,60,.12)}.gl-t{flex:0 0 76px;font-weight:700}.gl-n{display:flex;flex-wrap:wrap;gap:6px 14px}.gl-n small{margin-left:4px;color:#52606f}
 </style>
 
+<style id="home-ice-css">
+/* 2026-12-31: 로그인 첫 화면과 부드러운 전환 */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: hi-o .22s ease-in both; } ::view-transition-new(root) { animation: hi-i .52s cubic-bezier(.22,.8,.24,1) both; }
+@keyframes hi-o { to { opacity: 0; transform: translateY(-10px); } } @keyframes hi-i { from { opacity: 0; transform: translateY(26px); } }
+.login-gate { padding-top: 0 !important; overflow: hidden; max-width: 900px !important; }
+.hi { display: grid; grid-template-columns: repeat(6, 1fr); height: clamp(230px, 46vw, 400px); margin: 0 -40px; background: #041E42; } .hi i { overflow: hidden; transform: skewX(-7deg); border-right: 4px solid #FFB81C; animation: hi-u .8s cubic-bezier(.22,.8,.24,1) both; } .hi i:nth-child(2) { animation-delay: .08s; } .hi i:nth-child(3) { animation-delay: .16s; } .hi i:nth-child(4) { animation-delay: .24s; } .hi i:nth-child(5) { animation-delay: .32s; } .hi i:nth-child(6) { animation-delay: .4s; border: 0; }
+.hi img { width: 150%; max-width: none; height: 100%; margin-left: -25%; object-fit: cover; object-position: 50% 20%; transform: skewX(7deg) scale(1.08); display: block; }
+@keyframes hi-u { from { opacity: 0; transform: skewX(-7deg) translateY(60px); } }
+.hi-b { padding: 24px 0 4px; animation: hi-i .7s .35s cubic-bezier(.22,.8,.24,1) both; } .login-gate .hi-b h1 { margin: 0 0 8px; font-size: clamp(38px, 9vw, 68px); line-height: 1; font-weight: 900; letter-spacing: -.04em; color: #041E42; }
+.hi-b .btn-gold { max-width: 420px; margin: 16px auto 0; } .hi-b .btn-gold[hidden], .login-form[hidden] { display: none !important; }
+.login-form, .login-gate .fold, .login-gate .bigs { max-width: 420px; margin-left: auto !important; margin-right: auto !important; } .login-form.in { animation: hi-i .5s cubic-bezier(.22,.8,.24,1) both; }
+.hi-s { display: flex; align-items: center; justify-content: center; gap: 14px; padding: 20px 0 6px; font-size: 15px; font-weight: 700; } .hi-s img { width: 164px; height: auto; background: #fff; display: block; }
+.login-gate .hi img, .login-gate .hi-s img { border-radius: 0 !important; border: 0 !important; box-shadow: none !important; }
+@media (prefers-reduced-motion: reduce) { .hi i, .hi-b, .login-form.in, ::view-transition-old(root), ::view-transition-new(root) { animation: none !important; } }
+</style>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
@@ -2473,10 +2489,11 @@ span.dchip, span.nchip { min-height: 40px; }
     } else if (kind === 'net') msg = '인터넷이 잠깐 끊겼어요. 새로 고치거나 다시 열어 주세요.';
     else msg = '페이지를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.';
     view.innerHTML = '<div class="gate login-gate">' +
-      '<div class="gate-logo"><img src="assets/puckers-badge.jpg" alt="퍽커스 아이스하키"></div>' +
-      '<h1>회원 로그인</h1>' +
+      '<div class="hi" aria-hidden="true">' + [5, 12, 13, 81, 11, 60].map(function (n) { return '<i><img src="assets/members/' + n + '.webp" alt=""></i>'; }).join('') + '</div>' +
+      '<div class="hi-b"><h1>WELCOME TO<br>HOME ICE</h1>' +
       '<p class="gate-lead">' + msg + '</p>' +
-      '<form class="login-form" id="login-form" autocomplete="on" novalidate>' +
+      '<button type="button" class="btn-gold" id="login-open"' + (kind === 'invalid' || kind === 'net' ? ' hidden' : '') + '>로그인하기</button></div>' +
+      '<form class="login-form" id="login-form"' + (kind === 'invalid' || kind === 'net' ? '' : ' hidden') + '  autocomplete="on" novalidate>' +
         '<label class="login-field">아이디' +
           '<input id="login-id" name="username" type="text" inputmode="text" autocomplete="username" placeholder="이름+등번호 (예: 홍길동7)" required>' +
         '</label>' +
@@ -2488,9 +2505,12 @@ span.dchip, span.nchip { min-height: 40px; }
       '</form>' +
       fold('로그인이 안 되나요?', '<ul class="help"><li>아이디는 <b>이름 + 등번호</b>예요. 등번호가 없으면 <b>0</b>을 붙여요. (예: 홍길동0)</li><li>비밀번호는 <b>운영진이 알려 드린 8글자</b>예요.</li><li>받으신 내 링크로 열어도 돼요.</li></ul>') +
       '<div class="bigs"><a class="big" href="https://pf.kakao.com/_hxcnxin/chat" target="_blank" rel="noopener">' + icon('chat') + '<b>카톡 문의</b></a><a class="big" href="index.html">' + icon('globe') + '<b>홈페이지</b></a></div>' +
+      '<div class="hi-s"><span>함께하는 곳</span><a href="http://www.dongraeicerink.com/" target="_blank" rel="noopener"><img src="assets/dongrae-icelink-logo.png" alt="동래 아이스링크"></a></div>' +
     '</div>';
     var form = document.getElementById('login-form');
     if (form) form.addEventListener('submit', function (ev) { ev.preventDefault(); doLogin(); });
+    var op = document.getElementById('login-open');
+    if (op) op.addEventListener('click', function () { op.hidden = true; form.hidden = false; form.classList.add('in'); document.getElementById('login-id').focus({ preventScroll: true }); form.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
   }
 
   /* ---------- member login (id + password → decrypt ?k= key in browser) ---------- */
