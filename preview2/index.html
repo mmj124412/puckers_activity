@@ -12055,6 +12055,14 @@ body[data-view="book"] .pk-bar { display: none; } .bk-form .od-fgrid, .bk-form .
 .ft-biz { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 0; max-width: 820px; margin: 14px auto 0; } .ft-biz[hidden] { display: none; }
 .ft-biz span { padding: 0 11px; position: relative; } .ft-biz span + span::before { content: ""; position: absolute; left: 0; top: 50%; height: 11px; margin-top: -5px; border-left: 1px solid rgba(255,255,255,.28); } .ft-biz i { font-style: normal; color: #8FA0B8; margin-right: 3px; }
 @media (max-width: 760px) { .ft-biz { flex-direction: column; align-items: center; } .ft-biz span + span::before { display: none; } }
+/* 각 페이지 머리의 단체 사진: 파란 빈칸 없이 사진이 꽉 차고, 글은 사람들 위쪽 빈 곳에 */
+.view-head.gp { padding-top: 0 !important; padding-bottom: 0 !important; justify-content: flex-start; min-height: 0; aspect-ratio: 2.3; max-height: 660px; }
+.view-head.gp .vh-i { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; z-index: -2; object-fit: cover; object-position: center bottom; }
+.view-head.gp::after { background: linear-gradient(180deg, rgba(4,30,66,.86), rgba(4,30,66,.5) 26%, rgba(4,30,66,0) 52%); }
+.view-head.gp .back-link { left: auto; right: max(16px, calc(50% - 592px)); top: 20px; }
+.view-head.gp .view-head-t { order: 0; margin: 20px 0 0; text-shadow: 0 1px 12px rgba(4,30,66,.75); } .view-head.gp .vh-e { font-size: clamp(36px, 5.4vw, 72px); margin-bottom: 5px; }
+.view-head.gp .pk-main.in-head { position: absolute; right: max(16px, calc(50% - 592px)); top: 76px; }
+@media (max-width: 760px) { .view-head.gp { aspect-ratio: 1.42; } .view-head.gp .view-head-t { margin-top: 13px; font-size: 16px; } .view-head.gp .back-link { top: 13px; } .view-head.gp .view-head-t small { margin-top: 1px !important; font-size: 14px !important; } }
 </style>
 <style id="pk-gc-css">
 .gc-l h5 { margin: 22px 0 8px; font-size: 20px; font-weight: 900; color: #041E42; } .gc-l h4 + h5 { margin-top: 8px; }
@@ -12148,9 +12156,9 @@ html:not([lang="ko"]) .pn-sub a small, html:not([lang="ko"]) .pd-g > a small { d
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var H = 'assets/hero/', G = 'assets/games/', M = {
-    rules: ['CLUB RULES', H + 'b-hero-3.webp', 1], roster: ['THE TEAM', H + 'b-hero-1.webp', 1], player: ['PLAYER', H + 'hero-7.webp'], schedule: ['SCHEDULE', H + 'hero-6.webp'], facilities: ['ARENA', 'assets/rinks/dongrae-rink.webp'], games: ['GAMES', H + 'b-game.webp', 1], records: ['RECORDS', H + 'hero-7.webp'], team: ['OPPONENT', H + 'hero-6.webp'], notices: ['BOARD', H + 'b-board.webp', 1], news: ['NEWS', H + 'b-news.webp', 1],
-    oneday: ['ONE-DAY', H + 'b-oneday.webp', 1], fees: ['MEMBERSHIP', H + 'b-hero-2.webp', 1], gear: ['GEAR', H + 'hero-8.webp'], uniform: ['UNIFORM', H + 'b-hero-1.webp', 1], join: ['JOIN US', H + 'b-hero-3.webp', 1], levels: ['LEVELS', H + 'oneday-758.webp'], shop: ['SHOP', H + 'b-hero-1.webp', 1], 'gear-guide': ['GEAR GUIDE', H + 'hero-8.webp'], 'gear-wear': ['GEAR UP', H + 'hero-8.webp'], start: ['START HERE', H + 'b-oneday.webp', 1], faq: ['FAQ', H + 'b-oneday.webp', 1],
-    'hockey-rules': ['HOCKEY 101', H + 'hero-6.webp'], updates: ['FEEDBACK', H + 'b-hero-3.webp', 1], reviews: ['REVIEWS', H + 'b-oneday-close.webp', 1], help: ['HELP', H + 'b-hero-2.webp', 1], terms: ['TERMS', H + 'b-hero-3.webp', 1], privacy: ['PRIVACY', H + 'b-hero-3.webp', 1], sharpen: ['SHARPENING', 'assets/rinks/dongrae-sign.webp'], sponsor: ['PARTNERS', H + 'b-hero-1.webp', 1], member: ['MEMBERS', H + 'b-hero-2.webp', 1] };
+    rules: ['CLUB RULES', 'assets/heads/bw.webp', 1], roster: ['THE TEAM', 'assets/heads/bukgu.webp', 1], player: ['PLAYER', H + 'hero-7.webp'], schedule: ['SCHEDULE', H + 'hero-6.webp'], facilities: ['ARENA', 'assets/rinks/dongrae-rink.webp'], games: ['GAMES', 'assets/heads/bukgu.webp', 1], records: ['RECORDS', H + 'hero-7.webp'], team: ['OPPONENT', H + 'hero-6.webp'], notices: ['BOARD', 'assets/heads/bw.webp', 1], news: ['NEWS', 'assets/heads/event.webp', 1],
+    oneday: ['ONE-DAY', 'assets/heads/dongrae.webp', 1], fees: ['MEMBERSHIP', 'assets/heads/event.webp', 1], gear: ['GEAR', H + 'hero-8.webp'], uniform: ['UNIFORM', 'assets/heads/bukgu.webp', 1], join: ['JOIN US', 'assets/heads/bw.webp', 1], levels: ['LEVELS', H + 'oneday-758.webp'], shop: ['SHOP', 'assets/heads/bukgu.webp', 1], 'gear-guide': ['GEAR GUIDE', H + 'hero-8.webp'], 'gear-wear': ['GEAR UP', H + 'hero-8.webp'], start: ['START HERE', 'assets/heads/dongrae.webp', 1], faq: ['FAQ', 'assets/heads/dongrae.webp', 1],
+    'hockey-rules': ['HOCKEY 101', H + 'hero-6.webp'], updates: ['FEEDBACK', 'assets/heads/bw.webp', 1], reviews: ['REVIEWS', 'assets/heads/changwon.webp', 1], help: ['HELP', 'assets/heads/event.webp', 1], terms: ['TERMS', 'assets/heads/bw.webp', 1], privacy: ['PRIVACY', 'assets/heads/bw.webp', 1], sharpen: ['SHARPENING', 'assets/rinks/dongrae-sign.webp'], sponsor: ['PARTNERS', 'assets/heads/bukgu.webp', 1], member: ['MEMBERS', 'assets/heads/event.webp', 1] };
   function heads() {
     var v = document.body.getAttribute('data-view'), m = M[v], h = m && document.querySelector('.view[data-view="' + v + '"] > .view-head'); if (!h) return;
     var t = h.querySelector('.view-head-t'); if (!t) return;
