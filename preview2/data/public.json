@@ -1117,8 +1117,8 @@
   "note": "홈페이지 숫자 칸에 나오는 합계. 이름이나 개인별 값은 적지 않는다. people은 활동·휴식 회원의 남녀·연령대·선출 합계이며 비어 있으면 화면에 나오지 않는다. 예: {\"남\":0,\"여\":0,\"20대\":0}",
   "active": 47,
   "activeAsOf": "2026.12",
-  "newMembers": 6,
-  "newMonth": "2026-12",
+  "inhouseGames": 40,
+  "inhouseYear": "2026",
   "onedayApplied": 500,
   "onedaySince": "2017",
   "people": {

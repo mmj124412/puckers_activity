@@ -10616,7 +10616,11 @@ details[open] > summary.pd-top::after { transform: rotate(225deg); margin-top: 5
     if (c.newMembers) h += num(c.newMembers, p, T(+c.newMonth.slice(5) + '월 새 회원', 'New in ' + c.newMonth, 'Новых за ' + c.newMonth));
     /* 원데이 누적은 public.json의 clubStats.onedayApplied 한 곳만 고친다. 화면에는 100 단위로 내려 보인다 (612 → 600건 이상) */
     if (c.onedayApplied) h += num(Math.floor(c.onedayApplied / 100) * 100, T('건 이상', '+', '+'), T('원데이 클래스·게스트 (' + c.onedaySince + '년부터)', 'One-day class and guest visits since ' + c.onedaySince, 'Пробных и гостевых занятий с ' + c.onedaySince + ' года'));
-    h += num(T('주 4회', '4', '4'), T('', 'a week', 'в неделю'), T('월 수 토 일 훈련', 'Training Mon, Wed, Sat, Sun', 'Тренировки пн, ср, сб, вс')) + num(g.length, T('경기', 'games', 'матча'), T('대외 경기 ' + w + '승 (2025년부터)', w + ' wins since 2025', w + ' побед с 2025 года'));
+    h += num(T('주 4회', '4', '4'), T('', 'a week', 'в неделю'), T('월 수 토 일 대관, 경남권 성인팀 최초', 'Ice time Mon, Wed, Sat, Sun. First adult team in the region to do so', 'Лёд пн, ср, сб, вс. Первая взрослая команда региона'));
+    /* 팀 내 경기 횟수는 public.json의 clubStats.inhouseGames(종현 님이 정한 값), 상대 팀 경기는 경기 기록에서 바로 센다 */
+    if (c.inhouseGames) h += num(c.inhouseGames, T('번 이상', '+', '+'), T('팀 내 친선 경기·흑백전 (' + c.inhouseYear + '년)', 'In-house games in ' + c.inhouseYear, 'Матчей внутри команды за ' + c.inhouseYear));
+    var l = g.filter(function (x) { return x.res === '패'; }).length, d = g.length - w - l, ds = g.map(function (x) { return x.date.slice(0, 7).replace('-', '.'); }).sort(), pd = ds[0] + '~' + c.activeAsOf;
+    h += num(g.length, T('경기', 'games', 'матча'), T('상대 팀과 친선 경기 ' + w + '승 ' + d + '무 ' + l + '패 (' + pd + ')', 'Friendlies: ' + w + 'W ' + d + 'D ' + l + 'L (' + pd + ')', 'Товарищеские: ' + w + 'В ' + d + 'Н ' + l + 'П (' + pd + ')'));
     put('home-numbers', h);
   }
   function videos(a) { return (a.videos || []).filter(function (v) { return /^https:\/\//.test(v.url || ''); }); }
@@ -10926,7 +10930,7 @@ details[open] > summary.pd-top::after { transform: rotate(225deg); margin-top: 5
     $(id).querySelector('[data-v3-pp="' + PP + '"]').focus({ preventScroll: true });
   });
   function peopleHtml() {
-    var p = B().stats().people || {}, sum = (+p['남'] || 0) + (+p['여'] || 0);
+    var p = B().stats().people || {}, act = +B().stats().active || 0, sum = (+p['남'] || 0) + (+p['여'] || 0);
     if (!sum) return '';
     function rows(list) {
       return list.filter(function (x) { return p[x[0]] > 0; }).map(function (x) { var n = +p[x[0]]; return '<div><span>' + esc(T(x[0] === '남' ? '남자' : (x[0] === '여' ? '여자' : x[0]), x[1], x[2])) + '</span><u><i style="width:' + Math.round(n / sum * 100) + '%"></i></u><em>' + Math.round(n / sum * 100) + '% <small>' + n + T('명', '', '') + '</small></em></div>'; }).join('');
@@ -10934,9 +10938,9 @@ details[open] > summary.pd-top::after { transform: rotate(225deg); margin-top: 5
     var tabs = [['sex', T('남녀 비율', 'Gender', 'Пол')], ['age', T('연령대 비율', 'Age groups', 'Возраст')]].concat(+p['선출'] ? [['exp', T('선출 비율', 'Ex-players', 'Экс-игроки')]] : []);
     return '<b>' + esc(T('남녀노소, 10대부터 50대까지 함께해요', 'Men and women, from teens to 50s', 'Мужчины и женщины, от подростков до 50+')) + '</b><div class="v3-seg pp" role="group">' + tabs.map(function (x) {
       return '<button type="button" data-v3-pp="' + x[0] + '" class="' + (PP === x[0] ? 'on' : '') + '" aria-pressed="' + (PP === x[0]) + '">' + esc(x[1]) + '</button>';
-    }).join('') + '</div><div class="pg"><section>' + (PP === 'sex' ? rows([['남', 'Men', 'Мужчины'], ['여', 'Women', 'Женщины']]) : PP === 'exp' ? rows([['선출', 'Ex-players', 'Экс-игроки'], ['아마추어', 'Amateurs', 'Любители']]) : rows([['10대', 'Teens', '10–19'], ['20대', '20s', '20–29'], ['30대', '30s', '30–39'], ['40대', '40s', '40–49'], ['50대', '50s', '50–59']])) + '</section></div><p>' + esc(T('활동·휴식 회원 ' + sum + '명 기준. 성인팀이지만 고등학생도 함께 뜁니다.', 'Based on ' + sum + ' members, including those on a break. We are an adult team, and high school students play too.', 'По данным ' + sum + ' членов, включая тех, кто на паузе. Команда взрослая, но играют и старшеклассники.')) + '</p>';
+    }).join('') + '</div><div class="pg"><section>' + (PP === 'sex' ? rows([['남', 'Men', 'Мужчины'], ['여', 'Women', 'Женщины']]) : PP === 'exp' ? rows([['선출', 'Ex-players', 'Экс-игроки'], ['아마추어', 'Amateurs', 'Любители']]) : rows([['10대', 'Teens', '10–19'], ['20대', '20s', '20–29'], ['30대', '30s', '30–39'], ['40대', '40s', '40–49'], ['50대', '50s', '50–59']])) + '</section></div><p>' + esc(T('활동 ' + act + '명, 휴식 ' + (sum - act) + '명 기준. 성인팀이지만 고등학생도 함께 뜁니다.', 'Based on ' + act + ' active members and ' + (sum - act) + ' on a break. We are an adult team, and high school students play too.', 'Активных: ' + act + ', на паузе: ' + (sum - act) + '. Команда взрослая, но играют и старшеклассники.')) + '</p>';
   }
-  function people() { var h = $('home-people'); if (h && B() && B().ready()) { h.className = 'v3-people'; h.innerHTML = peopleHtml().replace(/( 기준\.| on a break\.| на паузе\.)[^<]*<\/p>$/, '$1</p>'); } }
+  function people() { var h = $('home-people'); if (h && B() && B().ready()) { h.className = 'v3-people'; h.innerHTML = peopleHtml().replace(/( 기준\.| on a break\.| на паузе: \d+\.)[^<]*<\/p>$/, '$1</p>'); } }
   /* 선수 화면 맨 아래: 다음 경기 */
   function playerNext() {
     var box = $('player-detail');
