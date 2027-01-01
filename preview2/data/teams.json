@@ -1,0 +1,221 @@
+{
+ "updatedAt": "2027-01-01",
+ "note": "상대 팀 소개. 인터넷에서 출처를 확인한 것만 적는다. 모르는 칸은 비워 두면 화면에 나오지 않는다. 글은 [한국어, 영어, 러시아어]. 사람 이름, 연락처, 인원 수(짐작)는 적지 않는다. 대관 요일과 시간은 times, 링크장은 rink, 출처는 src.",
+ "teams": [
+  {
+   "id": "changwon-puckers",
+   "names": [
+    "창원 퍽커스"
+   ],
+   "about": [
+    "창원 의창스포츠센터 빙상장에서 만나는 아이스하키 팀입니다. 퍽커스와 가장 자주 경기합니다.",
+    "An ice hockey team we meet at Uichang Sports Center in Changwon, and our most frequent opponent.",
+    "Команда, с которой мы играем в спортцентре Ыйчхан в Чханвоне. Наш самый частый соперник."
+   ],
+   "rink": [
+    "창원 의창스포츠센터 빙상장",
+    "Uichang Sports Center ice rink, Changwon",
+    "Каток спортцентра Ыйчхан, Чханвон"
+   ],
+   "addr": "경남 창원시 의창구 원이대로56번길 11",
+   "times": [
+    [
+     "퍽커스와 창원에서 경기할 때: 월요일 21:00–23:00",
+     "When we play in Changwon: Mondays 21:00–23:00",
+     "Наши матчи в Чханвоне: понедельник 21:00–23:00"
+    ]
+   ],
+   "src": [
+    {
+     "t": "퍽커스 경기 일정 (2026년 8월·11월 원정)"
+    },
+    {
+     "t": "의창스포츠센터 안내 글",
+     "u": "https://www.welfarehello.com/community/hometownNews/2ab290de-4ca3-44de-abfe-d2b0a12f0103"
+    }
+   ]
+  },
+  {
+   "id": "busan-breakers",
+   "names": [
+    "부산 브레이커스",
+    "부산 브레이커스 중등부",
+    "부산 브레이커스 U15·졸업생"
+   ],
+   "about": [
+    "퍽커스와 이어진 중등부 팀입니다.",
+    "A middle school team linked to the Puckers.",
+    "Команда средней школы, связанная с Puckers."
+   ],
+   "links": [
+    {
+     "t": [
+      "팀 소개 보기",
+      "About the team",
+      "О команде"
+     ],
+     "u": "#family"
+    }
+   ]
+  },
+  {
+   "id": "busan-u15",
+   "names": [
+    "부산 U15 (중등대표팀)"
+   ],
+   "about": [
+    "부산 중등부 대표팀입니다.",
+    "The Busan middle school representative team.",
+    "Сборная Пусана среди средних школ."
+   ]
+  },
+  {
+   "id": "busan-bluewings",
+   "names": [
+    "부산 블루윙즈"
+   ],
+   "about": [
+    "부산에서 활동하는 아이스하키 팀입니다.",
+    "An ice hockey team based in Busan.",
+    "Хоккейная команда из Пусана."
+   ],
+   "links": [
+    {
+     "t": [
+      "당근 모임 페이지",
+      "Daangn group page",
+      "Страница на Daangn"
+     ],
+     "u": "https://www.daangn.com/kr/group/%EB%B6%80%EC%82%B0-%EC%95%84%EC%9D%B4%EC%8A%A4%ED%95%98%ED%82%A4%ED%8C%80-%EB%B8%94%EB%A3%A8%EC%9C%99%EC%8A%A4-x3txhsk9rb7q/"
+    }
+   ]
+  },
+  {
+   "id": "ulsan-haejeok",
+   "names": [
+    "울산 해적"
+   ],
+   "about": [
+    "2003년 인라인하키 팀으로 시작해 2008년 11월 아이스하키 팀으로 다시 창단한 울산 팀입니다.",
+    "Started in 2003 as an inline hockey team and refounded as an ice hockey team in November 2008.",
+    "Начинали в 2003 году как команда по инлайн-хоккею, с ноября 2008 года — хоккей с шайбой."
+   ],
+   "rink": [
+    "울산과학대학교 아산체육관 빙상장",
+    "Asan Gymnasium ice rink, Ulsan College",
+    "Каток «Асан», Ульсанский колледж"
+   ],
+   "addr": "울산 동구 봉수로 101",
+   "times": [
+    [
+     "금요일 8:30–10:00",
+     "Friday 8:30–10:00",
+     "Пятница 8:30–10:00"
+    ],
+    [
+     "일요일 10:00–11:30",
+     "Sunday 10:00–11:30",
+     "Воскресенье 10:00–11:30"
+    ]
+   ],
+   "timesNote": [
+    "2023년 5월 글 기준입니다. 글에 오전·오후 표시가 없고, 지금은 바뀌었을 수 있습니다.",
+    "From a May 2023 post that gives no AM/PM. Times may have changed.",
+    "По записи от мая 2023 года, без указания утра или вечера. Время могло измениться."
+   ],
+   "links": [
+    {
+     "t": [
+      "페이스북",
+      "Facebook",
+      "Facebook"
+     ],
+     "u": "https://www.facebook.com/pirates.kang/"
+    }
+   ],
+   "src": [
+    {
+     "t": "울산 아산체육관 체험 글",
+     "u": "https://www.welfarehello.com/community/hometownNews/%EC%9A%B8%EC%82%B0-%EC%95%84%EC%82%B0%EC%B2%B4%EC%9C%A1%EA%B4%80-%EB%B9%99%EC%83%81%EC%9E%A5-%EC%95%84%EC%9D%B4%EC%8A%A4%ED%95%98%ED%82%A4-%EC%B2%B4%ED%97%98-feat-%EC%9A%B8%EC%82%B0-%ED%95%B4%EC%A0%81%ED%8C%80--a4d1118b-5af8-4ad2-9acc-4be4b330db11"
+    }
+   ]
+  },
+  {
+   "id": "gumi-eagles",
+   "names": [
+    "구미 이글스"
+   ],
+   "about": [
+    "유소년과 성인이 함께 활동하는 구미의 취미 아이스하키 팀입니다.",
+    "A recreational ice hockey club in Gumi for youth and adults.",
+    "Любительский хоккейный клуб в Куми для детей и взрослых."
+   ],
+   "rink": [
+    "구미 금오랜드 아이스링크",
+    "Geumo Land ice rink, Gumi",
+    "Каток «Кымо Лэнд», Куми"
+   ],
+   "times": [
+    [
+     "유치부·초등부: 금요일, 토요일",
+     "Kids: Friday and Saturday",
+     "Дети: пятница и суббота"
+    ]
+   ],
+   "timesNote": [
+    "성인부 시간은 아직 확인하지 못했습니다.",
+    "Adult times are not confirmed yet.",
+    "Время взрослых пока не подтверждено."
+   ],
+   "links": [
+    {
+     "t": [
+      "네이버 카페",
+      "Naver Cafe",
+      "Naver Cafe"
+     ],
+     "u": "https://cafe.naver.com/hockeygumi"
+    }
+   ],
+   "src": [
+    {
+     "t": "나무위키 금오랜드",
+     "u": "https://namu.wiki/w/%EA%B8%88%EC%98%A4%EB%9E%9C%EB%93%9C"
+    }
+   ]
+  },
+  {
+   "id": "daegu-monsters",
+   "names": [
+    "대구 몬스터즈"
+   ],
+   "about": [
+    "대구 아이스하키 팀입니다.",
+    "An ice hockey team from Daegu.",
+    "Хоккейная команда из Тэгу."
+   ]
+  },
+  {
+   "id": "daegu-iron-eagles",
+   "names": [
+    "대구 아이언이글스"
+   ],
+   "about": [
+    "대구 아이스하키 팀입니다.",
+    "An ice hockey team from Daegu.",
+    "Хоккейная команда из Тэгу."
+   ]
+  },
+  {
+   "id": "daegu-phoenix",
+   "names": [
+    "대구 피닉스"
+   ],
+   "about": [
+    "대구 아이스하키 팀입니다.",
+    "An ice hockey team from Daegu.",
+    "Хоккейная команда из Тэгу."
+   ]
+  }
+ ]
+}
