@@ -589,17 +589,17 @@
     "steps": [
      {
       "no": "01",
-      "title": "안락종합타운 앞",
+      "title": "링크장 앞 버스 정류장",
       "text": "충렬대로 420입니다. 버스정류장과 동해선 역에서 걸어서 1~2분입니다.",
-      "titleEn": "In front of Anrak Town",
+      "titleEn": "Bus stop in front of the rink",
       "textEn": "420 Chungnyeol-daero. 1–2 minutes on foot from the bus stop and Donghae Line station.",
-      "titleRu": "У здания Анрак",
+      "titleRu": "Остановка у катка",
       "textRu": "Чхуннёль-дэро 420. 1–2 минуты пешком от остановки и станции линии Тонхэ.",
       "src": "assets/rinks/dongrae-location.webp"
      },
      {
       "no": "02",
-      "title": "1층 주차장",
+      "title": "링크장 1층 주차장",
       "text": "3시간 무료입니다. 주차권을 받으면 나갈 때 링크장 도장을 찍어 주세요.",
       "titleEn": "Parking, 1st floor",
       "textEn": "Free for 3 hours. If you get a ticket, have it stamped at the rink.",
@@ -609,7 +609,7 @@
      },
      {
       "no": "03",
-      "title": "지하 주차장",
+      "title": "링크장 지하 주차장",
       "text": "지하 1층에도 세울 수 있습니다.",
       "titleEn": "Underground parking",
       "textEn": "You can also park on B1.",
