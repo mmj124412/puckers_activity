@@ -4211,6 +4211,16 @@ details[open] > summary.pd-top::after { transform: rotate(225deg); margin-top: 5
   </div>
 </section>
 
+<section class="view" data-view="team" id="view-team">
+  <div class="view-head">
+    <a class="back-link" href="#games" data-team-back>← 이전으로</a>
+    <div class="view-head-t">상대 팀 소개 <small>OPPONENT</small></div>
+  </div>
+  <div class="section-container" style="padding-top:14px">
+    <div id="team-body" data-no-i18n></div>
+  </div>
+</section>
+
 <!-- 경기 상세 모달 -->
 <div class="modal-backdrop" id="game-modal" hidden>
   <div class="gmodal" role="dialog" aria-modal="true" aria-labelledby="game-modal-title">
@@ -5792,7 +5802,7 @@ details[open] > summary.pd-top::after { transform: rotate(225deg); margin-top: 5
   /* cls: 마크가 없을 때 머리글자에 쓸 모양 이름 */
   function oppMark(ko, cls) {
     var f = OPP_MARK[ko];
-    return f ? '<img class="team-mark" src="assets/marks/teams/' + f + '.webp" alt="" width="120" height="120" decoding="async">'
+    return f ? '<img class="team-mark" data-opp="' + esc(ko) + '" src="assets/marks/teams/' + f + '.webp" alt="" width="120" height="120" decoding="async">'
       : (cls ? '<span class="' + cls + '" aria-hidden="true">' + esc(oppInitial(ko)) + '</span>' : '');
   }
   var PLACES = {
@@ -7030,7 +7040,7 @@ details[open] > summary.pd-top::after { transform: rotate(225deg); margin-top: 5
   }
   function oppHtml(g) {
     var en = window.PK13.oppEn(g.opp);
-    return window.PK13.oppMark(g.opp, 'opp-badge') + '<span class="opp-names"><span>' + esc(en) + '</span>' + (en !== g.opp ? '<small>' + esc(g.opp) + '</small>' : '') + '</span>';
+    return window.PK13.oppMark(g.opp, 'opp-badge') + '<a class="opp-names" href="' + (window.PK_TEAM ? window.PK_TEAM.href(g.opp) : '#games') + '" data-gc-go><span>' + esc(en) + '</span>' + (en !== g.opp ? '<small>' + esc(g.opp) + '</small>' : '') + '</a>';
   }
   function scoreHtmlOf(g) {
     if (g.gf == null || g.ga == null) return '<span class="score-na">' + esc({ '승': '승리', '패': '패배', '무': '무승부' }[g.res] || '') + '</span>';
@@ -7169,7 +7179,7 @@ details[open] > summary.pd-top::after { transform: rotate(225deg); margin-top: 5
       var rec = [];
       if (o.w) rec.push(o.w + '승'); if (o.d) rec.push(o.d + '무'); if (o.l) rec.push(o.l + '패');
       return '<div class="vs-card">' +
-        '<h4>' + window.PK13.oppMark(o.opp, 'opp-badge') + '<span>' + esc(window.PK13.oppEn(o.opp)) + '<small>' + esc(o.opp) + '</small></span></h4>' +
+        '<h4>' + window.PK13.oppMark(o.opp, 'opp-badge') + '<a class="opp-names" href="' + (window.PK_TEAM ? window.PK_TEAM.href(o.opp) : '#games') + '">' + esc(window.PK13.oppEn(o.opp)) + '<small>' + esc(o.opp) + '</small></a></h4>' +
         '<div class="win-rate">' + rate + '%</div>' +
         '<div class="vs-record">' + esc(o.n + '경기 · ' + (rec.join(' ') || '기록 없음')) + '</div>' +
         '<div class="vs-rate-line">경기당 ' + (o.scored ? (o.gf / o.scored).toFixed(1) : '0.0') + '득점 · ' + (o.scored ? (o.ga / o.scored).toFixed(1) : '0.0') + '실점' + (o.scored < o.n ? ' (스코어 ' + o.scored + '경기)' : '') + '</div>' +
@@ -7721,6 +7731,7 @@ details[open] > summary.pd-top::after { transform: rotate(225deg); margin-top: 5
   var VIEW_MAP = {};
   VIEWS.forEach(function (v) { VIEW_MAP[v.id] = v; });
   VIEW_MAP.player = { id: 'player', label: '선수 프로필', short: '프로필', icon: '🏒', desc: '선수 프로필 상세' };
+  VIEW_MAP.team = { id: 'team', label: '상대 팀 소개', short: '상대 팀', icon: '🏒', desc: '상대 팀 소개' };
   var VIEW_ALIAS = { 'apply': 'book', 'class-mon': 'regular', 'class-wed': 'regular', 'class-sat': 'regular', 'class-sun': 'regular', 'oneday-reviews': 'reviews', 'contact': 'help', 'board': 'notices', 'game': 'games', 'club': 'family', 'story': 'family', 'teams': 'family', 'about-puckers': 'family', 'about': 'rules', 'about-rules': 'rules', 'about-roster': 'roster', 'training': 'schedule', 'training-schedule': 'schedule', 'training-facility': 'facilities', 'game-schedule': 'games', 'game-stats': 'games', 'gear-rental': 'gear', 'gear-storage': 'gear' };
 
   /* 2026-12-23: 홈 전체 메뉴 타일은 9개 큰 틀 탭 안내(SITE GUIDE)로 바뀌었다. */
@@ -7767,7 +7778,7 @@ details[open] > summary.pd-top::after { transform: rotate(225deg); margin-top: 5
     var views = document.querySelectorAll('.view');
     for (var i = 0; i < views.length; i++) views[i].classList.toggle('active', views[i].getAttribute('data-view') === id);
     var links = document.querySelectorAll('.nav-link');
-    var navOn = (id === 'player') ? 'roster' : id;
+    var navOn = (id === 'player') ? 'roster' : (id === 'team') ? 'games' : id;
     for (var j = 0; j < links.length; j++) links[j].classList.toggle('on', links[j].getAttribute('data-nav') === navOn);
     document.body.setAttribute('data-view', id);
     setDocTitle();
@@ -7781,6 +7792,8 @@ details[open] > summary.pd-top::after { transform: rotate(225deg); margin-top: 5
       renderPlayerDetail(decodeURIComponent(pm[1]));
       return;
     }
+    var tm = /^team\/([a-z0-9-]+)$/.exec(raw);
+    if (tm) { showView('team', opts); if (window.PK_TEAM) window.PK_TEAM.render(); return; }
     var wantStats = (raw === 'game-stats');
     var id = VIEW_ALIAS[raw] || raw;
     if (!VIEW_MAP[id]) id = 'home';
@@ -10525,6 +10538,94 @@ details[open] > summary.pd-top::after { transform: rotate(225deg); margin-top: 5
 })();
 
 </script>
+<style id="team-theme">
+/* 2027-01-01: 상대 팀 소개 화면과 누를 수 있는 팀 마크 */
+.team-mark[data-opp], .pk-go-home { cursor: pointer; }
+.k13-ev .team-mark, .nu-last .team-mark { pointer-events: none; }   /* 달력 칸과 아주 작은 마크는 칸 전체가 눌린다 */
+a.opp-names { color: inherit; text-decoration: none; } a.opp-names:hover { text-decoration: underline; }
+.tp-hd { display: flex; align-items: center; gap: 16px; } .tp-hd .team-mark { width: 92px; height: 92px; cursor: default; }
+.tp-hd h2 { margin: 0; font-size: max(20px, calc(28px * var(--fs))); font-weight: 900; line-height: 1.25; } .tp-hd small { display: block; margin-top: 4px; font-size: max(11px, calc(14px * var(--fs))); font-weight: 700; opacity: .75; }
+.tp-about { margin: 14px 0 0; font-size: max(13px, calc(16px * var(--fs))); line-height: 1.6; }
+.tp-info { margin: 18px 0 0; border: 1px solid var(--line); border-top: var(--bar) solid var(--gold); background: #fff; color: #041E42; }
+.tp-info > div { display: grid; grid-template-columns: 96px 1fr; gap: 10px; padding: 12px 14px; } .tp-info > div + div { border-top: 1px solid var(--line); }
+.tp-info dt { font-size: max(11px, calc(14px * var(--fs))); font-weight: 800; color: #4A5568; } .tp-info dd { margin: 0; font-size: max(13px, calc(16px * var(--fs))); font-weight: 700; line-height: 1.5; overflow-wrap: anywhere; }
+.tp-info dd small { display: block; font-size: max(11px, calc(13px * var(--fs))); font-weight: 500; color: #4A5568; }
+.tp-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
+.tp-src { margin: 12px 0 0; font-size: max(11px, calc(12px * var(--fs))); line-height: 1.5; opacity: .8; } .tp-src a { text-decoration: underline; color: inherit; }
+.tp-list { list-style: none; margin: 0; padding: 0; background: #fff; color: #041E42; border: 1px solid var(--line); } .tp-list li + li { border-top: 1px solid var(--line); }
+.tp-list li > * { display: grid; grid-template-columns: 34px 1fr auto; gap: 10px; align-items: center; width: 100%; min-height: 52px; padding: 8px 14px; border: 0; background: none; color: inherit; font: inherit; text-align: left; text-decoration: none; }
+.tp-list button { cursor: pointer; } .tp-list span { font-weight: 700; font-size: max(12px, calc(15px * var(--fs))); } .tp-list span small { display: block; font-weight: 500; font-size: max(11px, calc(13px * var(--fs))); color: #4A5568; } .tp-list strong { font-weight: 900; }
+.tp-list .tp-nx { font-size: 11px; font-weight: 900; color: #8A5A00; }
+</style>
+<script id="pk-team">
+/* 2027-01-01: 상대 팀 마크를 누르면 #team/이름 화면(자료는 data/teams.json), 퍽커스 마크를 누르면 홈으로 간다. */
+(function () {
+  'use strict';
+  var D = null, moved = 0, X = 0, Y = 0, inside = false;
+  function K() { return window.PK13; }
+  function B() { return window.PK_BOARD; }
+  function T(a) { var l = document.documentElement.lang; return l === 'en' ? a[1] : l === 'ru' ? a[2] : a[0]; }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  /* 자료 파일보다 먼저 그려지는 화면도 있어서 주소는 여기서 정한다. data/teams.json의 id와 같아야 한다. */
+  var ID = { '창원 퍽커스': 'changwon-puckers', '부산 브레이커스': 'busan-breakers', '부산 브레이커스 중등부': 'busan-breakers', '부산 브레이커스 U15·졸업생': 'busan-breakers', '부산 U15 (중등대표팀)': 'busan-u15', '부산 블루윙즈': 'busan-bluewings', '울산 해적': 'ulsan-haejeok', '구미 이글스': 'gumi-eagles', '대구 몬스터즈': 'daegu-monsters', '대구 아이언이글스': 'daegu-iron-eagles', '대구 피닉스': 'daegu-phoenix' };
+  function href(n) { return ID[n] ? '#team/' + ID[n] : '#games'; }
+
+  function render() {
+    var m = /^#team\/([a-z0-9-]+)$/.exec(location.hash), box = document.getElementById('team-body');
+    if (!m || !box || !D || !K() || !B() || !B().ready()) return;
+    var t = D.teams.filter(function (x) { return x.id === m[1]; })[0];
+    if (!t) { location.replace('#games'); return; }
+    var ko = t.names[0], en = K().oppEn(ko), name = T([ko, en, en]), h, rows = '';
+    function mine(g) { return t.names.indexOf(g.opp) >= 0; }
+    function row(k, v) { rows += '<div><dt>' + esc(T(k)) + '</dt><dd>' + v + '</dd></div>'; }
+    h = '<div class="tp-hd">' + K().oppMark(ko).replace(/ data-opp="[^"]*"/, '') + '<h2>' + esc(name) + (en !== name ? '<small>' + esc(en) + '</small>' : '') + '</h2></div><p class="tp-about">' + esc(T(t.about)) + '</p>';
+    if (t.rink) row(['링크장', 'Rink', 'Каток'], esc(T(t.rink)) + (t.addr ? '<small>' + esc(t.addr) + '</small>' : ''));
+    if (t.times) row(['요일·시간', 'Ice time', 'Время'], t.times.map(function (x) { return esc(T(x)); }).join('<br>') + (t.timesNote ? '<small>' + esc(T(t.timesNote)) + '</small>' : ''));
+    var gs = B().games().filter(mine).sort(function (a, b) { return a.date < b.date ? 1 : -1; }), c = { '승': 0, '무': 0, '패': 0 };
+    gs.forEach(function (g) { if (c[g.res] != null) c[g.res]++; });
+    if (gs.length) row(['퍽커스와 전적', 'Against us', 'Матчи с нами'], esc(T([gs.length + '경기 · 퍽커스 기준 ' + c['승'] + '승 ' + c['무'] + '무 ' + c['패'] + '패', gs.length + (gs.length > 1 ? ' games' : ' game') + ' · Puckers ' + c['승'] + 'W ' + c['무'] + 'D ' + c['패'] + 'L', 'Игр: ' + gs.length + ' · Puckers ' + c['승'] + 'В ' + c['무'] + 'Н ' + c['패'] + 'П'])));
+    if (rows) h += '<dl class="tp-info">' + rows + '</dl>';
+    if (t.links) h += '<div class="tp-links">' + t.links.map(function (x) { var out = x.u.charAt(0) !== '#'; return '<a class="btn-class" href="' + esc(x.u) + '"' + (out ? ' target="_blank" rel="noopener"' : '') + '>' + esc(T(x.t)) + (out ? ' ↗' : '') + '</a>'; }).join('') + '</div>';
+    if (t.src) h += '<p class="tp-src">' + esc(T(['출처: ', 'Sources: ', 'Источники: '])) + t.src.map(function (x) { return x.u ? '<a href="' + esc(x.u) + '" target="_blank" rel="noopener">' + esc(x.t) + '</a>' : esc(x.t); }).join(', ') + ' · ' + esc(D.updatedAt.replace(/-/g, '.')) + esc(T([' 확인', ' checked', ' проверено'])) + '</p>';
+    var next = K().days().filter(function (e) { return e.type === 'game' && mine(e) && !K().isOver(e); });
+    if (next.length || gs.length) h += '<h2 class="game-stats-title">' + esc(T(['퍽커스와의 경기', 'Games against us', 'Матчи с нами'])) + '</h2><ul class="tp-list">' +
+      next.map(function (e) { return '<li><a href="#schedule"><b class="tp-nx">NEXT</b><span>' + esc(e.date.replace(/-/g, '.')) + '<small>' + esc(K().place(e.place)) + '</small></span><strong>' + esc(e.time) + '</strong></a></li>'; }).join('') +
+      gs.map(function (g) {
+        var r = { '승': 'W', '패': 'L', '무': 'D' }[g.res] || '-', so = K().shootout(g);
+        return '<li><button type="button" data-detail="' + esc(g.id) + '"><b class="wl ' + r + '">' + r + '</b><span>' + esc(g.date.replace(/-/g, '.')) + (g.venue ? '<small>' + esc(g.venue) + '</small>' : '') + '</span><strong>' + esc(so ? so[0] + ' SO' : g.gf == null ? '-' : g.gf + ' : ' + g.ga) + '</strong></button></li>';
+      }).join('') + '</ul>';
+    box.innerHTML = h;
+  }
+
+  function close() { ['game-modal-close', 'calm-close'].forEach(function (id) { var b = document.getElementById(id); if (b && b.offsetParent) b.click(); }); }
+  function isHome(e) { return e.tagName === 'IMG' && /puckers-mark-now/.test(e.getAttribute('src') || '') && e.closest('.ng-team, .gs-r, .sch-matchup, .gm-team, .gc-s, .nx-v'); }
+  document.addEventListener('pointerdown', function (e) { X = e.clientX; Y = e.clientY; moved = 0; }, true);
+  document.addEventListener('pointermove', function (e) { if (e.buttons && Math.abs(e.clientX - X) + Math.abs(e.clientY - Y) > 10) moved = 1; }, true);
+  document.addEventListener('pointercancel', function () { moved = 1; }, true);
+  /* 카드보다 먼저 받아서, 마크를 누르면 팀으로 가고 카드의 나머지를 누르면 지금처럼 경기가 열린다 */
+  window.addEventListener('click', function (e) {
+    var t = e.target; if (!t || !t.closest) return;
+    var b = t.closest('[data-team-back]');
+    if (b) { if (inside) { e.preventDefault(); history.back(); } return; }
+    var m = t.closest('.team-mark[data-opp]'), home = !m && isHome(t);
+    if (!m && !home) return;
+    if (m && !ID[m.getAttribute('data-opp')]) return;
+    e.preventDefault(); e.stopPropagation();
+    if (moved) return;
+    close(); inside = true;
+    if (m) location.hash = href(m.getAttribute('data-opp'));
+    else if (location.hash === '#home' || !location.hash) window.scrollTo({ top: 0, behavior: 'smooth' });
+    else location.hash = '#home';
+  }, true);
+  document.addEventListener('mouseover', function (e) { if (isHome(e.target)) e.target.classList.add('pk-go-home'); });
+  window.addEventListener('hashchange', function () { inside = true; });
+
+  window.PK_TEAM = { href: href, render: render };
+  fetch('data/teams.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (d) { D = d; render(); }).catch(function () {});
+  var n = 0, iv = setInterval(function () { if ((B() && B().ready() && D && K().days().length) || ++n > 100) { clearInterval(iv); render(); } }, 120);
+  new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+})();
+</script>
 <script id="pk-v3">
 /* =====================================================================
    2026-12-27: 원데이 안내 칸 · 기록실 · 작전판 · 전체 메뉴 · 공유
@@ -10787,7 +10888,7 @@ details[open] > summary.pd-top::after { transform: rotate(225deg); margin-top: 5
         (g.scorers || []).forEach(function (x) { if (!ids[x.name]) return; var p = by[x.name] || (by[x.name] = { name: x.name, g: 0, a: 0 }); p.g += +x.goals || 0; p.a += +x.assists || 0; });
       });
       var top = Object.keys(by).map(function (x) { return by[x]; }).sort(function (a, b) { return (b.g + b.a) - (a.g + a.a) || b.g - a.g || a.name.localeCompare(b.name, 'ko'); }).slice(0, 3);
-      return '<div class="v3-team"><div class="hd">' + K().oppMark(n, 'opp-badge') + '<div class="nm"><b>' + esc(T(n, K().oppEn(n), K().oppEn(n))) + '</b><span>' + esc(T(o.n + '경기 ' + o.W + '승 ' + o.D + '무 ' + o.L + '패', o.n + ' GP · ' + o.W + 'W ' + o.D + 'D ' + o.L + 'L', o.n + ' И · ' + o.W + 'В ' + o.D + 'Н ' + o.L + 'П')) + '</span></div><div class="wr"><b>' + rate(o) + '</b><small>' + esc(T('승률', 'win rate', '% побед')) + '</small></div></div>' +
+      return '<div class="v3-team"><div class="hd">' + K().oppMark(n, 'opp-badge') + '<div class="nm"><a class="opp-names" href="' + window.PK_TEAM.href(n) + '"><b>' + esc(T(n, K().oppEn(n), K().oppEn(n))) + '</b></a><span>' + esc(T(o.n + '경기 ' + o.W + '승 ' + o.D + '무 ' + o.L + '패', o.n + ' GP · ' + o.W + 'W ' + o.D + 'D ' + o.L + 'L', o.n + ' И · ' + o.W + 'В ' + o.D + 'Н ' + o.L + 'П')) + '</span></div><div class="wr"><b>' + rate(o) + '</b><small>' + esc(T('승률', 'win rate', '% побед')) + '</small></div></div>' +
         '<div class="av"><div><small>' + esc(T('경기당 득점', 'Goals for / game', 'Забито за матч')) + '</small><b>' + (o.s ? (o.gf / o.s).toFixed(1) : '-') + '</b><span>' + esc(o.s ? T('모두 ' + o.gf + '골', o.gf + ' in total', 'всего ' + o.gf) : '') + '</span></div><div><small>' + esc(T('경기당 실점', 'Goals against / game', 'Пропущено за матч')) + '</small><b>' + (o.s ? (o.ga / o.s).toFixed(1) : '-') + '</b><span>' + esc(o.s ? T('모두 ' + o.ga + '골', o.ga + ' in total', 'всего ' + o.ga) : '') + '</span></div></div>' +
         '<p><small>' + esc(T('이 팀에게 강한 선수', 'Strong against them', 'Лучшие против них')) + '</small>' + (top.length ? top.map(function (p, i) { return '<a href="#player/' + esc(ids[p.name]) + '"' + (i ? '' : ' class="one"') + '>' + esc(p.name) + ' ' + esc([p.g ? T(p.g + '골', p.g + 'G', p.g + 'Г') : '', p.a ? T(p.a + '도움', p.a + 'A', p.a + 'П') : ''].filter(Boolean).join(' ')) + '</a>'; }).join('') + '<span class="n">' + esc(T('득점자가 남은 ' + k + '경기 기준', 'From ' + k + ' games', 'По ' + k + ' матчам')) + '</span>' : '<span class="n">' + esc(T('아직 득점자 기록이 없습니다', 'No scorers on record', 'Нет данных')) + '</span>') + '</p></div>';
     }).join('') + '</div>';
@@ -11859,7 +11960,7 @@ body[data-view="book"] .pk-bar { display: none; } .bk-form .od-fgrid, .bk-form .
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var H = 'assets/hero/', G = 'assets/games/', M = {
-    rules: ['CLUB RULES', H + 'hero-3.webp'], roster: ['THE TEAM', H + 'hero-1.webp'], player: ['PLAYER', H + 'hero-7.webp'], schedule: ['SCHEDULE', H + 'hero-6.webp'], facilities: ['ARENA', 'assets/rinks/dongrae-rink.webp'], games: ['GAMES', G + '2026-11-30-changwon-away.webp'], records: ['RECORDS', H + 'hero-7.webp'], notices: ['BOARD', G + '2026-12-07-bw.webp'], news: ['NEWS', G + '2026-12-11-event.webp'],
+    rules: ['CLUB RULES', H + 'hero-3.webp'], roster: ['THE TEAM', H + 'hero-1.webp'], player: ['PLAYER', H + 'hero-7.webp'], schedule: ['SCHEDULE', H + 'hero-6.webp'], facilities: ['ARENA', 'assets/rinks/dongrae-rink.webp'], games: ['GAMES', G + '2026-11-30-changwon-away.webp'], records: ['RECORDS', H + 'hero-7.webp'], team: ['OPPONENT', H + 'hero-6.webp'], notices: ['BOARD', G + '2026-12-07-bw.webp'], news: ['NEWS', G + '2026-12-11-event.webp'],
     oneday: ['ONE-DAY', H + 'oneday-1216-close.webp'], fees: ['MEMBERSHIP', H + 'hero-2.webp'], gear: ['GEAR', H + 'hero-8.webp'], uniform: ['UNIFORM', H + 'hero-1.webp'], join: ['JOIN US', H + 'hero-3.webp'], levels: ['LEVELS', H + 'oneday-758.webp'], shop: ['SHOP', H + 'hero-1.webp'], 'gear-guide': ['GEAR GUIDE', H + 'hero-8.webp'], 'gear-wear': ['GEAR UP', H + 'hero-8.webp'], start: ['START HERE', H + 'oneday-1216.webp'], faq: ['FAQ', H + 'oneday-1216.webp'],
     'hockey-rules': ['HOCKEY 101', H + 'hero-6.webp'], updates: ['FEEDBACK', H + 'hero-3.webp'], reviews: ['REVIEWS', H + 'oneday-1216-close.webp'], help: ['HELP', H + 'hero-2.webp'], terms: ['TERMS', H + 'hero-3.webp'], privacy: ['PRIVACY', H + 'hero-3.webp'], sponsor: ['PARTNERS', H + 'hero-1.webp'], member: ['MEMBERS', H + 'hero-2.webp'] };
   function heads() {
