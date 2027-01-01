@@ -6923,12 +6923,12 @@ html body #pl#pl .pl-m i { border-radius: 50% !important; }
             '<span class="roster-pos-en">' + sec.en + '</span>' +
             '<span class="roster-pos-dot">·</span>' +
             '<span class="roster-pos-ko">' + sec.ko + '</span>' +
-            '<span class="roster-pos-count">' + list.length + '<small>명</small></span>' +
+            '<span class="roster-pos-count">' + list.filter(function (p) { return sec.key !== 'G' || !isAlsoGoalie(p); }).length + '<small>명</small></span>' +
           '</div>' +
           '<div class="roster-disc-grid">' + list.map(function (p) {
-            var img = photoUrl(p.photo) || 'assets/puckers-badge.jpg';
-            var rb = roleBadgeOf(p.role);
-            return '<a class="disc-item" href="#player/' + encodeURIComponent(p.id) + '" data-player="' + esc(p.name) + '" data-player-id="' + esc(p.id) + '" title="' + esc(p.name) + ' 프로필 보기">' +
+            var img = (sec.key === 'G' && GOALIE_PIC[p.name]) || photoUrl(p.photo) || 'assets/puckers-badge.jpg';
+            var rb = roleBadgeOf(p.role), dup = sec.key === 'G' && isAlsoGoalie(p); /* 다른 포지션에도 나오는 사람은 골리 인원에 세지 않는다 */
+            return '<a class="disc-item" href="#player/' + encodeURIComponent(p.id) + '" data-player="' + esc(p.name) + '" data-player-id="' + esc(p.id) + '"' + (dup ? ' data-dup="1"' : '') + ' title="' + esc(p.name) + ' 프로필 보기">' +
               '<div class="disc-avatar"><img src="' + esc(img) + '" onerror="this.onerror=null;this.src=\'assets/puckers-badge.jpg\'" alt="' + esc(p.name) + '" loading="lazy">' +
               (rb ? '<span class="role-badge ' + rb.cls + '" title="' + rb.label + '">' + rb.letter + '</span>' : '') +
               '<span class="disc-num">' + esc(rosterBack(p) || '-') + '</span>' +
@@ -7430,8 +7430,8 @@ html body #pl#pl .pl-m i { border-radius: 50% !important; }
   /* 그날의 선수: MVP와 골리 세이브. 기록이 없으면 안 나온다 */
   function starCards(g, L) {
     var T = gcT(), ph = {}, h = ''; window.PK_BOARD.players().forEach(function (p) { ph[p.name] = p; });
-    function card(tag, n, rows, btn) {
-      var p = ph[n], pic = p && /^assets\//.test(p.photo || '') ? '<img src="' + esc(p.photo) + '" alt="" loading="lazy">' : '<img class="pm" src="assets/marks/puckers-mark-now-160.webp" alt="">';
+    function card(tag, n, rows, btn, gk) {
+      var p = ph[n], gp = gk && window.PK_GOALIE_PIC && window.PK_GOALIE_PIC[n], pic = gp ? '<img src="' + esc(gp) + '" alt="" loading="lazy">' : p && /^assets\//.test(p.photo || '') ? '<img src="' + esc(p.photo) + '" alt="" loading="lazy">' : '<img class="pm" src="assets/marks/puckers-mark-now-160.webp" alt="">';
       return '<div class="st"><div class="gc-p">' + pic + '</div><div><small>' + tag + '</small><strong>' + (p ? '<a href="#player/' + esc(p.id) + '" data-gc-go>' + esc(n) + '</a>' : esc(n)) + '</strong></div>' + (btn || '') +
         (rows.length ? '<dl>' + rows.map(function (r) { return '<div><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>'; }).join('') + '</dl>' : '') + '</div>';
     }
@@ -7445,7 +7445,7 @@ html body #pl#pl .pl-m i { border-radius: 50% !important; }
       if (x.saves != null && x.ga != null && +x.saves + +x.ga) rows.push([T('세이브율', 'SV%', '%'), Math.round(100 * x.saves / (+x.saves + +x.ga)) + '%']);
       if (x.ga != null) rows.push([T('실점', 'GA', 'ПШ'), +x.ga]);
       var sv = (g.saveClips || []).filter(function (c) { return c.name === x.name || c.name === (x.side ? x.side + ' ' : '') + x.name; })[0]; if (sv) used[sv.id] = 1;
-      h += card((x.side ? { '화이트': T('화이트', 'White', 'Белые'), '블랙': T('블랙', 'Black', 'Чёрные') }[x.side] + ' ' : '') + T('골리', 'Goalie', 'Вратарь'), x.name, rows, clipBtn(x.clip || (sv && sv.id), T('세이브 보기', 'Watch saves', 'Сейвы'), x.clipText));
+      h += card((x.side ? { '화이트': T('화이트', 'White', 'Белые'), '블랙': T('블랙', 'Black', 'Чёрные') }[x.side] + ' ' : '') + T('골리', 'Goalie', 'Вратарь'), x.name, rows, clipBtn(x.clip || (sv && sv.id), T('세이브 보기', 'Watch saves', 'Сейвы'), x.clipText), 1);
     });
     (g.saveClips || []).forEach(function (c) { if (used[c.id]) return; var m = /^(블랙|화이트) (.+)$/.exec(c.name); h += card(m && m[2] !== '골리' ? m[1] + ' ' + T('골리', 'Goalie', 'Вратарь') : T('골리', 'Goalie', 'Вратарь'), m ? (m[2] === '골리' ? m[1] : m[2]) : c.name, [], clipBtn(c.id, T('세이브 보기', 'Watch saves', 'Сейвы'), '')); });
     return h ? '<div class="gm-section" data-no-i18n><h4>' + T('그날의 선수', 'Stars of the Game', 'Лучшие игроки') + '</h4><div class="st-l">' + h + '</div></div>' : '';
@@ -7984,6 +7984,8 @@ html body #pl#pl .pl-m i { border-radius: 50% !important; }
   var PLAYING_COACHES = ['김종현', '강준혁', '이세민'];
   /* 자기 포지션으로도 뛰고 골리도 보는 선수 */
   var ALSO_GOALIES = ['김종현'];
+  var GOALIE_PIC = { '김종현': 'assets/members/1-goalie.webp' }; /* 골리로 나올 때 쓰는 사진 (2027-01-02) */
+  window.PK_GOALIE_PIC = GOALIE_PIC;
   function isAlsoGoalie(p) { return p.pos !== 'G' && ALSO_GOALIES.indexOf(p.name) !== -1; }
   /* 이름 옆 표시: 주장 C, 부주장 A, 플레잉 코치, 골리, 디펜스 */
   function roleChipsHtml(p) {
@@ -11111,15 +11113,8 @@ a.opp-names { color: inherit; text-decoration: none; } a.opp-names:hover { text-
       box.parentNode.insertBefore(bar, box);
     }
     var n = {}, all = 0, seen = {}; /* 두 포지션에 나오는 선수도 전체에서는 한 명으로 센다 */
-    Array.prototype.forEach.call(box.querySelectorAll('.roster-pos'), function (s) { var c = s.querySelectorAll('.disc-item'); n[s.getAttribute('data-pos')] = c.length; Array.prototype.forEach.call(c, function (a) { var id = a.getAttribute('data-player-id'); if (!seen[id]) { seen[id] = 1; all++; } }); s.hidden = POS !== 'all' && s.getAttribute('data-pos') !== POS; });
+    Array.prototype.forEach.call(box.querySelectorAll('.roster-pos'), function (s) { var c = s.querySelectorAll('.disc-item'); n[s.getAttribute('data-pos')] = s.querySelectorAll('.disc-item:not([data-dup])').length; Array.prototype.forEach.call(c, function (a) { var id = a.getAttribute('data-player-id'); if (!seen[id]) { seen[id] = 1; all++; } }); s.hidden = POS !== 'all' && s.getAttribute('data-pos') !== POS; });
     bar.innerHTML = [['all', T('전체', 'All', 'Все'), all], ['G', T('골리', 'Goalies', 'Вратари'), n.G], ['D', T('디펜스', 'Defense', 'Защита'), n.D], ['F', T('포워드', 'Forwards', 'Нападение'), n.F]].map(function (x) { return '<button type="button" data-v3-pos="' + x[0] + '" class="' + (POS === x[0] ? 'on' : '') + '" aria-pressed="' + (POS === x[0]) + '">' + esc(x[1]) + ' <small>' + (x[2] || 0) + '</small></button>'; }).join('');
-    var old = $('v3-people'), inner = peopleHtml();
-    if (old) old.remove();
-    if (inner) {
-      var el = document.createElement('div'); el.id = 'v3-people'; el.className = 'v3-people'; el.setAttribute('data-no-i18n', '');
-      el.innerHTML = inner;
-      box.parentNode.insertBefore(el, bar);
-    }
   }
   /* 남녀·연령대 비율. 합계만 읽는다(data/public.json의 clubStats.people). 개인별 값은 어디에도 두지 않는다. */
   var PP = 'sex';
