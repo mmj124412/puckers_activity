@@ -3838,12 +3838,11 @@ details[open] > summary.pd-top::after { transform: rotate(225deg); margin-top: 5
 <!-- 큰 사진 네 칸 -->
 <section class="pk-tiles" aria-label="바로 가기">
   <a href="#oneday"><img src="assets/hero/oneday-1216.webp" alt="" loading="lazy" decoding="async"><b>원데이 클래스</b></a>
-  <a href="#schedule" class="tl-sch" data-no-i18n><div class="tc" id="tl-cal" aria-hidden="true"></div><b id="tl-cal-t">훈련 일정</b></a>
+  <a href="#schedule" data-no-i18n><img src="assets/games/2026-12-07-bw.webp" alt="" loading="lazy" decoding="async" style="object-position:46% 50%"><b id="tl-cal-t">훈련 일정</b></a>
   <a href="#games"><img src="assets/hero/hero-1.webp" alt="" loading="lazy" decoding="async"><b>경기</b></a>
   <a href="#shop" class="tl-shop"><img src="assets/uniform/tile-shop-two.webp" alt="" loading="lazy" decoding="async"><b>상점</b></a>
 </section>
 
-    <section data-no-i18n aria-labelledby="ice-lh"><div class="ice-h" id="ice-lh"></div><div id="ice-lead"></div></section>
     <section class="nx" id="ice-next" aria-label="다음 경기" data-no-i18n hidden></section>
     <section class="wv" data-no-i18n aria-label="Welcome to the Puckers"><video id="wv-v" muted loop playsinline preload="none" poster="assets/video/welcome.webp" src="assets/video/welcome.mp4"></video><button type="button" id="wv-b"></button><div class="wv-t"><h2 id="wv-h"></h2><p id="wv-p"></p></div></section>
     <section data-no-i18n><div class="ice-h" id="ar-h"></div><div class="ar-g" id="ar-g"></div></section>
@@ -4205,6 +4204,8 @@ details[open] > summary.pd-top::after { transform: rotate(225deg); margin-top: 5
     <a class="back-link" href="#games">← 경기로</a>
     <div class="view-head-t">기록실 <small>RECORDS</small></div>
   </div>
+  <!-- 2027-01-01 종현 님: 스코어 리더는 홈에서 빼고 기록실 맨 위에. 연도와 경기 종류는 여기서 한 번만 고르면 아래 기록도 같이 바뀐다 -->
+  <section data-no-i18n aria-labelledby="ice-lh"><div class="ice-h" id="ice-lh"></div><div id="ice-lead"></div></section>
   <div class="section-container" style="padding-top:14px">
     <div id="records-body" data-no-i18n></div>
     <div class="other-menu" data-for="records"></div>
@@ -10763,7 +10764,8 @@ a.opp-names { color: inherit; text-decoration: none; } a.opp-names:hover { text-
   /* ---------- 기록실 ----------
      연도별 순위는 지금 선수단에 있는 분만, 역대 순위는 기록이 있는 분 모두 나온다.
      득점자는 public_games.json의 scorers와 선수별 기록(public_players.json)에서만 센다. */
-  var R = { year: 'all', key: 'g', dir: -1, kind: 'sum', gkey: 'n' };
+  var R = { year: 'all', key: 'g', dir: -1, kind: 'ex', gkey: 'n' };
+  window.PK_REC_SET = function (y, k) { if (R.year === y && R.kind === k) return; R.year = y; R.kind = k; records(); };
   function tally(year) {
     var games = B().games().filter(function (g) { return year === 'all' || g.date.slice(0, 4) === year; }), ids = {}, rows = {}, known = {};
     games.forEach(function (g) { ids[g.id] = 1; });
@@ -10966,10 +10968,9 @@ a.opp-names { color: inherit; text-decoration: none; } a.opp-names:hover { text-
     years = Object.keys(years).sort().reverse();
     var t = tally(R.year), k = R.key;
     t.rows.sort(function (a, b) { return k === 'name' ? R.dir * -1 * a.name.localeCompare(b.name, 'ko') : (R.dir * (a[k] - b[k]) || b.pts - a.pts || b.g - a.g || a.name.localeCompare(b.name, 'ko')); });
-    var h = '<div class="v3-seg" role="group" aria-label="' + esc(T('기간', 'Period', 'Период')) + '"><button type="button" data-v3-year="all" class="' + (R.year === 'all' ? 'on' : '') + '" aria-pressed="' + (R.year === 'all') + '">' + esc(T('역대 전체', 'All-time', 'За всё время')) + '</button>' + years.map(function (y) { return '<button type="button" data-v3-year="' + y + '" class="' + (R.year === y ? 'on' : '') + '" aria-pressed="' + (R.year === y) + '">' + y + '</button>'; }).join('') + '</div>';
+    var h = '';   /* 연도와 경기 종류 단추는 맨 위 스코어 리더에 있다 */
     var w = t.games.filter(function (g) { return g.res === '승'; }).length, l = t.games.filter(function (g) { return g.res === '패'; }).length, d = t.games.length - w - l, o = totals(R.year);
     var KD = { sum: T('전체', 'All', 'Все'), ex: T('친선 경기', 'Friendlies', 'Товарищеские'), hs: T('흑백전', 'In-house', 'Внутренние') }, q = R.kind;
-    h += '<div class="v3-seg kind" role="group" aria-label="' + esc(T('경기 종류', 'Game type', 'Тип матча')) + '">' + Object.keys(KD).map(function (x) { return '<button type="button" data-v3-kind="' + x + '" class="' + (q === x ? 'on' : '') + '" aria-pressed="' + (q === x) + '">' + esc(KD[x]) + '</button>'; }).join('') + '</div>';
     var hs = { W: 0, B: 0, D: 0, w: 0, b: 0, n: 0 };
     B().internal().filter(inYear(R.year)).forEach(function (g) { var r = B().inRes(g, '화이트'); hs[r === '승' ? 'W' : r === '패' ? 'B' : 'D']++; if (g.white == null) return; hs.n++; hs.w += +g.white; hs.b += +g.black; });
     function cell(a, b, c) { return '<div><small>' + esc(a) + '</small><b>' + b + '</b><span>' + esc(c) + '</span></div>'; }
@@ -11660,6 +11661,9 @@ body[data-view="book"] .pk-bar { display: none; } .bk-form .od-fgrid, .bk-form .
 .ld-l button { min-height: 44px; border: 0; background: none; color: inherit; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; box-shadow: inset 0 0 0 0 var(--gold); transition: background .2s, box-shadow .2s; } .ld-l button b { text-align: left; font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ld-l button i { font: 700 21px/1 "Oswald", sans-serif; }
 @media (hover: hover) { .ld-l button:hover { background: #F4F6FA; } } .ld-l button[aria-pressed="true"] { background: #FFF3D1; box-shadow: inset 5px 0 0 var(--gold); }
 @media (max-width: 760px) { .ld { margin: 0 12px; grid-template-columns: 42% minmax(0, 1fr); } .ld-p { aspect-ratio: 4 / 5; } .ld-b { padding: 12px 12px 4px; } .ld-b b { font-size: 19px; } .ld-b dl { gap: 12px; justify-content: space-between; } .ld-b dt { font-size: 12px; } .ld-b dd { font-size: 25px; } .ld-h, .ld-l button { grid-template-columns: 34px minmax(0, 1fr) 46px; padding: 0 6px 0 5px; } .ld-h { font-size: 12px; } .ld-h span { white-space: nowrap; } .ld-l .w { display: none; } .ld-l button { font-size: 15px; } }
+.ld-c { position: relative; overflow: hidden; display: grid; } .ld-s { grid-area: 1 / 1; display: flex; flex-direction: column; min-width: 0; background: #041E42; } .ld-s.in { animation: ld-in .62s var(--ez) both; } .ld-s.out { animation: ld-out .62s var(--ez) both; } @keyframes ld-in { from { transform: translateY(100%); } } @keyframes ld-out { to { transform: translateY(-34%); opacity: .25; } }
+.ld-l ol { position: relative; } .ld-l li.ld-m { position: absolute; left: 0; right: 0; top: 0; flex: none; border: 0; background: #FFF3D1; box-shadow: inset 5px 0 0 var(--gold); transition: transform .62s var(--ez), height .2s; pointer-events: none; } .ld-l li:not(.ld-m) { position: relative; } .ld-l button[aria-pressed="true"] { background: none; box-shadow: none; } .ld-k { margin-top: 10px; }
+#view-records .ice-h { padding-top: 34px; }
 /* 영상 */
 .wv { position: relative; margin-top: 64px; background: #041E42; color: #fff; overflow: hidden; height: min(78vh, 700px); min-height: 420px; } .wv video { width: 100%; height: 100%; object-fit: cover; display: block; } .wv::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(4,30,66,.82), rgba(4,30,66,.12) 60%); pointer-events: none; }
 .wv-t { position: absolute; z-index: 1; left: max(20px, calc((100vw - 1184px) / 2 + 20px)); right: 20px; bottom: 36px; } .wv-t h2 { margin: 0 0 8px; font-size: clamp(38px, 7vw, 92px); line-height: 1; font-weight: 900; letter-spacing: -.04em; color: #fff; } .wv-t p { margin: 0; font-size: 18px; font-weight: 600; color: #fff; } .wv button { position: absolute; z-index: 2; right: 20px; top: 20px; width: 48px; height: 48px; border: 1.5px solid #fff; background: rgba(4,30,66,.5); color: #fff; font-size: 16px; cursor: pointer; }
@@ -11764,9 +11768,17 @@ body[data-view="book"] .pk-bar { display: none; } .bk-form .od-fgrid, .bk-form .
   }
 
   /* ---------- 스코어 리더 ---------- */
-  var S = { y: 'all', k: 'sum' };
+  /* 처음에는 늘 친선 경기. 연도는 1월까지는 지난해, 2월부터는 친선 경기 기록이 있는 가장 새 해 (2027-01-01 종현 님) */
+  var S = { y: '', k: 'ex' }, TM = 0;
+  function firstYear() {
+    var n = new Date(Date.now() + 324e5).toISOString(), y = n.slice(0, 4), L1 = B().games().map(function (g) { return g.date.slice(0, 4); }).sort();
+    if (n.slice(5, 7) === '01') L1 = L1.filter(function (x) { return x < y; });
+    return L1[L1.length - 1] || 'all';
+  }
   function lead() {
     if (!$('ice-lead') || !window.PK_REC) return;
+    clearInterval(TM); if (!S.y) S.y = firstYear();
+    if (window.PK_REC_SET) window.PK_REC_SET(S.y, S.k);
     var Y = ['all'].concat(B().games().concat(B().internal()).map(function (g) { return g.date.slice(0, 4); }).filter(function (y, i, a) { return a.indexOf(y) === i; }).sort().reverse());
     var ph = {}; B().players().forEach(function (p) { ph[p.id] = p; });
     var R = window.PK_REC(S.y, S.k).filter(function (r) { return r.id && ph[r.id] && r.pts > 0; }).sort(function (a, b) { return b.pts - a.pts || b.g - a.g || a.name.localeCompare(b.name, 'ko'); }).slice(0, 12);
@@ -11778,35 +11790,40 @@ body[data-view="book"] .pk-bar { display: none; } .bk-form .od-fgrid, .bk-form .
     function card(r) {
       var n = rank(r), tie = R.filter(function (x) { return x.pts === r.pts; }).length > 1, p = ph[r.id].photo || '', ok = /^assets\//.test(p);
       function st(l, v) { return '<div><dt>' + l + '</dt><dd>' + v + '</dd></div>'; }
-      return '<div class="ld-p"><img src="' + esc(ok ? p : MK) + '"' + (ok ? '' : ' class="mk"') + ' alt="" decoding="async"><span class="ld-n">' + (tie ? T('공동 ' + n + '위', 'T' + n, n + '=') : T(n + '위', '#' + n, '№' + n)) + '</span></div><div class="ld-b"><b>' + esc(r.name) + '</b><dl>' + st(T('골', 'Goals', 'Голы'), r.g) + st(T('도움', 'Assists', 'Пасы'), r.a) + st(T('포인트', 'Points', 'Очки'), r.pts) + '</dl><a href="#player/' + esc(r.id) + '">' + T('선수 보기 →', 'Player page →', 'Игрок →') + '</a></div>';
+      return '<div class="ld-s"><div class="ld-p"><img src="' + esc(ok ? p : MK) + '"' + (ok ? '' : ' class="mk"') + ' alt="" decoding="async"><span class="ld-n">' + (tie ? T('공동 ' + n + '위', 'T' + n, n + '=') : T(n + '위', '#' + n, '№' + n)) + '</span></div><div class="ld-b"><b>' + esc(r.name) + '</b><dl>' + st(T('골', 'Goals', 'Голы'), r.g) + st(T('도움', 'Assists', 'Пасы'), r.a) + st(T('포인트', 'Points', 'Очки'), r.pts) + '</dl><a href="#player/' + esc(r.id) + '">' + T('선수 보기 →', 'Player page →', 'Игрок →') + '</a></div></div>';
     }
-    h += R.length ? '<div class="ld"><div class="ld-c" id="ld-c" aria-live="polite">' + card(R[0]) + '</div><div class="ld-l"><div class="ld-h" aria-hidden="true"><span>' + T('순위', 'Rank', 'Место') + '</span><span></span><span class="w">' + T('골', 'G', 'Г') + '</span><span class="w">' + T('도움', 'A', 'П') + '</span><span>' + T('포인트', 'PTS', 'Очки') + '</span></div><ol>' + R.map(function (r, i) {
+    h += R.length ? '<div class="ld"><div class="ld-c" id="ld-c">' + card(R[0]) + '</div><div class="ld-l"><div class="ld-h" aria-hidden="true"><span>' + T('순위', 'Rank', 'Место') + '</span><span></span><span class="w">' + T('골', 'G', 'Г') + '</span><span class="w">' + T('도움', 'A', 'П') + '</span><span>' + T('포인트', 'PTS', 'Очки') + '</span></div><ol><li class="ld-m" aria-hidden="true"></li>' + R.map(function (r, i) {
       return '<li><button type="button" data-lp="' + i + '" aria-pressed="' + !i + '"><span>' + rank(r) + '</span><b>' + esc(r.name) + '</b><span class="w">' + r.g + '</span><span class="w">' + r.a + '</span><i>' + r.pts + '</i></button></li>';
-    }).join('') + '</ol></div></div>' : '<p class="ck-in bk-no">' + T('아직 기록이 없습니다.', 'No records yet.', 'Пока нет данных.') + '</p>';
+    }).join('') + '</ol></div></div>' + (R.length > 1 && !still ? '<div class="sl-b ld-k"><button type="button" data-lk aria-label="' + T('멈추기', 'Pause', 'Пауза') + '">Ⅱ</button></div>' : '') : '<p class="ck-in bk-no">' + T('아직 기록이 없습니다.', 'No records yet.', 'Пока нет данных.') + '</p>';
     put('ice-lead', h);
     var box = $('ice-lead').querySelector('.ld'); if (!box) return;
-    box.addEventListener('click', function (e) {
-      var b = e.target.closest('[data-lp]'); if (!b) return;
-      [].forEach.call(box.querySelectorAll('[data-lp]'), function (x) { x.setAttribute('aria-pressed', x === b); });
-      put('ld-c', card(R[+b.getAttribute('data-lp')]));
-    });
+    /* 1위부터 한 명씩 저절로 내려간다. 노란 칸은 미끄러지고 왼쪽 사진은 밀려 들어온다. 마지막 다음은 다시 1위.
+       누르면 그 선수로 가서 8초 쉬고, 화면에 안 보이거나 마우스가 올라가 있으면 멈춘다 */
+    var B1 = [].slice.call(box.querySelectorAll('[data-lp]')), bar = box.querySelector('.ld-m'), C = $('ld-c'), at = 0, on = true, rest = 0, over = false, seen = false, pk = $('ice-lead').querySelector('[data-lk]');
+    function slide() { var li = B1[at].parentNode; bar.style.height = li.offsetHeight + 'px'; bar.style.transform = 'translateY(' + li.offsetTop + 'px)'; }
+    function go(n) {
+      if (n === at) return; at = n; slide();
+      B1.forEach(function (x, i) { x.setAttribute('aria-pressed', i === at); });
+      var old = C.querySelector('.ld-s:last-child'), d = document.createElement('div'); d.innerHTML = card(R[at]); d = d.firstChild;
+      [].forEach.call(C.querySelectorAll('.ld-s.out'), function (x) { x.remove(); });
+      if (still) { old.remove(); C.appendChild(d); return; }
+      old.classList.add('out'); d.classList.add('in'); C.appendChild(d); setTimeout(function () { old.remove(); d.classList.remove('in'); }, 650);
+    }
+    R.forEach(function (r) { var p = ph[r.id].photo || ''; if (/^assets\//.test(p)) new Image().src = p; });
+    box.addEventListener('click', function (e) { var b = e.target.closest('[data-lp]'); if (!b) return; rest = Date.now() + 8000; go(+b.getAttribute('data-lp')); });
+    box.addEventListener('pointerenter', function (e) { over = e.pointerType === 'mouse'; }); box.addEventListener('pointerleave', function () { over = false; });
+    if (pk) pk.addEventListener('click', function () { on = !on; rest = 0; pk.textContent = on ? 'Ⅱ' : '▶'; pk.setAttribute('aria-label', on ? T('멈추기', 'Pause', 'Пауза') : T('넘기기', 'Play', 'Пуск')); });
+    if (window.IntersectionObserver) new IntersectionObserver(function (en) { seen = en[en.length - 1].isIntersecting; slide(); }, { threshold: .2 }).observe(box); else seen = true;
+    if (window.ResizeObserver) new ResizeObserver(slide).observe(box); slide();
+    if (R.length > 1 && !still) TM = setInterval(function () { if (on && seen && !over && !document.hidden && Date.now() > rest && !box.querySelector('a:focus-visible, button:focus-visible')) go((at + 1) % B1.length); }, 3200);
   }
 
-  /* ---------- 훈련 일정 칸: 이번 달 달력 ---------- */
+  /* ---------- 훈련 일정 칸: 단체 사진 위에 이번 달 제목 ---------- */
   function month() {
-    var box = $('tl-cal'); if (!box) return;
-    var D = K().days(), m = K().today().slice(0, 7), g = K().range();
+    if (!$('tl-cal-t')) return;
+    var m = K().today().slice(0, 7), g = K().range();
     if (g[1] && m > g[1]) m = g[1];
-    var y = +m.slice(0, 4), mo = +m.slice(5), first = new Date(y, mo - 1, 1).getDay(), len = new Date(y, mo, 0).getDate(), by = {}, used = {}, h = '', i;
-    D.forEach(function (e) {
-      if (e.date.slice(0, 7) !== m || /^(holiday|off|social)$/.test(e.type)) return;
-      var k = e.type === 'game' ? 'g' : /북구/.test(e.place) ? 'b' : 'd', o = by[+e.date.slice(8)]; if (o !== 'g') by[+e.date.slice(8)] = k;
-    });
-    for (i = 0; i < 7; i++) h += '<small>' + [T('일', 'S', 'В'), T('월', 'M', 'П'), T('화', 'T', 'В'), T('수', 'W', 'С'), T('목', 'T', 'Ч'), T('금', 'F', 'П'), T('토', 'S', 'С')][i] + '</small>';
-    for (i = 0; i < first; i++) h += '<i></i>';
-    for (i = 1; i <= len; i++) { if (by[i]) used[by[i]] = 1; h += '<i' + (by[i] ? ' class="' + by[i] + '"' : '') + '>' + i + '</i>'; }
-    var name = [['d', T('동래', 'Dongnae', 'Тоннэ')], ['b', T('북구', 'Bukgu', 'Пукку')], ['g', T('경기', 'Game', 'Матч')]].filter(function (x) { return used[x[0]]; });
-    box.innerHTML = '<div class="tc-g">' + h + '</div><div class="tc-k">' + name.map(function (x) { return '<span class="' + x[0] + '">' + x[1] + '</span>'; }).join('') + '</div>';
+    var y = +m.slice(0, 4), mo = +m.slice(5);
     $('tl-cal-t').textContent = T(mo + '월 훈련 일정', new Date(y, mo - 1, 1).toLocaleString('en', { month: 'long' }) + ' schedule', new Date(y, mo - 1, 1).toLocaleString('ru', { month: 'long' }).replace(/^./, function (c) { return c.toUpperCase(); }));
   }
 
@@ -11815,7 +11832,7 @@ body[data-view="book"] .pk-bar { display: none; } .bk-form .od-fgrid, .bk-form .
     put('ih-t', T('부산에서 뛰는<br>아이스하키 팀, 퍽커스', 'Busan plays hockey<br>with the Puckers', 'Хоккей в Пусане —<br>это Puckers'));
     put('ih-s', T('2017년에 시작한 부산 성인 아이스하키 클럽입니다. 처음 스케이트를 신는 분도 함께합니다.', 'An adult ice hockey club in Busan since 2017. First-timers are welcome.', 'Любительский хоккейный клуб в Пусане с 2017 года. Новичкам рады.'));
     put('ih-a', '<a class="btn-class" href="#book">' + T('원데이 신청하기', 'Book a one-day class', 'Пробное занятие') + '</a><a class="btn-outline" href="#family">' + T('팀 소개', 'About us', 'О команде') + '</a>');
-    put('ice-lh', '<h2>SCORING LEADERS</h2><a href="#records">' + T('기록실 보기', 'All records', 'Все рекорды') + '</a>');
+    put('ice-lh', '<h2>SCORING LEADERS</h2>');
     put('wv-h', 'WELCOME TO<br>THE PUCKERS'); put('wv-p', T('월, 수, 토, 일. 부산 빙판에서 만나요.', 'Mon, Wed, Sat, Sun. See you on the ice in Busan.', 'Пн, ср, сб, вс. Увидимся на льду.'));
     put('ar-h', '<h2>ARENA</h2><a href="#facilities">' + T('오시는 길 모두 보기', 'All directions', 'Как добраться') + '</a>');
     /* 2027-01-01 종현 님: 북구 → 동래 → 슈팅장 순서 */
