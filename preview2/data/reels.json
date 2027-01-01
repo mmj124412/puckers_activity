@@ -1,5 +1,5 @@
 {
- "_memo": "첫 화면 인스타그램 릴스. views는 인스타그램에 공개된 재생 수로, asOf 날짜에 읽어 온 값(자동으로 바뀌지 않음). 숫자를 고치면 인기순이 다시 정해짐. 릴스 149개를 모두 확인해(2027-01-01) 조회수가 많은 것과 최근 것을 넣음. 미성년 선수가 주인공인 릴스는 보호자 동의 전이라 넣지 않음. cover는 인스타그램 릴스 첫 화면 사진(assets/reels).",
+ "_memo": "첫 화면 인스타그램 릴스. views는 인스타그램에 공개된 재생 수로, asOf 날짜에 읽어 온 값(자동으로 바뀌지 않음). 숫자를 고치면 인기순이 다시 정해짐. 릴스 149개를 모두 확인해(2027-01-01) 조회수가 많은 것과 최근 것을 넣음. 학생 선수 릴스 4개는 2027-01-02 종현 님이 넣으라고 함. 이름은 적지 않음. cover는 인스타그램 릴스 첫 화면 사진(assets/reels).",
  "asOf": "2027-01-01",
  "since": "2026-03",
  "items": [
@@ -241,6 +241,54 @@
     "ko": "하루의 마무리는 아이스하키",
     "en": "End the day with hockey",
     "ru": "Хоккей в конце дня"
+   }
+  },
+  {
+   "id": "DVui18xj_pw",
+   "date": "2026-03-10",
+   "views": 245000,
+   "likes": 10000,
+   "cover": "assets/reels/DVui18xj_pw.webp",
+   "title": {
+    "ko": "미국 AAA 선수의 방문",
+    "en": "A US AAA player visits",
+    "ru": "В гостях игрок US AAA"
+   }
+  },
+  {
+   "id": "Df3Ix4ZOGpL",
+   "date": "2026-11-17",
+   "views": 26000,
+   "likes": 595,
+   "cover": "assets/reels/Df3Ix4ZOGpL.webp",
+   "title": {
+    "ko": "2010년생 에이스",
+    "en": "Our ace born in 2010",
+    "ru": "Наш ас 2010 года рождения"
+   }
+  },
+  {
+   "id": "DfoOmcuPQfO",
+   "date": "2026-11-11",
+   "views": 19000,
+   "likes": 196,
+   "cover": "assets/reels/DfoOmcuPQfO.webp",
+   "title": {
+    "ko": "성인들과 뛰는 중학생",
+    "en": "A middle schooler among adults",
+    "ru": "Школьник среди взрослых"
+   }
+  },
+  {
+   "id": "Dgg653FTXsb",
+   "date": "2026-12-03",
+   "views": 15000,
+   "likes": 234,
+   "cover": "assets/reels/Dgg653FTXsb.webp",
+   "title": {
+    "ko": "2013년생 여자 선수",
+    "en": "A girl player born in 2013",
+    "ru": "Хоккеистка 2013 года рождения"
    }
   }
  ]
