@@ -1,5 +1,5 @@
 {
- "_memo": "첫 화면 인스타그램 릴스. views는 인스타그램에 공개된 재생 수로, asOf 날짜에 읽어 온 값(자동으로 바뀌지 않음). 숫자를 고치면 인기순이 다시 정해짐. 2026-03-11 이후 릴스 36개를 확인해 조회수가 많은 것과 최근 것을 넣음. 미성년 선수가 주인공인 릴스는 보호자 동의 전이라 넣지 않음.",
+ "_memo": "첫 화면 인스타그램 릴스. views는 인스타그램에 공개된 재생 수로, asOf 날짜에 읽어 온 값(자동으로 바뀌지 않음). 숫자를 고치면 인기순이 다시 정해짐. 릴스 149개를 모두 확인해(2027-01-01) 조회수가 많은 것과 최근 것을 넣음. 미성년 선수가 주인공인 릴스는 보호자 동의 전이라 넣지 않음. cover는 인스타그램 릴스 첫 화면 사진(assets/reels).",
  "asOf": "2027-01-01",
  "since": "2026-03",
  "items": [
@@ -8,7 +8,7 @@
    "date": "2026-12-09",
    "views": 1600,
    "likes": 28,
-   "cover": "assets/games/2026-12-07-bw.webp",
+   "cover": "assets/reels/Dgtvi3NztM7.webp",
    "title": {
     "ko": "12월 흑백전 현장",
     "en": "December scrimmage",
@@ -20,11 +20,11 @@
    "date": "2026-11-25",
    "views": 2200,
    "likes": 36,
-   "cover": "",
+   "cover": "assets/reels/DgJNJKATfrP.webp",
    "title": {
-    "ko": "골리에 도전한 이야기",
-    "en": "Becoming a goalie",
-    "ru": "Как стать вратарём"
+    "ko": "골리에 도전한 회원",
+    "en": "Our new goalie",
+    "ru": "Новый вратарь"
    }
   },
   {
@@ -32,7 +32,7 @@
    "date": "2026-11-23",
    "views": 2600,
    "likes": 33,
-   "cover": "",
+   "cover": "assets/reels/DgGkbgpzg29.webp",
    "title": {
     "ko": "부주장 소개",
     "en": "Our assistant captain",
@@ -44,7 +44,7 @@
    "date": "2026-11-23",
    "views": 2800,
    "likes": 28,
-   "cover": "",
+   "cover": "assets/reels/DgEEDbKOgoq.webp",
    "title": {
     "ko": "스케이트",
     "en": "Skate",
@@ -56,7 +56,7 @@
    "date": "2026-11-18",
    "views": 994,
    "likes": 14,
-   "cover": "",
+   "cover": "assets/reels/Df5tOnovyJA.webp",
    "title": {
     "ko": "11월 2일 창원전 골 장면 1",
     "en": "Nov 2 vs Changwon, goal 1",
@@ -68,7 +68,7 @@
    "date": "2026-11-18",
    "views": 735,
    "likes": 8,
-   "cover": "",
+   "cover": "assets/reels/Df5tBNatPvY.webp",
    "title": {
     "ko": "11월 2일 창원전 골 장면 2",
     "en": "Nov 2 vs Changwon, goal 2",
@@ -80,7 +80,7 @@
    "date": "2026-11-18",
    "views": 914,
    "likes": 12,
-   "cover": "",
+   "cover": "assets/reels/Df5s7IntOYw.webp",
    "title": {
     "ko": "11월 2일 창원전 골 장면 3",
     "en": "Nov 2 vs Changwon, goal 3",
@@ -92,7 +92,7 @@
    "date": "2026-11-16",
    "views": 9300,
    "likes": 79,
-   "cover": "",
+   "cover": "assets/reels/DfyhLAIsU16.webp",
    "title": {
     "ko": "공부도 하키도 진심인 회원",
     "en": "Serious about study and hockey",
@@ -104,7 +104,7 @@
    "date": "2026-11-05",
    "views": 3000,
    "likes": 57,
-   "cover": "https://i.ytimg.com/vi/pGno__DSS9Q/hqdefault.jpg",
+   "cover": "assets/reels/DfWKBSMsVro.webp",
    "title": {
     "ko": "창원 퍽커스전 현장",
     "en": "Game day vs Changwon",
@@ -116,7 +116,7 @@
    "date": "2026-08-26",
    "views": 2000,
    "likes": 50,
-   "cover": "assets/games/2026-08-31-changwon-away.webp",
+   "cover": "assets/reels/DcfJ7CYPlmj.webp",
    "title": {
     "ko": "창원 원정 예고",
     "en": "Changwon away preview",
@@ -128,7 +128,7 @@
    "date": "2026-08-08",
    "views": 1400,
    "likes": 21,
-   "cover": "",
+   "cover": "assets/reels/DbxRqyeP_uj.webp",
    "title": {
     "ko": "브레이커스 교류전 승리 후",
     "en": "After beating Breakers",
@@ -140,7 +140,7 @@
    "date": "2026-05-19",
    "views": 10400,
    "likes": 173,
-   "cover": "",
+   "cover": "assets/reels/DYhd-F8vovo.webp",
    "title": {
     "ko": "백스케이팅 집중 훈련",
     "en": "Backward skating practice",
@@ -152,7 +152,7 @@
    "date": "2026-05-17",
    "views": 879500,
    "likes": 18600,
-   "cover": "",
+   "cover": "assets/reels/DYbDqhxP3q4.webp",
    "title": {
     "ko": "국가대표 이승재 선수와 함께한 훈련",
     "en": "Training with Korea national team defenseman Lee Seung-jae",
@@ -164,7 +164,7 @@
    "date": "2026-03-29",
    "views": 5000,
    "likes": 43,
-   "cover": "",
+   "cover": "assets/reels/DWdS1Qqjh9y.webp",
    "title": {
     "ko": "3월 훈련 마무리",
     "en": "Wrapping up March",
@@ -176,7 +176,7 @@
    "date": "2026-03-21",
    "views": 5700,
    "likes": 59,
-   "cover": "assets/rinks/bukgu-rink.webp",
+   "cover": "assets/reels/DWINZKjj0FW.webp",
    "title": {
     "ko": "북구 월요일 훈련",
     "en": "Monday training in Bukgu",
@@ -188,7 +188,7 @@
    "date": "2026-03-17",
    "views": 5000,
    "likes": 32,
-   "cover": "assets/rinks/bukgu-gear-setup.webp",
+   "cover": "assets/reels/DV9xYpqgUFy.webp",
    "title": {
     "ko": "월요일 수업은 이렇게 해요",
     "en": "How Monday class works",
@@ -200,7 +200,7 @@
    "date": "2026-03-15",
    "views": 6500,
    "likes": 57,
-   "cover": "",
+   "cover": "assets/reels/DV6FQHpj0Bo.webp",
    "title": {
     "ko": "전역하고 돌아온 선수",
     "en": "Back from military service",
@@ -212,11 +212,35 @@
    "date": "2026-03-13",
    "views": 5300,
    "likes": 48,
-   "cover": "",
+   "cover": "assets/reels/DVz1zDHj6s2.webp",
    "title": {
     "ko": "동래 5층 슈팅 연습장",
     "en": "Shooting room in Dongnae",
     "ru": "Зал для бросков в Тоннэ"
+   }
+  },
+  {
+   "id": "DVyP0Iyjxw0",
+   "date": "2026-03-13",
+   "views": 4927,
+   "likes": 39,
+   "cover": "assets/reels/DVyP0Iyjxw0.webp",
+   "title": {
+    "ko": "토요일 기본기 훈련",
+    "en": "Saturday fundamentals",
+    "ru": "Базовые навыки по субботам"
+   }
+  },
+  {
+   "id": "DYCj3RBPGdR",
+   "date": "2026-05-07",
+   "views": 4619,
+   "likes": 23,
+   "cover": "assets/reels/DYCj3RBPGdR.webp",
+   "title": {
+    "ko": "하루의 마무리는 아이스하키",
+    "en": "End the day with hockey",
+    "ru": "Хоккей в конце дня"
    }
   }
  ]

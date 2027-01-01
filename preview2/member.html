@@ -989,6 +989,7 @@ span.dchip, span.nchip { min-height: 40px; }
 .hi-b .btn-gold { max-width: 420px; margin: 16px auto 0; } .hi-b .btn-gold[hidden], .login-form[hidden] { display: none !important; }
 .login-form, .login-gate .fold, .login-gate .bigs { max-width: 420px; margin-left: auto !important; margin-right: auto !important; } .login-form.in { animation: hi-i .5s cubic-bezier(.22,.8,.24,1) both; }
 .hi-s { display: flex; align-items: center; justify-content: center; gap: 14px; padding: 20px 0 6px; font-size: 15px; font-weight: 700; } .hi-s img { width: 164px; height: auto; background: #fff; display: block; }
+.hi.hi1 { display: block; overflow: hidden; height: clamp(300px, 62vw, 520px); } .login-gate .hi.hi1 img { width: 100%; height: 100%; margin: 0; object-fit: cover; object-position: 34% 38%; transform: none; animation: hi-k 1.4s cubic-bezier(.22,.8,.24,1) both; } @keyframes hi-k { from { opacity: 0; transform: scale(1.12); } }
 .login-gate .hi img, .login-gate .hi-s img { border-radius: 0 !important; border: 0 !important; box-shadow: none !important; }
 @media (prefers-reduced-motion: reduce) { .hi i, .hi-b, .login-form.in, ::view-transition-old(root), ::view-transition-new(root) { animation: none !important; } }
 </style>
@@ -2489,7 +2490,7 @@ span.dchip, span.nchip { min-height: 40px; }
     } else if (kind === 'net') msg = '인터넷이 잠깐 끊겼어요. 새로 고치거나 다시 열어 주세요.';
     else msg = '페이지를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.';
     view.innerHTML = '<div class="gate login-gate">' +
-      '<div class="hi" aria-hidden="true">' + [5, 12, 13, 81, 11, 60].map(function (n) { return '<i><img src="assets/members/' + n + '.webp" alt=""></i>'; }).join('') + '</div>' +
+      '<div class="hi hi1" aria-hidden="true"><img src="assets/hero/goalie-dongrae.webp" alt=""></div>' +
       '<div class="hi-b"><h1>WELCOME TO<br>HOME ICE</h1>' +
       '<p class="gate-lead">' + msg + '</p>' +
       '<button type="button" class="btn-gold" id="login-open"' + (kind === 'invalid' || kind === 'net' ? ' hidden' : '') + '>로그인하기</button></div>' +
