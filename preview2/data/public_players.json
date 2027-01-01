@@ -144,83 +144,16 @@
    "badge": null,
    "photo": "assets/members/17.webp",
    "totals": {
-    "games": 1,
-    "goals": 1,
+    "games": 0,
+    "goals": 0,
     "assists": 0,
-    "points": 1,
+    "points": 0,
     "mvp": 0,
     "goalie": 0,
-    "seasons": 1
+    "seasons": 0
    },
-   "seasons": [
-    {
-     "season": 2026,
-     "games": 1,
-     "goals": 1,
-     "assists": 0,
-     "points": 1,
-     "mvp": 0,
-     "goalie": 0
-    }
-   ],
-   "games": [
-    {
-     "id": "2026-11-02-changwon",
-     "date": "2026-11-02",
-     "season": 2026,
-     "kind": "friendly",
-     "label": "친선 경기",
-     "opp": "창원 퍽커스",
-     "homeAway": "홈",
-     "venue": "북구문화빙상센터",
-     "gf": 4,
-     "ga": 3,
-     "res": "승",
-     "scoreText": "4 : 3",
-     "scoreNote": "정규 시간 3 : 3 무승부 후 슛아웃 승",
-     "goals": 1,
-     "assists": 0,
-     "mvp": false,
-     "goalie": false,
-     "notes": [],
-     "gameMvp": "",
-     "gameGoalie": "황재정",
-     "links": [
-      {
-       "type": "youtube",
-       "label": "하이라이트",
-       "url": "https://www.youtube.com/watch?v=pGno__DSS9Q",
-       "kind": "highlight"
-      },
-      {
-       "type": "youtube",
-       "label": "풀영상",
-       "url": "https://www.youtube.com/watch?v=GQm-eeHGzO4",
-       "kind": "full"
-      },
-      {
-       "type": "instagram",
-       "label": "결과",
-       "url": "https://www.instagram.com/p/DfQwGzhzKm8/"
-      },
-      {
-       "type": "instagram",
-       "label": "현장 릴스",
-       "url": "https://www.instagram.com/p/DfWKBSMsVro/"
-      },
-      {
-       "type": "instagram",
-       "label": "경기 사진",
-       "url": "https://www.instagram.com/p/DfZE2BTj9F_/"
-      },
-      {
-       "type": "instagram",
-       "label": "예고",
-       "url": "https://www.instagram.com/p/DfOdPlHTgpq/"
-      }
-     ]
-    }
-   ],
+   "seasons": [],
+   "games": [],
    "internalGames": [
     {
      "id": "2026-09-28-cb",
@@ -759,18 +692,85 @@
    "badge": null,
    "photo": "assets/members/60.webp",
    "totals": {
-    "games": 0,
-    "goals": 0,
+    "games": 1,
+    "goals": 1,
     "assists": 0,
-    "points": 0,
+    "points": 1,
     "mvp": 0,
     "goalie": 0,
-    "seasons": 0
+    "seasons": 1
    },
-   "seasons": [],
-   "games": [],
+   "seasons": [
+    {
+     "season": 2026,
+     "games": 1,
+     "goals": 1,
+     "assists": 0,
+     "points": 1,
+     "mvp": 0,
+     "goalie": 0
+    }
+   ],
+   "games": [
+    {
+     "id": "2026-11-02-changwon",
+     "date": "2026-11-02",
+     "season": 2026,
+     "kind": "friendly",
+     "label": "친선 경기",
+     "opp": "창원 퍽커스",
+     "homeAway": "홈",
+     "venue": "북구문화빙상센터",
+     "gf": 4,
+     "ga": 3,
+     "res": "승",
+     "scoreText": "4 : 3",
+     "scoreNote": "정규 시간 3 : 3 무승부 후 슛아웃 승",
+     "goals": 1,
+     "assists": 0,
+     "mvp": false,
+     "goalie": false,
+     "notes": [],
+     "gameMvp": "",
+     "gameGoalie": "황재정",
+     "links": [
+      {
+       "type": "youtube",
+       "label": "하이라이트",
+       "url": "https://www.youtube.com/watch?v=pGno__DSS9Q",
+       "kind": "highlight"
+      },
+      {
+       "type": "youtube",
+       "label": "풀영상",
+       "url": "https://www.youtube.com/watch?v=GQm-eeHGzO4",
+       "kind": "full"
+      },
+      {
+       "type": "instagram",
+       "label": "결과",
+       "url": "https://www.instagram.com/p/DfQwGzhzKm8/"
+      },
+      {
+       "type": "instagram",
+       "label": "현장 릴스",
+       "url": "https://www.instagram.com/p/DfWKBSMsVro/"
+      },
+      {
+       "type": "instagram",
+       "label": "경기 사진",
+       "url": "https://www.instagram.com/p/DfZE2BTj9F_/"
+      },
+      {
+       "type": "instagram",
+       "label": "예고",
+       "url": "https://www.instagram.com/p/DfOdPlHTgpq/"
+      }
+     ]
+    }
+   ],
    "internalGames": [],
-   "note": "경기 기록의 「김종수」는 같은 이름의 다른 회원(김종수 #4)과 구분할 근거가 없어 기본 이름 회원으로 매핑했습니다."
+   "note": ""
   },
   {
    "id": 97,
@@ -3396,8 +3396,8 @@
    "totals": {
     "games": 5,
     "goals": 20,
-    "assists": 2,
-    "points": 22,
+    "assists": 3,
+    "points": 23,
     "mvp": 0,
     "goalie": 0,
     "seasons": 2
@@ -3407,8 +3407,8 @@
      "season": 2026,
      "games": 2,
      "goals": 2,
-     "assists": 1,
-     "points": 3,
+     "assists": 2,
+     "points": 4,
      "mvp": 0,
      "goalie": 0
     },
@@ -3438,7 +3438,7 @@
      "scoreText": "",
      "scoreNote": "",
      "goals": 1,
-     "assists": 0,
+     "assists": 1,
      "mvp": false,
      "goalie": false,
      "notes": [],
