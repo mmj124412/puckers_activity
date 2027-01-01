@@ -3686,7 +3686,10 @@ details[open] > summary.pd-top::after { transform: rotate(225deg); margin-top: 5
 .pk-tiles a { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; background: #041E42; }
 .pk-tiles img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .3s; }
 .pk-tiles a:hover img { transform: scale(1.04); }
-.pk-tiles img.fit { object-fit: contain; background: #EEF1F6; padding: 8px 8px 60px; }
+/* 상점 칸: 검정·흰색 입체 유니폼 두 벌 */
+.pk-tiles .tl-shop { background: radial-gradient(circle at 50% 38%, #F3F6FA 0%, #D3DBE7 58%, #AEBBCE 100%); }
+.pk-tiles .tl-shop .k3d-host { inset: 8px 4px 50px; background: none; } .pk-tiles .tl-shop .k3d-host::after { display: none; }
+.pk-tiles .tl-shop b { z-index: 1; pointer-events: none; }
 .pk-tiles b { position: absolute; left: 0; right: 0; bottom: 0; padding: 44px 14px 14px; background: linear-gradient(180deg, rgba(4, 30, 66, 0), rgba(4, 30, 66, .92) 62%); color: #fff; font-size: clamp(19px, 2vw, 26px); font-weight: 900; letter-spacing: -.03em; }
 .cm-pic.none.mk { background: #041E42; display: flex; align-items: center; justify-content: center; } .cm-pic.none.mk img { width: 46%; height: 76%; object-fit: contain; }
 .v3-nlist img.mk { object-fit: contain; background: #041E42; padding: 8px; }
@@ -3825,7 +3828,7 @@ details[open] > summary.pd-top::after { transform: rotate(225deg); margin-top: 5
   <a href="#oneday"><img src="assets/hero/oneday-1216.webp" alt="" loading="lazy" decoding="async"><b>원데이 클래스</b></a>
   <a href="#schedule"><img src="assets/hero/hero-8.webp" alt="" loading="lazy" decoding="async"><b>훈련 일정</b></a>
   <a href="#games"><img src="assets/hero/hero-1.webp" alt="" loading="lazy" decoding="async"><b>경기</b></a>
-  <a href="#shop"><img src="assets/uniform/tile-shop.webp" alt="" loading="lazy" decoding="async"><b>상점</b></a>
+  <a href="#shop" class="tl-shop" data-k3d="shop-tile" draggable="false"><img src="assets/uniform/tile-shop-both.webp" alt="" loading="lazy" decoding="async"><b>상점</b></a>
 </section>
 
     <section data-no-i18n aria-labelledby="ice-lh"><div class="ice-h" id="ice-lh"></div><div id="ice-lead"></div></section>
@@ -8814,7 +8817,7 @@ details[open] > summary.pd-top::after { transform: rotate(225deg); margin-top: 5
     if (waiting) { waiting.push(cb); return; }
     waiting = [cb];
     var done = function (e) { var w = waiting; waiting = null; w.forEach(function (f) { f(e); }); };
-    var sc = document.createElement('script'); sc.src = 'assets/uniform/3d/viewer.js?v=4'; sc.onload = function () { done(); }; sc.onerror = function () { done(new Error('viewer')); }; document.head.appendChild(sc);
+    var sc = document.createElement('script'); sc.src = 'assets/uniform/3d/viewer.js?v=5'; sc.onload = function () { done(); }; sc.onerror = function () { done(new Error('viewer')); }; document.head.appendChild(sc);
   };
   /* 유니폼이 나오는 칸마다 입체로 돌려 보기. scene: 'game-black', 'blackset' 등 viewer.js의 이름.
      key를 주면 다시 그려지는 칸(주문 화면, 상품 창)에서도 같은 화면을 옮겨 쓴다. */
@@ -11592,7 +11595,7 @@ body[data-view="book"] .pk-bar { display: none; } .bk-form .od-fgrid, .bk-form .
   /* ---------- 넘기는 줄 ---------- */
   function slider(box, auto) {
     /* 마우스를 올리거나 키보드로 고를 때만 멈추고, 손으로 누르거나 민 뒤에는 4초 뒤 다시 오른쪽으로 넘어감 */
-    var t = box.querySelector('.sl-t'), over = false, key = false, touch = false, on = auto && !still, tm, goal = null, until = 0, rest = 0;
+    var t = box.querySelector('.sl-t'), over = false, key = false, touch = false, on = auto && !still, tm, goal = null, until = 0, rest = 0, raf = 0;
     function stops() {
       var end = t.scrollWidth - t.clientWidth, r = t.getBoundingClientRect(), out = [];
       [].forEach.call(t.children, function (c) {
@@ -11604,19 +11607,31 @@ body[data-view="book"] .pk-bar { display: none; } .bk-form .od-fgrid, .bk-form .
     function step(d) {
       var s = stops(); if (!s.length) return; var now = Date.now(), from = now < until && goal != null ? goal : t.scrollLeft, i = 0;
       s.forEach(function (x, n) { if (Math.abs(x - from) < Math.abs(s[i] - from)) i = n; });
-      goal = s[(i + d + s.length) % s.length]; until = now + 900;
-      t.scrollTo({ left: goal, behavior: still ? 'auto' : 'smooth' });
+      var wrap = i + d < 0 || i + d >= s.length; goal = s[(i + d + s.length) % s.length]; glide(goal, wrap);
+    }
+    /* 천천히 출발해서 천천히 멈춤. 끝에서 처음으로 갈 때는 길게 되감지 않고 살짝 흐려졌다가 나타남 */
+    function halt() { cancelAnimationFrame(raf); raf = 0; until = 0; t.style.scrollSnapType = ''; t.style.opacity = ''; }
+    function glide(to, wrap) {
+      cancelAnimationFrame(raf); t.style.opacity = '';
+      if (still) { t.scrollLeft = to; return; }
+      var from = t.scrollLeft, ms = wrap ? 900 : 1100, t0 = 0; until = Date.now() + ms + 200; t.style.scrollSnapType = 'none';
+      raf = requestAnimationFrame(function f(n) {
+        t0 = t0 || n; var k = Math.min(1, (n - t0) / ms);
+        if (wrap) { t.style.opacity = Math.abs(1 - 2 * k); if (k >= .5) t.scrollLeft = to; }
+        else t.scrollLeft = from + (to - from) * (1 - Math.cos(Math.PI * k)) / 2;
+        if (k < 1) raf = requestAnimationFrame(f); else halt();
+      });
     }
     function pause() { rest = Date.now() + 4000; }
     box.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') over = true; }); box.addEventListener('pointerleave', function () { over = false; });
     box.addEventListener('focusin', function (e) { key = e.target.matches(':focus-visible'); }); box.addEventListener('focusout', function () { key = false; });
-    t.addEventListener('touchstart', function () { touch = true; until = 0; }, { passive: true });
+    t.addEventListener('touchstart', function () { touch = true; halt(); }, { passive: true });
     ['touchend', 'touchcancel'].forEach(function (n) { t.addEventListener(n, function () { touch = false; pause(); }, { passive: true }); });
     box.addEventListener('click', function (e) {
       var b = e.target.closest('[data-sl]'); if (!b) return; var k = b.getAttribute('data-sl');
       if (k === 'p') { on = !on; rest = 0; b.textContent = on ? 'Ⅱ' : '▶'; b.setAttribute('aria-label', on ? T('멈추기', 'Pause', 'Пауза') : T('넘기기', 'Play', 'Пуск')); } else { pause(); step(+k); }
     });
-    if (auto) tm = setInterval(function () { if (!document.body.contains(box)) { clearInterval(tm); return; } if (on && !over && !key && !touch && Date.now() > rest && !document.hidden && box.offsetParent) step(1); }, 3200);
+    if (auto) tm = setInterval(function () { if (!document.body.contains(box)) { clearInterval(tm); return; } if (on && !over && !key && !touch && Date.now() > rest && !document.hidden && box.offsetParent) step(1); }, 4200);
   }
   function btns(auto) { return '<div class="sl-b"><button type="button" data-sl="-1" aria-label="' + T('이전', 'Previous', 'Назад') + '">‹</button>' + (auto && !still ? '<button type="button" data-sl="p" aria-label="' + T('멈추기', 'Pause', 'Пауза') + '">Ⅱ</button>' : '') + '<button type="button" data-sl="1" aria-label="' + T('다음', 'Next', 'Вперёд') + '">›</button></div>'; }
 
