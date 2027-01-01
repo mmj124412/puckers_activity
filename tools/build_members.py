@@ -11,6 +11,7 @@ H = lambda s: hashlib.sha256(s if isinstance(s, bytes) else s.encode()).digest()
 B = lambda b: base64.b64encode(b).decode()
 S = lambda v: str(v if v is not None else '').strip()
 ITER = 600000
+NOGUEST = {5}   # 게스트 칸을 안 보여 줄 운영진의 고유 ID. 총무 (2027-01-01 대표)
 def day(s):
     m = re.search(r'(\d{4})\D+(\d{1,2})\D+(\d{1,2})', S(s)); return '%s-%02d-%02d' % (m[1], int(m[2]), int(m[3])) if m else ''
 num = lambda v: int(re.sub(r'[^\d-]', '', S(v)) or 0)
@@ -106,7 +107,7 @@ def main():
         q = K.get(i)
         if not q: miss.append(m['name']); continue
         if not q['on']: continue
-        boss = m['permission'] != 'member'; me = {**m, 'permission': 'member'}
+        boss = m['permission'] != 'member' and i not in NOGUEST; me = {**m, 'permission': 'member'}
         if boss: me['guestList'] = 1
         D = {'meta': meta, 'games': [], 'sessionDates': nosat, 'rosterSheetDates': [], 'guestVisits': [], 'guestDataMonths': [], 'experiences': [], 'guests': guests if boss else [], 'members': [me]}
         fn = fname(q['k']) + '.json'; keep.add(fn); json.dump(seal(q['k'], {'me': i, 'D': D, 'ADMIN': fin}), open(f'{out}/{fn}', 'w'))
