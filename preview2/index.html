@@ -635,6 +635,7 @@ footer.site-footer .copy { margin-top: 12px; font-size: max(11px, calc(12px * va
 .gm-yt img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; background: #041E42; }
 .gm-yt span { display: block; padding: 8px 10px; font-size: max(11px, calc(13px * var(--fs))); font-weight: 800; color: #0B2A55; line-height: 1.45; }
 .gm-yt span small { display: block; color: var(--gold-deep); font-size: max(11px, calc(13px * var(--fs))); font-weight: 800; margin-top: 2px; }
+.gm-igs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } @media (min-width: 760px) { .gm-igs { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; } } .gm-igs a { color: #041E42; text-decoration: none; min-width: 0; } .gm-igs .igp { position: relative; display: block; aspect-ratio: 1; background: #041E42; overflow: hidden; } .gm-igs img { width: 100%; height: 100%; object-fit: cover; display: block; } .gm-igs img.pm { object-fit: contain; padding: 22%; box-sizing: border-box; } .gm-igs i { position: absolute; right: 8px; top: 8px; width: 28px; height: 28px; border-radius: 50%; background: rgba(4,30,66,.82); color: #FFB81C; font-size: 12px; font-style: normal; display: flex; align-items: center; justify-content: center; } .gm-igs b { display: block; padding: 7px 2px 2px; font-size: max(14px, calc(14px * var(--fs))); font-weight: 800; line-height: 1.35; }
 .gm-ig { display: flex; flex-direction: column; gap: 6px; }
 .gm-ig a { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 12px; background: #F4F6F9; border: 1px solid var(--line); font-size: max(11px, calc(13px * var(--fs))); font-weight: 800; color: #0B2A55; }
 .gm-ig a:hover { background: var(--gold); }
@@ -4122,6 +4123,7 @@ html body #pl#pl .pl-m i { border-radius: 50% !important; }
             <li><b>주차</b> — 1층·지하주차장 이용, 아이스링크·슈팅장 방문 시 3시간 무료주차. 버스정류장이 바로 앞이고 지하철역도 가깝습니다.</li>
           </ul>
           <div class="shooting-links">
+            <button type="button" class="game-link" data-dir-open="shooting" style="cursor:pointer;font-family:inherit">📍 오시는 길 (5층)</button>
             <a class="game-link" href="https://blog.naver.com/busanpuckers/224224512779" target="_blank" rel="noopener">📝 공식 블로그 슈팅센터 소개 글 보기 ↗</a>
             <a class="game-link" href="https://blog.naver.com/busanpuckers/223195148201" target="_blank" rel="noopener">📝 2023 아이스하키 트레이닝 센터 글 ↗</a>
           </div>
@@ -4170,7 +4172,12 @@ html body #pl#pl .pl-m i { border-radius: 50% !important; }
       <div class="dir-row"><b>주소</b><span>부산광역시 동래구 충렬대로 420 안락종합타운 5층</span></div>
       <div class="dir-row"><b>이용</b><span>소속 팀만 이용 (마리나 · 동성초 · 퍽커스 · 미스틱스). 감독님께 먼저 말씀해 주세요.</span></div>
       <div class="dir-row"><b>주차</b><span>3시간 무료주차 (아이스링크·슈팅장 방문 시)</span></div>
+      <div class="dir-row"><b>대중교통</b><span>버스정류장과 동해선 지하철역이 도보 1~2분 거리</span></div>
+      <div data-dir-strip="shooting"></div>
       <div class="dir-links">
+        <button type="button" class="dir-open-btn" data-dir-open="shooting">🖼 사진으로 보는 오시는 길</button>
+        <a href="https://map.naver.com/p/search/%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%8F%99%EB%9E%98%EA%B5%AC%20%EC%B6%A9%EB%A0%AC%EB%8C%80%EB%A1%9C%20420%20%EB%8F%99%EB%9E%98%EC%95%84%EC%9D%B4%EC%8A%A4%EB%A7%81%ED%81%AC" target="_blank" rel="noopener">네이버 지도 ↗</a>
+        <a href="https://www.google.com/maps/search/?api=1&query=%EB%8F%99%EB%9E%98%EC%95%84%EC%9D%B4%EC%8A%A4%EB%A7%81%ED%81%AC%20%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%8F%99%EB%9E%98%EA%B5%AC%20%EC%B6%A9%EB%A0%AC%EB%8C%80%EB%A1%9C%20420" target="_blank" rel="noopener">구글 지도 ↗</a>
         <a href="#facilities" data-scrollonly="1" data-scrollto="shooting-center">슈팅센터 안내 보기</a>
       </div>
     </article>
@@ -6976,6 +6983,7 @@ html body #pl#pl .pl-m i { border-radius: 50% !important; }
         '</div>' +
       '</div>';
     }).join('');
+    shootDir();
     fillDirStrips();
     initDirModal();
   }
@@ -6987,6 +6995,16 @@ html body #pl#pl .pl-m i { border-radius: 50% !important; }
   function dirStepHtml(st, big) {
     var src = photoUrl(st.src), t = dirL(st, 'title');
     return '<li class="dir-pic"><span class="dp-img' + (src ? '' : ' none') + '">' + (src ? '<img src="' + esc(src) + '" alt="' + esc(t) + '" loading="lazy" decoding="async">' : '<i aria-hidden="true">' + esc(st.icon || '📍') + '</i>') + '<b class="dp-no">' + esc(+st.no) + '</b></span><div class="dp-t"><h4>' + esc(t) + '</h4>' + (big ? '<p>' + esc(dirL(st, 'text')) + '</p>' : '') + '</div></li>';
+  }
+  /* 슈팅장: 동래 아이스링크와 같은 건물 5층이라 길 안내 1~3번은 동래 것을 그대로 쓴다 (2027-01-02 종현 님) */
+  function shootDir() {
+    var f = DIR_INDEX.dongrae, d = f && f.directions; if (!d || !d.steps) return;
+    DIR_INDEX.shooting = { name: '부산 아이스하키 슈팅센터', photo: 'assets/facilities/shooting-room.webp', photoAlt: '부산 아이스하키 슈팅센터 내부', mapUrl: f.mapUrl, googleMapUrl: f.googleMapUrl, directions: {
+      tag: '동래아이스링크 건물 5층', kicker: 'DIRECTIONS · 슈팅장', title: '슈팅장 오시는 길', lead: '동래아이스링크와 같은 건물입니다. 링크장은 6층, 슈팅장은 한 층 아래 5층이에요.',
+      rows: [{ k: '주소', v: '부산광역시 동래구 충렬대로 420 안락종합타운 5층' }].concat((d.rows || []).filter(function (x) { return x.k === '주차' || x.k === '대중교통'; })), stepsTitle: d.stepsTitle,
+      steps: d.steps.slice(0, 3).concat([
+        { no: '04', title: '5층으로 올라오기', text: '슈팅장은 5층입니다. 6층 링크장보다 한 층 아래에서 내려 주세요.', titleEn: 'Go up to the 5th floor', textEn: 'The shooting center is on the 5th floor, one floor below the rink.', titleRu: 'Поднимитесь на 5 этаж', textRu: 'Центр бросков на 5 этаже, на этаж ниже катка.', src: 'assets/rinks/dongrae-sign.webp' },
+        { no: '05', title: '슈팅장 도착', text: '소속 팀만 이용합니다. 감독님께 먼저 말씀해 주세요.', titleEn: 'Shooting center', textEn: 'For member teams only. Please ask the head coach first.', titleRu: 'Центр бросков', textRu: 'Только для команд клуба. Сначала спросите главного тренера.', src: 'assets/facilities/shooting-room.webp' }]) } };
   }
   function fillDirStrips() {
     Array.prototype.forEach.call(document.querySelectorAll('[data-dir-strip]'), function (b) {
@@ -7317,7 +7335,7 @@ html body #pl#pl .pl-m i { border-radius: 50% !important; }
       var none = '<span class="v3-none">-</span>';
       var log = logLis(g);
       var sc = (g.scorers || []).map(function (s) {
-        return '<span class="gm-scorer">' + esc(s.name) + ' ' + [+s.goals ? +s.goals + '골' : '', +s.assists ? +s.assists + '어시' : ''].filter(Boolean).join(' · ') + '</span>';
+        return '<span class="gm-scorer">' + esc(nmB(s.name)) + ' ' + [+s.goals ? +s.goals + '골' : '', +s.assists ? +s.assists + '어시' : ''].filter(Boolean).join(' · ') + '</span>';
       }).join('');
       body += '<div class="gm-section"><h4>경기 기록</h4><div class="v3-report">' + [
         /* 골 순서는 아래 골 기록 카드로 (2026-12-31) */
@@ -7336,10 +7354,10 @@ html body #pl#pl .pl-m i { border-radius: 50% !important; }
       body += '<div class="gm-section"><h4>유튜브 영상</h4><div class="gm-box"><span class="v3-none">-</span></div></div>';
     }
     if (g.instagram && g.instagram.length) {
-      body += '<div class="gm-section"><h4>인스타그램 게시물 (' + g.instagram.length + ')</h4><div class="gm-ig">' + g.instagram.map(function (x) {
-        var iu = safeUrl(x.url);
+      body += '<div class="gm-section"><h4>인스타그램 게시물 (' + g.instagram.length + ')</h4><div class="gm-igs">' + g.instagram.map(function (x, i) { var l = x.label + ' ' + (x.desc || ''), reel = /릴스/.test(l); return { x: x, reel: reel, k: (reel ? 2 : /예고/.test(x.label) ? 0 : /결과/.test(x.label) ? 1 : 3) * 100 + i }; }).sort(function (a, b) { return a.k - b.k; }).map(function (o) {
+        var x = o.x, iu = safeUrl(x.url), id = (/\/p\/([\w-]+)/.exec(x.url) || [])[1];
         if (!iu) return '';
-        return '<a href="' + esc(iu) + '" target="_blank" rel="noopener"><span>📷 ' + esc(x.label) + '</span><small>' + esc([x.posted, x.desc].filter(Boolean).join(' · ')) + ' ↗</small></a>';
+        return '<a href="' + esc(iu) + '" target="_blank" rel="noopener"><span class="igp"><img src="assets/ig/' + esc(id) + '.webp" alt="" loading="lazy" onerror="this.onerror=null;this.className=\'pm\';this.src=\'assets/marks/puckers-mark-now-160.webp\'">' + (o.reel ? '<i aria-hidden="true">▶</i>' : '') + '</span><b>' + esc(x.label) + '</b></a>';
       }).join('') + '</div></div>';
     }
     if (g.note) body += '<div class="gm-warn">📝 ' + esc(g.note) + '</div>';
@@ -7408,11 +7426,12 @@ html body #pl#pl .pl-m i { border-radius: 50% !important; }
     });
     return L.length && L.every(Boolean) ? L : [];
   }
+  function nmB(n) { return n.replace(/^([가-힣]{3})B$/, '$1'); } /* 같은 이름 회원은 사진으로 구분하고 이름은 그대로 (2027-01-02) */
   /* 그날의 선수: MVP와 골리 세이브. 기록이 없으면 안 나온다 */
   function starCards(g, L) {
     var T = gcT(), ph = {}, h = ''; window.PK_BOARD.players().forEach(function (p) { ph[p.name] = p; });
     function card(tag, n, rows, btn) {
-      var p = ph[n], pic = p && /^assets\//.test(p.photo || '') ? '<img src="' + esc(p.photo) + '" alt="" loading="lazy">' : '<b>' + esc(n.charAt(0)) + '</b>';
+      var p = ph[n], pic = p && /^assets\//.test(p.photo || '') ? '<img src="' + esc(p.photo) + '" alt="" loading="lazy">' : '<img class="pm" src="assets/marks/puckers-mark-now-160.webp" alt="">';
       return '<div class="st"><div class="gc-p">' + pic + '</div><div><small>' + tag + '</small><strong>' + (p ? '<a href="#player/' + esc(p.id) + '" data-gc-go>' + esc(n) + '</a>' : esc(n)) + '</strong></div>' + (btn || '') +
         (rows.length ? '<dl>' + rows.map(function (r) { return '<div><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>'; }).join('') + '</dl>' : '') + '</div>';
     }
@@ -7435,8 +7454,8 @@ html body #pl#pl .pl-m i { border-radius: 50% !important; }
   function goalCards(g, log) { return starCards(g) + goalCards0(g, log); }
   function goalCards0(g, log) {
     var L = goalsOf(g); if (!L.length) return log ? '<div class="gm-section"><h4>골 기록</h4>' + goalLogHtml(g, log) + '</div>' : '';
-    var K = window.PK13, T = gcT(), TM = g.goalTimes && g.goalTimes.length === L.length && g.clipLen ? g.goalTimes : null, est = false;
-    if (TM) L.forEach(function (x, i) { x.t = TM[i]; if (!g.goals) { x.p = Math.min(2, Math.floor(3 * x.t / g.clipLen)) + 1 + 'P'; est = true; } });
+    var K = window.PK13, T = gcT(), TM = g.goalMin && g.goalMin.length === L.length ? g.goalMin : null;
+    if (TM) L.forEach(function (x, i) { x.t = TM[i]; if (!g.goals) x.p = Math.min(2, Math.floor(x.t / 1200)) + 1 + 'P'; }); /* 60분 경기: 1P 0~20, 2P 20~40, 3P 40~60. 슛아웃은 시간 없음 */
     var int = g.type === 'internal', cnt = {}, ph = {};
     window.PK_BOARD.players().forEach(function (p) { ph[p.name] = p; });
     window.PK_BOARD.games().concat(window.PK_BOARD.internal()).forEach(function (o) { if (o.date.slice(0, 4) !== g.date.slice(0, 4) || o.date >= g.date) return; (o.scorers || []).forEach(function (s) { var c = cnt[s.name] = cnt[s.name] || [0, 0]; c[0] += +s.goals || 0; c[1] += +s.assists || 0; }); });
@@ -7445,13 +7464,13 @@ html body #pl#pl .pl-m i { border-radius: 50% !important; }
     var P = { '1P': T('1피리어드', '1st Period', '1-й период'), '2P': T('2피리어드', '2nd Period', '2-й период'), '3P': T('3피리어드', '3rd Period', '3-й период'), SO: T('슛아웃', 'Shootout', 'Буллиты') }, last = null, h = '';
     L.forEach(function (x) {
       if (x.p && x.p !== last) { last = x.p; h += '<h5>' + P[x.p] + '</h5>'; }
-      var them = x.who === '상대', tm = x.t == null ? '' : '<span class="gc-m"><small>TIME</small>' + Math.floor(x.t / 60) + ':' + ('0' + x.t % 60).slice(-2) + '</span>', p = ph[x.who], pic = p && /^assets\//.test(p.photo || '') ? '<img src="' + esc(p.photo) + '" alt="" loading="lazy">' : them ? K.oppMark(g.opp) : '<b>' + esc(x.who.charAt(0)) + '</b>';
-      var so = x.p === 'SO', who = them ? '-' : (p ? '<a href="#player/' + esc(p.id) + '" data-gc-go>' + esc(x.who) + '</a>' : esc(x.who)) + (so ? '' : nth(x.who, 0));
+      var them = x.who === '상대', tm = x.t == null ? '' : '<span class="gc-m"><small>TIME</small>' + Math.floor(x.t / 60) + ':' + ('0' + x.t % 60).slice(-2) + '</span>', p = ph[x.who], pic = p && /^assets\//.test(p.photo || '') ? '<img src="' + esc(p.photo) + '" alt="" loading="lazy">' : them ? K.oppMark(g.opp) : '<img class="pm" src="assets/marks/puckers-mark-now-160.webp" alt="">';
+      var so = x.p === 'SO', who = them ? '-' : (p ? '<a href="#player/' + esc(p.id) + '" data-gc-go>' + esc(nmB(x.who)) + '</a>' : esc(x.who)) + (so ? '' : nth(x.who, 0));
       h += '<div class="gc"><div class="gc-p">' + pic + '</div><div class="gc-n"><strong>' + who + '</strong>' + (x.as.length ? '<span>' + x.as.map(function (n) { return esc(n) + nth(n, 1); }).join(', ') + '</span>' : '') + '</div>' +
         x.clip.map(function (c) { return clipBtn(c.id, T('영상 보기', 'Watch', 'Видео'), c.text); }).join('') +
         '<div class="gc-s"><span class="' + (x.us ? 'on' : '') + '">' + M[0] + '<i>' + x.a + '</i></span><span class="' + (x.us ? '' : 'on') + '">' + M[1] + '<i>' + x.b + '</i></span>' + tm + '</div></div>';
     });
-    return '<div class="gm-section gc-l" data-no-i18n><h4>' + T('골 기록', 'Scoring Summary', 'Голы') + '</h4>' + h + (TM ? '<p class="gc-e">' + T('시간은 하이라이트 영상 기준입니다.', 'Times are from the highlight video.', 'Время по видео лучших моментов.') + (est ? ' ' + T('피리어드는 영상 길이를 셋으로 나눈 것입니다.', 'Periods are the video split into thirds.', 'Периоды: видео разделено на три части.') : '') + '</p>' : '') + '</div>';
+    return '<div class="gm-section gc-l" data-no-i18n><h4>' + T('골 기록', 'Scoring Summary', 'Голы') + '</h4>' + h + (TM ? '<p class="gc-e">' + T('시간은 풀영상에서 찾아 60분 경기(피리어드마다 20분)로 맞춘 것입니다.', 'Times come from the full video, scaled to a 60-minute game.', 'Время взято из полного видео и приведено к 60 минутам.') + '</p>' : '') + '</div>';
   }
   /* 흑백전 상세: 팀별 득점과 골 순서 */
   function inhouseHtml(g) {
@@ -12009,7 +12028,7 @@ body[data-view="book"] .pk-bar { display: none; } .bk-form .od-fgrid, .bk-form .
 <style id="pk-gc-css">
 .gc-l h5 { margin: 22px 0 8px; font-size: 20px; font-weight: 900; color: #041E42; } .gc-l h4 + h5 { margin-top: 8px; }
 .gc { display: grid; grid-template-columns: 58px minmax(0, 1fr) auto; gap: 12px 14px; align-items: center; padding: 14px; margin-bottom: 10px; border: 1.5px solid #CFD7E3; border-radius: 8px; background: #fff; color: #041E42; }
-.gc-p { width: 58px; height: 58px; border-radius: 50%; overflow: hidden; background: #041E42; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 22px; } .gc-p img, .gc-p .team-mark, .gc-p .opp-badge { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; border-radius: 0; margin: 0; } .gc-p .team-mark { object-fit: contain; background: #fff; }
+.gc-p { width: 58px; height: 58px; border-radius: 50%; overflow: hidden; background: #041E42; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 22px; } .gc-p img, .gc-p .team-mark, .gc-p .opp-badge { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; border-radius: 0; margin: 0; } .gc-p .team-mark { object-fit: contain; background: #fff; } .gc-p .pm { object-fit: contain; padding: 5px; box-sizing: border-box; }
 .gc-n strong { display: block; font-size: 18px; font-weight: 900; line-height: 1.3; } .gc-n a { color: inherit; text-decoration: none; } .gc-n em { font-style: normal; font-weight: 700; color: #5A6780; } .gc-n span { display: block; margin-top: 2px; font-size: 16px; font-weight: 500; color: #5A6780; }
 .gc .gm-clip-btn { width: 48px; height: 48px; min-height: 0; margin: 0; padding: 0; border: 0; border-radius: 50%; background: #FFB81C; color: #041E42; font-size: 0; display: flex; align-items: center; justify-content: center; transition: transform .25s cubic-bezier(.22,.8,.24,1); } .gc .gm-clip-btn i { width: auto; height: auto; margin: 0 0 0 3px; padding: 0; background: none; color: #041E42; font-size: 19px; font-style: normal; line-height: 1; } .gc .gm-clip-btn:hover { transform: scale(1.12); }
 .gc-s { grid-column: 1 / -1; display: flex; gap: 34px; padding-left: 6px; } .gc-s span { display: flex; align-items: center; gap: 14px; opacity: .45; } .gc-s span.on { opacity: 1; } .gc-s i { font: 700 28px/1 "Oswald", sans-serif; font-style: normal; } .gc-s img, .gc-s .team-mark, .gc-s .opp-badge { width: 34px; height: 34px; object-fit: contain; border-radius: 50%; margin: 0; }
