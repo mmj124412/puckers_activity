@@ -7400,7 +7400,7 @@ html body #pl#pl .pl-m i { border-radius: 50% !important; }
         x.clip.map(function (c) { return clipBtn(c.id, T('영상 보기', 'Watch', 'Видео'), c.text); }).join('') +
         '<div class="gc-s"><span class="' + (x.us ? 'on' : '') + '">' + M[0] + '<i>' + x.a + '</i></span><span class="' + (x.us ? '' : 'on') + '">' + M[1] + '<i>' + x.b + '</i></span>' + tm + '</div></div>';
     });
-    return '<div class="gm-section gc-l" data-no-i18n><h4>' + T('골 기록', 'Scoring Summary', 'Голы') + '</h4>' + h + (TM ? '<p class="gc-e">' + T('시간은 풀영상에서 찾아 60분 경기(피리어드마다 20분)로 맞춘 것입니다.', 'Times come from the full video, scaled to a 60-minute game.', 'Время взято из полного видео и приведено к 60 минутам.') + '</p>' : '') + '</div>';
+    return '<div class="gm-section gc-l" data-no-i18n><h4>' + T('골 기록', 'Scoring Summary', 'Голы') + '</h4>' + h + (TM ? '<p class="gc-e">' + T('시간은 풀영상에서 찾아 60분 경기(피리어드마다 20분)로 맞춘 것입니다.', 'Times come from the full video, scaled to a 60-minute game.', 'Время взято из полного видео и приведено к 60 минутам.') + (g.goalEst ? ' ' + T('상대 골 시간은 가운데에서 다시 시작한 장면을 보고 어림잡은 것입니다.', 'Opponent goal times are estimated from center-ice restarts.', 'Время голов соперника примерное.') : '') + '</p>' : '') + '</div>';
   }
   /* 흑백전 상세: 팀별 득점과 골 순서 */
   function inhouseHtml(g) {
