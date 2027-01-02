@@ -12159,7 +12159,7 @@ body[data-view="book"] .pk-bar { display: none; } .bk-form .od-fgrid, .bk-form .
 /* 2027-01-02 종현 님: 단체 사진 안 잘리게, 사람들 줄 맞추기 */
 .pk-tiles a, .fo a { aspect-ratio: 4 / 3 !important; }
 .fo img { opacity: 1; } .pk-tiles b { padding: 20px 14px 12px; background: none; }
-.pk-tiles .tl-shop img { object-fit: contain; height: 84%; } .pk-tiles .tl-shop b { background: linear-gradient(180deg, rgba(4,30,66,0), #041E42 58%); }
+/* 유니폼 그림을 칸 너비에 맞춘다: PC와 모바일 모두 꽉 차게 (2027-01-02) */ .pk-tiles .tl-shop img { position: absolute; left: 7%; top: -24.5%; width: 86%; height: auto; } @media (max-width: 1040px) { .pk-tiles .tl-shop img { left: 11%; top: -23%; width: 78%; } } .pk-tiles .tl-shop b { background: linear-gradient(180deg, rgba(4,30,66,0), #041E42 58%); }
 @media (max-width: 760px) { .fo b { left: 14px; bottom: 11px; } .fo svg { left: 12px; top: 12px; width: 26px; height: 26px; }
   .wv { height: auto; min-height: 0; } .wv video { height: auto; aspect-ratio: 1080 / 1220; } .wv::after { display: none; }
   .wv-t { position: static; padding: 20px 20px 28px; } .wv-t h2 { font-size: 32px; } .wv-t p { font-size: 17px; } }
