@@ -784,6 +784,17 @@ button:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visibl
 .h1 small { font-size: max(11px, calc(16px * var(--fs))); color: var(--quiet); font-weight: 700; margin-left: 4px; }
 .h2 { margin: 0 0 12px; font-size: max(11px, calc(20px * var(--fs))); font-weight: 800; line-height: 1.3; }
 .plain-p { margin: 8px 0; font-size: max(11px, calc(15px * var(--fs))); line-height: 1.55; }
+.kg { margin-top: 10px; border-top: 1px solid var(--line); }
+.kg summary { min-height: 48px; display: flex; align-items: center; cursor: pointer; font-weight: 800; font-size: max(11px, calc(16px * var(--fs))); }
+.kg summary::before { content: "▸"; margin-right: 8px; } .kg[open] summary::before { content: "▾"; }
+.kg img { display: block; width: 100%; height: auto; border-radius: 10px; }
+.kg-seats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin: 10px 0 12px; }
+.kg-seats span { display: grid; place-content: center; text-align: center; min-height: 56px; border-radius: 8px; background: var(--fill); color: var(--quiet); font-weight: 900; font-size: 18px; }
+.kg-seats .on { background: #FFB81C; color: #041E42; } .kg-seats small { font-size: 12px; font-weight: 800; }
+.kg ol { list-style: none; counter-reset: k; margin: 12px 0; padding: 0; }
+.kg li { counter-increment: k; display: grid; grid-template-columns: 32px minmax(0, 1fr); column-gap: 10px; padding: 9px 0; border-top: 1px solid var(--line); line-height: 1.5; font-size: max(11px, calc(15px * var(--fs))); }
+.kg li::before { content: counter(k); grid-row: 1 / 3; width: 30px; height: 30px; border-radius: 50%; background: #FFB81C; color: #041E42; font-weight: 900; display: grid; place-items: center; }
+.kg li span { color: var(--quiet); }
 .stamp { margin: 10px 0 0; font-size: max(11px, calc(13px * var(--fs))); line-height: 1.5; color: var(--quiet); }
 
 /* 위쪽 띠 */
@@ -1531,6 +1542,15 @@ html body #pl#pl .pl-m i { border-radius: 50% !important; }
     '</section>';
   }
 
+  /* 장비 보관하는 법: 보관하는 회원에게만. 그림과 글은 홈페이지 장비 보관과 같다 (2027-01-02 대표) */
+  function keepGuideHTML(spot) {
+    var me = (String(spot || '').match(/[1-5]/) || [''])[0];
+    return '<details class="kg"><summary>장비 보관하는 법</summary><p class="stamp">'+"자리는 다섯 칸이에요. 왼쪽부터 1번이에요."+'</p>' +
+      '<div class="kg-seats">' + [1, 2, 3, 4, 5].map(function (n) { return '<span' + (String(n) === me ? ' class="on"' : '') + '>' + n + (String(n) === me ? '<small>내 자리</small>' : '') + '</span>'; }).join('') + '</div>' +
+      '<img src="assets/facilities/gear-storage.svg" width="900" height="1180" loading="lazy" alt="장비 한 자리를 정리한 그림. 맨 위 헬멧, 양옆 글러브, 가운데 유니폼, 아래 팬츠, 왼쪽 엘보, 오른쪽 신가드, 바닥 스케이트, 왼쪽 스틱, 가방">' +
+      '<ol><li><b>헬멧</b><span>맨 위 동그란 고리에 넣어요.</span></li><li><b>글러브</b><span>헬멧 양옆 긴 고리에 한 짝씩 꽂아요.</span></li><li><b>낭심보호대 · 숄더 · 유니폼 · 스타킹</b><span>가운데 위 긴 고리에 옷걸이로 걸어요. 유니폼이 맨 바깥으로 와요.</span></li><li><b>팬츠</b><span>가운데 아래 긴 고리에 팬츠만 걸어요.</span></li><li><b>엘보</b><span>팬츠 왼쪽에 두 짝을 겹쳐서 걸어요.</span></li><li><b>신가드</b><span>팬츠 오른쪽 S자 고리에 위쪽 끈을 걸어요.</span></li><li><b>스케이트</b><span>맨 아래 바닥에 놓아요.</span></li><li><b>스틱</b><span>내 자리 왼쪽에 세워요.</span></li><li><b>가방</b><span>휠백은 바퀴를 아래로 해서 세워요. 캐리백은 돌돌 말아 올려 둬요.</span></li></ol>' +
+      '<img src="assets/facilities/gear-storage-order.svg" width="900" height="300" loading="lazy" alt="안쪽부터 낭심보호대, 숄더, 유니폼 순서로 거는 그림"><p class="stamp">가운데 고리는 안쪽부터 낭심보호대, 숄더, 유니폼 순서예요.</p></details>';
+  }
   /* 내 장비: 보관 자리 번호와 빌린 장비. 시트 "장비 메모"에서 온다 (2027-01-02 대표) */
   function gearHTML(m) {
     var g = m.gear; if (!g) return '';
@@ -1539,6 +1559,7 @@ html body #pl#pl .pl-m i { border-radius: 50% !important; }
       (g.keep || g.spot ? '<div class="fee-row"><span>보관 자리 <small>동래 빙상장 건물 5층 트레이닝센터</small></span><strong class="chip gold">' + (g.spot ? esc(g.spot) : '정하는 중') + '</strong></div>' : '') +
       (g.rent ? '<div class="fee-row"><span>빌린 장비</span><strong class="chip">' + (it.length ? it.length + '개' : '정리 중') + '</strong></div>' +
         (it.length ? '<div class="nchips">' + it.map(function (x) { return '<span class="nchip plain">' + esc(x[0]) + (x[1] ? ' <small>' + esc(x[1]) + '</small>' : '') + '</span>'; }).join('') + '</div>' : '') : '') +
+      (g.keep || g.spot ? keepGuideHTML(g.spot) : '') +
       (off ? '<p class="stamp">' + monthNo(g.off) + '월은 쉬는 달이라 대여비와 보관비가 없어요.</p>' : '') +
       '<p class="stamp">' + (g.rent && !it.length ? '빌린 장비는 운영진이 적고 있어요. ' : '') + '다른 점이 있으면 카톡으로 알려 주세요.</p></section>';
   }
