@@ -26,15 +26,9 @@
    "resDetail": "승",
    "scoreText": "11 : 2",
    "scoreNote": "",
-   "mvp": "이하림",
+   "mvp": "",
    "goalie": "김종빈",
-   "scorers": [
-    {
-     "name": "이하림",
-     "goals": 4,
-     "assists": 0
-    }
-   ],
+   "scorers": [],
    "scoringLog": [],
    "review": "2026-11-30(월) 창원 의창스포츠센터에서 열린 2026년 창원 퍽커스와의 6번째 맞대결. 양 팀 합의로 1·2·3조 실력 맞춤형으로 진행됐고, 3조에서 무려 6골이 터졌다. 메인 골리 김종빈이 골문을 지켰고, 3조에서 4골을 폭발시킨 이하림이 경기 MVP로 선정됐다. 다친 사람 없이 안전하게 경기를 마쳤다.",
    "note": "MVP 이하림 4골(3조) · 골리 김종빈 · 3조에서 6골",
@@ -69,7 +63,8 @@
      "url": "https://drive.google.com/drive/folders/1xU5_cz8sTk4mUGBtIntiq-RmPXuA5nNW"
     }
    ],
-   "drivePhotoCount": 171
+   "drivePhotoCount": 171,
+   "guests": 4
   },
   {
    "id": "2026-11-02-changwon",
