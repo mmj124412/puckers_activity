@@ -2,7 +2,7 @@
 """퍽커스 회원 페이지 자료 만들기.
 시트에서 읽은 값(JSON)을 받아 회원마다 따로 잠근 파일을 만든다. 열쇠는 회원 링크(?k=)에만 있고 이 저장소에는 없다.
 쓰는 법: python3 tools/build_members.py <시트 값 폴더> <사이트 폴더> [--now 2026-12-31T11:00]
-폴더 안 파일(모두 get_values 결과 그대로): links base members att fees oneday roster ops ledger (.json)
+폴더 안 파일(모두 get_values 결과 그대로): links base members att fees oneday roster ops ledger (.json), 있으면 gear
 운영진 링크도 본인 기록만 담는다. 더 보이는 것은 게스트가 누가 왔는지뿐이다 (2026-12-31 대표). 이 폴더 안 값이나 링크, 비밀번호는 저장소에 넣거나 출력하지 않는다.
 """
 import sys, os, re, json, glob, hashlib, base64, datetime as dt
@@ -21,6 +21,32 @@ def fname(k): return H('file|' + k).hex()[:24]
 def seal(k, obj):
     p = json.dumps(obj, ensure_ascii=False, separators=(',', ':'), sort_keys=True).encode(); iv = H(b'iv|' + k.encode() + p)[:12]
     return {'iv': B(iv), 'ct': B(AESGCM(H('data|' + k)).encrypt(iv, p, None))}
+# 내 장비: 시트 "장비 메모" A:I를 gear.json 으로 받으면 그것으로, 없으면 전에 만든 것을 그대로 쓴다
+GT = ('스케이트', '스틱', '헬멧', '글러브', '숄더', '엘보', '팬츠', '신가드', '낭심보호대', '가방')
+def gear_of(r, old, own=None):
+    st, spot, memo, took, rent = S(r[2]), S(r[3]), S(r[5]), S(r[7]), S(r[8]); it = own or []
+    if not it:
+        for x in took.split(','):
+            w = x.split()
+            if w and w[0] in GT: it.append([w[0], ' '.join(w[1:])])
+    if not it: it = (old or {}).get('items', [])   # 시트에 품목이 없으면 전에 적은 품목을 지킨다
+    off = re.search(r'휴식 (\d{4}-\d{2})', memo); g = {'keep': int(st == '보관 중'), 'spot': spot if st == '보관 중' else '', 'rent': int(rent == '대여 중'), 'items': it if rent == '대여 중' else [], 'off': off[1] if off else ''}
+    return g if g['keep'] or g['rent'] else None
+def old_gear(k, out):
+    try: return unseal(k, json.load(open(f'{out}/{fname(k)}.json')))['D']['members'][0].get('gear')
+    except Exception: return None
+def only_gear(src, site):
+    """다른 자료는 그대로 두고 내 장비만 바꾼다: python3 tools/build_members.py --gear <links.json, gear.json 이 든 폴더> <사이트 폴더>. items.json({이름:[[종류,크기]]})이 있으면 품목은 그것을 쓴다."""
+    rd = lambda n: json.load(open(f'{src}/{n}.json')); R = {num(r[0]): (list(r) + [''] * 9) for r in rd('gear')['values'][1:] if r and num(r[0])}; I = rd('items') if os.path.exists(f'{src}/items.json') else {}; out = f'{site}/data/m'; done = []
+    for r in rd('links')['values'][1:]:
+        r = list(r) + [''] * 9; m = re.search(r'[?&]k=([\w-]+)', S(r[5])); f = m and f'{out}/{fname(m[1])}.json'
+        if not f or not os.path.exists(f): continue
+        o = unseal(m[1], json.load(open(f))); me = o['D']['members'][0]; was = me.get('gear'); g = gear_of(R[me['id']], was, I.get(me['name'])) if me['id'] in R else None
+        if g == was: continue
+        if g: me['gear'] = g
+        else: me.pop('gear', None)
+        json.dump(seal(m[1], o), open(f, 'w')); done.append(me['id'])
+    print('장비 칸을 바꾼 회원', len(done))
 def unseal(k, o): return json.loads(AESGCM(H('data|' + k)).decrypt(base64.b64decode(o['iv']), base64.b64decode(o['ct']), None))
 
 def main():
@@ -103,11 +129,13 @@ def main():
     meta = {**base['meta'], 'today': today, 'currentMonth': ym, 'rangeStart': '2025-07', 'rangeEnd': ym, 'attendanceFrom': af, 'memberCount': len([m for m in M.values() if not m['rest']])}
     fin = {'finance': {'balance': num(lb[7]), 'yearTotals': Y, 'capturedAt': ops['갱신시각'][0]}}
     keep, auth, miss = {'asof.json'}, [], []
+    GR = {num(r[0]): (list(r) + [''] * 9) for r in rd('gear')[1:] if r and num(r[0])} if os.path.exists(f'{src}/gear.json') else None
     for i, m in M.items():
         q = K.get(i)
         if not q: miss.append(m['name']); continue
         if not q['on']: continue
-        boss = m['permission'] != 'member' and i not in NOGUEST; me = {**m, 'permission': 'member'}
+        boss = m['permission'] != 'member' and i not in NOGUEST; me = {**m, 'permission': 'member'}; og = old_gear(q['k'], out); g = og if GR is None else gear_of(GR[i], og) if i in GR else None
+        if g: me['gear'] = g
         if boss: me['guestList'] = 1
         D = {'meta': meta, 'games': [], 'sessionDates': nosat, 'rosterSheetDates': [], 'guestVisits': [], 'guestDataMonths': [], 'experiences': [], 'guests': guests if boss else [], 'members': [me]}
         fn = fname(q['k']) + '.json'; keep.add(fn); json.dump(seal(q['k'], {'me': i, 'D': D, 'ADMIN': fin}), open(f'{out}/{fn}', 'w'))
@@ -124,4 +152,4 @@ def newrow(i, name, back=''):
     import secrets
     al = 'abcdefghjkmnpqrstuvwxyz23456789'; name = nm(name); back = back if back.isdigit() else ''
     print(json.dumps([int(i), name, back, name + (back or '0'), ''.join(secrets.choice(al) for _ in range(8)), 'https://mmj124412.github.io/puckers_activity/member.html?k=' + secrets.token_urlsafe(18), 'O', '', ''], ensure_ascii=False))
-if __name__ == '__main__': newrow(*sys.argv[2:]) if sys.argv[1:2] == ['--newrow'] else main()
+if __name__ == '__main__': newrow(*sys.argv[2:]) if sys.argv[1:2] == ['--newrow'] else only_gear(*sys.argv[2:]) if sys.argv[1:2] == ['--gear'] else main()

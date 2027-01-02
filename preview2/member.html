@@ -1531,13 +1531,25 @@ html body #pl#pl .pl-m i { border-radius: 50% !important; }
     '</section>';
   }
 
+  /* 내 장비: 보관 자리 번호와 빌린 장비. 시트 "장비 메모"에서 온다 (2027-01-02 대표) */
+  function gearHTML(m) {
+    var g = m.gear; if (!g) return '';
+    var it = g.items || [], off = g.off === D.meta.currentMonth || g.off === nowIso().slice(0, 7);
+    return '<section class="card" id="gear"><h2 class="h2">내 장비</h2>' +
+      (g.keep || g.spot ? '<div class="fee-row"><span>보관 자리 <small>동래 빙상장 건물 5층 트레이닝센터</small></span><strong class="chip gold">' + (g.spot ? esc(g.spot) : '정하는 중') + '</strong></div>' : '') +
+      (g.rent ? '<div class="fee-row"><span>빌린 장비</span><strong class="chip">' + (it.length ? it.length + '개' : '정리 중') + '</strong></div>' +
+        (it.length ? '<div class="nchips">' + it.map(function (x) { return '<span class="nchip plain">' + esc(x[0]) + (x[1] ? ' <small>' + esc(x[1]) + '</small>' : '') + '</span>'; }).join('') + '</div>' : '') : '') +
+      (off ? '<p class="stamp">' + monthNo(g.off) + '월은 쉬는 달이라 대여비와 보관비가 없어요.</p>' : '') +
+      '<p class="stamp">' + (g.rent && !it.length ? '빌린 장비는 운영진이 적고 있어요. ' : '') + '다른 점이 있으면 카톡으로 알려 주세요.</p></section>';
+  }
+
   /* ---------- home ---------- */
   function viewHome() {
     var m = curMember(), ym = curHomeMonth(), ms = homeMonths(), i = ms.indexOf(ym);
     var media = monthMediaHTML(m, ym);
     return backBarHTML(m) + heroHTML(m) +
       (m.say ? '<section class="card"><p class="plain-p">' + esc(m.say) + '</p></section>' : '') +
-      '<div class="cols"><div>' + summaryHTML(m) + myRecordCard(m) + nextHTML() + feeHTML(m) + '</div><div>' +
+      '<div class="cols"><div>' + summaryHTML(m) + myRecordCard(m) + nextHTML() + gearHTML(m) + feeHTML(m) + '</div><div>' +
       '<section class="card">' +
         '<div class="cal-hd"><button type="button" data-homemonth="' + (ms[i - 1] || '') + '"' + (i <= 0 ? ' disabled' : '') + ' aria-label="지난달">' + icon('back') + '</button>' +
           '<h2>' + fmtMonth(ym) + '</h2>' +
