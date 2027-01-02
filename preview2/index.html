@@ -3114,6 +3114,8 @@ html[lang="en"] .quick-links .ql-list a.ql-tab small { display: none; }  /* 영�
 .ja-opts button.on small { color: #fff; }
 .ja-agree { display: flex; align-items: center; gap: 10px; min-height: 48px; margin: 0 0 12px; padding: 8px 12px; border: 1px solid var(--line); font-size: max(11px, calc(15px * var(--fs))); font-weight: 700; color: #041E42; cursor: pointer; }
 .ja-agree input { flex: 0 0 auto; width: 20px; height: 20px; accent-color: #041E42; }
+.ja-sign { border: 2px solid #041E42; padding: 14px; margin: 12px 0; background: #fff; }
+.ja-sign p { margin: 0 0 10px; }
 .ja-act { display: flex; gap: 8px; }
 .ja-act .btn-class { flex: 1 1 auto; min-height: 50px; justify-content: center; text-align: center; font-size: max(11px, calc(17px * var(--fs))); }
 .ja-tip { margin: 10px 0; font-size: max(11px, calc(13px * var(--fs))); font-weight: 700; line-height: 1.55; color: #34405A; }
@@ -8442,7 +8444,9 @@ window.PK_RULES = (function () {
       ['A팀과 B팀', ['A팀은 선수 출신이거나 코치진이 실력을 확인한 회원, B팀은 순수 아마추어 회원입니다.', '경기의 재미와 균형을 위해 나누며, 코치진이 정합니다. 실력이 늘면 바뀔 수 있습니다.']]] },
     { id: 'photo', t: '사진과 개인정보', b: [
       ['사진', ['훈련과 경기 때 사진과 영상을 찍습니다. 홍보에는 동의한 분의 사진만 씁니다.']],
-      ['개인정보', ['이름, 연락처, 신체 사이즈 같은 정보는 출석, 회비, 장비, 안내 연락 등 팀 운영에만 씁니다.']]] }
+      ['개인정보', ['이름, 연락처, 신체 사이즈 같은 정보는 출석, 회비, 장비, 안내 연락 등 팀 운영에만 씁니다.']]] },
+    { id: 'safe', t: '안전과 부상', b: [
+      ['다칠 수 있는 운동입니다', ['아이스하키는 넘어지거나 부딪혀 다칠 수 있는 운동입니다. 이 점을 알고 참가합니다.', '보호 장비를 모두 착용하고 코치의 안내를 따릅니다. 다치면 바로 멈추고 알립니다.', '몸이 불편하거나 치료 중이면 훈련이나 경기 전에 코치나 운영진에게 알립니다.']]] }
   ];
   function esc(x) { return String(x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function body(c) { return c.b.map(function (p) { return '<h4>' + esc(p[0]) + '</h4><ul>' + p[1].map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'; }).join(''); }
@@ -8460,7 +8464,7 @@ window.PK_RULES = (function () {
     var d = b.querySelector('[data-ru-c="' + i + '"]'); window.scrollTo({ top: d.getBoundingClientRect().top + scrollY - 150, behavior: 'smooth' });
   });
   draw();
-  return { list: R, body: body, draw: draw };
+  return { ver: '2027-01-02', list: R, body: body, draw: draw };   // ver: 규정을 고치면 날짜도 바꾼다. 입단서의 동의 기록에 남는다
 })();
 </script>
 
@@ -8474,7 +8478,7 @@ window.PK_RULES = (function () {
   if (!root) return;
   var FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSexzdN6klrKVwf2P-D16vmgfir7RlWCZwmXYaK5W6XZh48Nqw/viewform';
   var ENTRY = { name: '442814143', phone: '1876224637', annual: '898560417', times: '66348720', gear: '1512389326', size: '1174388645', trial: '1894884956', keep: '1052288950', contact: '1892406420' };
-  var st = { step: 1, name: '', phone: '', h: '', w: '', f: '', times: '', annual: '', gear: '', trial: '', keep: '', contact: false, rule: {}, photo: '' };
+  var st = { step: 1, name: '', phone: '', h: '', w: '', f: '', times: '', annual: '', gear: '', trial: '', keep: '', contact: false, rule: {}, photo: '', promo: '', privacy: false, sign: '' };
   var FULL = false;   // 보관 자리가 다 찼으면 '맡길게요'를 고를 수 없다 (data/storage.json)
   fetch('data/storage.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
     FULL = !!d && (d.used || []).length >= (d.max || 5); if (!FULL) return;
@@ -8529,19 +8533,33 @@ window.PK_RULES = (function () {
   function rulesHtml() {
     return '<label class="ja-all"><input type="checkbox" data-ja-all' + (allOk() ? ' checked' : '') + '><b>' + esc(T('모두 읽었고 동의합니다', 'I have read and agree to all', 'Всё прочитано, согласен')) + '</b></label>' + need().map(function (c) {
       return '<div class="ja-r"><label><input type="checkbox" data-ja-rule="' + c.id + '"' + (st.rule[c.id] ? ' checked' : '') + '><span>' + esc(c.t) + '</span></label><details><summary>' + esc(T('읽기', 'Read', 'Читать')) + '</summary><div class="ru-b">' + window.PK_RULES.body(c) + '</div></details></div>';
-    }).join('') + '<div class="ja-q"><b class="ja-lab">' + esc(T('내 사진을 홈페이지와 SNS에 써도 될까요?', 'May we use your photos on our website and SNS?', 'Можно ли публиковать ваши фото?')) + '<small>' + esc(T('안 된다고 해도 입단할 수 있어요', 'You can join either way', 'Это не влияет на вступление')) + '</small></b><div class="ja-opts">' + [['y', T('동의해요', 'Yes', 'Да')], ['n', T('동의하지 않아요', 'No', 'Нет')]].map(function (o) { return '<button type="button" data-ja-ph="' + o[0] + '" class="' + (st.photo === o[0] ? 'on' : '') + '" aria-pressed="' + (st.photo === o[0]) + '"><b>' + esc(o[1]) + '</b></button>'; }).join('') + '</div></div>';
+    }).join('');
+  }
+  /* 사진 활용과 마케팅 활용은 따로 묻는다. 안 된다고 해도 입단할 수 있다 */
+  function photoHtml(key, label) {
+    return '<div class="ja-q"><b class="ja-lab">' + esc(label) + '<small>' + esc(T('안 된다고 해도 입단할 수 있어요', 'You can join either way', 'Это не влияет на вступление')) + '</small></b><div class="ja-opts" role="group" aria-label="' + esc(label) + '">' + [['y', T('동의해요', 'Yes', 'Да')], ['n', T('동의하지 않아요', 'No', 'Нет')]].map(function (o) { return '<button type="button" data-ja-ph="' + key + '|' + o[0] + '" class="' + (st[key] === o[0] ? 'on' : '') + '" aria-pressed="' + (st[key] === o[0]) + '"><b>' + esc(o[1]) + '</b></button>'; }).join('') + '</div></div>';
+  }
+  function yn(v) { return v === 'y' ? T('동의함', 'Yes', 'Да') : T('동의하지 않음', 'No', 'Нет'); }
+  function usesGear() { return st.gear === '대여 필요 O' || st.keep === '장비 보관 O'; }
+  function bare(x) { return String(x).replace(/\s/g, ''); }
+  /* 이름 확인: 위에 적은 이름과 같아야 한다. '홍길동 (Hong Gildong)'이면 '홍길동'만 적어도 된다 */
+  function signOk() { var a = bare(st.sign), b = bare(st.name); return !!a && (a === b || a === b.split('(')[0]); }
+  /* 누가 언제 어느 규정에 동의했는지. 구글 입단서에 칸이 없어 '장비 사이즈'(긴 글) 칸에 함께 남긴다 */
+  function record() {
+    var n = new Date(Date.now() + 324e5).toISOString();
+    return '[동의 기록] ' + n.slice(0, 10) + ' ' + n.slice(11, 16) + ', 이름 확인 ' + st.sign.trim() + ', 운영 규정(' + window.PK_RULES.ver + ') 동의, 장비 규정 ' + (usesGear() ? '동의' : '해당 없음') + ', 개인정보 동의, 카톡 연락 동의, 사진 활용 ' + (st.photo === 'y' ? '동의' : '동의 안 함') + ', 마케팅 활용 ' + (st.promo === 'y' ? '동의' : '동의 안 함');
   }
   function rows() {
     var r = [[T('이름', 'Name', 'Имя'), st.name], [T('전화번호', 'Phone', 'Телефон'), st.phone],
       [T('월회비', 'Monthly fee', 'Месячный взнос'), optText('times')], [T('연회비', 'Annual fee', 'Годовой взнос'), optText('annual')],
       [T('장비 대여', 'Gear rental', 'Аренда экипировки'), optText('gear')], [T('장비 보관', 'Gear storage', 'Хранение'), optText('keep')],
       [T('체험비', 'Trial fee', 'Пробное занятие'), optText('trial')]];
-    r.push([T('운영 규정', 'Club rules', 'Правила'), T('모두 읽고 동의함', 'Read and agreed', 'Прочитано, согласен')], [T('사진 사용', 'Photos', 'Фото'), st.photo === 'y' ? T('동의함', 'Yes', 'Да') : T('동의하지 않음', 'No', 'Нет')]);
+    r.push([T('운영 규정', 'Club rules', 'Правила'), T('모두 읽고 동의함', 'Read and agreed', 'Прочитано, согласен') + (usesGear() ? T(' (장비 규정 포함)', ' (incl. gear rules)', ' (вкл. правила экипировки)') : '')], [T('사진 활용', 'Photos', 'Фото'), yn(st.photo)], [T('마케팅 활용', 'Promotion', 'Реклама'), yn(st.promo)], [T('개인정보', 'Privacy', 'Персональные данные'), yn('y')], [T('문자와 카카오톡 연락', 'Text and KakaoTalk', 'СМС и KakaoTalk'), yn('y')]);
     if (sizeText()) r.splice(5, 0, [T('키, 체중, 발', 'Height, weight, foot', 'Рост, вес, стопа'), sizeText()]);
     return r;
   }
   function fields() {
-    var v = { name: st.name, phone: st.phone, annual: st.annual, times: st.times, gear: st.gear, size: sizeText(), trial: st.trial, keep: st.keep, contact: '동의합니다.' };
+    var v = { name: st.name, phone: st.phone, annual: st.annual, times: st.times, gear: st.gear, size: [sizeText(), record()].filter(Boolean).join('\n'), trial: st.trial, keep: st.keep, contact: '동의합니다.' };
     return Object.keys(v).filter(function (k) { return v[k]; }).map(function (k) { return [ENTRY[k], v[k]]; });
   }
   function url() { return FORM + '?usp=pp_url&' + fields().map(function (x) { return 'entry.' + x[0] + '=' + encodeURIComponent(x[1]); }).join('&'); }
@@ -8550,7 +8568,9 @@ window.PK_RULES = (function () {
     if (st.step === 2) {
       root.innerHTML = '<div class="ja"><div class="od-done-hd"><span class="od-done-ic">✓</span><h4>' + esc(T('적은 내용을 확인해 주세요', 'Check your answers', 'Проверьте ответы')) + '</h4></div>' +
         '<div class="od-summary">' + rows().map(function (r) { return '<div class="od-sum-row"><b>' + esc(r[0]) + '</b><span>' + esc(r[1]) + '</span></div>'; }).join('') + '</div>' +
-        '<div data-ja-send><div class="ja-act"><button type="button" class="btn-class" data-ja-go>' + esc(T('입단서 보내기', 'Send application', 'Отправить заявку')) + '</button>' +
+        '<div data-ja-send><div class="ja-sign"><p><b>' + esc(T('운영 규정을 읽고 이해했으며, 위 내용대로 입단을 신청합니다.', 'I have read and understood the club rules and apply to join as written above.', 'Я прочитал(а) и понял(а) правила клуба и подаю заявку на указанных условиях.')) + '</b></p><p>' + esc(T('신청하는 분이 직접 이름을 적어 주세요. 오늘 날짜와 함께 기록으로 남습니다.', 'Please type your own name. It is recorded with today\'s date.', 'Введите своё имя. Оно сохранится вместе с датой.')) + '</p>' +
+        input('sign', T('이름 확인', 'Your name', 'Ваше имя') + ' · ' + new Date(Date.now() + 324e5).toISOString().slice(0, 10), 'text', st.name.split('(')[0].trim(), '', 30) + '<div class="od-err-box" data-ja-err role="alert" hidden></div></div>' +
+        '<div class="ja-act"><button type="button" class="btn-class" data-ja-go>' + esc(T('이해했습니다, 입단서 보내기', 'I understand, send', 'Понятно, отправить')) + '</button>' +
         '<button type="button" class="btn-outline" data-ja-back>' + esc(T('고치기', 'Edit', 'Изменить')) + '</button></div></div></div>';
       return;
     }
@@ -8563,10 +8583,14 @@ window.PK_RULES = (function () {
         (st.gear === '대여 필요 O' ? '<div class="od-fgrid od-fgrid3 ja-size">' + input('h', T('키 (cm)', 'Height (cm)', 'Рост (см)'), 'text', '170', 'numeric', 3) + input('w', T('체중 (kg)', 'Weight (kg)', 'Вес (кг)'), 'text', '70', 'numeric', 3) + input('f', T('발 (mm)', 'Foot (mm)', 'Стопа (мм)'), 'text', '270', 'numeric', 3) + '</div>' : '') +
         pickHtml('keep', T('장비 보관', 'Gear storage', 'Хранение'), q.keep, T('동래아이스링크 5층', 'Dongnae rink, 5F', 'Каток Тоннэ, 5 этаж'))) +
       step(4, T('운영 규정 확인', 'Club rules', 'Правила клуба'), rulesHtml(), 'ja-rules') +
-      '<label class="ja-agree"><input type="checkbox" data-ja-contact' + (st.contact ? ' checked' : '') + '><span>' + esc(T('일정과 회비 안내를 문자나 카카오톡으로 받는 데 동의합니다.', 'I agree to receive schedule and fee notices by text or KakaoTalk.', 'Согласен получать уведомления о расписании и взносах.')) + '</span></label>' +
+      step(5, T('동의', 'Consents', 'Согласия'),
+        '<label class="ja-agree"><input type="checkbox" data-ja-privacy' + (st.privacy ? ' checked' : '') + '><span><b>' + esc(T('[필수] 개인정보', '[Required] Privacy', '[Обязательно] Данные')) + '</b> ' + esc(T('이름, 연락처, 신체 사이즈를 회원 관리, 회비와 출석, 안내 연락에 쓰는 데 동의합니다. 회원으로 있는 동안 보관합니다. 동의하지 않으면 입단할 수 없습니다.', 'I agree that my name, phone and body size are used for membership, fees, attendance and notices, and kept while I am a member. Required to join.', 'Согласен на использование имени, телефона и размеров для членства, взносов, посещаемости и уведомлений, пока я в клубе. Без этого вступить нельзя.')) + ' <a href="#privacy">' + esc(T('자세히 보기', 'Details', 'Подробнее')) + '</a></span></label>' +
+        '<label class="ja-agree"><input type="checkbox" data-ja-contact' + (st.contact ? ' checked' : '') + '><span>' + '<b>' + esc(T('[필수] 카카오톡 연락', '[Required] KakaoTalk', '[Обязательно] KakaoTalk')) + '</b> ' + esc(T('일정과 회비 안내를 문자나 카카오톡으로 받는 데 동의합니다.', 'I agree to receive schedule and fee notices by text or KakaoTalk.', 'Согласен получать уведомления о расписании и взносах.')) + '</span></label>' +
+        photoHtml('photo', T('사진 활용: 홈페이지 선수단과 기록실에 써도 될까요?', 'Photos: may we use them on our roster and records pages?', 'Фото: можно использовать на страницах состава и статистики?')) +
+        photoHtml('promo', T('마케팅 활용: 인스타그램, 블로그 등 홍보에 써도 될까요?', 'Promotion: may we use them on Instagram, blog and ads?', 'Реклама: можно использовать в Instagram, блоге и рекламе?'))) +
       '<div class="od-err-box" data-ja-err role="alert" hidden></div>' +
       '<div class="ja-act"><button type="button" class="btn-class" data-ja-next>' + esc(T('다음', 'Next', 'Далее')) + '</button></div>' +
-      '<p class="ja-tip">' + esc(T('적은 내용은 홈페이지에 저장되지 않습니다.', 'Nothing you enter is stored on this website.', 'Данные не сохраняются на этом сайте.')) + '</p></div>';
+      '<p class="ja-tip">' + esc(T('적은 내용은 홈페이지가 아니라 팀의 신청 기록에 남습니다.', 'Your answers go to the club\'s application records, not this website.', 'Ответы сохраняются в заявках клуба, а не на этом сайте.')) + '</p></div>';
   }
   function check() {
     var bad = [], need = T(' 칸을 골라 주세요', ': please choose', ': выберите');
@@ -8576,7 +8600,9 @@ window.PK_RULES = (function () {
     [['times', T('월회비', 'Monthly fee', 'Месячный взнос')], ['annual', T('연회비', 'Annual fee', 'Годовой взнос')], ['trial', T('원데이 체험비', 'Trial fee', 'Пробное занятие')], ['gear', T('장비 대여', 'Gear rental', 'Аренда')], ['keep', T('장비 보관', 'Gear storage', 'Хранение')]].forEach(function (x) { if (!st[x[0]]) bad.push(x[1] + need); });
     if (st.gear === '대여 필요 O' && !(+st.h >= 100 && +st.h <= 220 && +st.w >= 30 && +st.w <= 200 && +st.f >= 180 && +st.f <= 330)) bad.push(T('키, 체중, 발 사이즈를 확인해 주세요', 'Check height, weight and foot size', 'Проверьте рост, вес и размер стопы'));
     if (!allOk()) bad.push(T('운영 규정을 모두 읽고 체크해 주세요', 'Please read and check every rule', 'Отметьте все правила'));
-    if (!st.photo) bad.push(T('사진 사용 칸을 골라 주세요', 'Choose whether we may use your photos', 'Выберите про фото'));
+    if (!st.privacy) bad.push(T('개인정보 이용에 동의해 주세요', 'Please agree to the privacy terms', 'Подтвердите согласие на обработку данных'));
+    if (!st.photo) bad.push(T('사진 활용 칸을 골라 주세요', 'Choose whether we may use your photos', 'Выберите про фото'));
+    if (!st.promo) bad.push(T('마케팅 활용 칸을 골라 주세요', 'Choose about promotion', 'Выберите про рекламу'));
     if (!st.contact) bad.push(T('연락 수신에 동의해 주세요', 'Please agree to receive notices', 'Подтвердите согласие на уведомления'));
     return bad;
   }
@@ -8592,6 +8618,7 @@ window.PK_RULES = (function () {
   root.addEventListener('change', function (e) {
     var t = e.target, k = t.getAttribute('data-ja-rule');
     if (t.hasAttribute('data-ja-contact')) st.contact = t.checked;
+    if (t.hasAttribute('data-ja-privacy')) st.privacy = t.checked;
     if (k) { st.rule[k] = t.checked; root.querySelector('[data-ja-all]').checked = allOk(); }
     if (t.hasAttribute('data-ja-all')) { need().forEach(function (c) { st.rule[c.id] = t.checked; }); root.querySelectorAll('[data-ja-rule]').forEach(function (x) { x.checked = t.checked; }); }
   });
@@ -8599,7 +8626,7 @@ window.PK_RULES = (function () {
     var b = e.target.closest('button');
     if (!b) return;
     var k = b.getAttribute('data-ja-k'), ph = b.getAttribute('data-ja-ph');
-    if (ph) { st.photo = ph; root.querySelectorAll('[data-ja-ph]').forEach(function (x) { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); }); return; }
+    if (ph) { ph = ph.split('|'); st[ph[0]] = ph[1]; root.querySelectorAll('[data-ja-ph^="' + ph[0] + '|"]').forEach(function (x) { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); }); return; }
     if (k) {
       var i = b.getAttribute('data-ja-i');
       st[k] = Q()[k][+i][0];
@@ -8608,9 +8635,11 @@ window.PK_RULES = (function () {
     } else if (b.hasAttribute('data-ja-next')) {
       var bad = check(), box = root.querySelector('[data-ja-err]');
       if (bad.length) { box.innerHTML = bad.map(esc).join('<br>'); box.hidden = false; return; }
-      st.step = 2; render(); root.scrollIntoView({ block: 'center' });
-    } else if (b.hasAttribute('data-ja-go')) window.PK_SEND.go(root.querySelector('[data-ja-send]'), FORM, fields(), url());
-    else if (b.hasAttribute('data-ja-back')) { st.step = 1; render(); }
+      st.sign = ''; st.step = 2; render(); root.scrollIntoView({ block: 'center' });
+    } else if (b.hasAttribute('data-ja-go')) {
+      if (!signOk()) { var eb = root.querySelector('[data-ja-err]'); eb.textContent = T('신청서에 적은 이름과 똑같이 적어 주세요.', 'Type the same name as in the form.', 'Введите то же имя, что и в заявке.'); eb.hidden = false; root.querySelector('[data-ja-in="sign"]').focus(); return; }
+      window.PK_SEND.go(root.querySelector('[data-ja-send]'), FORM, fields(), url());
+    } else if (b.hasAttribute('data-ja-back')) { st.step = 1; render(); }
   });
   document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('#lang-sw button[data-lang]')) setTimeout(function () { if (!root.querySelector('.pk-send')) render(); }, 40); });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(render, 0); });
